@@ -1,0 +1,9 @@
+# game images and everything made from them stay local
+*.nds
+*.sav
+*.dsv
+/build/
+/roms/
+
+__pycache__/
+*.pyc

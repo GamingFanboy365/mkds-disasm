@@ -1,0 +1,16 @@
+# First mission.
+include modes.txt
+press UP                # wraps to the last entry
+wait 20
+press A                 # Missions
+wait 116
+repeat 4
+press A
+wait 116
+end
+wait 240
+mark mission
+shot mission
+hold A
+wait 600
+release

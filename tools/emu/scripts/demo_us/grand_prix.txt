@@ -1,0 +1,22 @@
+# The only path there is: notices, character, cup, race on the first course.
+include title.txt
+repeat 5
+press A                 # leave the title, then the health and rating notices
+wait 116
+end
+wait 60
+mark menu
+shot menu
+press A                 # character
+wait 116
+press A                 # cup
+wait 116
+press A                 # OK
+wait 240
+press A                 # skip the fly-over
+wait 240
+mark race
+shot race
+hold A
+wait 600
+release

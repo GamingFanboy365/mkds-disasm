@@ -1,0 +1,13 @@
+# Options, Edit: the nickname and emblem editor.
+include options.txt
+touch 128 70            # Edit
+wait 200
+mark edit
+shot edit
+touch 128 110
+wait 300
+mark emblem
+shot emblem
+touch 100 100 20
+wait 100
+shot emblem_2

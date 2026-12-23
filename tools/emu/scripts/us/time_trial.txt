@@ -1,0 +1,23 @@
+# Time trial on the first course, up to a few seconds after the start.
+include modes.txt
+press DOWN
+wait 20
+press A                 # Time Trials
+wait 116
+press A                 # Time Trials (the other entries exchange ghosts)
+wait 116
+press A                 # character
+wait 116
+press A                 # kart
+wait 116
+press A                 # cup
+wait 116
+press A                 # course
+wait 116
+press A                 # OK
+wait 240
+mark time_trial
+shot time_trial
+hold A
+wait 600
+release

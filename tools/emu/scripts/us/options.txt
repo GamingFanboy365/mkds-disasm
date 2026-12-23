@@ -1,0 +1,7 @@
+# Options menu.
+include first_start.txt
+touch 165 163           # Options
+wait 200
+mark options
+shot options
+wait 100

@@ -1,0 +1,14 @@
+# The one other mode that is open: the first mission.
+include modes.txt
+touch 200 163           # Missions
+wait 200
+repeat 3
+press A
+wait 116
+end
+wait 240
+mark mission
+shot mission
+hold A
+wait 600
+release

@@ -1,0 +1,18 @@
+# A versus race against the computer.
+include modes.txt
+press DOWN
+wait 10
+press DOWN
+wait 20
+press A                 # VS
+wait 116
+repeat 11
+press A
+wait 116
+end
+wait 240
+mark versus
+shot versus
+hold A
+wait 600
+release

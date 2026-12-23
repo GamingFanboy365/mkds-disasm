@@ -1,0 +1,8 @@
+# The single-player menu; no nickname is asked for.
+include title.txt
+press A                 # Single Player; shows the controls first
+wait 200
+press A                 # OK
+wait 150
+mark modes
+shot modes

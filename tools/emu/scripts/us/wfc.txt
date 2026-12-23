@@ -1,0 +1,12 @@
+# Nintendo WFC, as far as it goes with one console.
+include first_start.txt
+touch 128 116
+wait 200
+mark wfc
+shot wfc
+press A
+wait 200
+shot wfc_2
+press A
+wait 400
+shot wfc_3

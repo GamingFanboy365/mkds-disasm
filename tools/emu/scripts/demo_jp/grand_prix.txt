@@ -1,0 +1,14 @@
+# Grand Prix, first cup, first course.
+include modes.txt
+repeat 6
+press A                 # mode, class, character, kart, cup, OK
+wait 116
+end
+wait 240
+press A                 # skip the fly-over
+wait 240
+mark race
+shot race
+hold A
+wait 600
+release

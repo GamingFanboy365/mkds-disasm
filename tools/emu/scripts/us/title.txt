@@ -1,0 +1,4 @@
+# Power-on to the title menu.
+wait 570
+mark title
+shot title

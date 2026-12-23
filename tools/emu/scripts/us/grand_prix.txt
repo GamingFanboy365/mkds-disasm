@@ -1,0 +1,22 @@
+# Grand Prix, 50cc, first cup, first course: the countdown and the first
+# seconds of the race.
+include modes.txt
+press A                 # Grand Prix
+wait 116
+press A                 # 50cc
+wait 116
+press A                 # character
+wait 116
+press A                 # kart
+wait 116
+press A                 # cup
+wait 116
+press A                 # OK
+wait 240
+press A                 # skip the fly-over
+wait 240
+mark race
+shot race
+hold A
+wait 600
+release

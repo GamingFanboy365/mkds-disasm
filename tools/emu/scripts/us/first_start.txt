@@ -1,0 +1,12 @@
+# First start: the game asks for the nickname and an emblem as soon as any
+# entry of the title menu is chosen, then returns to that menu.
+include title.txt
+press A                 # any entry
+wait 126
+press A                 # is the nickname correct: yes
+wait 116
+press A                 # shown during races: yes
+wait 116
+press A                 # custom emblem: no
+wait 186
+mark title_again

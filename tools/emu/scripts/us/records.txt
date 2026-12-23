@@ -1,0 +1,7 @@
+# Records screens from the title menu.
+include first_start.txt
+touch 45 163            # Records
+wait 200
+mark records
+shot records
+wait 100

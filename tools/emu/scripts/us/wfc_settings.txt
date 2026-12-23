@@ -1,0 +1,11 @@
+# Nintendo WFC, the connection set-up program.
+include first_start.txt
+touch 128 116
+wait 200
+touch 170 134           # Nintendo WFC Settings
+wait 400
+mark wfc_settings
+shot wfc_settings
+press A
+wait 200
+shot wfc_settings_2

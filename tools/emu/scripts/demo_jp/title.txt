@@ -1,0 +1,4 @@
+# Power-on to the title screen.
+wait 500
+mark title
+shot title

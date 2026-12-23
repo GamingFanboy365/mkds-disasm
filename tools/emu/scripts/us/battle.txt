@@ -1,0 +1,28 @@
+# Balloon battle on the first stage against the computer.
+include modes.txt
+repeat 3
+press DOWN
+wait 10
+end
+wait 10
+press A                 # Battle
+wait 116
+press A                 # Balloon Battle
+wait 116
+press A                 # character
+wait 116
+repeat 5
+press A                 # step through the settings to OK
+wait 116
+end
+press A                 # stage
+wait 116
+press A                 # OK
+wait 240
+press A                 # skip the fly-over
+wait 240
+mark battle
+shot battle
+hold A
+wait 600
+release

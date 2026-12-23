@@ -1,0 +1,6 @@
+# The single-player menu.
+include first_start.txt
+press A                 # Single Player
+wait 126
+mark modes
+shot modes

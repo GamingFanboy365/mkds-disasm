@@ -1,0 +1,6 @@
+# Leave the title menu alone until the demonstration race starts.
+include title.txt
+wait 900
+mark attract
+shot attract
+wait 900

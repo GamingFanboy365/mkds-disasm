@@ -82,8 +82,10 @@ contains the game's data.
 
 All seven releases are split into source that assembles back to the exact
 input image. Code is told apart from data by following it from the entry
-points, through calls, jump tables and stored function addresses. Most of it
-still has generated names (`sub_` plus the address).
+points, through calls, jump tables and stored function addresses. The split was
+compared with what an emulator ran in three of the releases and agrees with it
+everywhere ([docs/emulator.md](docs/emulator.md)). What has no name yet has a
+generated one (`sub_` or `data_` plus the address).
 
 The first 2 KB of the ARM9 program are encrypted in retail images. They are
 kept as they are, so the few routines in there are not disassembled.
@@ -96,6 +98,8 @@ kept as they are, so the few routines in there are not disassembled.
 | `tools/look.py` | show a function with its callers, find uses of a name |
 | `tools/progress.py` | the progress table |
 | `tools/port.py` | carry names to other releases, list code differences |
+| `tools/emu/session.py`, `tools/emu/trace.py` | play scripted inputs in an emulator, record what runs (optional) |
+| `tools/check_trace.py` | compare such a recording with the disassembly |
 | `tools/survey.py` | look at files, courses, missions, texts and tables, and compare releases |
 | `tools/sound_survey.py` | look at the sound archive |
 | `tools/extract_data.py` | unpack every file; messages, course maps and tables as JSON, a drawing of each course map |
@@ -119,6 +123,7 @@ kept as they are, so the few routines in there are not disassembled.
 - [docs/wifi-setup.md](docs/wifi-setup.md): the Wi-Fi settings program and the wireless driver
 - [docs/files.md](docs/files.md): what is where in the file system
 - [docs/sound.md](docs/sound.md): music and effects
+- [docs/emulator.md](docs/emulator.md): running and tracing the game in an emulator
 - Formats: [data](docs/formats-data.md), [2D](docs/formats-2d.md), [3D](docs/formats-3d.md), [sound](docs/formats-sound.md)
 
 ## Self-test

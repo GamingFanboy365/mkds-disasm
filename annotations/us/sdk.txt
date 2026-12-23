@@ -201,7 +201,6 @@ arm9 0200f34c OS_DisableProtectionUnit
 arm9 0200f35c OS_SetProtectionRegion1
 arm9 0200f364 OS_SetProtectionRegion2
 arm9 0200f36c OS_ExceptionEntry
-arm9 0200f3cc OS_ExceptionReturn
 arm9 0200f3e0 OS_HandleException
 arm9 0200f3f4 OS_SaveExceptionContext
 arm9 0200f484 OS_CallExceptionHandler
@@ -962,7 +961,6 @@ arm7_b 03803530 MIC_Init
 arm7_b 03803570 MIC_Read12Bit
 arm7_b 03803638 MIC_Read8Bit
 arm7_b 03803700 OS_FastIrqEntry
-arm7_b 038037ec OS_FastIrqReturn
 arm7_b 03803884 OS_RemoveFastIrqEntry
 arm7_b 038038d0 OS_InstallFastIrqEntry
 arm7_b 0380393c OS_SetIrqHandlerQuick

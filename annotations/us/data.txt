@@ -132,7 +132,7 @@ arm9 021568b4 map_obj_remove_flag_no_hit
 arm9 021568b8 map_obj_remove_flag_hidden
 arm9 021568c0 map_obj_remove_flag_asleep
 arm9 021568c4 map_obj_flag_removed
-arm9 021568c8 map_obj_flag_in_mission
+arm9 021568c8 map_obj_flag_in_trial_or_online
 arm9 021568cc map_obj_create_flag_no_hit
 arm9 021568d0 map_obj_flag_no_push
 arm9 021568d4 map_obj_create_flag_hidden
@@ -2022,7 +2022,7 @@ arm9 0217b480 g_mapIcon1AF
 arm9 0217b490 g_searchIcon
 arm9 0217b498 g_mapObjSyncedRandom
 arm9 0217b49c g_mapObjRandom
-arm9 0217b4c0 g_mapObjIsMission
+arm9 0217b4c0 g_mapObjIsTrialOrOnline
 arm9 0217b4d4 g_mapObjEmitterReach
 arm9 0217b4e0 g_mapObjViewShadowOrigin
 arm9 0217b530 g_mapObjViewFrustum

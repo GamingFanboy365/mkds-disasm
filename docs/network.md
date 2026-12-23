@@ -97,7 +97,7 @@ To keep the waiting short, children load archives made for them:
 A friend code has twelve digits. It holds the 32-bit profile number and, above
 it, a 7-bit check sum over that number and the game code, so a mistyped code or
 one of another game is refused without asking a server
-(`FriendKey_GetFriendCode`). A friendship counts only when both sides have
+(`FriendCode_IsChecksumValid`). A friendship counts only when both sides have
 entered each other's code.
 
 The roster has 60 entries. When it is full, the oldest entry that is not locked

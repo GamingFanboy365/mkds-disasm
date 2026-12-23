@@ -2211,3 +2211,34 @@ arm9 020cf2fc MapBlastIcons_Free
 arm9 020cf310 MapBlastIcons_Init
 arm9 0204a9f8 GhostRecorder_SetEmpty
 arm9 02061818 RaceMain_GetCameraKind
+
+# Boo, the item: its states (on entry, every frame) and the flight
+arm9 021018a0 BooItem_EnterLaunch
+arm9 0210140c BooItem_UpdateLaunch
+arm9 021013bc BooItem_EnterChoose
+arm9 0210136c BooItem_UpdateChoose
+arm9 02101178 BooItem_EnterAttack
+arm9 02100de4 BooItem_UpdateAttack
+arm9 02100dd8 BooItem_EnterLeaveTarget
+arm9 02100bf0 BooItem_UpdateLeaveTarget
+arm9 02100bc8 BooItem_EnterWait
+arm9 02100b84 BooItem_UpdateWait
+arm9 021009fc BooItem_EnterReturn
+arm9 02100704 BooItem_UpdateReturn
+arm9 02100700 BooItem_EnterVanish
+arm9 02100564 BooItem_UpdateVanish
+arm9 02101014 BooItem_StealFromTarget
+arm9 021014a0 BooItem_StepApproach
+arm9 02101618 BooItem_StepDeparture
+arm9 0210174c BooItem_FollowPath
+arm9 02101964 BooItem_PlaceAtKart
+arm9 02101d90 BooItem_PickTargetInBattle
+arm9 02101f7c BooItem_PickTargetByRank
+arm9 02102674 BooItem_CreateEaseFactors
+arm9 02100b78 BooItem_SplitDrawPosition
+arm9 02100b54 BooItem_JoinDrawPosition
+arm9 021003e8 BooItem_ApplyNetEvent
+arm9 021001a0 MapItemIcons_GetHeightDivisor
+arm9 02102eb8 Blooper_Start
+arm9 0210300c Blooper_NextFlightKey
+arm9 0210515c DriverItems_EndBullet

@@ -287,3 +287,22 @@ FpTrap_Raise:
 Main_OnCardOut:
   Set as the pull-out callback at start: returns 1. Scenes replace it by
   one that returns 0 and show their own notice instead.
+
+boo_item_state_table:
+  The Boo item while it is out, one pair (on entry, every frame) per state:
+  0 leaves the user, 1 chooses whom to rob (other consoles wait for the
+  answer over the network), 2 flies there and takes the item, 3 leaves the
+  victim, 4 waits, 5 returns and hands the item over, 6 vanishes.
+
+BooItem_PickTargetByRank:
+  Asks the drivers next in rank, ahead and behind by turns, and draws one of
+  those that hold an item with a weight that falls with the distance in
+  rank. Leaves the target as it is if nobody can be robbed.
+
+OS_CheckHeap:
+  Walks the used and the free blocks of a heap. Returns the free bytes, or
+  -1 if a link, an address or the sum of the sizes is wrong.
+
+HudRank_DidGhostFit:
+  In a time trial: 0 as soon as the memory for the recording is full. The
+  display shows a sign then, and the results do not offer to save a ghost.

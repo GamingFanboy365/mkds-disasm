@@ -186,11 +186,18 @@ records (u16 each).
 | `JNBL` | x, y (u16), width, height (u8) |
 | `JNLL` | x, y (u16), two more u16, offset of the text in the file (u32); UTF-16, ends with 0 |
 
-The low 12 bits of x and y are a signed position on the 256x192 screen. The high
-four say what stands there: 0 the left or upper edge, 1 the middle, 2 the right
-or lower edge. For x, text lists also have 4, 5, 6, 8 and 10, whose
-meaning is open, as is that of the two extra numbers. The fields account for the
-size of every file exactly.
+The low 12 bits of x and y are a signed position on the 256x192 screen. Bits 12
+and 13 say what stands there: 0 the left or upper edge, 1 the middle, 2 the right
+or lower edge. In text lists, bits 14 and 15 of x say how the lines of a text
+are set within its longest one: 0 left, 1 centred, 2 right.
+
+The two extra numbers of a text (`UiLabel_Create`, `021243AC` in `us`):
+
+- First: space added between letters (s8), then between lines (s8).
+- Second: colour in the low byte, bits 8-11 the palette of the sprite, bits 12-15
+  the number of the font (`MenuFont_Get`).
+
+The fields account for the size of every file exactly.
 
 Later cells lie on top. The drop shadows, two pixels lower right of their
 buttons, come first, then the plain buttons, then the chosen ones, so a finished

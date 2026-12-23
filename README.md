@@ -31,16 +31,16 @@ estimated by hand.
 <!-- progress start -->
 ```
 Rebuilt byte for byte  ██████████████████████████████  7 of 7 releases
-Named (us release)     ████████████░░░░░░░░░░░░░░░░░░  41.3%
+Named (us release)     ███████████████░░░░░░░░░░░░░░░  50.0%
 ```
 
 | Release | Rebuild | Functions | Code | Data | RAM |
 |---|---|---|---|---|---|
-| `us` | identical | 57.7% | 62.8% | 6.3% | 28.4% |
-| `eu` | identical | 57.7% | 62.8% | 4.1% | 28.4% |
-| `jp` | identical | 57.6% | 62.7% | 4.1% | 28.4% |
-| `kr` | identical | 57.5% | 62.5% | 4.0% | 28.5% |
-| `demo_jp` | identical | 57.3% | 62.4% | 4.0% | 28.2% |
+| `us` | identical | 69.8% | 72.2% | 8.1% | 33.2% |
+| `eu` | identical | 69.8% | 72.2% | 5.9% | 33.2% |
+| `jp` | identical | 69.7% | 72.1% | 5.9% | 33.1% |
+| `kr` | identical | 69.5% | 72.0% | 5.9% | 33.2% |
+| `demo_jp` | identical | 69.3% | 71.8% | 5.9% | 33.0% |
 | `demo_us` | identical | 33.7% | 25.2% | 1.4% | 14.2% |
 | `demo_eu` | identical | 33.4% | 25.1% | 1.5% | 14.4% |
 
@@ -53,11 +53,11 @@ By module, `us` release:
 | `dtcm` | 0 of 0 (-) | - | 33.3% | - |
 | `ov0` | 1389 of 1443 (96.2%) | 97.8% | 1.2% | 59.5% |
 | `ov1` | 305 of 1156 (26.3%) | 27.4% | 4.3% | 11.6% |
-| `ov3` | 1 of 1107 (0.0%) | 0.1% | 0.0% | 0.0% |
+| `ov3` | 1063 of 1107 (96.0%) | 99.1% | 18.0% | 40.1% |
 | `arm7` | 4 of 4 (100.0%) | 100.0% | 0.0% | - |
 | `arm7_a` | 1 of 1 (100.0%) | 100.0% | - | - |
 | `arm7_b` | 508 of 516 (98.4%) | 97.7% | 0.0% | 0.0% |
-| `arm7_c` | 121 of 589 (20.5%) | 15.5% | 7.4% | 0.0% |
+| `arm7_c` | 581 of 589 (98.6%) | 99.7% | 100.0% | 8.3% |
 <!-- progress end -->
 
 "Functions" is the share of subroutines with a real name instead of a

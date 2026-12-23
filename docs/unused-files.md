@@ -29,10 +29,12 @@ It has the same directories as its two successors, but only 25 files are equal.
 
 - **A character that is nowhere else.** `character/oyama` holds a character model
   `E_OY`, and there are two karts `kart_OY_b` and `kart_OY_c` with shadows
-  `sh_OY_*`. The two spring trial versions have the same directory, and their
+  `sh_OY_*`. The model is Toad's, so this was a slot waiting for its own. The two spring trial versions have the same directory, and their
   programs contain the directory name; the retail programs do not.
 - **Two karts for Shy Guy**, `kart_HH_b` and `kart_HH_c`. The archives in use
   have his character but no kart models of his own.
+- **Placeholders.** `robo` uses Mario's model and `waluigi` Luigi's. Many karts
+  are the same standard kart with a number on it.
 - **Dry Bones is missing**, and so are emblems for some characters.
 - The driving values in `kartphysicalparam.bin` have 37 rows of 144 bytes. The
   final file has 50 rows of 152 bytes. The menu archive has a state in between, 50
@@ -79,6 +81,19 @@ them:
 | `mini_block_course` | unchanged, except that a boss model was removed |
 | `luigi_course`, `old_mario_gc` | one or two object models changed |
 | `donkey_course` | collision, course map (0x1E to 0x22) and model changed |
+
+What they show (`python3 tools/extract_3d.py ROM --previews --only NAME`):
+
+| Course | Model |
+|---|---|
+| `old_mario_gc` | a castle course |
+| `luigi_course`, `donkey_course` | early pinball tables; in the spring trial versions `Donkey_course` is a grassy hill track instead |
+| `dokan_course` | a track with a long red section on a flat checkered plane |
+| `test1_course` | a rainbow-coloured track in a starry sky, with a checkered block named `test_brock` |
+| `wario_course` | an early version of `stadium_course` |
+| `nokonoko_course` | a small island with a beach |
+| `test_circle` | a plain asphalt ring with a start line |
+| `mini_block_course` | a small arena with four blocks |
 
 `donkey_course` was therefore still being worked on in the summer of 2005.
 

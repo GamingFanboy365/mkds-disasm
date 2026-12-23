@@ -100,6 +100,7 @@ kept as they are, so the few routines in there are not disassembled.
 | `tools/sound_survey.py` | look at the sound archive |
 | `tools/extract_data.py` | unpack every file; messages, course maps and tables as JSON, a drawing of each course map |
 | `tools/extract_sound.py` | sequences as MIDI, waves as WAV, instruments as SF2 |
+| `tools/extract_3d.py` | models as glTF and OBJ, textures, animations, collision and particles; `--previews` draws them |
 
 ## Documentation
 
@@ -107,7 +108,7 @@ kept as they are, so the few routines in there are not disassembled.
 - [docs/regional-data.md](docs/regional-data.md): differences between regions and trial versions
 - [docs/files.md](docs/files.md): what is where in the file system
 - [docs/sound.md](docs/sound.md): music and effects
-- Formats: [data](docs/formats-data.md), [sound](docs/formats-sound.md)
+- Formats: [data](docs/formats-data.md), [3D](docs/formats-3d.md), [sound](docs/formats-sound.md)
 
 ## Self-test
 

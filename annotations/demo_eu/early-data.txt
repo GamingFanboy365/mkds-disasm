@@ -1,0 +1,74 @@
+# Data blocks and variables of the European spring demo that could not be
+# carried over from the American one.  Where a name is also used there, the
+# block plays the same part.
+
+# title screen and race display, different in this demo
+arm9 020e8d80 e3_title_next_scenes
+arm9 020e8da0 e3_title_s_b_nclr_name
+arm9 020e8db4 e3_title_m_b_ncgr_name
+arm9 020e8dc8 e3_title_s_b_ncgr_name
+arm9 020e8df0 e3_title_m2_nscr_name
+arm9 020e8e2c e3_title_s_o_nclr_name
+arm9 020e8e40 e3_title_s_o_ncgr_name
+arm9 020e8ef4 player_name_dk
+arm9 020e9238 race_hud_load_map2d_local3_nscr_name
+arm9 020e924c race_hud_find_map2d_global1_nscr_name
+arm9 020e9260 race_hud_find_map2d_global2_nscr_name
+arm9 020e9274 race_hud_find_map2d_local2_nscr_name
+
+# the rest of arm9
+arm9 020d81dc ai_place_gaps_for_1
+arm9 020d8498 wheel_dust_unused_offsets
+arm9 020d92ec obj_battle_balloon_flag_no_lightning
+arm9 020ddbe0 map_obj_remove_flag_no_lightning
+arm9 020ddc00 map_obj_create_flag_no_lightning
+arm9 020ddc04 map_obj_hit_list_flag_still
+arm9 020ddc08 map_obj_hit_list_flag_moving_part
+arm9 020ddc34 collision_sphere_flag_moving_part
+arm9 020deee8 obj_goomba_init_path_rotation
+arm9 020deef8 obj_goomba_init_path_ground_rotation
+arm9 020df154 obj_chomp_chain_link_scale
+arm9 020df310 obj_item_box_flag_hit_while_hidden
+arm9 020df3e8 obj_moving_item_box_flag_upper_layer
+arm9 020df8b0 obj_monty_mole_flag_no_lightning
+arm9 020e03dc thrown_item_react_to_hit_flag_bounced
+arm9 020e07a8 item_react_in_air_flag_bounced
+arm9 020e07c8 item_hit_flag_touched
+arm9 020e0890 item_push_flag_redirected
+arm9 020e22e4 sin_cos_table_from_22_5_degrees
+arm9 020e59e4 sin_cos_table_from_332_degrees
+arm9 020e72d4 kart_steer_toward_rate
+arm9 020e8c84 script_test_back_scroll_y_text
+arm9 020e8c90 script_test_back_scroll_x_text
+arm9 020e93d4 script_line_next_states
+arm9 020e9408 script_expression_next_states
+arm9 020eb868 bobomb_state_table
+arm9 020ec03c g_osCurrentThread
+arm9 020ec11c g_osMainThread
+arm9 020ef324 g_ctrdgHeaderBufferLogo
+arm9 020f3038 g_padsReleased
+arm9 020f303a g_padsRepeated
+arm9 020f305c g_padsRecording
+arm9 020f3234 g_padsMenuPadBase
+arm9 020f3334 g_padsMenuPadTouchBase
+arm9 020f78a0 g_remoteFsPlayerMaskBase
+arm9 020f8848 g_raceHud
+arm9 020f9150 g_scriptVariableNameBuffer
+arm9 020f95b0 g_mapIcon410List
+arm9 020f95b4 g_mapIcon0CDState
+arm9 020f95b8 g_mapKartIcons
+arm9 020fa2d8 g_stderrBuffer
+arm9 020fa3d8 g_stdoutBuffer
+arm9 020fa4d8 g_stdinBuffer
+
+# arm7
+arm7_a 03806b44 crc16_nibble_table
+arm7_a 03807290 g_osIrqWakeBits
+arm7_a 03807328 g_osThreadSlots
+arm9 020ddbf4 map_obj_flag_out_of_view
+arm9 020e8e54 e3_title_s_o_ncer_name
+arm9 020e90cc main_obj_ncgr_name
+arm9 020e9210 race_hud_load_map2d_global2_nscr_name
+arm9 020e9224 race_hud_load_map2d_local2_nscr_name
+arm9 020e9288 race_hud_find_map2d_local3_nscr_name
+arm9 020e929c sub_result_nscr_name

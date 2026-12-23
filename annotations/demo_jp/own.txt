@@ -94,3 +94,75 @@ arm9 020add60 TitleState02_Enter
 arm9 020adc84 TitleState03_Enter
 arm9 020adbdc TitleState03_Update
 arm9 020adbd4 TitleState04_Enter
+
+# data and variables: restart by way of the card
+arm9 021623ac trial_reset_print_function
+arm9 02165fd8 trial_reset_wrong_console_text
+arm9 02166010 trial_reset_request_text
+arm9 0217b7a8 g_trialResetNvramBuffer
+arm9 0217b7d0 g_trialResetNvramState
+arm9 0217b7d4 g_trialResetCardLockId
+arm9 0217b7d8 g_trialResetTransfer
+arm9 0217b7e8 g_trialResetCommand
+arm9 0217b7ea g_trialResetCommandData
+arm9 0217b828 g_trialResetReply
+
+# data and variables: closing screen
+arm9 021574ac thank_you_screen_setup
+arm9 0216557c archive_mount_thankyou
+arm9 02166048 scene_thank_you_callbacks
+arm9 0216bf3c thank_you_m_b_j_nclr_name
+arm9 0216bf50 thank_you_s_b_nclr_name
+arm9 0216bf64 thank_you_m_b_j_ncgr_name
+arm9 0216bf78 thank_you_s_b_j_ncgr_name
+arm9 0216bf8c thank_you_m_j_nscr_name
+arm9 0216bfa0 thank_you_s1_j_nscr_name
+arm9 0216bfb4 thank_you_s2_j_nscr_name
+arm9 0217c2f8 g_thankYouScene
+
+# data and variables: title screen, additions of the demo and the page about the controls
+arm9 02168bc4 title_demo_m_o_nclr_name
+arm9 02168bd8 title_demo_m_nce_ncgr_name
+arm9 02168bf0 title_demo_m_nce_ncer_name
+arm9 02168c08 title_m_bncl_name
+arm9 02168c80 title_controls_s_o_nclr_name
+arm9 02168c98 title_controls_s_nce_ncgr_name
+arm9 02168cb4 title_controls_s_nce_ncer_name
+arm9 02168cd0 title_controls_s_bncl_name
+arm9 02168ce8 title_controls_s_bnbl_name
+
+# data and variables: the rest
+arm9 02154cec course_order_cups
+arm9 02154cf4 course_order_battle_courses
+arm9 02158064 mapobj_item_reactions_green_shell_from_400
+arm9 0215918c obj_item_box_flag_hit_while_hidden
+arm9 0216543c archive_slot_last_no_path
+arm9 02165440 archive_slot_race_mode_no_path
+arm9 02165444 archive_slot_course_textures_no_path
+arm9 02165448 archive_slot_race_mode_localized_no_path
+arm9 0216544c course_file_none_name
+arm9 02165450 archive_slot_scene_no_path
+arm9 02165454 archive_slot_scene_localized_no_path
+arm9 02165458 archive_slot_download_play_no_path
+arm9 0216545c archive_slot_sound_no_path
+arm9 02165460 archive_slot_course_no_path
+arm9 021654e8 archive_mount_menu_empty_scene
+arm9 021654f0 archive_mount_menu
+arm9 02165500 archive_mount_test
+arm9 02165510 archive_mount_ghost
+arm9 02165530 archive_mount_result
+arm9 02165550 archive_mount_wlmenu
+arm9 0216be74 mbchild_ja_nftr_name
+arm9 021700ac fs_overlay_key_mask_end
+arm9 0217d61c g_soundHeapMutex     # only taken in download play
+arm9 0217f9ec g_stderrBuffer
+arm9 0217faec g_stdoutBuffer
+arm9 0217fbec g_stdinBuffer
+ov1 021a7188 boss_bomb_king_flag_no_lightning
+ov1 021a719c boss_kuriking_flag_no_lightning
+ov1 021a71b4 boss_teresa_flag_no_lightning
+ov1 021a71c8 boss_iwante_flag_no_lightning
+ov1 021a77dc battle_stage_page_open_stages
+ov1 021aa54c mission_run_boss_icon_s_nce_ncer_name
+ov3 021da1ac g_simpleStartBodyFields
+arm9 0216be84 mbchild_ja_bmg_name

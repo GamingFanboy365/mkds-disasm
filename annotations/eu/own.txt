@@ -1,0 +1,13 @@
+# Names read by hand: data and variables of eu that could not be carried over
+# from us.  Where a name is also used in us, the block plays the same part
+# there.
+arm9 0215856c obj_item_box_flag_hit_while_hidden
+arm9 0217eb90 g_stderrBuffer
+arm9 0217ec90 g_stdoutBuffer
+arm9 0217ed90 g_stdinBuffer
+ov1 021a658c boss_bomb_king_flag_no_lightning
+ov1 021a65a0 boss_kuriking_flag_no_lightning
+ov1 021a65b8 boss_teresa_flag_no_lightning
+ov1 021a65cc boss_iwante_flag_no_lightning
+ov1 021a99b0 mission_run_boss_icon_s_nce_ncer_name
+ov3 021d910c g_simpleStartBodyFields

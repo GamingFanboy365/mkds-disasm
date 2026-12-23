@@ -129,7 +129,6 @@ arm9 021568bc map_obj_remove_flag_no_lightning
 arm9 021568d8 map_obj_create_flag_no_lightning
 arm9 021568e0 map_obj_hit_list_flag_still
 arm9 021568e4 map_obj_hit_list_flag_moving_part
-arm9 021568f0 map_obj_flag_no_lightning
 arm9 021568f4 sphere_too_far_bit
 arm9 02156900 hit_list_flag_sort_again
 arm9 0215690c collision_sphere_flag_moving_part
@@ -849,3 +848,9 @@ arm7_b 0380a088 g_rtcRequestBase
 arm7_b 0380afb0 g_wlDriverWork
 
 arm7_c 0601a088 g_wmWorkUpperPart
+arm9 021568f0 map_obj_flag_distance_known
+arm9 0215856c obj_item_box_flag_hit_while_hidden
+ov1 021a656c boss_bomb_king_flag_no_lightning
+ov1 021a6580 boss_kuriking_flag_no_lightning
+ov1 021a6598 boss_teresa_flag_no_lightning
+ov1 021a65ac boss_iwante_flag_no_lightning

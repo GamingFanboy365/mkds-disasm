@@ -18,3 +18,18 @@ ov0 021a94a4 Ssl_ReceivePart
 ov0 021aa670 Ssl_IncrementSequence
 ov0 021a9fd8 Ssl_ReceiveRecord
 ov0 021aa118 Ssl_HandleRecord
+
+# data and variables
+arm9 02158688 obj_item_box_flag_hit_while_hidden
+arm9 0216b214 mbchild_ja_nftr_name
+arm9 0217c858 g_soundHeapMutex     # only taken in download play
+arm9 0217ec28 g_stderrBuffer
+arm9 0217ed28 g_stdoutBuffer
+arm9 0217ee28 g_stdinBuffer
+ov1 021a662c boss_bomb_king_flag_no_lightning
+ov1 021a6640 boss_kuriking_flag_no_lightning
+ov1 021a6658 boss_teresa_flag_no_lightning
+ov1 021a666c boss_iwante_flag_no_lightning
+ov1 021a9a4c mission_run_boss_icon_s_nce_ncer_name
+ov3 021d93ec g_simpleStartBodyFields
+arm9 0216b224 mbchild_ja_bmg_name

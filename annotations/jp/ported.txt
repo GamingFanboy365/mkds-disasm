@@ -8157,7 +8157,7 @@ arm9 021569fc map_obj_hit_list_flag_still
 arm9 02156a00 map_obj_hit_list_flag_moving_part
 arm9 02156a04 map_obj_flag_timed
 arm9 02156a08 map_obj_flag_out_of_view
-arm9 02156a0c map_obj_flag_no_lightning
+arm9 02156a0c map_obj_flag_distance_known
 arm9 02156a10 sphere_too_far_bit
 arm9 02156a14 sphere_visible_bit
 arm9 02156a18 hit_list_flag_disabled
@@ -10303,7 +10303,6 @@ arm9 0216b1b0 search_icon_layout_00_bncl_name
 arm9 0216b1cc search_icon_00_nce_ncgr_name
 arm9 0216b1e4 search_icon_00_nce_ncer_name
 arm9 0216b1fc search_icon_00_o_nclr_name
-arm9 0216b224 mbchild_es_bmg_name
 arm9 0216b234 multi_download_00_b_ncgr_name
 arm9 0216b250 multi_download_00_b_nclr_name
 arm9 0216b26c hud_race_number_short_xs

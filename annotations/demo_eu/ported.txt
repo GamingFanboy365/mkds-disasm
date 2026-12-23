@@ -2961,7 +2961,6 @@ arm9 020e8d8c e3_title_m_b_nclr_name
 arm9 020e8ddc e3_title_m1_nscr_name
 arm9 020e8e04 e3_title_s1_nscr_name
 arm9 020e8e18 e3_title_s2_nscr_name
-arm9 020e8e54 e3_title_demo_s_warning1_nscr_name
 arm9 020e8e68 mission_mr_name
 arm9 020e8e74 player_name_toad
 arm9 020e8e80 player_name_gadd
@@ -2987,7 +2986,6 @@ arm9 020e9084 over_bg_nscr_name
 arm9 020e9094 main_obj_nclr_name
 arm9 020e90a4 over_obj_nclr_name
 arm9 020e90b4 e3_results_vs_m_o_nclr_name
-arm9 020e90cc race_hud_e3_title_s_o_nclr_name
 arm9 020e90dc over_obj_ncgr_name
 arm9 020e90ec e3_results_vs_m_o_ncgr_name
 arm9 020e9104 main_obj_ncer_name
@@ -3004,8 +3002,6 @@ arm9 020e91c4 race_hud_find_map2d_global_ncgr_name
 arm9 020e91d8 race_hud_find_map2d_local_ncgr_name
 arm9 020e91ec sub_result_ncgr_name
 arm9 020e91fc race_hud_load_map2d_global1_nscr_name
-arm9 020e9288 race_hud_load_map2d_global2_nscr_name
-arm9 020e929c race_hud_load_map2d_local2_nscr_name
 arm9 020e92ac sub_obj_nclr_name
 arm9 020e92bc sub_obj_ncgr_name
 arm9 020e92cc sub_obj_ncer_name
@@ -5980,7 +5976,6 @@ arm9 020d8a54 battle_ai_up_vector
 arm9 020d8a6c kart_sparks_zero_vector
 arm9 020d92f8 title_screen_setup
 arm9 020db07c race_map_zero_vector
-arm9 020ddbf4 map_obj_flag_no_lightning
 arm9 020ddc20 sphere_visible_bit
 arm9 020ddc24 hit_list_flag_disabled
 arm9 020ddc28 hit_list_flag_sort_again

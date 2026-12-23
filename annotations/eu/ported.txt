@@ -8159,7 +8159,7 @@ arm9 021568e0 map_obj_hit_list_flag_still
 arm9 021568e4 map_obj_hit_list_flag_moving_part
 arm9 021568e8 map_obj_flag_timed
 arm9 021568ec map_obj_flag_out_of_view
-arm9 021568f0 map_obj_flag_no_lightning
+arm9 021568f0 map_obj_flag_distance_known
 arm9 021568f4 sphere_too_far_bit
 arm9 021568f8 sphere_visible_bit
 arm9 021568fc hit_list_flag_disabled

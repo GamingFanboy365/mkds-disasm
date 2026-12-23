@@ -7934,8 +7934,6 @@ arm9 0214f068 kart_regrow_scale_x
 arm9 0214f0cc kart_regrow_scale_y
 arm9 0214f130 kart_regrow_scale_z
 arm9 0214f228 single_hit_spark_effect
-arm9 0214f24c kart_ground_quat_start
-arm9 0214f25c kart_quat_100_start
 arm9 0214f27c kart_shake_scale_start
 arm9 0214f288 kart_forward_vector
 arm9 0214f294 kart_up_vector
@@ -8153,7 +8151,7 @@ arm9 021515fc map_obj_hit_list_flag_still
 arm9 02151600 map_obj_hit_list_flag_moving_part
 arm9 02151604 map_obj_flag_timed
 arm9 02151608 map_obj_flag_out_of_view
-arm9 0215160c map_obj_flag_no_lightning
+arm9 0215160c map_obj_flag_distance_known
 arm9 02151610 sphere_too_far_bit
 arm9 02151614 sphere_visible_bit
 arm9 02151618 hit_list_flag_disabled

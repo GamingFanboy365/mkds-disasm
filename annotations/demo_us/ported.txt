@@ -2264,7 +2264,6 @@ arm9 020d9ccc battle_ai_up_vector
 arm9 020d9ce4 kart_sparks_zero_vector
 arm9 020da570 title_screen_setup
 arm9 020dc2f4 race_map_zero_vector
-arm9 020dee6c map_obj_flag_no_lightning
 arm9 020dee98 sphere_visible_bit
 arm9 020dee9c hit_list_flag_disabled
 arm9 020deea0 hit_list_flag_sort_again

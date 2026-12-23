@@ -117,8 +117,8 @@ column is the update function, or the init function if there is none.
 | 337 | picture on a wall that changes, first model | - | 8 + 8 | 021674a0 | 0209ec80 |
 | 338 | picture on a wall that changes, second model | - | 4 + 4 | 0216746c | 0209ec80 |
 | 340 | turning star | - | 3 + 3 | 02167514 | 0209f178 |
-| 343 | spectator of the town | s1 which of four | 11 + 22 | 021675c4 | 0209f6d8 |
-| 344 | airship in the sky | r route, s1 speed in percent, s2 state at the start | 2 + 2 | 0216764c | 0209fdb4 |
+| 343 | spectator of the town | s1 how many frames after each change in the music it calls out (0 = silent) | 11 + 22 | 021675c4 | 0209f6d8 |
+| 344 | airship in the sky | r route, s1 speed in percent, s2 = 1: comes up to its route once a driver is in the second lap (0 = flies from the start) | 2 + 2 | 0216764c | 0209fdb4 |
 | 345 | stop sign of the missions | - | 0 + 263 | ov1 021a7e90 | ov1 02192df0 |
 | 401 | Goomba | r route, s1 speed, s2 = 1: does not come back after it was hit (otherwise after 300 frames), s3 = 1: drops no item, s4 start point | 4 + 40 | 0215810c | 020daf20 |
 | 402 | falling rock | r route, s1 frames between two falls, s2 speed in percent, s3 bounce in percent, s4 growth per second and s5 greatest growth, in thousandths of the size, s6 frames before the first fall | 4 + 24 | 02156970 | 020d5fb4 |
@@ -160,12 +160,12 @@ column is the update function, or the init function if there is none.
 | 501 | boss: Big Bully, `donketu` | - | 0 + 2 | ov1 021a78b8 | ov1 021832ac |
 | 502 | boss: Chief Chilly, `icedonketu` | - | 0 + 1 | ov1 021a78ec | ov1 021832ac |
 | 503 | boss: Goomboss, `kuriking` | - | 0 + 1 | ov1 021a7b34 | ov1 0218b3e4 |
-| 504 | boss: King Bob-omb, `bombking`; makes ten moving item boxes | - | 0 + 1 | ov1 021a7ab0 | ov1 0218a054 |
-| 507 | boss: Eyerok, one hand, `iwante` | r route, s1 which hand | 0 + 2 | ov1 021a7dc8 | ov1 0218fb04 |
+| 504 | boss: Big Bob-omb, `bombking`; makes ten moving item boxes | - | 0 + 1 | ov1 021a7ab0 | ov1 0218a054 |
+| 507 | boss: Eyerok, one hand, `iwante` | r route, s1 set but not read | 0 + 2 | ov1 021a7dc8 | ov1 0218fb04 |
 | 508 | boss: Wiggler, `hanachan`; makes four of 510 | - | 0 + 2 | ov1 021a7be8 | ov1 0218cebc |
-| 509 | boss: Big Boo, `kingteresa` | - | 0 + 1 | ov1 021a7d3c | ov1 0218df00 |
+| 509 | boss: King Boo, `kingteresa` | - | 0 + 1 | ov1 021a7d3c | ov1 0218df00 |
 | 510 | body part of 508 | - | never | ov1 021a7c1c | ov1 0218ce10 |
-| 511 | marker read by the bosses, invisible | s1 0 or 1 | 0 + 9 | ov1 021a7a4c | - |
+| 511 | place where a boss is put when the player has won, invisible | s1 set but not read | 0 + 9 | ov1 021a7a4c | - |
 | 512 | invisible leader of the two hands 507 | - | 0 + 1 | ov1 021a7dfc | ov1 0218fc2c |
 Rotators (203, 206, 208, 209) share their code and settings: s1 speed in
 percent, s2 frames at full speed (0 = without end), s3 frames to speed up and to slow

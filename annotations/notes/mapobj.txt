@@ -357,8 +357,8 @@ BossBombKing_ChooseAttack:
   player to throw.
 
 BossKuriking_ThrowGoombas:
-  As many as the first setting of the route point says, in a fan. A rare
-  chance in the .prm file gives an item instead of one of them.
+  As many as the first setting of the route point says, in a fan. In
+  one throw out of three an item takes the place of one of them.
 
 BossHanachan_ChangeMood:
   The parts change one after another, 15 frames apart.

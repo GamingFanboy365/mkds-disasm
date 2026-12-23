@@ -86,8 +86,9 @@ The result comes after the time in the record, or after 60 frames for a failure.
 
 The rank is worked out from points (`RaceGrade_Compute`, `020408f0`). They are the
 frames left of the par time, times the third number of the record, divided by
-1000. Taken off are 5 for each touch of an item or enemy, 5 for each hard bump
-into a wall, 10 for each time the kart is hit and 20 for each fall.
+1000. Taken off are 5 for each time an item hits the kart, 5 for each hard bump
+into a wall, 10 for each hit by an enemy or another object of the course and 20 for
+each fall.
 
 | Points | Rank |
 |---:|---|
@@ -111,9 +112,9 @@ won is kept by the same code that runs battles.
 |---:|---|---:|---|---|
 | 9 | `mr_stage1` | 501 | Big Bully | 1 fall |
 | 10 | `mr_stage1` | 502 | Chief Chilly | 3 falls |
-| 17 | `mr_stage2` | 504 | King Bomb | 3 hits |
+| 17 | `mr_stage2` | 504 | Big Bob-omb | 3 hits |
 | 50 | `mr_stage2` | 507, 512 | Eyerok | 3 hits |
-| 51 | `mr_stage3` | 509 | Big Boo | 50 coins |
+| 51 | `mr_stage3` | 509 | King Boo | 50 coins |
 | 21 | `old_baby_gc` | 503 | Goomboss | win the race |
 | 49 | `old_kinoko_gc` | 508, 510 | Wiggler | win the race |
 
@@ -126,7 +127,7 @@ Unless it was the last one, the boss swims back and jumps up again.
 After enough hits, a number in the `.prm` file, it also has a spin that it uses
 against a kart that comes at it with a boost.
 
-### King Bomb
+### Big Bob-omb
 
 Walks along a route, spitting out bombs and an item box on the way. Now and then
 it walks up to the player instead and throws a bomb. If an item lies near, it
@@ -144,7 +145,7 @@ open eye counts; from anywhere else it is ignored. After a hit both hands are
 thrown back and lie still for a while. After the second hit they stamp five times
 in a row and hop about by turns.
 
-### Big Boo
+### King Boo
 
 It is not hit at all. The player has to collect coins while the boss, unseen,
 comes closer from behind and takes ten of them at a time. As long as it holds the
@@ -158,8 +159,8 @@ that grows with each coin decides when it hides the coins, shows them, or attack
 A race. The boss follows the route of the course, and what it does depends on the
 first setting of the route points: from 200 on it grows by one level, from 100 on
 it takes a run and jumps, and a number below that is the number of goombas it
-throws behind. Very rarely one of them is an item. A bigger Goomboss is faster and
-pushes karts further. It cannot be beaten by hits.
+throws behind. In one throw out of three, an item takes the place of one of them. A
+bigger Goomboss is faster and pushes karts further. It cannot be beaten by hits.
 
 ### Wiggler
 

@@ -116,11 +116,12 @@ returns record 54, which is past the end of the table.
   bank names either and no stand-in uses them. In demo_us, two empty archives
   are the same file as 43: `WAVE_TITLE` and `WAVT_BRASS2`.
 * **Waves 3 and 4 of archive 86** are used by no instrument.
-* **Silent parts.** Some sequences ask for a program their bank does not
-  have, so those notes make no sound: 21 (program 43, three notes), 25 (54),
-  30 (10), 35 (9), 43 (8), 44 (12) and 62 (9). In 25, 30, 35, 43, 44 and 62 it
-  is a whole track. Archive 0 entries 272 and 463 have the same fault. A few
-  more sequences strike keys outside the range of their drum set.
+* **Silent parts.** Some sequences ask for a program their bank does not have,
+  so those notes make no sound: 21 (program 43, two notes, the second again in
+  each repeat), 25 (54), 30 (10), 35 (9), 43 (8), 44 (12) and 62 (9). In 25,
+  30, 35, 43, 44 and 62 it is a whole track. Archive 0 entries 272 and 463 have
+  the same fault. A few more sequences strike keys outside the range of their
+  drum set.
 * **Removed effects in archive 0.** 344 bytes at 0x220, between the entries 72
   and 6, are a run of complete little sequences no entry points to, many with
   a header reserving two tracks. There are more leftovers between entries,

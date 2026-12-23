@@ -84,8 +84,17 @@ All seven releases are split into source that assembles back to the exact
 input image. Code is told apart from data by following it from the entry
 points, through calls, jump tables and stored function addresses. The split was
 compared with what an emulator ran in three of the releases and agrees with it
-everywhere ([docs/emulator.md](docs/emulator.md)). What has no name yet has a
-generated one (`sub_` or `data_` plus the address).
+everywhere ([docs/emulator.md](docs/emulator.md)). Every function has a name.
+
+Names were given after reading the code, and carried over to the other releases by
+comparing the programs. They are descriptions, not the names the developers used. In
+two checks of random samples, 270 names in all, 3 were wrong and 4 said too little;
+those and similar ones nearby were corrected, so expect about one wrong name in a
+hundred. A name can also be right and still say only what a function does, not why.
+
+The few data blocks and variables without a name keep a generated one (`data_` or `bss_`
+plus the address). Most of them are written or cleared and never read, are flags whose
+meaning no code shows, or are numbers that only look like an address.
 
 The first 2 KB of the ARM9 program are encrypted in retail images. They are
 kept as they are, so the few routines in there are not disassembled.

@@ -71,7 +71,7 @@ column is the update function, or the init function if there is none.
 | Number | What it is | Settings | Placed | Definition | Code |
 |---:|---|---|---:|---|---|
 | 1 | water, `beach` models | s1 not read | 3 + 2 | 021580a4 | 020da384 |
-| 2 | centre of a pull: on the matching ground of `bank_course` karts are dragged towards it; invisible | s1 number that the ground refers to, s2 strongest pull; s3 and s4 not read | 3 + 6 | 02159314 | 020e72cc |
+| 2 | centre of a pull: on the matching ground of `bank_course` karts are dragged towards it; invisible | s1 number that the ground refers to, s2 to s4 strongest pull in 50cc, 100cc and 150cc | 3 + 6 | 02159314 | 020e72cc |
 | 3 | water, `yoshi` models | - | 1 + 2 | 021580a4 | 020da384 |
 | 5 | water level: a height without a surface of its own | not read by its own code | 9 + 13 | 021580d8 | 020d98a4 |
 | 6 | water, `town` models | - | 1 + 1 | 021580a4 | 020da384 |
@@ -84,7 +84,7 @@ column is the update function, or the init function if there is none.
 | 14 | water level, second kind | - | 2 + 4 | 021580d8 | 020d98a4 |
 | 15 | water level, third kind | - | 1 + 1 | 021580d8 | 020d98a4 |
 | 16 | background particles of the mission stages | s1 which set: 0, 1 (none), 2 | 0 + 5 | ov1 021a9664 | ov1 021a2028 |
-| 101 | item box | s2 item set for players, s3 item set for computer drivers, s4 = 1: no shadow, s6 = 1: gone for good once taken, s7 handed to the item roulette; s5 not read | 639 + 213 | 02158570 | 020debec |
+| 101 | item box | s2 item set for players, s3 item set for computer drivers, s4 shadow: 0 laid on the ground, 1 a flat one, 2 none, s6 = 1: gone for good once taken, s7 handed to the item roulette; s5 not read | 639 + 213 | 02158570 | 020debec |
 | 102 | invisible solid object of the size in `grpconf.tbl`, with a chosen hit sound | s1 kind of sound: 16, 17, 18 (gate post, made by code), others through a table | 21 + 23 | 02167618 | 0209fc78 |
 | 103 | wooden box | s1 item set (0 = never an item), s2 chance in percent that breaking it drops an item, not in net play; s3 = 1: does not come back (otherwise after 900 frames) | 9 + 92 | 021594a0 | 020ec1ec |
 | 104 | mission coin | r route to follow, s1 speed in percent, s2 distance in units at which it appears (0 = there from the start), s3 = 1: once lost it goes to the pool of loose coins, otherwise back to its place | 0 + 300 | ov1 021a785c | ov1 02181c1c |
@@ -94,12 +94,12 @@ column is the update function, or the init function if there is none.
 | 108 | battle balloon | - | never | 02167844 | 020a3154 |
 | 109 | no code; missions only | s1 2, 3 or 7, s6 0 or 1 | 0 + 103 | - | - |
 | 110 | mission gate; makes its two posts from 102 | s1 order number, opens when the count has reached s1 - 1 | 0 + 90 | ov1 021a79c4 | ov1 02185b98 |
-| 111 | item box without a life of its own: shown, never collected | - | never | 0215a64c | 02105464 |
+| 111 | item box without a life of its own: the box shown for a fake item box and for one dropped by a driver who is out; made by `CarriedBox_CreateAll` (`02105214`) for every race | - | never | 0215a64c | 02105464 |
 | 112 | balloon above the head of a kart that holds shines | - | never | 02167de0 | 020ac6a8 |
 | 201 | moving item box | r route, s1 speed in percent, s2 to s4, s6, s7 as 101, s5 start point | 34 + 52 | 021586a0 | 020df48c |
 | 202 | moving block of `koopa_block` | r route, s1 speed in percent | 7 + 4 | 02158820 | 020e01f0 |
 | 203 | cog wheel (black; white if s6 is not 0) | rotator, see below; s6 colour | 5 + 8 | 02158dcc | 020e44e4 |
-| 204 | drawbridge | s1 highest angle in degrees, s2 frames of one swing, s3 and s4 waiting times, s5 angle at the start, used in net play | 3 + 4 | 02158c8c | 020e3bc0 |
+| 204 | drawbridge | s1 highest angle in degrees, s2 frames of one swing, s3 and s4 waiting times; in net play it does not move and stands at the angle s5 | 3 + 4 | 02158c8c | 020e3bc0 |
 | 205 | hand of a clock | s1 speed, s2 run time, s3 slow-down time, s4 rest time, s5 = 1: other direction | 3 + 6 | 021590b4 | 020e595c |
 | 206 | turning drum, `test_cylinder` | rotator, see below | 3 + 4 | 02158e00 | 020e44e4 |
 | 207 | pendulum | s1 length of a swing (2.4 frames per unit), s2 width in percent of 24 degrees | 1 + 4 | 02159248 | 020e61a8 |
@@ -121,10 +121,10 @@ column is the update function, or the init function if there is none.
 | 344 | airship in the sky | r route, s1 speed in percent, s2 state at the start | 2 + 2 | 0216764c | 0209fdb4 |
 | 345 | stop sign of the missions | - | 0 + 263 | ov1 021a7e90 | ov1 02192df0 |
 | 401 | Goomba | r route, s1 speed, s2 = 1: does not come back after it was hit (otherwise after 300 frames), s3 = 1: drops no item, s4 start point | 4 + 40 | 0215810c | 020daf20 |
-| 402 | falling rock | r route, s1 frames before the first one, s2 speed in percent, s3 bounce in percent, s4 sideways spread, s5 spread in size (thousandths), s6 a second delay | 4 + 24 | 02156970 | 020d5fb4 |
-| 403 | Thwomp | r route, s1 = 1: the slow kind with a running sound, s2 frames before it starts | 8 + 24 | 02158204 | 020db760 |
+| 402 | falling rock | r route, s1 frames between two falls, s2 speed in percent, s3 bounce in percent, s4 growth per second and s5 greatest growth, in thousandths of the size, s6 frames before the first fall | 4 + 24 | 02156970 | 020d5fb4 |
+| 403 | Thwomp | r route, s1 = 1: the slow kind with a running sound, s2 route point it starts from | 8 + 24 | 02158204 | 020db760 |
 | 405 | bus | r route, s1 speed in percent, s2 start point, s3 colour, s4 = 1: turns the test round that hides vehicles by direction of view | 9 + 15 | 02158974 | 020e2630 |
-| 406 | Chain Chomp on a post | s1 length of the chain, s2 wait | 2 + 2 | 021582cc | 020dd27c |
+| 406 | Chain Chomp on a post | s1 length of the chain, s2 distance at which it goes for a driver, both in units | 2 + 2 | 021582cc | 020dd27c |
 | 407 | chain and post of 406 | - | never | 021583d8 | 020de214 |
 | 408 | lava bubble | s1 wait between jumps, frames | 5 + 5 | 02158744 | 020dfa50 |
 | 409 | Monty Mole | s1 period, s2 first delay, frames; s3 not read | 28 + 22 | 02158b80 | 020e35e4 |
@@ -139,9 +139,9 @@ column is the update function, or the init function if there is none.
 | 418 | bullet of 417 | - | never | 02156474 | 02093910 |
 | 419 | walking tree | r route, s1 speed in percent | 8 + 0 | 021668a0 | 02095a3c |
 | 420 | flame jet | s1 on time, s2 off time, s3 delay, frames; all 0: always on; with a route: s4 speed in percent | 4 + 7 | 021666ec | 02093270 |
-| 421 | walking Chain Chomp | r route, s1 speed, s2 wait | 4 + 8 | 02158300 | 020dd27c |
+| 421 | walking Chain Chomp | r route, s1 speed, s2 = 1: keeps to the ground of the course, 0: to the height of its route | 4 + 8 | 02158300 | 020dd27c |
 | 422 | plant in a pipe | - | 25 + 41 | 02159180 | 020e5bd4 |
-| 423 | mole hole with lid | s1 period in frames; the first delay is this and a random part of a second | 6 + 21 | 021668f4 | 02095fec |
+| 423 | mole hole with lid | s1 wait before the mole comes out, in frames, each time changed at random by up to half a second | 6 + 21 | 021668f4 | 02095fec |
 | 424 | round bumper | r may move it, at a fixed speed | 39 + 25 | 02167260 | 0209c220 |
 | 425 | flipper of the pinball table | s1 side: 0 left, 1 right | 7 + 4 | 02166958 | 020975ec |
 | 426 | large plant that spits fire | r route, s1 to s7 routes of the fire balls, -1 none | 2 + 4 | 021669bc | 020983c4 |
@@ -150,7 +150,7 @@ column is the update function, or the init function if there is none.
 | 429 | sun that drops fire | r route, s1 delay used in time trial, s2 delay used in net play | 1 + 2 | 02167354 | 0209cf34 |
 | 430 | fire dropped by 429 | - | never | 021673b0 | 0209d84c |
 | 431 | fire bar ring | s1 number of balls, s2 radius, s3 speed, s4 number of arms less one | 4 + 6 | 021673e4 | 0209df84 |
-| 432 | rolling iron ball | r route, s1 speed in percent, s2 first delay, s3 and s4 route points it starts again from, s7 hide groups | 3 + 1 | 02167980 | 020a9268 |
+| 432 | rolling iron ball | r route, s1 speed in percent, s2 delay before the first start, counted down by two per frame, s3 delay before it starts again (0 = only once), s4 frames from the start until it appears, s7 hide groups. Outside time trials and net play it starts by the lap of the first driver instead | 3 + 1 | 02167980 | 020a9268 |
 | 433 | falling rock, second kind | as 402 | 3 + 7 | 021569a4 | 020d5fb4 |
 | 434 | Pokey | r route, s1 speed in percent, s2 = 1: does not walk | 4 + 9 | 021678ec | 020a73b0 |
 | 435 | iron ball that stands still | - | 4 + 0 | 021679b4 | 020a9e04 |
@@ -168,8 +168,9 @@ column is the update function, or the init function if there is none.
 | 511 | marker read by the bosses, invisible | s1 0 or 1 | 0 + 9 | ov1 021a7a4c | - |
 | 512 | invisible leader of the two hands 507 | - | 0 + 1 | ov1 021a7dfc | ov1 0218fc2c |
 Rotators (203, 206, 208, 209) share their code and settings: s1 speed in
-percent, s2 frames at full speed, s3 frames of rest, s4 frames to speed up and
-slow down, s5 = 1 turns the other way.
+percent, s2 frames at full speed (0 = without end), s3 frames to speed up and to slow
+down, s4 frames of rest, s5 = 1 starts the other way round. After each rest they turn
+the other way.
 
 ### Scenery
 
@@ -216,8 +217,10 @@ Two numbers with the same model differ only in the row of `grpconf.tbl`.
 - 106, 108, 112, 315, 407, 415, 418, 427, 430 and 510 are made by other objects
   while the race loads, with `MapObj_CreateCopy` (`020d34d4`) or
   `MapObj_CreateMany` (`020ac588`).
-- 111, 321, 323 and 327 have working code and are used by nothing. The last
-  three are second versions of trees that other numbers show.
+- 111 is made by the program too: 3 of them in a race, 11 in a battle, 32 in a mission
+  and 6 in net play, with `MapObj_CreateFromRecord`.
+- 321, 323 and 327 have working code and are used by nothing. They are second versions of
+  trees that other numbers show.
 
 ### Placed without code
 
@@ -231,7 +234,8 @@ places of mission maps.
   kart comes near. The 300 coins of the missions have no route and zeros there.
 - A snowman (413) with s1 above 0 stays gone after it was hit. All 90 have 0 and
   grow back after 299 frames.
-- An item box (101) can be told to have no shadow.
+- An item box that stands still (101) can be told to have a flat shadow or none. Only
+  moving ones (201) make use of it.
 
 ## Routes
 

@@ -157,7 +157,7 @@ The number on the screen comes from the step that failed.
 |---|---|
 | 20000 and above | account server; 20110: the service has ended for this game, 20101: closed for now |
 | 23000 and above | HTTP status of the account server (added to 23000) |
-| 50000-50299, 51000-51399 | no access point, or joining it failed |
+| 50000-50099, 51099-51399 | no access point found, or joining it failed |
 | 52000-52399 | no address, or the connection test failed |
 | 53000-53299 | a public hotspot refused |
 | 60000 and above | signing in |
@@ -165,9 +165,11 @@ The number on the screen comes from the step that failed.
 | 80000 and above | finding players |
 | 90000 and above | connected with other players |
 
-For 50000 to 53299 the last two digits tell which saved setting was used.
+For 50000 to 53299 the last two digits tell which access point was used: 00 to 02 the
+saved settings, 03 Nintendo's USB adapter, 04 a public hotspot, 99 none found.
 From 60000 on the second digit tells which part of the library failed: 1
-presence server, 4 announcing an own game, 5 server list.
+presence server, 2 statistics server, 4 announcing an own game, 5 server list, 6 opening
+the way to another console, 7 the direct connection between consoles.
 
 ## Secure connections
 
@@ -188,8 +190,9 @@ The libraries carry their version as text:
 * **jp, kr**: when all others have vanished, the losses counted in advance are
   only taken back if the own connection to the service is still good. In us and
   eu any end of this kind gives them back.
-* **jp**: when a downloaded game joins the parent again there is one more step,
-  which only repeats the attempt to connect (jp `0204DF84`).
+* **jp, kr**: when a downloaded game fails to join the parent, it only repeats the attempt
+  to connect (jp `0204DF84`, kr `0204DBC0`). us and eu first look up the parent again in
+  the data left by the download (`LocalNet_UseBootParent`).
 * **kr**: the statistics server module is gone, and with it the text stored
   with a friend.
 * **kr**: the race code notes for each player how many frames behind the

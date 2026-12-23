@@ -11,7 +11,7 @@ What differs in the files between the releases. Texts are described, not quoted;
 | `us`, `eu` | English (`us`), French, German, Italian, Spanish |
 | `jp`, `demo_jp` | Japanese |
 | `kr` | Korean and Japanese, 369 and 353 files |
-| `demo_us`, `demo_eu` | English (`us`), French, German, Italian, Spanish, Japanese; `uk` for the race display only |
+| `demo_us`, `demo_eu` | Japanese; for the race display also English (`us` and `uk`), French, German, Italian and Spanish |
 
 `us` and `eu` contain exactly the same data files, all five languages included.
 Which ones the player gets is decided by the program.
@@ -48,15 +48,15 @@ The Japanese title logo has the name in Japanese below, the Korean one in Korean
 
   The standard karts carry the initials of the driver, so the Japanese ones have
   other letters: TD for Toad is KO, BW for Bowser is KP, DB for Dry Bones is KA.
-- **Courses.** Several names describe something else in Japanese:
+- **Courses.** Several names say something else in Japanese:
 
   | English | Japanese |
   |---|---|
   | DELFINO SQUARE | モンテタウン |
   | AIRSHIP FORTRESS | キラーシップ |
   | DK PASS | DKスノーマウンテン |
-  | SHROOM RIDGE | キノコリッジウェイ |
-  | TWILIGHT HOUSE | ゆうやみハウス |
+  | PALM SHORE | サザンリーフ |
+  | DESERT HILLS | サンサンさばく |
 
 - **Retro courses.** The western languages show the old system with special
   characters of the font. Japanese and Korean spell it: SFC, 64, GBA or GC.
@@ -70,7 +70,7 @@ The Japanese title logo has the name in Japanese below, the Korean one in Korean
   repeat the two names correctly.
 - **English ghost texts.** `ghost.bmg` is stored in several scenes. Messages 13
   and 17 read differently in the copies for `MenuDL` and `Record` than in the one
-  for `Ghost`.
+  for `Ghost`, and message 86 in the one for `MenuDL` alone.
 - **Spanish rules.** The copies of `rule.bmg` differ in the spacing of two
   messages.
 - **CONTINENTAL**, message 6 of `wifi.bmg`, is filled in English and empty in
@@ -86,7 +86,9 @@ The Japanese title logo has the name in Japanese below, the Korean one in Korean
 - A picture of the console in the emblem editor (`emblem_camera_s_DS`) was
   redrawn: both halves have the same width, where the other releases show a
   lower half wider than the upper. The new one is probably a DS Lite.
-- The emblem editor, menus and results have changed palettes.
+- The emblem editor, the menus, the choice of character and kart and the race display have
+  changed palettes. Of the results only one picture for battles changed, and one of the
+  ghost scene.
 - The staff roll has 44 entries instead of 47, with a part for the Korean version.
 - The Wi-Fi setup `dwc/utility.bin` has Korean keyboards, texts and a font added.
   It is smaller all the same, 929,892 bytes against 1,069,000.
@@ -102,7 +104,7 @@ where the finished game needs 32 MB. They have no overlays. Their data is almost
 the same:
 
 - Changed: the build date, the model of `old_momo_64`, and three pictures with
-  character names.
+  character names, with DONKEY in `demo_eu` and DK in `demo_us`.
 - Only `demo_eu`: `Main/MapObj.carc`; a second mission file with 8 entries in
   `Scene/E3Menu.carc`. Neither archive is named by its program.
 - Only `demo_us`: screens for a single-player trial in the title archive
@@ -114,7 +116,7 @@ What they show against the final game:
 |---|---|---|
 | Course maps | versions 0x1E to 0x22, 57 maps | up to 0x25, 124 maps |
 | Course archives | one per course | two per course, the second (`Tex`) with textures |
-| Bottom-screen maps | 32 courses with the stand-in | own maps for all courses in use |
+| Bottom-screen maps | 32 courses with the same overview map, that of `old_yoshi_gc` | own maps for all courses in use but the staff roll |
 | Missions | 10 | 91, of which 63 are used |
 | Object table | 107 rows | 133 rows |
 | Placed objects | 93 kinds | 112 kinds |
@@ -126,7 +128,8 @@ What they show against the final game:
 - The table of courses already has all racing and battle courses in the final
   order, the unused ones included. The mission stages, the award scene and the
   staff roll come after them in the final game.
-- `MR_stage2` to `MR_stage4` have only the stand-in map, no model.
+- `MR_stage2` to `MR_stage4` have no model. Their overview map is the stand-in, their
+  detailed one that of `airship_course`.
 - `mini_block_course` contains the boss model `boss_donketu` and the map of
   mission 10. That mission moved to `MR_stage1` later, but its map is still in
   `mini_block_course` in the final game, unchanged.

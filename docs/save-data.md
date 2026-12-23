@@ -34,7 +34,7 @@ The last four bytes of a block are:
 
 | offset from the end | content |
 |---|---|
-| -4 | two bytes from the console's clock counter, different for each writing |
+| -4 | two bytes from the console's tick counter, so usually different for each writing |
 | -2 | CRC-16 of the block, high byte first (polynomial 0x1021, start value 0) |
 
 For the check sum the two random bytes count as zero. Afterwards the whole block is changed

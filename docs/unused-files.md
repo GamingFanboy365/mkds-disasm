@@ -25,7 +25,9 @@ from parts, such as the cup pictures, so the list needs reading with care.
 
 ### KartModelMain.carc
 
-It has the same directories as its two successors, but only 25 files are equal.
+Its directories are nearly those of its two successors: it has `character/oyama`,
+`kart/oyama` and `kart/heyho` in addition and lacks those of Dry Bones (`karon`). Only 25
+of its 136 files are equal to one of theirs.
 
 - **A character that is nowhere else.** `character/oyama` holds a character model
   `E_OY`, and there are two karts `kart_OY_b` and `kart_OY_c` with shadows
@@ -69,8 +71,8 @@ them:
   `Tex` archive.
 - Their bottom-screen map shows a different course. All nine carry the same files,
   a drawing of the shape of `old_yoshi_gc`. The two staff roll courses have them
-  too. In `demo_us`, 32 courses still had this stand-in, so it was the usual
-  placeholder.
+  too. In `demo_us`, 32 courses, `old_yoshi_gc` itself included, had this overview map,
+  so it was the usual placeholder.
 - There is no course name for them in the message files.
 - The eight racing ones have no staff ghost time and no race time. In the staff
   table, which has room for 40 courses, exactly their places are empty.
@@ -165,8 +167,8 @@ Read against the code ([map-objects.md](map-objects.md)), they fall into groups:
 
 | | Numbers |
 |---|---|
-| created by other objects during a race, so in use | 106, 108, 112, 315, 407, 415, 418, 427, 430, 510 |
-| working code that nothing uses | 111, 321, 323, 327 |
+| created by the program for a race, so in use | 106, 108, 111, 112, 315, 407, 415, 418, 427, 430, 510 |
+| working code that nothing uses | 321, 323, 327 |
 | a row in the program's table without a definition | 404 |
 | no code at all | 4, 7, 311, 330, 505, 506 |
 
@@ -221,7 +223,7 @@ The other way round, the program names `/Net/net_course_map.nkm` and
 for mini games and "Mission Run", a "Nitro Grand Prix", an "Oldies Grand Prix" and
 placeholder karts. Their programs do not name its files. `Scene/Race.carc` has two
 notices about communication errors that are not named either. `Scene/Test.carc`,
-which is named, has 28 poses of a Mario seen from the side.
+which is named, has 28 cells with a Mario, most of them seen from the side.
 
 **Old mission texts.** In `jp`, `kr` and `demo_jp` the Japanese archives
 `Scene/Logo_ja.carc` and `Scene/Nickname_ja.carc` contain a `mission.bmg`, which

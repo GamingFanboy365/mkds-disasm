@@ -4,8 +4,8 @@
     python3 tools/port.py names FROM.nds TO.nds...
         write annotations/<to>/ported.txt for every name in
         annotations/<from>/ whose place in the other release is certain.
-        demo_eu also gets the names demo_us has in its own files, if the ROM
-        of demo_us is among those given.
+        demo_eu also gets the names demo_us has in its own files, before
+        those of the first ROM, if the ROM of demo_us is among those given.
 
     python3 tools/port.py diff FROM.nds TO.nds...
         write build/diff/<from>-<to>.txt: functions only one of the two has,
@@ -79,38 +79,32 @@ def names(source, target, matches, table, nearer=None):
     taken = {(k[0].startswith('arm7'), n) for k, n in own.items()}
     text = ['# Written by tools/port.py from annotations/%s; do not edit.'
             % source]
-    ways = [(matches, table)]
+    first, lost = places(matches, table, own, taken)
+    report = ['%s: %%d names carried over, %d without a certain place'
+              % (target, len(lost))]
+    ways = [(source, first)]
     if nearer:
-        ways.append(nearer[1:])
-    count, clash = 0, []
-    for way in ways:
-        found, lost = places(*way, own, taken)
-        if way[0] is matches:
-            missing = len(lost)
-        else:
-            # a name given by hand there against the one from the first release
-            for key, name in sorted(way[1].items()):
-                place = next((m.translate(key) for m in way[0]
-                              if key[0] in m.pa.by_name), None)
-                if own.get(place, name) != name:
-                    clash.append('%s %08x %s, there %s'
-                                 % (*place, own[place], name))
-        if len(ways) > 1:
-            text.append('# from ' + (source if way[0] is matches
-                                     else nearer[0]))
-        text += ['%s %08x %s' % (*place, name)
-                 for place, name in found.items()]
-        count += len(found)
+        # a name given by hand in the nearer release fits better
+        found, _lost = places(*nearer[1:], own, taken)
+        for key in sorted(found):
+            if first.get(key, found[key]) != found[key]:
+                report.append('    %s %08x %s, not %s as in %s' % (
+                    *key, found[key], first[key], source))
         own.update(found)
         taken |= {(k[0].startswith('arm7'), n) for k, n in found.items()}
+        first, _lost = places(matches, table, own, taken)
+        ways = [(nearer[0], found), (source, first)]
+    for release, found in ways:
+        if nearer:
+            text.append('# from ' + release)
+        text += ['%s %08x %s' % (*place, name)
+                 for place, name in found.items()]
     folder = os.path.join(NOTES, target)
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, PORTED), 'w') as f:
         f.write('\n'.join(text) + '\n')
-    return '\n'.join(['%s: %d names carried over, %d without a certain place'
-                      % (target, count, missing)]
-                     + ['    differs from %s: %s' % (nearer[0], c)
-                        for c in clash])
+    report[0] %= sum(len(found) for _release, found in ways)
+    return '\n'.join(report)
 
 
 def differences(source, target, matches, table):

@@ -28,7 +28,7 @@ goes on as 3.
 |---|---|---|
 | 0 | `021804C0` | Wi-Fi menu, then the library for Nintendo's online service |
 | 1 | `021804C0` | most pages of the menus, records, options, emblem editor, nickname, ending, mission mode with its bosses |
-| 2 | `021804C0` | 32 bytes, does nothing. See "Test" below |
+| 2 | `021804C0` | 32 bytes, nothing left. See "Test" below |
 | 3 | `021B7B60` | Wi-Fi connection setup |
 
 A console that got the game over download play has no overlays and stays in
@@ -47,7 +47,7 @@ A scene is started by a function in `scene_run_table` (`0215490C`). A second tab
 | 2 | Race | `02039F9C` | race, battle, mission, and the credits |
 | 3 | Emblem | `0204A550` | emblem editor |
 | 4 | Menu | `02046A88` | choices on a console that plays by download |
-| 5 | Test | `021804C0` (overlay 2) | nothing left |
+| 5 | Test | `021804C0` (overlay 1, `Scene_RunFontTest`) | test of the menu fonts, not reachable |
 | 6 | WLMenu | `0204AFD0` | search for groups over local wireless |
 | 7 | Option | `0219E90C` (overlay 1) | options |
 | 8 | Record | `02055A4C` | records and the list of friends |
@@ -65,10 +65,21 @@ logo scene follows.
 
 ### Test
 
-Scene 5 still has an entry, a name and an overlay of its own, but the overlay has
-no code beyond empty functions, `Scene/Test.carc` is not opened, and no code in
-`us` was found that asks for scene 5. The overlay reserves 0x50000 bytes for
-variables.
+Scene 5 is a small test of the menu fonts that was left in. Nothing was found that
+asks for it. Its entry in `scene_run_table` is `021804C1`, the start of the overlay
+area. Group 0 always has overlay 1 loaded, and that overlay begins with
+`Scene_RunFontTest`. Overlay 2 lies at the same address and was probably its place
+at first; now it is 32 bytes of zeros with 0x50000 bytes for variables.
+
+X changes between a list to choose from and one page for each of the three menu
+fonts; Left and Right turn pages of 96 characters. The scene's archive,
+`Scene/Test.carc`, still has the pictures for the list and four fonts.
+
+It no longer works. The list (`ChoiceList_Load`, `020CA6C4`) is shared with the
+emblem editor and reads its texts from `emblem.bmg`, which the archive does not have.
+When scene 5 is requested in the emulator by writing 5 to `021653BC`, it starts and
+then hangs in the search for the first text. With the three texts skipped it runs
+and reacts to X, but both screens stayed black; why was not looked into.
 
 ## The life of a scene
 
@@ -116,8 +127,55 @@ frame, 2 running, 3 fade out, 4 waiting for the other consoles, 5 exit, 6 idle.
 A screen consists of three layout files of the same name: `.bncl` places cells,
 `.bnll` places texts, `.bnbl` lists the rectangles that react to the stylus.
 
-Most pages are little state machines: slide in, wait for input, ask, slide out. Their
-steps are called `…Page_StateNN` with the number of the step.
+Most pages are little state machines: slide in, wait for input, ask, slide out.
+`…Page_State…` runs every frame while the page is in that state, a small
+`…_Enter…` writes the number of the next state and sets the frame counter to 0.
+`…QueueVramCopies` finds the page's files and has them copied into video memory.
+
+## The frame of the menus
+
+What all pages have in common, in the order in which a page uses it:
+
+1. **Screens.** `ScreenSetup_…` describes both screens (layers, memory banks,
+   sprites) in one block; `ScreenSetup_Apply` writes it to the hardware.
+2. **Fade.** `ScreenFade_…` opens and closes a screen, to black or white. The first
+   state of a page nearly always waits for `ScreenFade_IsOpen`.
+3. **Parts.** `ObjParts_…` and `BgParts_…` load an image, its palette and the layout
+   files together and make a list of items out of them.
+4. **Movement.** `Slide_…` moves a group of items in and out;
+   `Ui_GetBounceOffset`, `Ui_GetNudgeOffset` and similar functions give the offset
+   for one frame from small tables.
+5. **Input.** `Pads_Update` collects buttons and stylus once a frame for ten "pads":
+   one for each driver, one for the menus, one for the console itself. A pad can
+   get its buttons from the console, from another console or from a recording.
+   `TouchInput_…` reads the stylus and, in a race, the microphone.
+6. **Special parts.** `ScrollList_…` (ghosts to send or fetch, course vote),
+   `MultiSelect_…` (several consoles choose together), `ChoiceWindow_…`, and the
+   on-screen keyboard `SoftKeys_…` with five layouts: Japanese, English, European,
+   digits and symbols.
+
+What was chosen is kept in `g_menuChoices` (`02174DFC`) while the menus are open. At
+the end `NextRace_…` puts it into the block for the next race, and
+`RaceSettings_TakeNextRace` (`02044940`) makes that the current one when the race scene
+starts. What a later scene must know besides is in `g_sceneCarry` (`0217B468`): how
+the menu is entered, who won for the ceremony, whether the credits were shown.
+
+With several consoles three pages do nothing but bring everybody to the same
+point before a race, a result and the menu (`ResyncRacePage_…`,
+`ResyncResultPage_…`, `ResyncMenuPage_…`).
+
+The **emblem editor** has its own small set: `EmblemCanvas_…` is the picture (one
+byte per pixel, with a copy for undo), `EmblemPen_…` the tool, `EmblemItems_…`
+the buttons read from a `.lld` file, `EmblemEditor_…` the scene around them.
+
+### Holding R in the Wi-Fi menu
+
+If R is held while the kind of opponents is confirmed, the game looks for a match
+with other limits (`WifiMenu_SetQuickMatch`, `02180618` in overlay 0). Normally it
+waits 60 seconds for four players before it is content with two; with R two are
+enough at once. The window then shows a text of its own, which says that four
+people may not come together. The same text appears without R when the minute is
+over.
 
 ## Pages of the menu scene
 

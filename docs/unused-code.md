@@ -70,6 +70,12 @@ the game goes on. On a console it would probably crash, because these addresses 
 in none of the memory regions that the program sets up for the protection unit when
 it starts. That was not tested.
 
+## Font test
+
+Scene 5 of the game is a test page for the three menu fonts. It still has its code
+and its archive, but nothing asks for it and it hangs when it is started. See
+"Test" in [scenes.md](scenes.md).
+
 ## Shy Guy
 
 Shy Guy (character 12) cannot be chosen: the character page offers 8 to 12 drivers,

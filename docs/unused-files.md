@@ -20,7 +20,7 @@ from parts, such as the cup pictures, so the list needs reading with care.
 | `Main/MapObj.carc` | not named; 9 files with an old object table and old item box models |
 | `Scene/Edit.carc` | not named; 13 files of an emblem editor. `Scene/Emblem.carc` is the one in use |
 | `Scene/Name.carc` | not named; only a dummy file |
-| `Scene/Test.carc` | fonts and buttons for a test screen |
+| `Scene/Test.carc` | fonts and pictures of a font test that is still in the program but cannot be reached and hangs, see [scenes.md](scenes.md) |
 | `data/dwc/utility.bin` | second copy of the Wi-Fi setup; the program opens `dwc/utility.bin` |
 
 ### KartModelMain.carc

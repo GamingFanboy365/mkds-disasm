@@ -130,3 +130,125 @@ g_wifiMenu:
 
 KeyboardScene_AskAddFriend:
   Checks the friend code that was typed and adds it to the list.
+
+g_screenFadeMain:
+  One block per screen: +0 state (0 closed, 1 opening, 2 open, 3 closing),
+  +2 colour (0 black, 1 white), +4 frame, +6 duration, +8 brightness.
+
+Slide_Init:
+  Slide of a group of items: +0 state (0 moving in, 1 shown, 2 moving out,
+  3 hidden), +4 frame, +8 duration, +c from, +e to.
+
+ObjParts_Load:
+  Files of a page's sprites: +0 image, +4 palette, +8 cells, +c .bncl,
+  +10 .bnbl, +14 .bnll, +18 the items made from them (0x40 bytes each; +0
+  shown, +4 x, +6 y).
+
+BgParts_Load:
+  Files of a page's backgrounds: images from +0, +10 palette, screens from
+  +14.
+
+ScreenSetup_Create:
+  Description of both screens, 0xdc bytes: +2/+4 layers shown, +6 mode,
+  +a layer 0 is 3D, +e to +26 use of the video memory banks, +28 four
+  backgrounds of the main screen and +70 four of the sub screen (0x10
+  each), +68/+6a and +b0/+b2 sprite mapping, +6c settings of the 3D part.
+
+Pad_Init:
+  +0 pressed now, +2 held, +4 released, +6 pressed or repeated, +c buttons
+  that repeat, +e delay, +10 interval, +12 L+R+Start+Select held, +3c where
+  the buttons come from, +48 touch: x, y, down, then the same of the
+  frame before, then frames since the last contact.
+  Ten of them stand from 02175608 on, 0x5c apart: one per driver, 8 the
+  shared one of the menus, 9 the buttons of this console.
+
+g_touchInput:
+  Touch samples, +28 the last one, +30 flags (1 touch sampled, 2 microphone
+  sampled, 4 microphone paused by the race, 8 somebody blows), +3c the
+  microphone's block.
+
+g_menuChoices:
+  What was chosen in the menus: players n * 0x18 {+0 character, +4 kart,
+  +8 kind (1 computer, 4 none), +c team, +14 has chosen}, then +c0 strength
+  of the computers, +c8 mode, +cc cup, +d0 course, +d4 engine class,
+  +d8 mirrored, +dc teams, +e0 ghost kind, +e4 battle kind, +e8 number of
+  races, +ec rule for winning, +f0 order of the courses, +f8 mission file,
+  +fc level, +fd stage, +104 mission number.
+
+g_rulePage:
+  Rules for versus: +60 row, +68 to +78 the choices of the five rows
+  (class, computers, courses, rule for winning, teams), +88 wins 1 to 10,
+  +8a races 1 to 32, +8c team of every place, +ac people and +b0 computers
+  of each team.
+
+MsgWindow_Create:
+  States: 0 closed, 1 opening, 2 open, 3 answered, 4 closing. Functions
+  with "Top" in the name use the upper screen.
+
+ScrollList_Create:
+  Ring of seven rows: +28 function that draws a row, +38 timer, +3c first
+  row, +40 chosen row, +44 top, +670 state (0 idle, 1 and 2 jump, 3 and 4
+  scroll, 5 confirmed).
+
+g_multiSelect:
+  Choice made by several consoles: eight places at +50, 0x2c each {+0
+  frame, +4 state, +8 from, +c to}.
+
+g_softKeys:
+  On-screen keyboard. Layouts come from .kbd (rectangles) and .kbdmap (what
+  each key gives). Key codes below 20 are commands: 4/5 capitals, 6/7
+  hiragana and katakana, 8 delete, a new line, 10/11/12 marks and small
+  letters of kana, 13 next form of the letter.
+
+g_sceneCarry:
+  Handed from scene to scene, 0x130 bytes: +8 how the menu is entered (0
+  start, 1 after a race, 2 next race of a group, 3 missions, 4 several
+  consoles, 5 ghosts), +1c how the Wi-Fi menu is entered, +54 kind of
+  opponents, +70 after the credits, +74 what the consoles of a group do
+  next (1 race, 2 result, 3 menu), +7c rank, +80 grade, +ac characters and
+  +cc karts by place for the ceremony, +10c order of Shy Guy's colours.
+
+NextRace_SetupFromCourse:
+  Chooses the scene kind of the coming race by mode and course: in Grand
+  Prix courses 34 to 36 are the ceremony and the credits.
+
+RaceSettings_TakeNextRace:
+  Copies the block for the next race (g_raceSettings + 1e8, same layout)
+  over the current one and fills in ghosts, drivers and emblems.
+
+g_raceStart:
+  +0 all consoles ready, +4 started, +8 frame: counts from -78, the race
+  starts at b4.
+
+g_raceFinish:
+  +0 frame, +4 sound of a mission wanted, +c result of the series stored.
+
+CpuDrivers_Fill:
+  Characters and karts for the computers, at random among those nobody has:
+  +0 mask of karts taken, +1 mask of characters, +4 characters, +24 karts.
+
+Scene_RunFontTest:
+  Test of the menu fonts. Nothing in the game calls it.
+
+WifiMenu_SetQuickMatch:
+  Set when R is held while the kind of opponents is confirmed. The search
+  is then content with two players at once instead of after a minute, and
+  the text of the window says that four may not come together.
+
+g_emblemCanvas:
+  Picture being drawn: +0 size, +4 width, +8 colours, +c a stroke is open,
+  +10 changed, +14 the undo copy is shown, +1c tile map, +20 pixels, +24
+  copy for undo, +28 and +2c work space of the fill tool.
+
+g_emblemPen:
+  +0 tool (0 pen, 1 eraser, 2 fill, 3 take a colour), +4 thickness 0 to 2,
+  +8 colour, +c zoom, +34 pixel under the pen.
+
+EmblemItem_Command:
+  Second argument: 0 or more shows that frame, -1 plays in a loop, -2 from
+  the start, -3 stops, -4 shows, -5 hides.
+
+g_emblemEditor:
+  +1090 mode: 0 drawing, 1 templates (2 and 3 their list slides), 4 emblem
+  on the kart (5 to 8 changes to and fro), a question before leaving, b
+  saving, c done. +108c is called when the animation of a button ends.

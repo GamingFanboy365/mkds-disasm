@@ -1,0 +1,81 @@
+ai_start_boost_chance_level0:
+  This and the other tables of its kind (burnout, drift, mini-turbo; one
+  per strength of the computers) hold one chance per place on the starting
+  grid. The game draws a random number against it. The mini-turbo tables
+  decide in the 40th frame of a drift whether it will be charged.
+
+ai_place_gaps_by_count:
+  Pointer per number of drivers to the list of gaps that the computer
+  drivers try to keep between the places.
+
+ai_steer_speed_factor_race:
+  A computer driver's speed is multiplied by this when it steers; the
+  result is limited to 1. Battle mode has its own value.
+
+engine_sound_revving_by_kind:
+  First column of a table with 0x1C bytes for each kind of engine. The
+  labels that follow are the other columns: accelerating, the sound of
+  other people's and computers' karts, and coasting fast, middle and slow.
+  Only the kart of this console changes between the columns; all other
+  karts keep to theirs.
+
+emitter_reach_local_kart:
+  Distances for one kind of sound source, 0x14 bytes. They are copied to
+  RAM when the listener is set up, and the kind of a source picks the
+  entry: 0 karts, 1 items, 2 near, 3 middle, 4 far, 7 spiny shell,
+  10 iron ball, 11 shine. Karts of others use g_emitterReachOtherKarts.
+
+g_soundFade:
+  Slow change of the volume of the sound players 1 to 7.
+  +00 step  +04 volume  +08 state  +14 mask of players by state
+  +1C step by state
+
+g_courseMusicWaiting:
+  Set when the star music took over, so that the music of the course has to
+  be started again afterwards.
+
+g_lakituSigns:
+  4 entries of 0x10 bytes: +0 object, +4 and +8 animations, +C billboard.
+
+race_transfer_map_battle_palette_name:
+  The compiler kept one copy of a file name for every case that uses it.
+  The names from here on say one course that uses the copy; several courses
+  can share it.
+
+g_touchedSurfaces:
+  Kinds of ground touched in one collision test, up to 16, with
+  g_touchedSurfaceCount as their number and g_touchedSurfaceFlags as all
+  their flags combined.
+
+g_osExitStack:
+  Stack on which the exit handler of a thread runs.
+
+g_sndChannelsLockedWeakly:
+  Channels in this mask are taken only if the caller asks for them. Those
+  in g_sndChannelsLockedFully are never given out.
+
+g_cardNotSeenYet:
+  A pulled card is reported only after a card was seen once.
+
+g_aossReceivedPassphraseMode4:
+  The access point sends settings for up to four kinds of protection, bits
+  1, 2, 4 and 8 of a mask: short and long WEP keys, and two modes with a
+  passphrase. The game saves only the WEP keys of the result.
+
+g_aossStepCallback:
+  Would be told about every step. No code sets it.
+
+g_simpleStartPeerTakesMac:
+  Set when the offer of the access point has a version field of 1 or more.
+  The answer then also has the address of the console.
+
+g_simpleStartSecondKey:
+  16 bytes: the first half comes from the access point, the second half
+  is made here from the clock (g_simpleStartSecondKeyOwnHalf).
+
+g_simpleStartReceivedSettings:
+  Settings as they arrive, 0x254 bytes.
+  +100 network name  +12C kind of protection  +130 number of the key in use
+  +15C form of the first WEP key, 1 if it arrives as bytes and is kept as
+  hexadecimal text  +160 its size  +164 the key; 4 keys 0x28 bytes apart
+  +1FC passphrase

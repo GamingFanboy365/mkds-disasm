@@ -41,8 +41,8 @@ Named (us release)     ███████████████████
 | `jp` | identical | 100.0% | 100.0% | 85.5% | 93.5% |
 | `kr` | identical | 100.0% | 100.0% | 84.8% | 93.5% |
 | `demo_jp` | identical | 100.0% | 100.0% | 84.9% | 93.0% |
-| `demo_us` | identical | 90.9% | 91.9% | 37.7% | 67.3% |
-| `demo_eu` | identical | 90.0% | 90.5% | 37.9% | 67.3% |
+| `demo_us` | identical | 90.9% | 91.9% | 37.9% | 67.3% |
+| `demo_eu` | identical | 90.6% | 91.1% | 38.2% | 67.5% |
 
 By module, `us` release:
 

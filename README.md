@@ -31,26 +31,26 @@ estimated by hand.
 <!-- progress start -->
 ```
 Rebuilt byte for byte  ██████████████████████████████  7 of 7 releases
-Named (us release)     ██████████░░░░░░░░░░░░░░░░░░░░  35.5%
+Named (us release)     ████████████░░░░░░░░░░░░░░░░░░  41.3%
 ```
 
 | Release | Rebuild | Functions | Code | Data | RAM |
 |---|---|---|---|---|---|
-| `us` | identical | 49.6% | 48.9% | 5.3% | 24.6% |
-| `eu` | identical | 49.6% | 48.9% | 3.1% | 24.6% |
-| `jp` | identical | 49.6% | 48.8% | 3.1% | 24.6% |
-| `kr` | identical | 49.4% | 48.6% | 3.1% | 24.7% |
-| `demo_jp` | identical | 49.3% | 48.5% | 3.1% | 24.5% |
-| `demo_us` | identical | 31.3% | 23.3% | 1.3% | 11.3% |
-| `demo_eu` | identical | 31.1% | 23.2% | 1.4% | 11.3% |
+| `us` | identical | 57.7% | 62.8% | 6.3% | 28.4% |
+| `eu` | identical | 57.7% | 62.8% | 4.1% | 28.4% |
+| `jp` | identical | 57.6% | 62.7% | 4.1% | 28.4% |
+| `kr` | identical | 57.5% | 62.5% | 4.0% | 28.5% |
+| `demo_jp` | identical | 57.3% | 62.4% | 4.0% | 28.2% |
+| `demo_us` | identical | 33.7% | 25.2% | 1.4% | 14.2% |
+| `demo_eu` | identical | 33.4% | 25.1% | 1.5% | 14.4% |
 
 By module, `us` release:
 
 | Module | Functions named | Code | Data | RAM |
 |---|---|---|---|---|
-| `arm9` | 3907 of 7713 (50.6%) | 49.0% | 7.2% | 26.9% |
-| `itcm` | 38 of 101 (37.6%) | 22.5% | 100.0% | - |
-| `dtcm` | 0 of 0 (-) | - | 0.0% | - |
+| `arm9` | 4900 of 7713 (63.5%) | 68.6% | 8.6% | 32.5% |
+| `itcm` | 67 of 101 (66.3%) | 55.5% | 100.0% | - |
+| `dtcm` | 0 of 0 (-) | - | 33.3% | - |
 | `ov0` | 1389 of 1443 (96.2%) | 97.8% | 1.2% | 59.5% |
 | `ov1` | 305 of 1156 (26.3%) | 27.4% | 4.3% | 11.6% |
 | `ov3` | 1 of 1107 (0.0%) | 0.1% | 0.0% | 0.0% |

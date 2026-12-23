@@ -1,0 +1,137 @@
+# The wireless code of the ARM7. Overview in docs/wifi-setup.md.
+
+g_wmWork:
+  Work area of the WM layer. +0x0 the driver's message queues and threads;
+  +0x1540 to 0x1578 pointers and the thread priorities.
+
+WM_SetMultiPlayPriorities:
+  Other priorities for the request thread, the driver's thread and the
+  indication thread while local multiplayer runs. WM_SetNormalPriorities
+  goes back to the usual ones.
+
+WM_DispatchIndication:
+  Reports of the driver by number: 0x84 authenticated, 0x85 deauthenticated,
+  0x86 associated, 0x87 reassociated, 0x88 disassociated, 0x8B beacon lost,
+  0x8C beacon sent, 0x8D beacon received, 0x180 data frame, 0x182 frame of
+  the parent, 0x184 end of an exchange with all children, 0x185 the parent's
+  closing frame, 0x186 error.
+
+WM_OnMpFrameReceived:
+  A child has got the parent's frame. Starts an alarm for the time at which
+  the parent's closing frame is due, and splits the packets by port.
+
+WM_OnMpEnd:
+  Parent: all children had their turn. If the radio chip and the driver
+  disagree about who has answered, the same frame is sent again. Otherwise
+  children that did not answer get the data again with the next frame, and a
+  child that is silent for too long is disconnected.
+
+WM_NoteWeakestReply:
+  Keeps the lowest signal strength among the children's answers.
+
+WM_DoSetMultiPlayFrequency:
+  Number of exchanges per picture, 16 if 0 is given.
+
+WM_DoSetPowerSave:
+  Changes the power saving mode and tells the access point by an empty data
+  frame.
+
+WM_StampBeaconVcount:
+  Parent: writes the time of the start of the picture, in units of 64
+  microseconds of the radio clock, to 0380FFF0; the beacon carries it.
+
+WM_MeasureVcountError:
+  Child: compares its own start of the picture with that of the parent, a
+  line counted as 127 / 2 microseconds.
+
+WM_AdjustVcount:
+  Child: sets the line counter back by up to 6 lines in the vertical blank
+  until its pictures start together with the parent's.
+
+WM_VcountAlarm:
+  Parent: lines 209 and 260. Child: lines 200, 208 and 240.
+
+WM_GetMpTimeLimit:
+  Time left in this picture; 0 if the exchange does not fit in it.
+
+WM_SplitPortPackets:
+  Received data is a chain of packets. Header: bits 0-7 length in halfwords,
+  8-11 port, 0x800 a sequence number follows, 0x1000 a mask of receivers
+  follows. Packets with an old sequence number or for others are skipped.
+
+WM_QueueData:
+  32 entries of 0x20 bytes in 4 queues by priority. Ports with bit 3 set are
+  repeated until every receiver has the data.
+
+wl_task_table:
+  24 functions of the driver, each run by WL_DriverThreadMain when its
+  number has been posted with WL_PostTask. There are 4 priorities, 0 first.
+
+WL_TaskRunCommands:
+  Takes a command of the WM layer. High byte of the number: 0 connections
+  (wl_management_command_table), 1 data (wl_data_command_table), 2
+  parameters: set from 0x200 and 0x240, get from 0x280 and 0x2C0, 3 the
+  driver itself (wl_system_command_table). Answers: 0 done, 1 wrong state, 3
+  no such command, 4 too few words, 5 bad parameter, 7 time over, 8 busy or
+  no memory, 0xB wrong mode, 0xC refused by the other side, 0xE bad settings
+  in the flash; 0x80 and 0x81 mean that the answer comes later.
+
+WL_SetState:
+  0 off, 0x10 idle, 0x20 enabled, 0x30 authenticated, 0x40 connected.
+  0x11 and 0x12 are the test modes of WL_DoTest.
+
+WL_GetStation:
+  Table of the known stations, 0x1C bytes each. +0x0 state (as above),
+  +0x2 association ID, +0x4 MAC address, +0xA signal, +0xC capability,
+  +0xE seed of the challenge text, +0x10 rates, +0x14 last sequence number,
+  +0x16 frames waiting, +0x18 time left, +0x1A time to live.
+  Entry 0 stands for broadcasts.
+
+WL_SetEmptyReplies:
+  1: a child answers the parent even if it has no data.
+
+WL_SetProbeAnswerMode:
+  0: probe requests without an SSID are answered too.
+
+WL_SetActiveZone:
+  How long after a beacon a sleeping child stays awake.
+
+WL_SetSsidMask:
+  Bits of the SSID that may differ when the SSID of a beacon is compared.
+
+WL_IrqReceiveStart:
+  Looks into a frame while it is still arriving. If it is the parent's frame
+  for the children and this console is not in the list of receivers, the
+  receiver is reset at once.
+
+WL_CheckFrameGuards:
+  A fixed mark follows each frame buffer in the radio chip's memory. If one
+  was overwritten, the frame is built again and counted.
+
+WL_StartQueue:
+  0 data, 1 management, 2 broadcasts after a beacon (parent) or the request
+  for held frames (child).
+
+WL_TaskAgeAccessPoints:
+  Probably a mistake: the loop runs over 4 entries but the pointer is never
+  moved on, so only the first entry gets older, and 4 times as fast.
+
+WL_RememberAccessPoint:
+  Four entries of 0x32 bytes with what the last beacons said: signal,
+  channel, capability, MAC address, SSID and beacon interval.
+
+WL_MakeChallenge:
+  The challenge text for shared key authentication comes from WL_Random, so
+  only its seed is kept, and WL_CheckChallenge makes it again.
+
+WL_TestFrameMemory:
+  With WL_TestBasebandRegisters and WL_TestMacRegisters the self test at the
+  start: patterns are written and read back. Up to 32 errors are counted;
+  the result is a bit in the status that WL_InitDriver returns.
+
+WL_TaskShutDown:
+  Ends the running command, empties the task queues and posts WL_TaskExit,
+  which ends the driver's thread.
+
+wl_version_text:
+  2.64.00. The demo of the us release has driver 2.39.00.

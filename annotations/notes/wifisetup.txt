@@ -1,0 +1,80 @@
+# The Wi-Fi settings program (overlay 3). Overview in docs/wifi-setup.md.
+
+g_wifiSetupStep:
+  The function that runs once per frame. Each screen is a chain of such
+  steps: Enter, LoadGraphics, BeginFadeIn, StepFadeIn, StepButtonsIn,
+  StepRun, BeginLeave, BeginFadeOut, StepFadeOut, then Enter of the next
+  screen. WifiSetup_SetStep changes it.
+
+g_wifiSetupOptions:
+  Lowest 4 bits: first screen (0 main menu, 1 choice of the connection).
+  The bits above are options that WifiSetup_HasOption tests by number.
+  Option 1 selects the other layout of the menu with the ways to set up a
+  connection, option 2 the American message file for English.
+
+g_setupConfig:
+  The settings saved in the console and the one being edited, 0x6F8 bytes.
+  +0x000: four entries of 0x100 bytes, as they are stored in the flash.
+  +0x400: copy of the entry being edited. In an entry:
+  +0x40 SSID, +0x80 WEP keys, +0xC0 IP address, +0xC4 gateway,
+  +0xC8 and +0xCC DNS servers, +0xD0 length of the network prefix,
+  +0xE6 length class of the WEP key, +0xE7 how it was set up (0 by hand,
+  1 AOSS, 2 Simple Start, 0xFF entry unused), +0xEF one bit per used entry,
+  +0xFE CRC-16. Only in the copy: +0xF0 network mask, +0xF4 number of the
+  entry, +0xF5 IP address by DHCP, +0xF6 DNS servers by DHCP.
+
+SetupConfig_SetWepKey:
+  The length tells what was typed: 5, 13 or 16 characters are the key
+  itself, 10, 26 or 32 are taken as hexadecimal digits.
+
+SetupConfig_EraseAll:
+  Clears the entries and also makes a new Wi-Fi ID, so friend codes made
+  with the old one stop working.
+
+SetupScrMethod_Enter:
+  Search, AOSS, Simple Start or by hand. The place of Simple Start is only
+  offered in Japanese; in other languages the cursor skips it.
+
+SetupScrError_Draw:
+  Turns the error number of the connection test into one of the messages.
+  Several ranges of numbers share a message.
+
+SetupScrAoss_StepRun:
+  Aoss_Run does not return before the whole exchange has ended. A task in
+  the vertical blank keeps the picture and the buttons going meanwhile.
+
+Aoss_RunSteps:
+  Joins the access point's set-up network, talks to it over UDP, gets the
+  keys for its normal network and stores them. The console calls itself
+  NINTENDO-DS there.
+
+SimpleStart_FindChangedAccessPoint:
+  Compares two scans. The access point whose network changed between them is
+  the one on which the user has pressed the button.
+
+SimpleStart_RunSteps:
+  Whole exchange with the access point, stopped after 60 seconds. The
+  messages are protected with AES and MD5.
+
+UsbConnector_StepReport:
+  After 3 seconds: 0 no connector found, 1 only connectors that have allowed
+  this console, 2 also some that have not. If none of those found has allowed
+  it yet, nothing is reported here and the wait goes on.
+
+g_moveParent:
+  Sending the settings to another DS.
+  +0xA90 phase: 1 idle, 2 choose a channel, 3 send the program, 4 wait for
+  an answer, 5 another system asks, 6 accepted, 7 prepare, 8 to 0xB send,
+  0xC done, 0x22 ended.
+
+MoveParent_Exchange:
+  0x400 bytes of settings in pieces of 0x40. The other side answers with a
+  code: 0xBD ready, 0x10 and 0x20 going on, 0x40 done; 0x50, 0x60, 0x70 and
+  0xFF are failures.
+
+MoveLink_PickChannel:
+  Takes the channel with the least traffic of those that were measured.
+
+g_moveLinkPrint:
+  Pointer to a print function for debugging. Nothing in this overlay sets
+  it, so the messages, among them move_link_state_names, are never printed.

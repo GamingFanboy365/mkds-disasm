@@ -293,7 +293,7 @@ arm9 02180480 g_wifiConfigPackedId
 arm9 0216172c wifi_config_zero_address
 arm9 02161730 wifi_id_byte_order_table
 arm9 02161738 wifi_id_nibble_table
-arm9 0216f24c wifi_id_days_before_month
+arm9 0216f250 wifi_id_days_before_month
 
 # Wi-Fi user data (0x40 bytes in the save file) and friend keys (12 bytes)
 arm9 02152324 FriendKey_PrintUserData

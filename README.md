@@ -37,12 +37,12 @@ Named (us release)     ███████████████████
 | Release | Rebuild | Functions | Code | Data | RAM |
 |---|---|---|---|---|---|
 | `us` | identical | 100.0% | 100.0% | 85.5% | 93.6% |
-| `eu` | identical | 100.0% | 100.0% | 65.9% | 93.6% |
-| `jp` | identical | 99.8% | 99.8% | 65.7% | 93.5% |
-| `kr` | identical | 99.7% | 99.5% | 65.1% | 93.5% |
-| `demo_jp` | identical | 99.3% | 99.4% | 65.1% | 93.0% |
-| `demo_us` | identical | 39.0% | 28.8% | 7.2% | 36.0% |
-| `demo_eu` | identical | 38.6% | 28.6% | 7.2% | 36.3% |
+| `eu` | identical | 100.0% | 100.0% | 85.5% | 93.6% |
+| `jp` | identical | 99.9% | 99.9% | 85.5% | 93.5% |
+| `kr` | identical | 99.8% | 99.7% | 84.8% | 93.5% |
+| `demo_jp` | identical | 99.4% | 99.7% | 84.9% | 93.0% |
+| `demo_us` | identical | 73.6% | 74.5% | 31.2% | 60.6% |
+| `demo_eu` | identical | 60.5% | 55.5% | 30.7% | 57.0% |
 
 By module, `us` release:
 

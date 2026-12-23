@@ -188,8 +188,21 @@ The other way round, the program names `/Net/net_course_map.nkm` and
 - `Scene/Race.carc`: `race_m_logo`. `Scene/Result.carc`: `cup_name_left_o_dummy`.
 - `Static2D.carc`: a Japanese font and texts for download play, also in the
   western releases.
+- `Scene/Menu.carc`: `gp/select_engine_m_leaf.NSCR` has no tiles that fit it.
+- `title_m1_EU.NSCR` and `title_true_m1_EU.NSCR`, the title logo with TM instead
+  of R, are also in `us`, `jp` and `kr`, which do not name them.
+- `Course/MR_stage4Tex.carc` has a map screen, `local3.NSCR`, that belongs to
+  `old_kinoko_gc` and shows nonsense with the tiles next to it.
+- `Scene/Option.carc` of `kr` still has the whole options screen in Japanese.
 - `Scene/Logo.carc`: every release has both the copyright notice and the age
   rating notice, but each program names only one (see regional-data.md).
+
+**Pictures in the spring trial versions.** `Scene/Menu.carc` of `demo_us` and
+`demo_eu` contains a complete early mock-up of the menus in Japanese, with entries
+for mini games and "Mission Run", a "Nitro Grand Prix", an "Oldies Grand Prix" and
+placeholder karts. Their programs do not name its files. `Scene/Race.carc` has two
+notices about communication errors that are not named either. `Scene/Test.carc`,
+which is named, has 28 poses of a Mario seen from the side.
 
 **Old mission texts.** In `jp`, `kr` and `demo_jp` the Japanese archives
 `Scene/Logo_ja.carc` and `Scene/Nickname_ja.carc` contain a `mission.bmg`, which

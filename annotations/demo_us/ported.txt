@@ -515,7 +515,7 @@ arm9 0201c79c CellAnim_Init
 arm9 0201c7e4 CellAnim_ApplyFrame
 arm9 0201c8e0 CellTransfer_Request
 arm9 0201c910 CellTransfer_GetSlot
-arm9 0201ea0c KartSound_PlayDriveLoop
+arm9 0201ea0c KartSound_PlayBrakeLoop
 arm9 0201f200 Task_GetHeap
 arm9 0201f208 Task_GetCurrent
 arm9 0201f218 Task_Run
@@ -1567,7 +1567,6 @@ arm9 020bca5c EmitterPool_DoNothing
 arm9 020bcb70 SoundState_DoNothing
 arm9 020bcf08 Music_DoNothing
 arm9 020bcf0c Sound_InitArchiveAndHeap
-arm9 020bcff0 Sound_IsArchiveOpen
 arm9 020bd000 SoundState_Stop
 arm9 020bd2b0 SoundState_StopVeneer
 arm9 020bd2c0 SoundState_Init
@@ -2296,7 +2295,7 @@ arm9 020e127c lakitu_wrong_way_curve_scale_max
 arm9 020e12d0 lakitu_wrong_way_curve_scale_min
 arm9 020e12e8 lakitu_rescue_offset
 arm9 020e1320 lakitu_curve_points
-arm9 020e1408 obj_wood_box_flag_hit_by_kart
+arm9 020e1408 obj_wood_box_flag_no_hit_sound
 arm9 020e140c obj_wood_box_flag_no_hit
 arm9 020e1410 obj_wood_box_flag_hidden
 arm9 020e1418 mapobj_wood_box_logic_template
@@ -2659,7 +2658,6 @@ arm9 020ecb9c bobomb_state_table
 arm9 020ecbd4 sound_init_sound_sound_data_sdat_name
 arm9 020ecc74 kart_drift_sound
 arm9 020ecc70 kart_flattened_sound
-arm9 020fb2a8 g_soundFadeFrames
 arm9 020e76ac g_soundEffectMode
 arm9 020e76c4 g_soundEffectDelaySamples
 arm9 020ecec4 g_stdin
@@ -3007,12 +3005,11 @@ arm9 020fb120 g_starMusicWaiting
 arm9 020fb140 g_raceMusic
 arm9 020fb144 g_starMusicHandle
 arm9 020fb160 g_raceSoundHandles
-arm9 020fb164 g_bossSoundHandle
+arm9 020fb164 g_missionSoundHandle
 arm9 020fb2a0 g_listenerVolumeFunction
 arm9 020fb298 g_listenerDistanceFunction
 arm9 020fb29c g_listenerPanFunction
 arm9 020fb2a4 g_sceneMusicSet
-arm9 020ecebc g_soundArchiveIsOpen
 arm9 020fb2ac g_effectHandle
 arm9 020fb2f0 g_musicHandle
 arm9 020fb2b4 g_soundState

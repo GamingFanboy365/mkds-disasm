@@ -1,9 +1,10 @@
 # Differences between the programs of the releases
 
 The four retail programs, and the Japanese trial version `demo_jp`, were compared function by
-function with `tools/port.py diff`, which leaves lists in `build/diff/`. Differences that are
-only another address, another register or another order of the same steps are left out here.
-Addresses are those of `us` unless a release is named.
+function with `tools/port.py diff`, which leaves lists in `build/diff/`; the two trial versions of
+spring 2005 were compared with each other. Differences that are only another address, another
+register or another order of the same steps are left out here. Addresses are those of `us` unless
+a release is named.
 
 In order of the build: `us`, `eu`, `jp`, `kr`. Each keeps the changes of the ones
 before it, except where the region matters.
@@ -194,3 +195,91 @@ How it ends:
   request over the lines on which cards otherwise have their memory for saving, again and
   again, until it is turned off or restarted from outside. On any other console it does
   nothing.
+
+## `demo_us` and `demo_eu`
+
+The two trial versions of spring 2005 are compared with each other here; what they lack against
+the finished game is in [regional-data.md](regional-data.md#demo_eu-and-demo_us), their scenes
+are in [scenes.md](scenes.md#the-spring-trial-versions). `demo_us` is for one player, `demo_eu`
+for two to eight consoles with a card each. The code of both modes is in both programs. What
+decides is a mark in `g_system`, at `+28`: `demo_eu` sets it behind the logo, and then the menu
+of scene 1 is skipped. Of about 4370 functions of the ARM9, 55 of `demo_eu` have no counterpart
+in `demo_us`, 61 the other way round, and 99 differ. The ARM7 programs match. Addresses in this
+section are those of `demo_eu` unless `demo_us` is named.
+
+How a game goes:
+
+| | `demo_us` | `demo_eu` |
+|---|---|---|
+| logo | goes on after 90 frames | links the consoles first; one alone stays here |
+| title, A or START or a touch | leads to the menu | tells the others that this player is ready |
+| title, nothing pressed for 750 frames | a race of computers with a blinking picture | waits |
+| character | chosen | drawn, each only once |
+| course | cup chosen, races in its order | the next of a fixed list of eight |
+| other drivers | computers | the linked players, computers for the rest |
+| after a race | the next course of the cup | title, for the next course |
+
+**Finding each other** (`SceneLogo_LinkConsoles`, `02005000`). Nobody chooses a host.
+
+1. Each console takes turns, with waits of random length: it looks for others
+   (`AutoLink_StateSearch`, `02036664`), then lets itself be found (`AutoLink_StateOffer`,
+   `02036DA4`). When two meet, the higher wireless address counts
+   (`AutoLink_HasHigherAddress`, `02037340`): that console adds those the other has collected to
+   its own, the other one waits to be called.
+2. Whoever has collected seven others becomes the host. `demo_us` knows only this way, so there
+   it needs eight consoles. In `demo_eu` one other is enough, if 3600 frames have passed since
+   the last one was found, about a minute.
+3. The host (`AutoLink_StateBecomeParent`, `020360A0`) waits until all seven are there; in
+   `demo_eu` for at most 600 frames.
+4. `LocalSync_Update` (`02035690`) then exchanges names and emblems. If one console does not
+   answer for 3600 frames, there is an error.
+
+`demo_us` can reach its copy of this code only through the wireless scene, which comes first
+when the program was received by download play.
+
+**Ready** (`E3Title_UpdateReady`, `02070848`). The race comes when all linked players have
+pressed. With two or more ready, the others get 1800 frames, counted anew with each that joins.
+Whoever has not pressed by then is driven by the computer.
+
+**Courses.** Both have the same eight, three laps each. `demo_us` offers them as two cups:
+`cross_course`, `bank_course`, `beach_course`, `mansion_course`, and `old_mario_sfc`,
+`old_momo_64`, `old_peach_agb`, `old_luigi_gc`. `demo_eu` takes one of each in turn
+(`E3Menu_ChooseDemoRace`, `020800EC`): `cross_course`, `old_mario_sfc`, `bank_course`,
+`old_momo_64`, `beach_course`, `old_peach_agb`, `mansion_course`, `old_luigi_gc`, and again from
+the start. The order starts anew when the consoles are linked anew. The places on the grid move
+on by one per course, so that it is not always the same player who starts in front
+(`Series_GetStartPlace`, `02029468`).
+
+**Characters.** Both have the same eight, and each always drives the first of its karts.
+
+**When a console drops out**, its driver is out and the race goes on
+(`Race_RetireDriver`, `020236C8`). After the race the others go back to the logo and look for
+each other again. If the link itself is lost, `demo_eu` returns to the logo, `demo_us` to the
+title.
+
+**Items.** The odds and kinds are the same; three things differ:
+
+- In `demo_eu` a Bob-omb that falls off a kart does not go off by itself, or because a kart is
+  near, for 270 frames (`Bobomb_DropFromKart`, `020B8108`). The finished game has this function,
+  `demo_us` does not.
+- A red shell in `demo_eu` that has found no kart after 1800 frames leaves the route and goes
+  straight on (`020B2A9C`), as in the finished game. In `demo_us` it follows the route without
+  end.
+- Red and spiny shells of `demo_eu` give up a driver who is out; the spiny shell takes the next
+  one in rank (`020B29F0`, `020B723C`).
+
+So `demo_us`, though built a month later, probably comes from an older state of the items or
+from a branch of its own.
+
+Only `demo_us` has:
+
+- **Leaving by itself** (`Scene_IsLeftIdle`, `0202D078`). Two minutes without a button or a touch
+  in the menu, a race or the result lead back to the title.
+- **Sleep** when the console is closed (`PM_EnterSleep`). In `demo_eu` the whole part of the
+  library is missing, which fits a game that must not lose its link.
+
+Only `demo_eu` has:
+
+- **The memory for saving** (`SaveIo_Init`, `0202D808`). `demo_us` notes that there is none,
+  without looking. The player sees nothing of it: only the emblem editor and the best times of a
+  time trial are written, and neither can be reached.

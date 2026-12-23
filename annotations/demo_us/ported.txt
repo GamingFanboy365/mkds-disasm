@@ -289,6 +289,11 @@ arm9 0200f2c4 G3dVisibilityAnim_Apply
 arm9 0200f308 G3dVisibilityAnim_Init
 arm9 0200f354 G3dScale_PlainGet
 arm9 0200f390 G3dScale_PlainSend
+arm9 0200f414 G3dVram_RefuseFreeTexture
+arm9 0200f41c G3dVram_RefuseAllocTexture
+arm9 0200f424 G3dVram_RefuseFreePalette
+arm9 0200f42c G3dVram_RefuseAllocPalette
+arm9 0200f434 G3dVram_ReturnZero
 arm9 0200f43c VramFrame_AllocTexture
 arm9 0200f5d4 VramFrame_ResetTextures
 arm9 0200f654 VramFrame_InitTextures
@@ -379,10 +384,12 @@ arm9 02014d7c ParticleList_PopFront
 arm9 02014dc4 ParticleList_PushFront
 arm9 02014e14 Particle_RandomDirectionXY
 arm9 02014e70 Particle_RandomDirection
+arm9 02015714 Wvr_EmptyCallback
 arm9 02015718 Wvr_PxiCallback
 arm9 02015818 Wvr_ShutDownAsync
 arm9 02015908 Wvr_StartUpAsync
 arm9 02014ed8 Bnll_GetEntry
+arm9 02015b90 PictoChat_IsParent
 arm9 02015c3c STD_CountBits
 arm9 0201627c SND_PushCommand
 arm9 02016394 SND_CmdSurroundDecay
@@ -476,6 +483,7 @@ arm9 0201f2b0 Task_Init
 arm9 0201f2cc Task_GetRootHeap
 arm9 0201f2dc Task_RunRoot
 arm9 0201f310 Main_InitProcess
+arm9 0201f3a8 Main_InitArenas
 arm9 0201f4b0 Heap_CreateExpChild
 arm9 0201f564 Heap_DestroyChild
 arm9 0201f5e4 Heap_Free
@@ -501,6 +509,7 @@ arm9 020215f4 ScreenSetup_InitEngine
 arm9 020217cc Display_TurnOnBoth
 arm9 02021804 ScreenFade_Init
 arm9 02021878 ScreenFade_Step
+arm9 02021964 EmblemEditor_ResetSprite
 arm9 020219c0 PadRecording_Read
 arm9 02021a58 PadRecording_Write
 arm9 02021b08 PadRecording_Seek
@@ -518,6 +527,11 @@ arm9 0202285c Arm7Vram_OnDriverChange
 arm9 020228c4 Vram_ReleaseAll
 arm9 02022934 Vram_GiveToArm7
 arm9 02022974 Vram_ClearAll
+arm9 02022a1c Arm7Vram_SetIdle
+arm9 02023008 SceneRace_IsOpeningOver
+arm9 0202301c SceneRace_IsScreenTouched
+arm9 02023078 SceneRace_GetPressedButtons
+arm9 0202309c SceneRace_GetConsolePad
 arm9 02023b3c RaceState_GetFrames
 arm9 02023b50 RaceState_GetDriverLapProgress
 arm9 02023b6c RaceState_GetDriverRaceProgress
@@ -535,8 +549,11 @@ arm9 020267c0 CourseMap_IsKartInHideArea
 arm9 02026958 CourseMap_GetRespawnItemPoint
 arm9 020272ec Area_IsPointInBox
 arm9 02027584 StartGrid_ComputePosition
+arm9 02028fb8 Pads_IsPauseSet
+arm9 02028fd8 Pads_GetMenuPad
 arm9 02029330 Pads_GetConsoleButtons
 arm9 0202938c Pads_StartScene
+arm9 02053f90 Random_GetBelow16
 arm9 0202ab7c StateMachine_Update
 arm9 0202ac0c StateMachine_Set
 arm9 0202ac28 StateMachine_Init
@@ -564,6 +581,8 @@ arm9 02030fdc LocalNet_DropChildren
 arm9 0203106c LocalNet_StartDataShare
 arm9 0203110c LocalNet_OnEntrySet
 arm9 0203114c LocalNet_SetEntry
+arm9 020311cc LocalNet_OnMultiPlayFrequencySet
+arm9 02031200 LocalNet_SetMultiPlayFrequency
 arm9 02031290 LocalNet_OnMpEvent
 arm9 02031364 LocalNet_StartMp
 arm9 02031414 LocalNet_OnConnectEvent
@@ -576,9 +595,13 @@ arm9 02032650 LocalNet_OnReset
 arm9 02032858 LocalNet_OnWirelessStarted
 arm9 020328d4 LocalNet_StartWireless
 arm9 0203335c LocalNet_ClearRaceFrames
+arm9 020346a4 RaceScreen_Start
+arm9 02034704 DualScreen3d_Start
 arm9 02034850 BoostBlur_SetMode
+arm9 02034880 RaceScreen_Clear
 arm9 02034e40 SaveThread_WaitIdle
 arm9 02034e94 SaveThread_PostRequest
+arm9 02034f70 SaveThread_EmptyInit
 arm9 02034f74 SaveThread_Create
 arm9 02035028 SaveThread_TakeRequest
 arm9 02039758 RaceMain_GetMainCamera
@@ -743,6 +766,7 @@ arm9 02056f8c ObjGhostSpawner_Cos
 arm9 02057508 ObjGhostSpawner_Sin
 arm9 02057520 Random_GetTop16
 arm9 02065dd8 ObjFireRing_TestHit
+arm9 0206a5f0 ObjTownMonte_ResetDraw
 arm9 0206b580 ObjAirship_MulFx
 arm9 0206b59c ObjAirship_Cos
 arm9 0206bf48 Battle_OnStarNothing
@@ -759,6 +783,7 @@ arm9 0207a9c0 RaceStart_GetFrame
 arm9 0207ab48 RaceStart_Reset
 arm9 0207ab6c RaceStart_Free
 arm9 0207ab80 RaceStart_Create
+arm9 0207abc8 RaceHud_EmptyDraw
 arm9 0207ac78 RaceFinish_Reset
 arm9 0207ac90 RaceFinish_Free
 arm9 020815e4 TileMap_SetRectTile
@@ -811,9 +836,11 @@ arm9 0208846c MapIcons_Draw
 arm9 020884f0 MapIcons_Update
 arm9 02088668 MapIcons_Free
 arm9 02089730 MapIcons_GetInverseScale
+arm9 020584a0 BattleOpening_Init
 arm9 02090718 MapObj_SnapToGround
 arm9 020907a0 MapObj_GetHitRadius
 arm9 020907f8 MapObj_PlayHitSound
+arm9 02090870 ObjGhostSpawner_PlayLoop
 arm9 0209087c MapObj_PlayKartSound
 arm9 02090bf8 MapObj_NotifyLightning
 arm9 02090ca8 CourseWater_GetHeightAboveSea
@@ -1212,12 +1239,14 @@ arm9 020c0f88 MATH_DivU32
 arm9 020c0f90 MATH_DivU32Unchecked
 arm9 020c116c C_InitRuntime
 arm9 020c11a0 C_ChangeFpControl
+arm9 020c11c8 C_ChangeFpStatus
 arm9 020c1214 C_FinishExit
 arm9 020c1348 exit
 arm9 020c1634 C_FlushAllFiles
 arm9 020c16a4 abs
 arm9 020c16b0 C_FlushFileBuffer
 arm9 020c1750 C_PrepareFileBuffer
+arm9 020c1788 C_ConvertBeforeFlush
 arm9 020c178c fflush
 arm9 020c18c8 wcstombs
 arm9 020c1984 wctomb
@@ -1254,6 +1283,7 @@ arm9 020c5f74 C_DecimalMul
 arm9 020c61f4 C_DecimalFromU64
 arm9 020c63a0 C_DecimalRound
 arm9 020c642c C_DecimalIncrement
+arm9 020c64fc C_DecimalUnusedEmpty
 arm9 020c6508 C_DecimalCheckRound
 arm9 020c6584 C_CountTrailingZeros
 arm9 020c664c C_DebugPutChar
@@ -1298,6 +1328,7 @@ arm9 020c7a94 Wireless_Reset
 arm9 020c7ad4 Wireless_Start
 arm9 020c7b3c Wireless_EndMp
 arm9 020c7bc8 Wireless_SendMpData
+arm9 020c7d74 Wireless_SetMultiPlayFrequency
 arm9 020c7dd4 Wireless_StartMp
 arm9 020c7f0c DataShare_FindBlock
 arm9 020c7f48 DataShare_GetPlayerData
@@ -1385,6 +1416,7 @@ arm9 020cd89c Vec_Subtract
 arm9 020cd8d0 Vec_Add
 arm9 020cd904 FX_Atan2
 arm9 020cdae0 FX_Atan2Angle
+arm9 020cdcb4 OS_EmptyInit
 arm9 020cdcb8 GX_SetMasterBrightness
 arm9 020cdce4 GX_SetSubMode
 arm9 020cdd00 GX_SetMainMode

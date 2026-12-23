@@ -187,7 +187,8 @@ class Maps(unittest.TestCase):
                                 m['OBJI'].records[0])
         self.assertEqual(rec['position'], [10, 0, 20])
         self.assertEqual((rec['object'], rec['route']), (101, 0))
-        self.assertEqual(rec['settings'], [1, 2, 3, 4])
+        self.assertEqual(rec['settings'], [1, 0, 2, 0, 3, 0, 4])
+        self.assertEqual((rec['groups'], rec['time_trials']), (0, 1))
 
     def test_layout_sizes(self):
         want = dict(OBJI=60, PATH=4, POIT=20, STAG=40, KTPS=28, KTP2=28,
@@ -235,13 +236,12 @@ class Tables(unittest.TestCase):
                          {2: 1.5})
 
     def test_missions(self):
-        rec = struct.pack('<3H10BII I H2B 12s'.replace(' ', ''), 600, 300, 1,
-                          5, 1, 9, 0, 2, 3, 4, 0, 0, 8, 0, 104, 0, 0x21,
-                          255, 255, b'mr05')
+        rec = struct.pack('<3H10B7H2B12s', 600, 300, 1, 5, 1, 9, 0, 2, 3, 4, 0,
+                          0, 8, 60, 0, 104, 0, 0, 0, 0x21, 255, 255, b'mr05')
         row, = files.read_missions(b'NKMR' + struct.pack('<I', 1) + rec)
         self.assertEqual((row['time'], row['time2'], row['number'],
-                          row['goal'], row['object'], row['name']),
-                         (10.0, 5.0, 5, 8, 104, 'mr05'))
+                          row['goal'], row['objects'], row['name']),
+                         (10.0, 5.0, 5, 8, [104, 0, 0, 0], 'mr05'))
 
     def test_course_names(self):
         base, words = 0x2000000, b'\0old_yoshi_gc\0old_mario_gc\0abc_course\0'

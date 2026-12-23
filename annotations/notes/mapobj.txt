@@ -298,3 +298,103 @@ mapobj_koopa_block_state_table:
 ObjDrum_BeginUpdate:
   Waits until every drum stands, then gives each one of three speeds, in
   one of six orders picked at random, and starts them together.
+
+NextRace_SetMission:
+  Copies the 44 bytes of the mission record to +28 of the race settings of
+  the next race, sets mode 4, course and engine class. Flag 0x10 turns the
+  mirrored course on. The opponent is driver 1, at the best strength; it
+  is left out if character or kart is 255.
+
+Boss_SetState:
+  Base object of the bosses:
+  +9C map record  +A0 numbers of the .prm file, words and fx32
+  +A8 free for the boss  +AC hits taken, or levels, counted down from 0
+  +B0 frames in this state  +B4 counts down once for each state
+  +B8 five emitters of 0x18  +148 route  +14C route point  +150 priority
+  +154/158 update of the state  +15C next state
+  +160 scale wanted, step  +168 alpha, wanted, step
+  +174 speed, wanted, step  +180 turn mode  +184 facing  +188 look target
+  +194 turn speed, wanted, step  +1A0 angle  +1A4 move mode
+  +1A8 move direction  +1AC move target  +1C8 velocity
+  +1D4 at the end of the animation  +1D8/1DC at two frames, frames at +1E0
+  +1F0/1F4 after a time  +1F8 when near  +210 when far
+  +228 while it stands  +22C when it lands  +230 while nothing is set
+  +234 hit shape: 0 sphere, 1 box, 2 cylinder  +238 centre  +25C sizes
+  +27C shadow  +2C0 gravity  +2C8 surface flags  +2D0 frames in which a
+  kart is not hit again  +2D4 hit by kart  +2D8 result for the kart
+  +2DC hit by item  +2E0 result for the item  +2E4 node to follow
+  +300 item held  +304 model  +308 shadow model
+  Turn mode: 0 none, 1 faces its movement, 2 turns to the look target, 3
+  away from it, 4 keeps it at an angle, 5 spins, 6 spins the shorter way.
+  Move mode: 1 goes where it faces, 2 steers to the target, 3 away from
+  it, 4 circles around it.
+
+Boss_LoadParamFile:
+  The first words are the same for every boss: +00 hits to beat it
+  +04 scale  +08 size of the hit shape  +10 friction on the ground
+  +14 in the air  +18 smallest speed  +1C gravity  +20 bounce
+  +24/28 push for a kart and back  +2C push by an item  +30 push off a
+  wall. From +34 on: animations, speeds and times of the states.
+
+Boss_CanEnter:
+  Arguments: boss, limit. True if the priority of the running state, +150,
+  is below the limit. Boss_SetState takes the new priority.
+
+Boss_AddLevel:
+  Counts +AC down, to at most minus the first number of the .prm file, and
+  returns 1 when it gets there. Goomboss grows and Wiggler gets angry this
+  way; nobody hits them. Boss_GetHitCount leaves out the sign.
+
+BossBombKing_ChooseAttack:
+  Spits bombs by the chance at +208 of its .prm file, else walks up to a
+  player to throw.
+
+BossKuriking_ThrowGoombas:
+  As many as the first setting of the route point says, in a fan. A rare
+  chance in the .prm file gives an item instead of one of them.
+
+BossHanachan_ChangeMood:
+  The parts change one after another, 15 frames apart.
+
+BossTeresa_HitKartGrab:
+  Takes ten coins, with a flash and a shaking picture. +A8 is above 0
+  while it carries them; 1 to 3 pick one of three speeds.
+
+BossTeresa_HitKartSolid:
+  A kart that hits it while it is solid gets the coins back.
+
+BossIwante_HitItemOpen:
+  Only an item that comes from the front, into the eye of an open hand,
+  counts. Both hands are thrown back.
+
+IwantePair_EnterAttack:
+  Object 512 is an invisible leader. It places both hands, picks the one
+  that attacks and swaps them.
+
+MovingPart_TestSphere:
+  Test of a sphere against one moving part, by the shape at +134: 0 box,
+  1 cylinder. The answer goes through the same lists as the collision of
+  the course: +120 is the steepest slope that still counts as ground, the
+  rest are walls. +124 is the direction the surface moves in.
+
+MovingPart_KeepContact:
+  A driver or an item that rests on a moving part keeps its place in the
+  axes of the part. Lets go when it touches something else.
+
+ObjDraw_UpdateMatrices:
+  Makes the matrices for flat pictures once a frame from the view:
+  g_matrixFacing turns to the camera, g_matrixLevel does so without its
+  roll, g_matrixUpright stays upright, g_matrixAlongUp follows a given up
+  direction, g_matrixUnturned does not turn. The ObjDraw_Place... functions
+  write a position into one of them and return it.
+
+KnockAway_SetUp:
+  Small part for objects that fly away when hit, such as pipe plants:
+  +A0 height at which they vanish  +A4 gravity  +A8 side  +AC angle
+  +AE spin  +B0 speed up  +B4 speed sideways.
+
+ScreenSplat_Start:
+  Arguments: driver, number, kind. Kind 0 is the ink of the Blooper, 1 the
+  picture of the cream and berry bumpers. Places are picked at random on a
+  grid of 8 x 8 without overlap. Ink begins to run after 45 frames and
+  ends at 388, cream after 30 and 150.

@@ -165,7 +165,7 @@ column is the update function, or the init function if there is none.
 | 509 | boss: Big Boo, `kingteresa` | - | 0 + 1 | ov1 021a7d3c | ov1 0218df00 |
 | 510 | body part of 508 | - | never | ov1 021a7c1c | ov1 0218ce10 |
 | 511 | marker read by the bosses, invisible | s1 0 or 1 | 0 + 9 | ov1 021a7a4c | - |
-| 512 | second hand of `iwante`, copies the first | - | 0 + 1 | ov1 021a7dfc | ov1 0218fc2c |
+| 512 | invisible leader of the two hands 507 | - | 0 + 1 | ov1 021a7dfc | ov1 0218fc2c |
 Rotators (203, 206, 208, 209) share their code and settings: s1 speed in
 percent, s2 frames at full speed, s3 frames of rest, s4 frames to speed up and
 slow down, s5 = 1 turns the other way.
@@ -302,8 +302,8 @@ Two bits of the mission flags (offset 28 of the record) belong here:
 
 - `0x20` puts the camera in front of the kart. Missions 14, 28, 47, 64 and 69
   use it.
-- `0x10` swaps left and right on the control pad, as mirrored courses do, but
-  leaves the picture as it is. Only mission 46 has it.
+- `0x10` runs the course mirrored: map, picture and control pad. Only mission 46
+  has it, and that one is not in the menu.
 
 ## Collision
 

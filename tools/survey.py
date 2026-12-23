@@ -199,12 +199,10 @@ def fields(m, tag):
 
 
 def object_routes(rec):
-    """Routes an object names.  Object 426 has four more in its settings, as
-    16-bit halves of the first two numbers."""
+    """Routes an object names.  Object 426 has more in all of its settings."""
     out = {rec['route']}
     if rec['object'] == 426:
-        for word in rec['settings'][:2]:
-            out |= {word & 0xFFFF, word >> 16}
+        out |= set(rec['settings'])
     return out
 
 

@@ -78,8 +78,11 @@ numbers in degrees.
 | 24 | fx32 x3 | scale |
 | 36 | u16 | object number |
 | 38 | s16 | route it follows, -1 for none |
-| 40 | u32 x4 | settings, their meaning depends on the object |
-| 56 | u32 | 0 or 1, unknown |
+| 40 | s16 x7 | settings, their meaning depends on the object |
+| 54 | s16 | the same for every object: groups that can be hidden, part of the race |
+| 56 | u32 | bit 0: the object is there in time trials |
+
+The settings of each object are listed in [map-objects.md](map-objects.md).
 
 ### PATH, 4 bytes, and POIT, 20 bytes: routes
 
@@ -190,16 +193,20 @@ versions have 42 bytes per entry; only the fields up to the course are read ther
 | At | Type | Field |
 |---:|---|---|
 | 0 | u16 | time limit, 1/60 second |
-| 2 | u16 | another time, probably for the rank |
+| 2 | u16 | par time for the rank, 1/60 second |
+| 4 | s16 | points for the rank per 1000/60 seconds under the par time |
 | 6 | u8 | mission number |
-| 7 | u8 | type, see files.md |
+| 7 | u8 | type, see [missions.md](missions.md) |
 | 8 | u8 | course |
+| 9 | u8 | engine class: 0, 1, 2 for 50cc, 100cc, 150cc; 3 only in mission 46 |
 | 10 | u8 | character |
 | 11 | u8 | kart |
 | 12 | u8 | message in `mission.bmg` |
+| 14 | u8 | row of the camera distance table, 0 or 1 |
 | 15 | u8 | goal, how many of something |
-| 20 | u32 | number of the object it is about |
-| 28 | u16 | flags; 0x02 and 0x08 end the mission after a hit or a fall |
+| 16 | s16 | frames between the success and the result |
+| 20 | u16 x4 | numbers of the objects that count |
+| 28 | u16 | flags, see [missions.md](missions.md) |
 | 30 | u8 x2 | character and kart of the opponent, 255 for none |
 | 32 | text | name, `mrNN` |
 
@@ -215,7 +222,19 @@ mission numbers, one byte each.
 | `ranktimeGP.rtt` | `NKTT`, size (u32), ten u16 of unknown use, then course and three times (u16 each, 1/60 second) |
 | `staff_ghost_time.bin` | 40 u32 in milliseconds, for courses 1 to 40 |
 | `kart_appear.ktbl` | `NKKT`, karts (u8), characters (u8), then a byte for each pair |
-| `grpconf.tbl` | rows of 16 bytes, one per object: object number, three more u16 and two u32 of unknown use |
+| `grpconf.tbl` | rows of 16 bytes, one per object, see below |
+
+A row of `grpconf.tbl` overrides what the program says about an object. All eight
+numbers are u16, distances and sizes in whole units:
+
+| At | Field |
+|---:|---|
+| 0 | object number, which may be up to 999 |
+| 2 | 0: the next two are not used; 1: use them; 2 or more: use them and draw the object only near the camera |
+| 4 | radius for the view test |
+| 6 | greatest distance at which it is drawn |
+| 8 | shape for hits; 0: this and the sizes are not used |
+| 10 | three sizes of that shape |
 
 Some more are written to JSON as plain rows of numbers. Only the size of a row is
 known, from the file size and from values that repeat at that distance:

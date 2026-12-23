@@ -214,8 +214,8 @@ class CourseMap:
 _LINKS = 'start:H count:H next:3b previous:3b u10:b u11:b'
 _START = 'position:p rotation:p u24:h index:h'
 MAP_FIELDS = {
-    'OBJI': 'position:p rotation:p scale:p object:H route:h settings:4I '
-            'u56:I',
+    'OBJI': 'position:p rotation:p scale:p object:H route:h settings:7h '
+            'groups:h time_trials:I',
     'PATH': 'number:B loop:B points:H',
     'POIT': 'position:p number:H u14:H u16:h u18:h',
     'STAG': 'course:H laps_or_seconds:H u4:4B u8:8B u16:I u20:I colours:4H '
@@ -313,8 +313,12 @@ def kart_stages(data):
 
 
 def object_groups(data):
-    """grpconf.tbl: {object id: the other five numbers of its row}."""
-    return {r[0]: r[1:] for r in struct.iter_unpack('<4H2I', data)}
+    """grpconf.tbl: {object id: the other seven numbers of its row}.
+
+    They are: switch for the next two, radius for the view test, distance
+    at which it vanishes, shape for hits, three sizes.
+    """
+    return {r[0]: r[1:] for r in struct.iter_unpack('<8H', data)}
 
 
 def mission_levels(data):
@@ -324,9 +328,9 @@ def mission_levels(data):
     return (*struct.unpack_from('<2H', data, 4), data[8:])
 
 
-MISSION = ('time:H time2:H u4:H number:B type:B course:B u9:B character:B '
-           'kart:B text:B u13:B u14:B goal:B u16:I object:I u24:I flags:H '
-           'rival_character:B rival_kart:B')
+MISSION = ('time:H time2:H rate:h number:B type:B course:B engine_class:B '
+           'character:B kart:B text:B u13:B camera:B goal:B end_frames:h '
+           'u18:H objects:4H flags:H rival_character:B rival_kart:B')
 
 
 def read_missions(data):

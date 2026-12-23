@@ -114,6 +114,7 @@ kept as they are, so the few routines in there are not disassembled.
 - [docs/save-data.md](docs/save-data.md): layout of the save file
 - [docs/system.md](docs/system.md): memory map, start-up, overlays, threads, the ARM7 side
 - [docs/map-objects.md](docs/map-objects.md): map objects, their settings and code
+- [docs/missions.md](docs/missions.md): mission records, goals, bosses, missions that were cut
 - [docs/network.md](docs/network.md): local wireless, download play and Wi-Fi
 - [docs/wifi-setup.md](docs/wifi-setup.md): the Wi-Fi settings program and the wireless driver
 - [docs/files.md](docs/files.md): what is where in the file system

@@ -2,6 +2,8 @@ mapobj_object_table:
   Rows of three words: object number, definition, argument for the init
   function. A zero number ends the table. Rows whose definition lies in an
   overlay that is not loaded are skipped.
+  mapobj_object_table_definitions and mapobj_object_table_arguments are the
+  second and third column, not tables of their own.
   Definition, 0x34 bytes:
   +00 u16 number of instances, counted while loading  +04 instance size
   +08 init(object, map record or 0, argument)  +0C getter of the hit rules
@@ -70,7 +72,7 @@ g_mapObjects:
 mapobj_kart_reaction_table:
   Row by object number / 100, column by state of the kart, then one byte
   per object number % 100. The other three tables work the same way; the
-  item tables have 14 columns, one per kind of item.
+  item tables have 14 columns, one per item class (see g_itemClasses).
 
 MapObj_HitByKart:
   Looks up both reactions, lets the type change them, counts the object

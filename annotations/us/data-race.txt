@@ -169,7 +169,7 @@ arm9 021595cc driver_item_button_held_bit
 arm9 021595d0 driver_item_button_released_bit
 arm9 021595d4 driver_item_ready_bit
 arm9 021595d8 item_place_up_vector
-arm9 021595e4 item_kind_order_when_settled
+arm9 021595e4 item_surface_order_when_settled
 arm9 02159618 received_item_owner_bit
 arm9 0215961c scatter_directions_by_count
 arm9 0215969c boss_thrown_item_bit

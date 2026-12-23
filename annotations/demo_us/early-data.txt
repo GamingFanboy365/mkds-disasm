@@ -704,7 +704,8 @@ arm9 020e8b28 emblem_code_e_oy
 arm9 020e8b30 emblem_code_p_oy
 arm9 020e8b38 kart_38_model_name
 arm9 020e8b68 kart_23_shadow_name
-arm9 020e8bb0 kart_6_shadow_model_name
+arm9 020e8b80 kart_6_model_name
+arm9 020e8bb0 kart_6_shadow_name
 arm9 020e8bc8 kart_7_model_name
 arm9 020e8be0 kart_7_shadow_name
 arm9 020e8bf0 kart_24_model_name
@@ -1030,7 +1031,7 @@ arm9 020eb89c e3_results_gp_s_ncer_name
 arm9 020eb8b4 map_obj_load_course_file_format
 arm9 020eb8c0 map_obj_load_common_file_format
 arm9 020eb8e0 mapobj_object_table
-arm9 020eb8e8 mapobj_object_table_from_1
+arm9 020eb8e8 mapobj_object_table_arguments
 arm9 020ebdd8 map_obj_init_all_zero_vector
 arm9 020ebe4c rock2_shadow_nsbmd_name
 arm9 020ebe6c obj_rock_rock_shadow_nsbmd_name
@@ -1284,6 +1285,7 @@ arm9 020f99e4 g_modelFireball2
 arm9 020f99e8 g_objFireRingRenderClass
 arm9 020f99ec g_objFireRingLogicClass
 arm9 020f99f8 g_objPuddleRenderClass
+arm9 020f9a08 g_modelPicture2
 arm9 020f9a0c g_objPictureLogicClass
 arm9 020f9a14 g_emblemEditDialogWindow
 arm9 020f9a1c g_emblemEditDialogCursor
@@ -1358,6 +1360,7 @@ arm9 020fa9b4 g_mapObjViewTopNormal
 arm9 020fa9c0 g_mapObjViewBottomNormal
 arm9 020faa3c g_courseHasMovingParts
 arm9 020faa40 g_courseCollisionHeader
+arm9 020faa80 g_objRockRenderClass
 arm9 020faa84 g_modelRockShadow
 arm9 020faa88 g_modelRock
 arm9 020faa9c g_routeData
@@ -1391,6 +1394,7 @@ arm9 020fae18 g_lakituJointAnim
 arm9 020fae58 g_lakituPatternAnim
 arm9 020faee8 g_lakituSigns
 arm9 020faef0 g_lakituSignPatternAnims
+arm9 020faef4 g_lakituSignMaterialAnims
 arm9 020faf98 g_lakituModel
 arm9 020fb000 g_lakituShadowModel
 arm9 020fb0f4 g_spinyBlastRadiusSquared

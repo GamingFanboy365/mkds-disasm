@@ -103,6 +103,9 @@ whether it may appear online, how it is held and what using it does. Three shell
 and three bananas are not allowed online.
 
 An object on the course belongs to one of 14 classes (`g_itemClasses`, `0217BC14`).
+Their order is not that of the items: 0 green shell, 1 red shell, 2 banana,
+3 mushroom, 4 star, 5 spiny shell, 6 lightning, 7 fake box, 8 dropped box, 9 Bob-omb,
+10 Blooper, 11 Boo, 12 golden mushroom, 13 Bullet Bill.
 A class is a list of functions, for example update, draw, hit a kart, break, send to
 others, and a pool of objects of fixed size.
 

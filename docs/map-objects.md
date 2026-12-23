@@ -47,10 +47,11 @@ radius for the view test, greatest distance at which it is drawn, shape, and
 three sizes. A type may bring its own shape instead.
 
 What a hit does is not in the object's code but in four tables, indexed by
-object number and by the state of the kart or the kind of item: what the kart
-does when it meets the object (`0216b94c`), what the object does then
-(`0216b9ac`), what an item does (`0216ba0c`) and what the object does to it
-(`0216bb5c`). The hit functions receive the two results and may change them.
+object number and by the state of the kart or the class of the item (14 classes,
+listed in [race.md](race.md)): what the kart does when it meets the object
+(`0216b94c`), what the object does then (`0216b9ac`), what an item does
+(`0216ba0c`) and what the object does to it (`0216bb5c`). The hit functions
+receive the two results and may change them.
 
 ### Hiding
 

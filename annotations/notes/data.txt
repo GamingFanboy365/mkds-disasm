@@ -11,7 +11,7 @@ mapobj_kart_reactions_normal_from_0:
   at the end is the first object number of the row, and the object number
   modulo 100 is the index. Rows exist for 0, 100, 200, 300, 400 and 500.
   "kart_reactions" is what happens to a kart in the named state,
-  "item_reactions" what happens to the named item, and
+  "item_reactions" what happens to items of the named class, and
   "object_reactions_to" what the object does when that kart or item
   touches it. The meaning of the values is at mapobj_kart_reaction_table.
 

@@ -1406,8 +1406,8 @@ arm9 020f99a4 g_modelCrab
 arm9 020f99ac g_modelCrabHand
 arm9 020f99c4 g_modelBound
 arm9 020f99fc g_modelPuddle
-arm9 020f9a00 g_modelPicture2
-arm9 020f9a04 g_modelPicture1
+arm9 020f9a00 g_modelPicture1
+arm9 020f9a04 g_objPictureRenderClass
 arm9 020f9a30 g_modelRainStar
 arm9 020f9a3c g_modelChandelier
 arm9 020f9a48 g_modelTownMonte

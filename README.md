@@ -93,6 +93,7 @@ kept as they are, so the few routines in there are not disassembled.
 | Command | What it does |
 |---|---|
 | `tools/mkds.py` | disassemble, assemble, compare (see above) |
+| `tools/look.py` | show a function with its callers, find uses of a name |
 | `tools/progress.py` | the progress table |
 | `tools/port.py` | carry names to other releases, list code differences |
 | `tools/survey.py` | look at files, courses, missions, texts and tables, and compare releases |

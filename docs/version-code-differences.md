@@ -123,6 +123,8 @@ different in content:
 - **Connection setup** (overlay 3): nearly every function has another number in it. These
   are the numbers of the messages: the Korean list is much shorter. It is started
   with language 6 and the option 0.
+  The larger of its two fonts is a Korean one for language 6 and the old one for any other
+  language (`SetupText_Init`, `kr` `021C9288`); the smaller one is the same.
 - **Moving the setup to another console** (`SetupMove_GetLanguageDigit`, `kr` `021B99C4`): the
   digit for the language in the message to the other console is 8 for Korean, and 7 for English
   if the option 0x20 is set. `us` only counts from 1 by the language.

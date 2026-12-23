@@ -7999,7 +7999,6 @@ arm7_b 06013064 WL_BuildBeacon
 arm7_b 060133d0 WL_StopBeacon
 arm7_b 060133f8 WL_StartBeacon
 arm7_b 06013444 WL_SendPsPoll
-arm7_b 060134e0 WL_QueueManagementFrame
 arm7_b 0601355c WL_FlushQueue
 arm7_b 060135f4 WL_FlushAllQueues
 arm7_b 06013740 WL_DropStationFrames

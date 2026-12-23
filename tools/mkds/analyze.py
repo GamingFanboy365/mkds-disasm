@@ -499,18 +499,27 @@ class Program:
         and hand-written routines share their ends or jump into the middle of
         an unrolled loop.  Nothing refers to such a piece.  It shows by being
         run into, or by releasing stack that it never reserved."""
-        used = set()
+        used = {}
         for unit in self.units:
             for _addr, insn in self.instructions(unit):
                 if insn.kind in ('call', 'branch'):
-                    used.add(insn.target)
+                    used.setdefault(insn.target, set()).add(unit)
             for at in range(0, unit.size - 3, 4):
                 if unit.kind[at] not in (ARM, THUMB, CONT):
-                    used.add(struct.unpack_from('<I', unit.data, at)[0] & ~1)
+                    word = struct.unpack_from('<I', unit.data, at)[0]
+                    used.setdefault(word & ~1, set()).add(unit)
         for unit in self.units:
             for addr in sorted(unit.funcs):
-                if unit.why.get(addr) != 'gap' or addr in used or \
-                        not self._same_code_before(unit, addr):
+                why = unit.why.get(addr)
+                if why == 'pointer':
+                    # a number that only looks like an address of the program
+                    if not self._after_branch(unit, addr):
+                        continue
+                elif why != 'gap' or \
+                        any(unit in self.candidates(addr, origin)
+                            for origin in used.get(addr, ())):
+                    continue
+                if not self._same_code_before(unit, addr):
                     continue
                 if self._runs_into(unit, addr) or \
                         self._frees_foreign_stack(unit, addr):
@@ -546,6 +555,15 @@ class Program:
             at = self._before(unit, unit.base + at)
         return at >= 0 and \
             unit.kind[at] == (THUMB if unit.funcs[addr] else ARM)
+
+    def _after_branch(self, unit, addr):
+        """Whether a plain branch, as in a jump table, comes just before."""
+        at = self._before(unit, addr)
+        if at < 0 or unit.kind[at] not in (ARM, THUMB):
+            return False
+        insn = unit.decode(unit.base + at, unit.kind[at] == THUMB, self.v5)
+        return insn.kind == 'branch' and insn.ends and \
+            self._frees_foreign_stack(unit, addr)
 
     def _frees_foreign_stack(self, unit, start):
         """Whether some way from start pops what start never pushed."""

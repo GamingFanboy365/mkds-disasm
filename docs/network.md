@@ -195,5 +195,5 @@ The libraries carry their version as text:
 * **kr**: the race code notes for each player how many frames behind the
   packets are and how long the longest silence was, and once per frame writes
   them into a status line (kr `0205B748`): `--` for the player, `**` for a lost
-  console, `OL` for a negative delay. The line is made on the stack and then
+  console, `LO` for a negative delay. The line is made on the stack and then
   thrown away, so nothing of it is ever seen.

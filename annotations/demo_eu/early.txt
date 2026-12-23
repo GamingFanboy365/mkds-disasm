@@ -1,0 +1,15 @@
+# Names in the demo_eu release that are read from its own code, where the
+# name of the retail release does not fit.  Names shared with demo_us are
+# carried over by tools/port.py.
+arm9 0201f914 ScreenFade_OpenFromWhite
+arm9 0201f9f0 ScreenFade_Open
+arm9 02078e88 RacePause_IsPaused
+arm9 0209b4a8 ObjItemBox_GetCount
+arm9 020a1890 ObjCheepCheep_GetCount
+arm9 02099c6c ObjChomp_HitItem
+arm9 02099c74 ObjChomp_HitKart
+arm9 0209b254 ObjPipe_BeginDraw
+arm9 020d8cd4 mapobj_pin_def
+arm9 020f97ac g_modelEarthenPipe1
+arm9 020f97bc g_objItemBoxRender3Class
+arm9 020f9884 g_objCheepCheepRenderClass

@@ -1,0 +1,214 @@
+# Names read by hand in the spring 2005 trial version: race display, map
+# objects, items. Where a name is also used in the retail versions, the
+# function does the same thing there.
+
+# E3 screens, pads, stopwatch of the script test
+arm9 02071ce4 E3Title_GetDriverFlag
+arm9 020747c4 Pads_IsTouchedInRect
+arm9 02074d54 Menu_SeedRandomFromClock
+arm9 02074f30 TestStopwatch_GetMicroseconds
+arm9 02074f5c TestStopwatch_Stop
+arm9 02074f90 TestStopwatch_Start
+arm9 0207f5d0 E3Menu_IsCellOfChosenCharacter
+arm9 02081eb8 Drawing_SetPalette
+arm9 0208128c OldFont_DrawInSecondFont
+
+# rules of the script grammar that only hand a value on
+arm9 0207b390 ScriptExpr_Empty
+arm9 0207b3b8 ScriptExpr_Plus
+arm9 0207b43c ScriptExpr_Number
+arm9 0207b45c ScriptExpr_Parentheses
+arm9 0207b6f4 ScriptExpr_Line
+
+# race display
+arm9 02078570 RaceHud_SetDriverRetired
+arm9 02078588 RaceHud_IsDriverRetired
+arm9 020785a0 RaceHud_IsFinishShown
+arm9 020785b4 RaceHud_SetRowColors
+arm9 020795c8 RacePause_EmptyDraw
+arm9 02079f14 RacePause_UpdateTouch
+arm9 0207a0b8 RacePause_DrawCursor
+arm9 0207a934 RacePause_GetNextGameScreen
+arm9 0207a94c RacePause_GetBackScreen
+arm9 0207a964 RacePause_GetPauseScreen
+arm9 0207a97c RacePause_GetImage
+arm9 0207a990 RacePause_GetPalette
+arm9 0207a9dc RaceStart_PlaySignalSounds
+arm9 0207abcc RaceFinish_Update
+arm9 0207aca4 RaceFinish_Create
+arm9 02081984 Gfx_LoadBgImage
+arm9 02081ba0 Affine2D_TakeSubNumber
+arm9 02081bb8 Affine2D_TakeMainNumber
+arm9 02081bd0 Affine2D_RestartNumbers
+arm9 02082058 RaceMap_GetCourse
+arm9 02082064 RaceMap_ReadCourse
+arm9 020832dc RaceMap_IsLargeLayout
+arm9 02083330 RaceMap_HasSecondLayer
+arm9 020835b4 RaceMap_GetEdgeBounds
+arm9 020836f4 RaceMap_GetBounds
+arm9 02083de4 RaceMap_SetRect
+arm9 02083f3c RaceMap_GetListBounds
+arm9 020844f0 RaceMap_CalcListBounds
+arm9 02087ff4 HudStandings_RequestRedraw
+arm9 0208948c MapIcon_FreeListRotated
+arm9 0208ab74 HudPoints_IsRunning
+arm9 0208b600 PlainHud_EmptyDraw
+arm9 0208b604 PlainHud_EmptyUpdateLowerView
+arm9 0208b80c HudEmptyPart_Draw
+arm9 0208b810 HudEmptyPart_Update
+arm9 0208b814 HudEmptyPart_Free
+arm9 0208b828 HudEmptyPart_Init
+arm9 0208bfac HudFinishPlace_GetNumberFromName
+arm9 0208c3c0 HudRecords_StateDone
+arm9 0208c3c4 HudRecords_StateWaitSave
+arm9 0208caf0 HudRecords_IsRunning
+arm9 0208f174 MapKartIcons_GetCount
+arm9 0208f40c MapItemIcons_GetCount
+
+# map objects: list, classes, view
+arm9 0209057c MapObj_Restore
+arm9 020906b0 MapObj_LoadCourseFile
+arm9 020906e4 MapObj_LoadCommonFile
+arm9 020908e0 MapObj_PlayLoopSound
+arm9 02090b68 MapObj_ReleaseClasses
+arm9 02090c8c CourseWater_GetState
+arm9 02090ccc CourseWater_HasSurface
+arm9 02091508 MapObj_DisableTimed
+arm9 0209188c MapObj_InitAll
+arm9 02092080 MapObj_CreateCopy
+arm9 02092098 MapObj_Create
+arm9 0209293c MapObj_DecodeHideGroups
+arm9 02092b88 MapObjRender_Add
+arm9 02092ba8 MapObjRender_Alloc
+arm9 02092bd8 MapObjRender_Grow
+arm9 02092bec MapObjRender_Reset
+arm9 02092c18 MapObj_IsOutOfReach
+arm9 02092c68 MapObj_IsOutOfHeightRange
+arm9 02092cb0 MapObj_UpdateEmitterReach
+arm9 02092eb4 MapObjView_InitFrustum
+arm9 02093018 MapObjView_Reset
+arm9 020a5cc8 MapObjLogic_UpdateList
+arm9 020a5fa8 MapObjLogic_Add
+arm9 020a601c MapObjLogic_Alloc
+arm9 020a605c MapObjLogic_Grow
+arm9 020a6070 MapObjLogic_Reset
+
+# collision data, reactions
+arm9 020939c4 CourseCollision_ChooseSurface
+arm9 02093b38 CourseCollision_Load
+arm9 02094900 MapObj_LookupReactionToItem
+arm9 02094938 MapObj_DoesItemReact
+arm9 02094980 MapObj_DoesKartReact
+arm9 020949c8 MapObj_HitByItem
+arm9 02094aa8 MapObj_HitByKart
+arm9 020a9f2c HitTest_SphereUprightCylinder
+arm9 020a9768 Vec_TurnToVertical
+
+# routes
+arm9 02095a04 CurveCursor_StepRoute
+arm9 02095b00 CurveCursor_InitRoute
+arm9 02095efc PathCursor_GetSegmentDirection
+arm9 02096870 RouteData_InitAll
+arm9 02096fc8 RouteData_Build
+arm9 020973c0 RouteSegment_Build
+
+# water: a function per course, given as the argument in the type table
+arm9 02097f04 CourseWater_LoadModels
+arm9 02098220 CourseWater_InitHyudoro
+arm9 02098320 CourseWater_InitYoshi
+arm9 02098420 CourseWater_InitGarden
+arm9 0209851c CourseWater_InitMario
+arm9 02098628 CourseWater_InitTown
+arm9 02098724 CourseWater_InitBeach
+arm9 02098818 CourseWater_InitCommon
+arm9 020989cc ObjCourseWater_Init
+arm9 02098a14 ObjCourseWater_GetParams
+
+# drawing
+arm9 020a541c Billboard_New
+arm9 020a54c0 Billboard_Init
+arm9 020a554c Billboard_ReadModel
+arm9 020a5840 ObjDraw_PlaceMatrix
+arm9 020a586c ObjDraw_MakeAlongUp
+arm9 020a5924 ObjDraw_SetAlongUp
+arm9 020a5b3c ObjDraw_AllocMatrices
+arm9 020a9604 ObjDraw_NewAnim
+arm9 020a9684 ObjDraw_InitAnim
+arm9 020a96f0 ObjDraw_NewSimpleModel
+arm9 020a972c ObjDraw_NewModel
+arm9 020a3558 ObjShadow_PlaceOnGround
+arm9 020a3768 ObjShadow_LoadModels
+
+# objects, numbers of states as in the retail versions
+arm9 02098c3c ObjGoomba_EnterState5
+arm9 02098cb4 ObjGoomba_UpdateState4
+arm9 02098db4 ObjGoomba_EnterState2
+arm9 02098dd4 ObjGoomba_UpdateState0
+arm9 02098e38 ObjGoomba_EnterState0
+arm9 02099db8 ObjWalkingChomp_EnterState4
+arm9 02099de4 ObjWalkingChomp_UpdateState3
+arm9 02099f78 ObjWalkingChomp_EnterState3
+arm9 0209a9ac ObjWalkingChomp_EnterState0
+arm9 0209aaf0 ObjChomp_Reset
+arm9 0209b444 ObjChompChain_DrawPost
+arm9 0209b4b0 ObjChompChain_DrawLinks
+arm9 0209ba84 ObjChompChain_ResetLinks
+arm9 0209bdbc ObjChompChain_Reset
+arm9 0209c544 ObjItemBox_MoveBreakEffect
+arm9 0209cd4c ObjItemBox_Load2
+arm9 0209d6a8 ObjLavaBubble_BeginDraw
+arm9 020a1eb4 ObjRotator_IsType
+arm9 020a1f18 ObjRotator_GetDrawAngle
+arm9 020a1f38 ObjRotator_GetCount
+arm9 020a3810 ObjClockHand_GetDirection
+arm9 020a3838 ObjClockHand_GetPosition
+arm9 020a4b38 ObjPendulum_HitItem
+arm9 020a4b40 ObjPendulum_HitKart
+arm9 020aaba4 ObjWoodBox_Break
+arm9 020abb30 KnockAway_Step
+
+# the Monty Mole throws stones, only here; their motion is a small part of
+# its own
+arm9 020a1210 ObjMontyMole_Draw3
+arm9 020a1238 ObjMontyMole_BeginDraw3
+arm9 020a1438 ObjMontyMole_InitLogic
+arm9 020a16bc ObjMontyMole_GetRender3
+arm9 020a3d8c ThrownStones_NewRandomList
+arm9 020a3e54 ThrownStones_Restart
+arm9 020a3ec0 ThrownStones_Update
+arm9 020a4060 ThrownStones_SetCourses
+arm9 020a4418 ThrownStones_Init
+arm9 020a44c4 ThrownStones_Draw
+arm9 020a4578 ThrownStones_InitList
+
+# Lakitu; state 1 holds the start signal, which he does not do later
+arm9 020a6260 Lakitu_ReleaseSoon
+arm9 020a6274 Lakitu_StartRescue
+arm9 020a628c Lakitu_ScaleBones
+arm9 020a6bb4 LakituState_SignalUpdate
+arm9 020a73c0 Lakitu_BeginStartSignal
+arm9 020a73d4 LakituState_StartSignalUpdate
+arm9 020a7474 LakituState_StartSignalInit
+arm9 020a76a4 LakituState_IdleInit
+arm9 020a8464 Lakitu_Draw
+arm9 020a8b10 Lakitu_Load
+arm9 020a8e34 Lakitu_Init
+arm9 020a9374 Lakitu_PlaceCurvePoints
+
+# items
+arm9 020aca78 Shell_LaunchOnRoute
+arm9 020acf50 ItemModels_Load
+arm9 020ad5ac ItemModel_CreateFull
+arm9 020ad684 HeldItem_StartDropping
+arm9 020aee80 HeldItem_RemoveSingle
+arm9 020aeeac HeldItem_UpdateBox
+arm9 020af610 HeldItem_LetGo
+arm9 020af664 Item_PlaceFromKart
+arm9 020af6b8 DriverItems_DropHeldTriple
+arm9 020af740 DriverItems_DropAll
+arm9 020af7d4 DriverItems_RemoveAll
+arm9 020af824 DriverItems_ReadUseButton
+arm9 020af968 DriverItems_ClearFrameFlags
+arm9 020af978 DriverItems_Update
+arm9 020afba8 DriverItems_Init
+arm9 020afc7c ItemPool_Update

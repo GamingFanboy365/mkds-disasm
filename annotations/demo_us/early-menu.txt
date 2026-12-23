@@ -1,0 +1,414 @@
+# The part of the spring demo from 02040000 to 0206ffff that the comparison with
+# the final game did not name. Same name as there when the part played is the same.
+#
+# <module> <address> <name>
+
+# Karts, the computer driver and signs. The computer uses its item after a
+# random wait; there are no rules per item yet.
+arm9 020408bc Kart_Land
+arm9 02040ad8 Kart_PullToSteepSurface
+arm9 02040c60 Kart_BounceOffWall
+arm9 020413b8 Kart_UpdateStartCharge
+arm9 020417a0 Kart_EnterFallOrCannon
+arm9 02041e7c Kart_StopForLaunch
+arm9 0204201c Kart_StartSquashBounce
+arm9 020425c8 Kart_PlayThrowVoice
+arm9 020425dc Kart_QueueLoopSound
+arm9 02042638 Kart_PlayLoopSound
+arm9 02042650 Kart_PlaySound
+arm9 0204265c Kart_PlayLandingSound
+arm9 02042684 Kart_PlayDrivingSound
+arm9 020426c4 Kart_InitSound
+arm9 02042860 Kart_Reset
+arm9 02042de0 Kart_LoadPhysicalParams
+arm9 020433a8 Kart_PlaceAtRespawn
+arm9 020435bc Kart_Create
+arm9 02043830 KartHit_InitTables
+arm9 02044924 Camera_StepLookAt
+arm9 02044a04 Camera_MoveOnRoute
+arm9 02044b38 Camera_StepRouteAndLookAt
+arm9 02044b9c Camera_UpdateAttached
+arm9 02044fb4 Camera_UpdateRouteLookAtKart
+arm9 0204541c CourseCamera_Update
+arm9 020456b4 OpeningCamera_CreateBoth
+arm9 020457bc CourseCamera_RequestCut
+arm9 020457d4 Camera_StartGoal
+arm9 020458d0 CourseCamera_Create
+arm9 02046f4c Camera_InitSettings
+arm9 02046f74 MenuKart_SetHoldTurn
+arm9 02046f88 KartModels_GetShyGuyColours
+arm9 02046fb4 KartModels_ApplyShyGuyColours
+arm9 02047138 KartModels_ShuffleShyGuyColours
+arm9 02047288 MenuKart_Draw
+arm9 020472e8 MenuKart_Update
+arm9 020473b0 MenuKart_DrawModel
+arm9 02047708 MenuKart_SetView
+arm9 0204790c MenuKart_SetCharacter
+arm9 02047998 MenuKart_SetKart
+arm9 02047a00 MenuKart_Create
+arm9 02047b04 MenuKart_LoadAll
+arm9 020481b4 KartModels_GetBodyTextures
+arm9 020481d8 KartModels_GetDriverModel
+arm9 020481f4 KartModels_LoadTyres
+arm9 02048370 KartModels_LoadCharacter
+arm9 02048538 KartModels_Load
+arm9 020488e8 KartModel_ClearAnim
+arm9 02048904 KartModel_Clear
+arm9 02048b34 RaceTally_CountHit
+arm9 02048cc4 Kart_GetPower
+arm9 02048ce4 Kart_GetScale
+arm9 02048d0c Kart_GetOldPosition
+arm9 02048d74 Kart_DestroyAll
+arm9 02048dd8 Kart_DrawAll
+arm9 02048e28 Kart_UpdateAll
+arm9 02049660 Kart_ChooseEndPose
+arm9 02049930 Kart_ResetAnimState
+arm9 020499c4 CameraRoute_GetPosition
+arm9 02049cc0 CameraRoute_Advance
+arm9 02049d98 CameraRoute_Init
+arm9 02049e20 KartAi_UseItemAtRandom
+arm9 02049ee4 KartAi_ResetItemTimers
+arm9 0204b1a8 KartAi_InitSteerRace
+arm9 0204b288 KartAi_InitRouteTables
+arm9 0204b444 RoutePos_ChooseNextBattle
+arm9 0204b88c RoutePos_RestartBattle
+arm9 0204b8b0 RoutePos_InitBattle
+arm9 0204bc8c RoutePos_InitAtStart
+arm9 0204bdb4 LightningEffect_PlaceAtKart
+arm9 0204c160 KartDust_UpdateWheel
+arm9 0204c26c KartDust_UpdateBehind
+arm9 0204c670 KartDust_DeleteAll
+arm9 0204c784 KartDust_StopWater
+arm9 0204c7dc KartDust_Stop
+arm9 0204c944 KartDust_CreateWheels
+arm9 0204caf8 KartDust_StartWater
+arm9 0204cb4c KartDust_Set
+arm9 0204cc1c KartDust_SetKind5
+arm9 0204cc9c KartDust_SetKind4
+arm9 0204cd1c KartDust_SetKind3
+arm9 0204cd9c KartDust_SetKind2
+arm9 0204ce60 KartDust_SetKind1
+arm9 0204cf24 KartDust_SetNone
+arm9 0204d250 KartEffects_Init
+arm9 0204d534 Model_LoadFile
+arm9 0204d684 Model_SetUpFile
+arm9 0204daa8 KartAi_PickIntendedPlace
+arm9 0204dc7c KartAi_InitIntendedPlaces
+arm9 0204de30 KartAi_ReadSeriesGap
+arm9 0204dfb4 KartAi_Init
+arm9 0204e18c KartAi_LoadSpeedParams
+arm9 0204e7c8 NamePlates_SortByDepth
+arm9 0204ee4c NamePlate_LoadTexture
+arm9 0204ef2c KartEmblems_LoadAll
+arm9 0204f0a0 KartEmblems_FindAll
+arm9 0204f174 NamePlate_PrepareEmblem
+arm9 0204f3c4 NamePlates_LoadTextures
+arm9 0204f68c NamePlate_SetTextureSize
+arm9 0204f7a4 NamePlates_Create
+arm9 0204fcc0 AnimClock_SetMode
+arm9 0204fcf0 AnimClock_Wrap
+arm9 0204fdc0 ModelAnim_SetPlayMode
+arm9 02050578 KartFile_GetTyreModelName
+arm9 020505c8 KartFile_GetKartModelName
+arm9 02050668 KartFile_GetCharacterModelName
+arm9 02050b2c KartAi_SteerBattle
+arm9 02050b38 KartAi_RestartSteerBattle
+arm9 02050b8c KartAi_InitSteerBattle
+arm9 02050c14 KartAi_UpdateSpeedBattle
+arm9 02050d48 KartAi_InitSpeedBattle
+arm9 02050d74 RaceSigns_SetField374
+arm9 02050d88 RaceHud_UpdateNothing
+arm9 02050d8c RaceSigns_Show
+arm9 02050e8c RaceSigns_OnKartPlaced
+arm9 02050e90 RaceSigns_Draw
+arm9 02050fec RaceSigns_Update
+arm9 020510a0 RaceSigns_Init
+arm9 020515d0 KartParam_GetCharacter
+arm9 020515e8 KartParam_GetKart
+arm9 02051604 KartParam_CopyForDriver
+arm9 0205167c KartParam_Init
+arm9 020516e0 Particle_Delete
+arm9 020517ac RaceParticles_DrawAll
+arm9 020517c8 RaceParticles_UpdateAll
+arm9 020517e0 RaceParticles_Load
+arm9 0205186c RaceParticles_Alloc
+arm9 02051888 KartAi_FindReturnRouteBattle
+arm9 020518b8 KartAi_UpdateBattle
+arm9 020518d8 KartAi_RestartBattle
+arm9 020518f8 KartAi_CreateBattle
+arm9 02051928 KartAi_FindReturnRouteRace
+arm9 02051958 KartAi_UpdateRace
+arm9 02051984 KartAi_RestartRace
+arm9 02051a1c KartAi_GetStartBoostLevel
+arm9 02051a24 KartAi_WillBoostAtStart
+arm9 02051a2c KartAi_WillBurnOutAtStart
+arm9 02051ac4 KartAi_SetHandlers
+arm9 02051b8c KartSparks_StartDriftAfterWait
+arm9 02051ba0 KartSparks_StopAll
+arm9 02051c04 KartSparks_Get
+arm9 02051c18 KartSparks_DeleteAll
+arm9 02051e98 KartSparks_StartFullBurst
+arm9 02052294 KartSparks_StopSingle
+arm9 02052330 KartSparks_DeleteSingle
+arm9 0205278c KartSparks_StopSpinTurn
+arm9 02052ad8 Blast_LoadSpiny
+arm9 02052c2c Blast_LoadBomb
+
+# Objects of the courses. Each has a definition with functions for logic,
+# drawing and hits, looked up by its number in a table.
+arm9 020531bc Blasts_Init
+arm9 0205397c ObjCow_Init
+arm9 02053f5c ObjCoffin_MulFx
+arm9 0205406c ObjCoffin_GetRandom
+arm9 0205453c ObjBat_CreateMany
+arm9 02054a34 ObjBat_MulFx
+arm9 02054a50 ObjBat_Sin
+arm9 02055294 ObjBatSpawner_GetRandom
+arm9 0205597c ObjBurner_TestHit
+arm9 020559c4 ObjBurner_HitKart
+arm9 02055a88 ObjCannonball_Spawn
+arm9 02055b70 ObjCannonball_CreateMany
+arm9 0205643c ObjGhost_Spawn
+arm9 020568e8 ObjGhostSpawner_ResetGhosts
+arm9 0205693c ObjGhost_CreateMany
+arm9 0205698c ObjGhost_GetMirror
+arm9 020569b8 ObjGhost_GetAlpha
+arm9 020569e4 ObjGhost_GetCount
+arm9 020569f4 ObjGhost_GetInstanceCount
+arm9 02056a0c ObjGhost_GetPosition
+arm9 02056f70 ObjGhost_MulFx_13b
+arm9 02056f8c ObjGhost_Cos_13b
+arm9 020574ec ObjGhostSpawner_MulFx
+arm9 02057578 ObjGhostSpawner_GetRandom
+arm9 02057c44 ObjBakubaku_Cross
+arm9 02057cc4 ObjBakubaku_Normalize
+arm9 02057d88 ObjBakubaku_Init
+arm9 020583c0 RaceMission_CountObjectHit
+
+# Coin (number 0x68), placed only in the early missions 5 and 6.
+arm9 020584d0 ObjCoin_GetLogic
+arm9 02058518 ObjCoin_GetRender
+arm9 0205856c ObjCoin_GetParams
+arm9 0205859c ObjCoin_Update
+arm9 02058758 ObjCoin_InitLogic
+arm9 02058850 ObjCoin_Draw
+arm9 02058a74 ObjCoin_BeginDraw
+arm9 02058a78 ObjCoin_Load
+arm9 02058ab8 ObjCoin_HitKart
+arm9 02058b30 ObjCoin_Init
+
+# More course objects.
+arm9 020598c0 ObjMoleHole_MulFx
+arm9 020598dc ObjMoleHole_Sin
+arm9 02059978 ObjMoleHole_Draw
+arm9 02059d18 ObjMoleHole_BeginDraw
+arm9 02059d1c ObjMoleHole_Load
+
+# Pin (number 0x144): the final game has no object of this number any more.
+arm9 0205a430 ObjPin_GetLogic
+arm9 0205a478 ObjPin_GetRender
+arm9 0205a4c4 ObjPin_GetParams
+arm9 0205a508 ObjPin_Update
+arm9 0205a50c ObjPin_InitLogic
+arm9 0205a560 ObjPin_Draw
+arm9 0205a5cc ObjPin_BeginDraw
+arm9 0205a60c ObjPin_Load
+arm9 0205a64c ObjPin_TestHit
+arm9 0205a69c ObjPin_HitKart
+arm9 0205a780 ObjPin_Init
+
+# More course objects.
+arm9 0205b8a4 ObjPiranha_Cross
+arm9 0205b924 ObjPiranha_Normalize
+arm9 0205b970 ObjPiranha_MulFx
+arm9 0205b98c ObjPiranha_Sin
+arm9 0205bd78 ObjPiranhaFire_Spawn
+arm9 0205be60 ObjPiranhaFire_CreateMany
+arm9 0205bef8 ObjPiranhaFire_GetRender
+arm9 0205c358 ObjPiranhaFire_Draw
+arm9 0205c5f8 ObjPiranhaFire_BeginDraw
+arm9 0205c62c ObjPiranhaFire_Load
+arm9 0205c6d8 ObjOf6Tree1_GetRender_342
+arm9 0205c724 ObjOf6Tree1_Draw_342
+arm9 0205c790 ObjOf6Tree1_BeginDraw_342
+arm9 0205c7a8 ObjOf6Tree1_GetRender_341
+arm9 0205c7f4 ObjOf6Tree1_Draw_341
+arm9 0205c860 ObjOf6Tree1_BeginDraw_341
+arm9 0205c9b0 ObjGrassMario_GetRender
+arm9 0205c9fc ObjGrassMario_Draw
+arm9 0205ca6c ObjGrassMario_BeginDraw
+arm9 0205ca84 ObjGrassMario_Load
+arm9 0205d0d0 ObjDeTree1_GetRender_328
+arm9 0205d11c ObjDeTree1_Draw_328
+arm9 0205d188 ObjDeTree1_BeginDraw_328
+arm9 0205d1a0 ObjDeTree1_GetRender_327
+arm9 0205d1ec ObjDeTree1_Draw_327
+arm9 0205d258 ObjDeTree1_BeginDraw_327
+arm9 0205d2a4 ObjSnowTree1_GetRender_326
+arm9 0205d2f0 ObjSnowTree1_Draw_326
+arm9 0205d35c ObjSnowTree1_BeginDraw_326
+arm9 0205d374 ObjSnowTree1_GetRender_323
+arm9 0205d3c0 ObjSnowTree1_Draw_323
+arm9 0205d42c ObjSnowTree1_BeginDraw_323
+arm9 0205d57c ObjTownTree1_GetRender_325
+arm9 0205d5c8 ObjTownTree1_Draw_325
+arm9 0205d634 ObjTownTree1_BeginDraw_325
+arm9 0205d64c ObjTownTree1_GetRender_321
+arm9 0205d698 ObjTownTree1_Draw_321
+arm9 0205d704 ObjTownTree1_BeginDraw_321
+arm9 0205d750 ObjGardenTree1_GetRender_312
+arm9 0205d79c ObjGardenTree1_Draw_312
+arm9 0205d808 ObjGardenTree1_BeginDraw_312
+arm9 0205d820 ObjGardenTree1_GetRender_319
+arm9 0205d86c ObjGardenTree1_Draw_319
+arm9 0205d8d8 ObjGardenTree1_BeginDraw_319
+arm9 0205e040 ObjBeachTree1_GetRender_302
+arm9 0205e08c ObjBeachTree1_Draw_302
+arm9 0205e0f8 ObjBeachTree1_BeginDraw_302
+arm9 0205e110 ObjBeachTree1_GetRender_301
+arm9 0205e15c ObjBeachTree1_Draw_301
+arm9 0205e1c8 ObjBeachTree1_BeginDraw_301
+arm9 0205ed90 ObjCrab_KnockAway
+
+# Drawing helper that all these objects share.
+arm9 0205efa8 ObjModel_SetFrame
+arm9 0205f064 ObjModel_SetMirrorY
+arm9 0205f0d8 ObjModel_SetMirror
+arm9 0205f168 ObjModel_SetAlpha
+arm9 0205f1f8 ObjModel_SetPolygonId
+arm9 0205f288 ObjModel_SetLightMask
+arm9 0205f2f0 ObjModel_DrawAt
+arm9 0205f300 ObjModel_DrawObject
+arm9 0205f310 ObjModel_DrawFirstShape
+arm9 0205f408 ObjModel_DrawWithAlpha
+arm9 0205f59c ObjModel_Draw
+arm9 0205f628 MapObjRender_GetInstance
+arm9 0205f634 MapObjRender_GetInstanceCount
+arm9 0205f640 MapObj_RestoreFirstRemoved
+arm9 0205f69c MapObjLogic_GetInstance
+arm9 0205f6a8 MapObjLogic_GetInstanceCount
+arm9 0205f6bc ObjModel_LoadBillboardWithPattern
+arm9 0205f79c ObjModel_LoadBillboard
+arm9 0205f864 ObjModel_LoadShadow
+arm9 0205f8dc ObjModel_LoadTexSrtAnim
+arm9 0205f92c ObjModel_LoadMaterialAnim
+arm9 0205f97c ObjModel_LoadPatternAnim
+arm9 0205f9cc ObjModel_LoadJointAnim
+arm9 0205fa1c ObjModel_Load
+arm9 0205fc10 KartEmblems_LoadPalette
+
+# Bumper.
+arm9 02061b08 ObjBumper_MulFx
+arm9 02061b24 ObjBumper_Sin
+arm9 02061c70 ObjBumper_HitKart
+
+# Emblem editor: pen, fill, pipette and template buttons that fold out.
+arm9 02062b74 EmblemEditTools_CreateTemplateButton
+arm9 02062bfc EmblemEditTools_UpdateTemplatesClosed
+arm9 02062dd0 EmblemEditTools_UpdateTemplatesOpen
+arm9 02062f1c EmblemEditTools_CreateFillButton
+arm9 02062fa4 EmblemEditTools_UpdateFillsClosed
+arm9 02063178 EmblemEditTools_UpdateFillsOpen
+arm9 020631dc EmblemEditTools_UpdateFillButton
+arm9 0206324c EmblemEditTools_CreatePenButton
+arm9 020632d0 EmblemEditTools_UpdatePensClosed
+arm9 020634a4 EmblemEditTools_UpdatePensOpen
+arm9 02063508 EmblemEditTools_UpdatePenButton
+
+# Fire balls and the other moving obstacles.
+arm9 02063e20 ObjSunFire_Spawn
+arm9 02063f84 ObjSunFire_CreateMany
+arm9 0206401c ObjSunFire_GetRender
+arm9 02064720 ObjSunFire_CompareDepth
+arm9 02064aa0 ObjSunFire_Draw
+arm9 02064b00 ObjSunFire_DrawBall
+arm9 02064e10 ObjSunFire_BeginDraw
+arm9 02064e44 ObjSunFire_Load
+arm9 02064e8c ObjSunFire_TestHit
+arm9 02064f40 ObjSunFire_HitItem
+arm9 02064fd4 ObjSunFire_HitKart
+arm9 020655d0 ObjFireRing_CompareDepth
+arm9 02065b2c ObjFireRing_DrawBall
+
+# Emblem editor, the rest.
+arm9 02067778 EmblemEdit_InitNothing
+arm9 02067794 EmblemEdit_SetCanvasPixels
+arm9 020677bc EmblemEdit_LateUpdateNothing
+arm9 02067968 ObjPuddle_GetRender
+arm9 020679b4 ObjPuddle_GetParams
+
+# Lava surface of the castle course (number 7), in the demo only.
+arm9 02068b18 ObjKoopaLava_GetLogic
+arm9 02068b60 ObjKoopaLava_GetRender
+arm9 02068ba8 ObjKoopaLava_Update
+arm9 02068bd4 ObjKoopaLava_InitLogic
+arm9 02068c3c ObjKoopaLava_Draw
+arm9 02068cc4 ObjKoopaLava_Load
+arm9 02068d2c ObjKoopaLava_Init
+arm9 02069374 ObjChandelier_Init
+
+# Sound sources of one course (number 8), one place per instance.
+arm9 02069698 ObjBankSound_GetLogic
+arm9 020696e0 ObjBankSound_Update
+arm9 02069794 ObjBankSound_InitLogic
+arm9 02069938 ObjBankSound_Init
+
+# Shine, balloon manager, airship and water sound.
+arm9 02069a5c ObjShine_SpawnAt
+arm9 02069c4c ObjShine_CreateMany
+arm9 0206a644 ObjBalloonManager_GetRender
+arm9 0206ad94 ObjBalloonManager_Draw
+arm9 0206ae6c ObjBalloonManager_Load
+arm9 0206afa4 BalloonBattle_StealBalloon
+arm9 0206b7cc ObjAirship_Cross
+arm9 0206b84c ObjAirship_Normalize
+arm9 0206b8d8 ObjAirship_Init
+arm9 0206b8f0 ObjSoundZone_GetWaterVolume
+
+# Battle: who touched or hit whom, scores and item luck.
+arm9 0206bf4c Battle_Init
+arm9 0206bf7c Battle_UpdateHits
+arm9 0206c2a8 Battle_IsHitBy
+arm9 0206c2d4 Battle_IsKnocked
+arm9 0206c30c Battle_ShouldDropShine
+arm9 0206c328 Battle_SetScore
+arm9 0206c344 Battle_GetScore
+arm9 0206c360 Battle_GetItemPlace
+arm9 0206c3f4 ObjShineManager_SpawnAtRandomPoint
+
+# Course sounds, and the battle balloon as a map object (no course places it).
+arm9 0206c768 ObjCourseSound_GetLogic
+arm9 0206c7b0 ObjCourseSound_Update
+arm9 0206c91c ObjCourseSound_InitLogic
+arm9 0206cb48 ObjCourseSound_Init
+arm9 0206cc0c ObjBattleBalloon_GetParams
+arm9 0206d4ec ObjBattleBalloon_MulFx
+arm9 0206d508 ObjBattleBalloon_Sin
+
+# Balloons of the karts. They are no map objects yet but a list of their own.
+arm9 0206d9a4 KartBalloons_Init
+arm9 0206da44 KartBalloons_Draw
+arm9 0206ddec KartBalloons_Update
+arm9 0206e6f8 KartBalloon_MulFx
+arm9 0206e714 KartBalloon_Sin
+arm9 0206e72c KartBalloon_CompareDepth
+arm9 0206e750 KartBalloon_IsEmpty
+arm9 0206e764 KartBalloon_IsFull
+arm9 0206e778 KartBalloon_Push
+arm9 0206e7b4 KartBalloon_SetAnchor
+arm9 0206e7dc KartBalloon_ChangeFullness
+arm9 0206e844 KartBalloon_Release
+arm9 0206e928 KartBalloon_Delete
+arm9 0206e96c KartBalloon_ResetDepth
+arm9 0206e978 KartBalloon_NewSelfFilling
+arm9 0206ea18 KartBalloon_New
+
+# Sorted list and pool used by the fire balls and balloons.
+arm9 0206eaa8 SortedList_Sort
+arm9 0206eb6c SortedList_GetNext
+arm9 0206eb7c SortedList_Remove
+arm9 0206eba8 SortedList_Insert
+arm9 0206ec1c SortedList_New
+arm9 0206ec5c ObjectPool_Put
+arm9 0206ec7c ObjectPool_Take
+arm9 0206ecc8 ObjectPool_New

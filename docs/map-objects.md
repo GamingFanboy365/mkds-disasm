@@ -107,12 +107,12 @@ column is the update function, or the init function if there is none.
 | 210 | turning drum, `dram` | s1 and s5 the highest and lowest speed in percent; at each start the drums share these and their mean in random order; s2 run time, s3 slow-down time, s4 rest time | 9 + 6 | 0215a0cc | 020ffdc4 |
 | 303 | pipe | - | 24 + 24 | 021584a0 | 020de4d4 |
 | 308 | cow | s1 first picture of the animation | 6 + 6 | 021665c4 | - |
-| 313 | no code; one in `old_yoshi_gc` | has a route and s1 = 100, as a moving object would | 1 + 0 | - | - |
+| 313 | no code; one in `old_yoshi_gc`. In `demo_us` the number was a hedge, plain scenery (`GrassMario`) | has a route and s1 = 100, as a moving object would | 1 + 0 | - | - |
 | 315 | ghost | - | never | 021667c0 | 02094768 |
 | 316 | large jumping fish, `bakubaku` | r is set but not read | 1 + 1 | 02166848 | 02095544 |
 | 317 | place where ghosts come from, invisible | s1 radius in units, s2 number of ghosts | 4 + 3 | 02166814 | 02094e8c |
 | 320 | chandelier | - | 6 + 6 | 02167568 | 0209f338 |
-| 324 | no code | - | 56 + 0 | - | - |
+| 324 | no code; in `donkey_course` and `luigi_course`. In `demo_us` a bowling pin (`pin1`) that is sent off when a kart touches it | - | 56 + 0 | - | - |
 | 337 | picture on a wall that changes, first model | - | 8 + 8 | 021674a0 | 0209ec80 |
 | 338 | picture on a wall that changes, second model | - | 4 + 4 | 0216746c | 0209ec80 |
 | 340 | turning star | - | 3 + 3 | 02167514 | 0209f178 |

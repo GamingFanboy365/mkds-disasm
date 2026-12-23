@@ -412,3 +412,9 @@ arm9 0206ec1c SortedList_New
 arm9 0206ec5c ObjectPool_Put
 arm9 0206ec7c ObjectPool_Take
 arm9 0206ecc8 ObjectPool_New
+
+# Definitions of objects that the comparison did not find.
+arm9 020da298 mapobj_puddle_def
+arm9 020da2ec mapobj_koopa_lava_def
+arm9 020da3bc mapobj_bank_sound_def
+arm9 020e94f4 mapobj_grass_mario_def

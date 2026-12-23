@@ -1,15 +1,55 @@
 # Names in the demo_eu release that are read from its own code, where the
 # name of the retail release does not fit.  Names shared with demo_us are
 # carried over by tools/port.py.
-arm9 0201f914 ScreenFade_OpenFromWhite
-arm9 0201f9f0 ScreenFade_Open
-arm9 02078e88 RacePause_IsPaused
-arm9 0209b4a8 ObjItemBox_GetCount
-arm9 020a1890 ObjCheepCheep_GetCount
-arm9 02099c6c ObjChomp_HitItem
-arm9 02099c74 ObjChomp_HitKart
-arm9 0209b254 ObjPipe_BeginDraw
-arm9 020d8cd4 mapobj_pin_def
-arm9 020f97ac g_modelEarthenPipe1
-arm9 020f97bc g_objItemBoxRender3Class
-arm9 020f9884 g_objCheepCheepRenderClass
+
+# Functions without a counterpart in demo_us, or written so differently
+# there that the comparison does not find it.
+
+# system calls in the first part of the program, encrypted in demo_us
+arm9 02004804 SVC_WaitByLoop
+arm9 02004808 SVC_WaitIrq
+arm9 0200480e SVC_WaitVBlank
+arm9 02004814 SVC_Halt
+arm9 02004818 SVC_Div
+arm9 0200481c SVC_DivRemainder
+arm9 02004822 SVC_CpuSet
+arm9 02004826 SVC_CpuSetFast
+arm9 0200482a SVC_Sqrt
+arm9 0200482e SVC_Crc16
+arm9 02004832 SVC_IsDebugger
+arm9 02004836 SVC_UnpackBits
+arm9 0200483a SVC_UnpackLz8
+arm9 0200483e SVC_UnpackLz16
+arm9 02004842 SVC_UnpackHuffman
+arm9 02004846 SVC_UnpackRle8
+arm9 0200484a SVC_UnpackRle16
+
+# linking the consoles behind the logo
+arm9 02005000 SceneLogo_LinkConsoles
+arm9 020f7b48 g_logoLinkStep
+
+# title: waits until the linked players are ready
+arm9 02070848 E3Title_UpdateReady
+arm9 020f8804 g_e3TitleReady
+arm9 02071078 E3Title_Update
+arm9 02071280 E3Title_LateUpdate
+arm9 02080310 E3Menu_ResetDemoCourse
+arm9 020e9814 g_e3DemoCourse
+arm9 020d71d4 e3_demo_course_order
+
+# saving, switched off in demo_us
+arm9 0202d808 SaveIo_Init
+
+# race
+arm9 020390b4 LightningFlash_IsActive
+arm9 020779a4 RaceHud_GetMapMatrix
+arm9 020811c4 RaceMap_IsKartOnUpperLayer
+arm9 020813e4 RaceMap_UpdateMatrix
+arm9 02082204 RaceMap_KartToScreen
+arm9 0208250c RaceMap_ToMapPixels
+arm9 02082888 RaceMap_IsLargeLayout
+arm9 020828dc RaceMap_HasSecondLayer
+arm9 02082b6c RaceMap_GetEdgeBounds
+arm9 02082c98 RaceMap_GetBounds
+arm9 020831d4 RaceMap_GetListBounds
+arm9 020b8108 Bobomb_DropFromKart

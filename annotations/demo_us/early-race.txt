@@ -27,9 +27,9 @@ arm9 020785a0 RaceHud_IsFinishShown
 arm9 020785b4 RaceHud_SetRowColors
 arm9 020795c8 RacePause_EmptyDraw
 arm9 02079f14 RacePause_UpdateTouch
-arm9 0207a0b8 RacePause_DrawCursor
+arm9 0207a0b8 RacePause_MoveCursor
 arm9 0207a934 RacePause_GetNextGameScreen
-arm9 0207a94c RacePause_GetBackScreen
+arm9 0207a94c RacePause_GetChoicesScreen
 arm9 0207a964 RacePause_GetPauseScreen
 arm9 0207a97c RacePause_GetImage
 arm9 0207a990 RacePause_GetPalette
@@ -96,7 +96,7 @@ arm9 020a6070 MapObjLogic_Reset
 # collision data, reactions
 arm9 020939c4 CourseCollision_ChooseSurface
 arm9 02093b38 CourseCollision_Load
-arm9 02094900 MapObj_LookupReactionToItem
+arm9 02094900 MapObj_GetReactionToItem
 arm9 02094938 MapObj_DoesItemReact
 arm9 02094980 MapObj_DoesKartReact
 arm9 020949c8 MapObj_HitByItem
@@ -158,7 +158,7 @@ arm9 0209c544 ObjItemBox_MoveBreakEffect
 arm9 0209cd4c ObjItemBox_Load2
 arm9 0209d6a8 ObjLavaBubble_BeginDraw
 arm9 020a1eb4 ObjRotator_IsType
-arm9 020a1f18 ObjRotator_GetDrawAngle
+arm9 020a1f18 ObjRotator_GetAngle
 arm9 020a1f38 ObjRotator_GetCount
 arm9 020a3810 ObjClockHand_GetDirection
 arm9 020a3838 ObjClockHand_GetPosition

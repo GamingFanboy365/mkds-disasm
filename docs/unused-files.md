@@ -175,7 +175,10 @@ spring trial versions: 4 in `mario_course`, 7 in `koopa_course`, 321 in
 `town_course` (18 times) and 323 in `snow_course` (22 times).
 
 301 is placed only in `nokonoko_course`, and 324 only in `donkey_course` and
-`luigi_course`, so they never appear either.
+`luigi_course`, so they never appear either. In `demo_us`, 324 is a bowling pin that a
+kart can knock away: 35 stand in `pinball_course` and 21 in `luigi_course`. The retail
+versions still place the same 56, in `donkey_course` and `luigi_course`, and still carry the
+model, but have no code for them.
 
 Models in course archives whose names the program does not have:
 

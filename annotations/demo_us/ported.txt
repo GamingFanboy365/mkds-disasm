@@ -2780,7 +2780,7 @@ arm9 020f4350 g_raceState
 arm9 020f4354 g_courseMap
 arm9 020f4358 g_padState
 arm9 020f435c g_pads
-arm9 020f435e g_padsPressed
+arm9 020f435e g_padsHeld
 arm9 020f43a8 g_padsTouchDown
 arm9 020f43b4 g_padsTouchUpFrames
 arm9 020f46f4 g_raceSettings

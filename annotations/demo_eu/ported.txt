@@ -66,7 +66,7 @@ arm9 0201c2d0 Srt2d_SetScale
 arm9 0201c318 Srt2d_SetTranslation
 arm9 0201c808 Bg_LoadScreenFile
 arm9 0201c88c Bg_LoadGraphics
-arm9 0201c8ec Bg_LoadPaletteAsTilesFile
+arm9 0201c8ec Bg_LoadMapFile
 arm9 0201c930 Bg_LoadTilesFile
 arm9 0201c974 Bg_LoadPaletteFile
 arm9 0201ca14 Bg_LoadPaletteFor
@@ -1219,7 +1219,7 @@ arm9 0207a904 ScriptExpr_And
 arm9 0207a93c ScriptExpr_Or
 arm9 0207a974 ScriptExpr_Line
 arm9 0207a994 Script_ReplaceFunctionCall
-arm9 0207ab0c Script_GetVariable
+arm9 0207ab0c Script_FindOrAddVariable
 arm9 0207abbc E3Menu_StateCloseConfirm
 arm9 0207acb0 E3Menu_StateConfirm
 arm9 0207af48 E3Menu_ShowConfirmChoice
@@ -1393,7 +1393,7 @@ arm9 0208e3d0 MapCrabIcons_Draw
 arm9 0208e400 MapCrabIcons_Update
 arm9 0208e4b0 MapCrabIcons_Free
 arm9 0208e4c4 MapCrabIcons_Init
-arm9 0208e4e4 E3Result_DrawPoints
+arm9 0208e4e4 E3Result_DrawTime
 arm9 0208e6e8 E3Result_Exit
 arm9 0208e6fc E3Result_Init
 arm9 0208ef08 E3Result_Update
@@ -2040,7 +2040,7 @@ arm9 020d7b40 kart_shake_width_table
 arm9 020d7b80 kart_shake_height_table
 arm9 020d7dcc kart_squash_kind0_height
 arm9 020d7e08 kart_respawn_side_by_driver
-arm9 020d7fcc kart_unused_damage5_identity_quat
+arm9 020d7fcc kart_righting_identity_quat
 arm9 020d7fdc kart_update_overturned_identity_quat
 arm9 020d7fec kart_yaw_quat_start
 arm9 020d7ffc kart_ground_quat_start
@@ -6495,7 +6495,7 @@ arm9 020f3028 g_raceState
 arm9 020f302c g_courseMap
 arm9 020f3030 g_padState
 arm9 020f3034 g_pads
-arm9 020f3036 g_padsPressed
+arm9 020f3036 g_padsHeld
 arm9 020f3080 g_padsTouchDown
 arm9 020f308c g_padsTouchUpFrames
 arm9 020f33cc g_raceSettings

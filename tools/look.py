@@ -85,7 +85,8 @@ def main():
     args = ap.parse_args()
     table = symbols.load(os.path.join(ROOT, 'annotations'), args.release)
     if args.check:
-        missing = set(table.notes) - set(table.values())
+        missing = set(table.notes) - set(table.values()) \
+            if args.release == 'us' else ()     # notes are written for us
         print('%d names, %d notes' % (len(table), len(table.notes)))
         for name in sorted(missing):
             print('note for a name that is not there:', name)

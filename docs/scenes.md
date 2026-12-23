@@ -1,0 +1,230 @@
+# Scenes and menus
+
+The game is always in exactly one scene: the title, the menus, a race, the
+records and so on. This page says which scenes there are, how one follows
+another and which code belongs to each. Addresses are for the `us` release, names
+are those of `annotations/us/menu.txt`.
+
+## From start to the first scene
+
+`Main` (`02003000`) starts a task whose entry `02039C98` calls
+`Main_InitSystems` (`02039CBC`): archives, settings of the console, wireless, save
+data, sound. Then `SceneGroup_RunForever` (`0205DC84`) runs and never returns.
+
+There are two groups of scenes, because the overlay area (`021804C0`) can hold
+only one of the two big overlays:
+
+| group | overlay | scenes |
+|---|---|---|
+| 0 | 1 | all scenes of the offline game |
+| 1 | 0 | the Wi-Fi menu and races over Wi-Fi |
+
+Which group runs follows from the way of playing, `g_system` (`021759B0`) `+20`:
+0, 1 and 2 give group 0, 3 gives group 1. Value 4 first starts the connection
+setup of the console (overlay 3, `SceneGroup_RunWifiSetup`, `0205DEE0`) and then
+goes on as 3.
+
+| overlay | load address | content |
+|---|---|---|
+| 0 | `021804C0` | Wi-Fi menu, then the library for Nintendo's online service |
+| 1 | `021804C0` | most pages of the menus, records, options, emblem editor, nickname, ending, mission mode with its bosses |
+| 2 | `021804C0` | 32 bytes, does nothing. See "Test" below |
+| 3 | `021B7B60` | Wi-Fi connection setup |
+
+A console that got the game over download play has no overlays and stays in
+group 0.
+
+## The scenes
+
+A scene is started by a function in `scene_run_table` (`0215490C`). A second table,
+`scene_archive_table` (`021541A8`), gives each number a name, from which the archive in
+`Scene/` is found, and the size of its heap.
+
+| number | name in the table | start function | what it is |
+|---|---|---|---|
+| 0 | Title | `0203C018` | title with its menu |
+| 1 | Menu | `02039EEC` | all choices before a race |
+| 2 | Race | `02039F9C` | race, battle, mission, and the credits |
+| 3 | Emblem | `0204A550` | emblem editor |
+| 4 | Menu | `02046A88` | choices on a console that plays by download |
+| 5 | Test | `021804C0` (overlay 2) | nothing left |
+| 6 | WLMenu | `0204AFD0` | search for groups over local wireless |
+| 7 | Option | `0219E90C` (overlay 1) | options |
+| 8 | Record | `02055A4C` | records and the list of friends |
+| 9 | Logo | `02057D10` | first scene: company logo, checks the save data |
+| 10 | Result | `02059B78` | ceremony tables after a cup, results of a series |
+| 11 | Nickname | `0219E804` (overlay 1) | asks for the nickname |
+| 12 | WiFiMenu | `021804E0` (overlay 0) | Wi-Fi menu |
+| 13 | Ghost | `0205E4E4` | sending and receiving ghosts |
+| 14 | Keyboard | `021288A4` | friend code by keyboard, reached from the Wi-Fi menu |
+| 15 | Ending | `0219E9F4` (overlay 1) | "thank you" pictures after the credits |
+
+`g_sceneRequest` (`021653B8`) holds the previous, the current and the wanted scene.
+The scene's update function writes the wanted number; when none was written the
+logo scene follows.
+
+### Test
+
+Scene 5 still has an entry, a name and an overlay of its own, but the overlay has
+no code beyond empty functions, `Scene/Test.carc` is not opened, and no code in
+`us` was found that asks for scene 5. The overlay reserves 0x50000 bytes for
+variables.
+
+## The life of a scene
+
+The start function copies a table of callbacks and gives it to `Scene_Run`
+(`020487FC`):
+
+| offset | meaning |
+|---|---|
+| `+00` | init: allocate, load files, build the screens |
+| `+04` | update, once per frame; gets the request structure and the frame number |
+| `+08` | exit |
+| `+0C` | late update, right after the vertical blank: registers and sprite memory |
+| `+10`, `+14` | hooks of the race scene for the vertical and horizontal blank |
+| `+18`, `+1A` | frames of fade in and fade out (10 for menus, 30 for a race) |
+
+A scene runs as a task with a heap of its own (`Task_Run`, `020364F8`). When it ends
+the heap is destroyed as a whole, so nothing has to be freed piece by piece. During fade in and fade out the
+update function is called without a request structure, so it draws but reacts to
+nothing. `g_sceneRunner` (`021759AC`) holds the phase (`+10C`): 0 init, 1 first
+frame, 2 running, 3 fade out, 4 waiting for the other consoles, 5 exit, 6 idle.
+
+`Scene_Run` also takes care of what can interrupt any scene:
+
+- closing the lid. `SceneRunner_IsPauseForbidden` (`0204998C`) lists when the
+  console may not sleep: while a wireless or Wi-Fi connection is open, in the
+  logo and ending scenes and in some race states;
+- notices that take the screen over (`SceneRunner_ShowNotice`): lost connection,
+  save data that cannot be read or written, card taken out;
+- music, by scene (`SceneMusic_FindForScene`).
+
+## Building blocks of the menus
+
+| names | what |
+|---|---|
+| `Bmg_…` | messages from `.bmg` files, by number |
+| `UiItem_…` | array of things to draw, 64 bytes each |
+| `UiLabel_…` | text into a tile area |
+| `UiCell_…` | cells of a sprite sheet, colours and priority |
+| `MsgWindow_…` | the window with a message, with or without a yes/no choice |
+| `ReturnButton_…` | the "back" button in the corner |
+| `Ui_Interpolate` | moves a value from one position to another in a number of frames |
+| `Oam_…` | list of hardware sprites for a frame |
+| `Archive_FindSceneFile`, `Archive_FindLanguageFile` | file from the archive of the scene, or from the one of the language |
+
+A screen consists of three layout files of the same name: `.bncl` places cells,
+`.bnll` places texts, `.bnbl` lists the rectangles that react to the stylus.
+
+Most pages are little state machines: slide in, wait for input, ask, slide out. Their
+steps are called `…Page_StateNN` with the number of the step.
+
+## Pages of the menu scene
+
+`menu_page_table` (`0216AB14`) has 30 entries: a function for the registers and
+one for the update.
+
+| pages | what |
+|---|---|
+| 0-3 | list of the ways of playing: slide in, choose, go back, confirm |
+| 4-7 | Grand Prix: engine class, character, kart, cup |
+| 8-13 | versus: character, kart, rules, cup, picture of the cup, course |
+| 14 | versus or battle, for several consoles |
+| 15-17 | battle: character, rules, stage |
+| 18, 19 | mission: level, stage |
+| 20-26 | time trial: menu, character, kart, cup, picture, course, ghost |
+| 27, 28 | leave for the title, or for the ghost scene |
+| 29 | start: `MenuScene_FillRaceSettings` (`020CC744`), then scene 2 |
+
+The same character, kart, cup and course pages serve all modes. Pictures of the
+cups are read in the background from `/data/CupPicture` (`CupPicture_Load`).
+
+## Other scenes with pages
+
+**Records** (`g_recordScene`, `0217D324`): 0 menu, 1 Grand Prix, 2 time trial,
+3 versus and battle, 4 remove a friend.
+
+**Options** (`g_optionScene`, `021A9BB0`): 0 top page (also erases all data),
+1 sound and other settings, 2 choice between emblem and nickname, 3 use of the
+emblem.
+
+**Wi-Fi menu** (`g_wifiMenu`, `021B4C24`): 0 connecting, 1 top page, 2 choice of
+opponents, 3 waiting for opponents, 4 character, 5 kart, 6 course vote, 7 leaving,
+8 friend code menu, 9 own friend code.
+
+## Unlocking
+
+After a cup `Unlocks_CheckAll` compares the records with the unlock bits of the
+system block (see `save-data.md`) and tells the result scene which messages of
+`secret.bmg` to show.
+
+| bit | opens | condition |
+|---|---|---|
+| 0-3 | Star Cup in 50cc, 100cc, 150cc, mirror | gold in the first two cups of the class |
+| 4-7 | Special Cup | gold in the Star Cup |
+| 8-11 | Leaf Cup | gold in the first two cups of the lower row |
+| 12-15 | Lightning Cup | gold in the Leaf Cup |
+| 16 | mirror class | gold in the Special and the Lightning Cup in 150cc |
+| 17 | three karts per driver | gold in the Special Cup, 100cc |
+| 18 | seven karts per driver | gold in the Special or the Lightning Cup, 150cc |
+| 19 | all karts | gold in both, mirror |
+| 20 | Dry Bones | gold in the Special Cup, 50cc |
+| 21 | Daisy | gold in the Lightning Cup, 50cc |
+| 22 | Waluigi | gold in the Lightning Cup, 100cc |
+| 23 | R.O.B. | gold in the Special or the Lightning Cup, mirror |
+| 24-26 | the credits may be skipped after three seconds: those of route 1, of route 2, of the missions | seen once |
+
+Which kart comes with which step is in `kart_appear.ktbl`: a number per driver and
+kart, 0 meaning never.
+
+`GrandPrix_PickCreditsRoute` (`020909CC`) decides about the credits after the Special
+or the Lightning Cup. Route 1 needs a trophy in both of them in the same class,
+route 2 gold in all 32 cups. The credits run as a race scene on a course of their
+own (numbers 0x35 and 0x36), then the ending scene follows.
+
+## A code for contests
+
+The time trial page of the records reacts to Up, Down, L, R, Y, A in this order
+(`RecordTimeTrial_CheckCodeButtons`, table `021A67FC` in overlay 1). When the
+course shown has a best time below four minutes, a window shows
+four groups of four characters.
+
+`ContestCode_…` packs ten bytes: the time in milliseconds (18 bits), the number of the
+course (5), driver and kart in one number (9), the first two characters of the
+nickname, and a 16-bit check sum. The bytes are chained with exclusive or and
+written in an alphabet of 32 characters without 0, 1, I and O. So such a code can be
+checked by whoever receives it. The game itself only writes such codes; there is no
+code that reads them.
+
+## The spring trial versions
+
+`demo_us` and `demo_eu` have no overlays and eleven scenes; the tables are at `020D83F0` and
+`020D7158`. The names are in `annotations/demo_us/scenes.txt` and
+`annotations/demo_eu/scenes.txt`.
+
+| number | what | who asks for it |
+|---|---|---|
+| 0 | title of the show version | logo; end of a race |
+| 1 | menu of the show version | title, wireless |
+| 2 | race | menu; title after 12 seconds without input (`demo_us`) |
+| 3 | emblem editor, an early one with `Oekaki…` files | nobody |
+| 4 | setup menu | the end of a race in mode 2 |
+| 5 | script test | nobody |
+| 6 | wireless connection | first scene after download play; end of a wireless race |
+| 7 | empty, a button leads to the title | nobody |
+| 8 | shows `snap01` to `snap03` of `Record.carc`, has no way out | nobody |
+| 9 | logo | first scene |
+| 10 | result | race |
+
+The **setup menu** lets one choose the way of playing, the course, and
+driver, kart and kind of player for each of the eight places, and starts any race
+with it. The only request for it comes from leaving a race in mode 2, and
+the show menu does not offer that mode, so it cannot be reached by playing.
+
+The **script test** (`Test.carc`) moves figures on a scrolling background with
+variables called `state`, `count`, `move`, `objX0`, `scriptCount`. Both trial versions
+carry a small script language: lines with `:start`, `:end`, `goto(`, and expressions
+with `rand()`, `sin(` and `cos(`.
+
+To see one of the unused scenes, change the number that the scene loop starts with
+(`SceneGroup_Run`, register r4, value 9).

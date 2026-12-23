@@ -1,0 +1,95 @@
+# Scenes of the May 2005 trial version.  The scene loop picks the function for the
+# number in the table; scene 9 (logo) comes first.
+
+arm9 02022768 SceneGroup_Run
+arm9 0202b9c4 Scene_Run
+arm9 020d7158 scene_run_table
+arm9 020e6574 g_sceneRequest
+
+# scene 0
+arm9 020235dc Scene_RunE3Title
+arm9 020e65c4 scene_e3_title_callbacks
+arm9 02023658 SceneE3Title_Init
+arm9 02023624 SceneE3Title_Update
+arm9 0202364c SceneE3Title_Exit
+arm9 02023640 SceneE3Title_LateUpdate
+
+# scene 1
+arm9 020228e4 Scene_RunE3Menu
+arm9 020e657c scene_e3_menu_callbacks
+arm9 0202298c SceneE3Menu_Init
+arm9 0202292c SceneE3Menu_Update
+arm9 02022954 SceneE3Menu_Exit
+arm9 02022948 SceneE3Menu_LateUpdate
+
+# scene 2
+arm9 020229b0 Scene_RunRace
+arm9 020e65a8 scene_race_callbacks
+arm9 02023140 SceneRace_Init
+arm9 02022a78 SceneRace_Update
+arm9 02023028 SceneRace_Exit
+arm9 02023004 SceneRace_LateUpdate
+
+# scene 3
+arm9 0202c368 Scene_RunEmblemEdit
+arm9 020e6d48 scene_emblem_edit_callbacks
+arm9 0202c3ec SceneEmblemEdit_Init
+arm9 0202c3b0 SceneEmblemEdit_Update
+arm9 0202c3e8 SceneEmblemEdit_Exit
+arm9 0202c3dc SceneEmblemEdit_LateUpdate
+
+# scene 4
+arm9 0202a3ec Scene_RunSetupMenu
+arm9 020e6628 scene_setup_menu_callbacks
+arm9 0202a468 SceneSetupMenu_Init
+arm9 0202a434 SceneSetupMenu_Update
+arm9 0202a44c SceneSetupMenu_Exit
+arm9 0202a440 SceneSetupMenu_LateUpdate
+
+# scene 5
+arm9 0206efec Scene_RunScriptTest
+arm9 020e8bf8 scene_script_test_callbacks
+arm9 0206f074 SceneScriptTest_Init
+arm9 0206f034 SceneScriptTest_Update
+arm9 0206f04c SceneScriptTest_Exit
+arm9 0206f040 SceneScriptTest_LateUpdate
+
+# scene 6
+arm9 0202cc1c Scene_RunWireless
+arm9 020e6d68 scene_wireless_callbacks
+arm9 0202d3c0 SceneWireless_Init
+arm9 0202cc64 SceneWireless_Update
+arm9 0202d37c SceneWireless_Exit
+arm9 0202d324 SceneWireless_LateUpdate
+
+# scene 7
+arm9 02033af8 Scene_RunEmpty
+arm9 020e6e90 scene_empty_callbacks
+arm9 02033b80 SceneEmpty_Init
+arm9 02033b40 SceneEmpty_Update
+arm9 02033b7c SceneEmpty_Exit
+arm9 02033b78 SceneEmpty_LateUpdate
+
+# scene 8
+arm9 02033974 Scene_RunRecord
+arm9 020e6e50 scene_record_callbacks
+arm9 020339c8 SceneRecord_Init
+arm9 020339bc SceneRecord_Update
+arm9 020339c4 SceneRecord_Exit
+arm9 020339c0 SceneRecord_LateUpdate
+
+# scene 9
+arm9 0203463c Scene_RunLogo
+arm9 020e6eac scene_logo_callbacks
+arm9 020346a8 SceneLogo_Init
+arm9 02034684 SceneLogo_Update
+arm9 0203469c SceneLogo_Exit
+arm9 02034690 SceneLogo_LateUpdate
+
+# scene 10
+arm9 020373a0 Scene_RunResult
+arm9 020e6fd4 scene_result_callbacks
+arm9 0203740c SceneResult_Init
+arm9 020373e8 SceneResult_Update
+arm9 02037400 SceneResult_Exit
+arm9 020373f4 SceneResult_LateUpdate

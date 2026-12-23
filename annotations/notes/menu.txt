@@ -1,0 +1,132 @@
+# Scenes, menus, save data: structures and what a name cannot say.
+
+g_system:
+  +0 region (0 Japan, 1 America, 2 Europe, 4 Korea), +4 language (0
+  Japanese, 1 English, 2 French, 3 German, 4 Italian, 5 Spanish, 6 Korean),
+  +1c flags (bits 0 and 1 music), +20 way of playing (0-2 offline, 3 Wi-Fi,
+  4 connection setup), +2a nickname, +3e its length, +40 favourite colour,
+  +60 state of the random number generator.
+
+g_sceneRequest:
+  Three half-words: previous scene, current scene, wanted scene (-1 none).
+  An update function gets a pointer to this and writes the third.
+
+g_sceneGroup:
+  +0 current group, +4 next group (0 menus, 1 Wi-Fi, 3 start again),
+  +8 next scene, +c memory for the sound of the group.
+
+SceneGroup_Run:
+  Loop over the scenes of one group. Reads the wanted scene after each and
+  leaves when another group is wanted. Scene 9 (logo) follows a scene that
+  wanted nothing.
+
+SceneGroup_RunWifiSetup:
+  Loads overlay 3 and starts the connection setup in it, then sets the
+  way of playing to 3.
+
+scene_run_table:
+  Start functions of scenes 0 to 15.
+
+scene_archive_table:
+  Pairs of a name and the size of the heap for the scene's archive.
+
+Scene_Run:
+  Arguments: g_sceneRequest, callback table (+0 init, +4 update, +8 exit,
+  +c late update, +10 and +14 hooks for the race, +18 and +1a frames of
+  fade in and out). Runs the scene until a next one is wanted.
+
+g_sceneRunner:
+  +e4 frame since the fade in, +e8 all frames, +10c phase (0 init, 1 first
+  frame, 2 running, 3 fade out, 4 waiting for others, 5 exit, 6 idle),
+  +118 kind of notice to show, +120 scene that overrides the wanted one.
+
+SceneRunner_ShowNotice:
+  Kinds: 0 connection lost, 1 and 2 save data cannot be written or read,
+  3 card taken out, 4 to 6 errors of the Wi-Fi connection.
+
+SceneRunner_IsPauseForbidden:
+  True if the console must not sleep now. In us and eu it is enough that
+  Wi-Fi was started; jp and kr also ask whether it still works.
+
+Main_InitSystems:
+  Order: scene group, archives, g_system, wireless, Wi-Fi (not after
+  download play), save data, sound, clock, threads for card and saving.
+
+Archive_Mount:
+  Makes the path of one of 20 slots and opens its archive. Slots: 0 race,
+  1 and 2 general 2D (common, language), 3 course, 5 and 12 scene (common,
+  language), 6 to 8 and 10 kart models, 11 race mode, 14 and 15 character
+  and kart selection, 16 and 17 menus, 18 effects, 19 download play.
+
+language_suffix_table:
+  Suffix of an archive for each language. Entry 6 is for English on a
+  European card, but holds the same text as entry 1.
+
+Save_GetStarRank:
+  Lowest rank over all 32 cups: 5, 6, 7 give one, two, three stars. A cup
+  without a record gives none.
+
+g_saveData:
+  Pointers to the blocks in memory: +0 system, +4 emblem, +8 Grand Prix,
+  +c time trial, +10 missions, +14 own ghost, +18 received ghost, +1c
+  ghost of the staff, +20 list of friends, +24 emblem of a friend;
+  +28 busy, +2a which blocks were bad, +2c result of loading (0 fine,
+  3 damaged, 4 new), +30 and +34 unlock bits that all and that any of the
+  players in a wireless group have, +38 and +39 highest and lowest kart
+  level among them.
+
+Unlocks_CheckAll:
+  Called after a cup. Result bits: 1, 2, 4, 8 a new cup, 10 mirror class,
+  20 Dry Bones, 40 Daisy, 80 Waluigi, 100 R.O.B., 200, 400, 800 karts. Bit n
+  belongs to message n of secret.bmg.
+
+GrandPrix_PickCreditsRoute:
+  0 no credits, 1 trophies in both the Special and the Lightning Cup of the
+  class, 2 gold in all 32 cups.
+
+ContestCode_Encode:
+  Ten bytes: time in ms (18 bits), course (5), driver * 37 + kart (9), first
+  two characters of the name, CRC-16. Chained by exclusive or from the last
+  byte with C3 as start, then 5 bits per character. Times of four minutes
+  or more give no code.
+
+record_code_button_sequence:
+  Up, Down, L, R, Y, A. RecordTimeTrial_CheckCodeButtons steps through it.
+
+GhostRecorder_AddFrame:
+  Recorder: +0 buffer, +4 number of pairs, +8 state (1 recording, 3 full).
+  A pair is the buttons in 8 bits and the number of frames. Two bytes too
+  far are written when pair 1764 begins; jp and kr stop there instead.
+
+TimeTrialRecord_IsCourseEmpty:
+  Says "empty" for every course without an own ghost, even when times are
+  stored. jp and kr look at the times then.
+
+g_menu:
+  +0 frame of the page, +4 page changes now, +8 previous page, +c page,
+  +14 copy of menu_page_table, +108 and +50c sprite buffers.
+
+menu_page_table:
+  30 pairs of {function after the vertical blank, update}. See
+  docs/scenes.md for the pages.
+
+MenuScene_GoToPage:
+  Arguments: page to go to and the page after it (1f for none).
+
+CourseOrder_Build:
+  Course list for versus: in the order of the cups, or drawn at random from
+  the cups that are open.
+
+g_recordScene:
+  +8 page, +c wanted page, +10 previous page, +16 next scene, +18 the page's
+  callbacks {init, exit, update, late update, show layers}.
+
+g_optionScene:
+  +0 heap, +4 heap of the page, +8 page, +c wanted page, +10 previous page,
+  +18 the page's callbacks {init, exit, update, registers}.
+
+g_wifiMenu:
+  Like g_optionScene; +18 next scene, callbacks from +1c.
+
+KeyboardScene_AskAddFriend:
+  Checks the friend code that was typed and adds it to the list.

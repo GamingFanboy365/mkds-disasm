@@ -228,7 +228,8 @@ CpuDrivers_Fill:
   +0 mask of karts taken, +1 mask of characters, +4 characters, +24 karts.
 
 Scene_RunFontTest:
-  Test of the menu fonts. Nothing in the game calls it.
+  Test of the menu fonts, scene 5 of scene_run_table. Nothing asks for that
+  scene, and it hangs: ChoiceList_Load wants texts its archive lacks.
 
 WifiMenu_SetQuickMatch:
   Set when R is held while the kind of opponents is confirmed. The search

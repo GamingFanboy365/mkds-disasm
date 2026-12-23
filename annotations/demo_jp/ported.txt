@@ -4018,10 +4018,7 @@ arm9 020ada70 TitleScene_IsTouchDown
 arm9 020ada78 TitleScene_IsPadPressed
 arm9 020ada94 TitleScene_GetPressedButtons
 arm9 020adaa8 TitleState02_GetConsolePad
-arm9 020adbd4 TitleState02_Enter
 arm9 020add68 TitleScene_PlayChoiceSound
-arm9 020adbdc TitleState01_Update
-arm9 020adc84 TitleState01_Enter
 arm9 020ade5c TitleScene_DrawItems
 arm9 020ade9c TitleScene_UpdateItems
 arm9 020ae0c4 TitleScene_NothingOnEnter
@@ -12926,7 +12923,6 @@ ov0 021aa9bc Ssl_SendFinished
 ov0 021aaad0 Ssl_SendServerHello
 ov0 021aac8c Ssl_AddRandomSeed
 ov0 021aacd8 Ssl_GetRandomBytes
-ov0 021aaed8 Ssl_ReceiveRecord
 ov0 021ab098 Ssl_ReadBytes
 ov0 021ab0e8 Ssl_SealRecord
 ov0 021ab274 Ssl_OpenRecord

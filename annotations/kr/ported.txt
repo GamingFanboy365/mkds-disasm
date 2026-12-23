@@ -12934,7 +12934,6 @@ ov0 021a1620 Ssl_SendFinished
 ov0 021a1734 Ssl_SendServerHello
 ov0 021a18f0 Ssl_AddRandomSeed
 ov0 021a193c Ssl_GetRandomBytes
-ov0 021a1b3c Ssl_ReceiveRecord
 ov0 021a1cfc Ssl_ReadBytes
 ov0 021a1d4c Ssl_SealRecord
 ov0 021a1ed8 Ssl_OpenRecord

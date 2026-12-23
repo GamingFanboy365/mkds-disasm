@@ -113,7 +113,7 @@ column is the update function, or the init function if there is none.
 | 316 | large jumping fish, `bakubaku` | r is set but not read | 1 + 1 | 02166848 | 02095544 |
 | 317 | place where ghosts come from, invisible | s1 radius in units, s2 number of ghosts | 4 + 3 | 02166814 | 02094e8c |
 | 320 | chandelier | - | 6 + 6 | 02167568 | 0209f338 |
-| 324 | no code; in `donkey_course` and `luigi_course`. In `demo_us` a bowling pin (`pin1`) that is sent off when a kart touches it | - | 56 + 0 | - | - |
+| 324 | no code; in `donkey_course` and `luigi_course`. In `demo_us` a fixed pin of a pinball table (`pin1`) that karts bounce off | - | 56 + 0 | - | - |
 | 337 | picture on a wall that changes, first model | - | 8 + 8 | 021674a0 | 0209ec80 |
 | 338 | picture on a wall that changes, second model | - | 4 + 4 | 0216746c | 0209ec80 |
 | 340 | turning star | - | 3 + 3 | 02167514 | 0209f178 |

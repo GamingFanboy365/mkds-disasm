@@ -44,9 +44,10 @@ states there, probably looking for a partner and offering itself as one.
     printf 'wait 570\n' > title.txt
     python3 tools/emu/session.py game.nds title.txt -o /tmp/out --scene 8
 
-It works by writing to `g_sceneRequest`. Checked in `us`, `eu`, `jp`, `kr` and
-`demo_jp`; `demo_us` and `demo_eu` number their scenes differently and were not
-tried. A scene that expects something from the one before it can hang or stay
+It works by writing to `g_sceneRequest`. Checked in all seven releases. `demo_us` and
+`demo_eu` number their scenes differently; their table is at the end of
+`docs/scenes.md`. In `demo_eu` this is the only way past the copyright screen: 0, 3
+and 5 show their pictures, while 1, 2, 4 and 7 stayed black. A scene that expects something from the one before it can hang or stay
 black.
 
 Two runs of a script reach the same screens, but they are not identical to the

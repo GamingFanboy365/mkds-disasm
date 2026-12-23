@@ -81,7 +81,7 @@ Only in the spring demos:
 | 4 | water | `mario_course`, 1 |
 | 7 | lava with a moving picture (`ObjKoopaLava_`, `02068BA8`) | `koopa_course`, 1 |
 | 313 | hedge (`ObjGrassMario_`, `0205C9FC`) | `garden_course`, 1 |
-| 324 | bowling pin that flies off when hit (`ObjPin_`, `0205A69C`) | `pinball_course`, 35; `luigi_course`, 21 |
+| 324 | fixed pin of a pinball table, a pole with a round red head; karts bounce off it (`ObjPin_`, `0205A69C`) | `pinball_course`, 35; `luigi_course`, 21 |
 
 - The finished game still places 56 objects of number 324, now in `donkey_course` and
   `luigi_course`, and one 313 in `old_yoshi_gc`, but has no code for either, so they never appear.

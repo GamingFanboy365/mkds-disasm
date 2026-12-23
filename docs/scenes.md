@@ -325,5 +325,6 @@ and a round speedometer.
 
 To see one of the unused scenes, write its number to `g_sceneRequest` + 4
 (`020E77D8` in `demo_us`), or change the number that the scene loop starts with
-(`SceneGroup_Run`, register r4, value 9). All of this was seen in `demo_us`;
-`demo_eu` was not tried.
+(`SceneGroup_Run`, register r4, value 9). All of this was seen in `demo_us`.
+In `demo_eu` only a first look was taken: 3 and 5 look the same, apart from the text of 5
+("Please wait a moment.").

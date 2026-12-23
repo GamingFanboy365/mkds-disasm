@@ -204,7 +204,9 @@ arm9 02059978 ObjMoleHole_Draw
 arm9 02059d18 ObjMoleHole_BeginDraw
 arm9 02059d1c ObjMoleHole_Load
 
-# Pin (number 0x144): the final game has no object of this number any more.
+# Pin of a pinball table (number 0x144): it stays in place. HitKart writes a push away
+# from the pin to +10, which the collision code of the karts (020403a4) adds to the kart.
+# The final game has no object of this number any more.
 arm9 0205a430 ObjPin_GetLogic
 arm9 0205a478 ObjPin_GetRender
 arm9 0205a4c4 ObjPin_GetParams

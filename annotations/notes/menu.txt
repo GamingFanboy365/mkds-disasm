@@ -54,9 +54,11 @@ Main_InitSystems:
 
 Archive_Mount:
   Makes the path of one of 20 slots and opens its archive. Slots: 0 race,
-  1 and 2 general 2D (common, language), 3 course, 5 and 12 scene (common,
-  language), 6 to 8 and 10 kart models, 11 race mode, 14 and 15 character
-  and kart selection, 16 and 17 menus, 18 effects, 19 download play.
+  1 and 2 general 2D (common, language), 3 course, 13 course textures,
+  5 and 9 scene (common, language), 6 to 8 and 10 kart models, 11 and 12
+  race mode (common, language), 14 and 15 character and kart selection,
+  16 and 17 menus (both pairs common, language), 18 effects, 19 download
+  play. Slot 4, for sound, gets no path here.
 
 language_suffix_table:
   Suffix of an archive for each language. Entry 6 is for English on a

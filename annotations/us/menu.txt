@@ -3283,8 +3283,8 @@ arm9 020a3690 ObjBattleBalloon_GetDistance
 arm9 020a369c ObjBattleBalloon_IsHidden
 arm9 020a392c ObjBattleBalloon_SetColour
 arm9 020a6cb4 ObjShine_ActivateFirst
-arm9 020a9f40 SoftKeys_UseOther4Layout
-arm9 020a9f6c SoftKeys_UseOther3Layout
+arm9 020a9f40 SoftKeys_UseOther3Layout
+arm9 020a9f6c SoftKeys_UseOther2Layout
 arm9 020aca20 TitleState06_EmptyEnter
 arm9 020acab8 System_SetPlayMode
 arm9 020acacc TitleState05_EmptyEnter

@@ -146,8 +146,9 @@ ApConnect_ChooseNextScan:
 
 ApConnect_GetErrorCode:
   Codes 50000 to 53299, shown to the player as a number. The hundreds tell
-  the step that failed, the last digits the slot (0 to 2 saved settings, 6
-  USB adapter, 7 and above public hotspots, 99 when no slot was involved).
+  the step that failed, the last digits the entry (0 to 2 saved settings, 3
+  USB adapter, 4 a public hotspot, 99 when none was found). Slots 6 and 7
+  were turned into entries 3 and 4 by ApConnect_SlotToEntry before.
 
 Available_Poll:
   Before anything else the service is asked if online play is still offered

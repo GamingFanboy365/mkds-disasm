@@ -181,8 +181,9 @@ ObjRotator_Init:
   The argument of the table holds +00 a switch, +04/08 radius and half
   height, +0C which of five models, +18 a sound. A black cog wheel turns
   white if the sixth setting is not zero. Settings: speed in percent of
-  0x80, frames at full speed, frames of rest, frames of speeding up,
-  other direction.
+  0x80, frames at full speed (0: without end), frames of speeding up and
+  of slowing down, frames of rest, other direction at the start. After each
+  rest the direction changes.
 
 ObjTraffic_Init:
   The argument holds the sizes of car, truck or bus and which model to use.

@@ -2480,7 +2480,6 @@ arm9 020e8b58 emblem_code_e_ys
 arm9 020e8b60 emblem_code_p_ys
 arm9 020e8b70 emblem_code_e_wr
 arm9 020e8b78 emblem_code_p_wr
-arm9 020e8b80 kart_6_shadow_name
 arm9 020e8b88 emblem_code_e_pc
 arm9 020e8b90 emblem_code_p_pc
 arm9 020e8b98 kart_8_model_name
@@ -2899,7 +2898,6 @@ arm9 020fa9ec g_hitListFoundOwners
 arm9 020fa9f0 g_hitListFreeStack
 arm9 020fa9e4 g_hitListFoundNumbers
 arm9 020fa9fc g_sphereTestResult
-arm9 020faa80 g_objRock2RenderClass
 arm9 020faa8c g_cameraYawQuat
 arm9 020faaa0 g_courseWaterObject
 arm9 020faaa8 g_objGoombaRenderClass
@@ -2980,7 +2978,6 @@ arm9 020fadf4 g_lakituFrameUp
 arm9 020fae00 g_lakituFrameForward
 arm9 020fae0c g_lakituOldKartPos
 arm9 020faeec g_lakituSignAnims
-arm9 020faef4 g_lakituSignSecondAnims
 arm9 020faf38 g_lakituCurvePoints
 arm9 020faf44 g_lakituCurveSecondPoint
 arm9 020faf50 g_lakituCurveThirdPoint

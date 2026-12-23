@@ -2811,7 +2811,8 @@ arm9 020e78c8 emblem_code_e_oy
 arm9 020e78d0 emblem_code_p_oy
 arm9 020e78d8 kart_38_model_name
 arm9 020e7908 kart_23_shadow_name
-arm9 020e7950 kart_6_shadow_model_name
+arm9 020e7920 kart_6_model_name
+arm9 020e7950 kart_6_shadow_name
 arm9 020e7968 kart_7_model_name
 arm9 020e7980 kart_7_shadow_name
 arm9 020e7990 kart_24_model_name
@@ -3153,7 +3154,7 @@ arm9 020ea568 e3_results_gp_s_ncer_name
 arm9 020ea580 map_obj_load_course_file_format
 arm9 020ea58c map_obj_load_common_file_format
 arm9 020ea5ac mapobj_object_table
-arm9 020ea5b4 mapobj_object_table_from_1
+arm9 020ea5b4 mapobj_object_table_arguments
 arm9 020eaaa4 map_obj_init_all_zero_vector
 arm9 020eab18 rock2_shadow_nsbmd_name
 arm9 020eab38 obj_rock_rock_shadow_nsbmd_name
@@ -3465,8 +3466,9 @@ arm9 020f86d4 g_emblemEditCursor
 arm9 020f86d8 g_emblemEditCanvas
 arm9 020f86dc g_objPuddleRenderClass
 arm9 020f86e0 g_modelPuddle
-arm9 020f86e4 g_modelPicture2
-arm9 020f86e8 g_modelPicture1
+arm9 020f86e4 g_modelPicture1
+arm9 020f86e8 g_objPictureRenderClass
+arm9 020f86ec g_modelPicture2
 arm9 020f86f0 g_objPictureLogicClass
 arm9 020f86f4 g_emblemEditFrame
 arm9 020f86f8 g_emblemEditDialogWindow
@@ -3567,6 +3569,7 @@ arm9 020f967c g_mapObjViewBottomNormal
 arm9 020f96f8 g_courseHasMovingParts
 arm9 020f96fc g_courseCollisionHeader
 arm9 020f9738 g_objRockLogicClass
+arm9 020f973c g_objRockRenderClass
 arm9 020f9740 g_modelRockShadow
 arm9 020f9744 g_modelRock
 arm9 020f9758 g_routeData
@@ -3652,6 +3655,7 @@ arm9 020f9ad4 g_lakituJointAnim
 arm9 020f9b14 g_lakituPatternAnim
 arm9 020f9ba4 g_lakituSigns
 arm9 020f9bac g_lakituSignPatternAnims
+arm9 020f9bb0 g_lakituSignMaterialAnims
 arm9 020f9c54 g_lakituModel
 arm9 020f9cbc g_lakituShadowModel
 arm9 020f9d2c g_modelWoodbox1
@@ -6192,7 +6196,6 @@ arm9 020e78f8 emblem_code_e_ys
 arm9 020e7900 emblem_code_p_ys
 arm9 020e7910 emblem_code_e_wr
 arm9 020e7918 emblem_code_p_wr
-arm9 020e7920 kart_6_shadow_name
 arm9 020e7928 emblem_code_e_pc
 arm9 020e7930 emblem_code_p_pc
 arm9 020e7938 kart_8_model_name
@@ -6606,7 +6609,6 @@ arm9 020f96a8 g_hitListFoundOwners
 arm9 020f96ac g_hitListFreeStack
 arm9 020f96a0 g_hitListFoundNumbers
 arm9 020f96b8 g_sphereTestResult
-arm9 020f973c g_objRock2RenderClass
 arm9 020f9748 g_cameraYawQuat
 arm9 020f975c g_courseWaterObject
 arm9 020f9764 g_objGoombaRenderClass
@@ -6687,7 +6689,6 @@ arm9 020f9ab0 g_lakituFrameUp
 arm9 020f9abc g_lakituFrameForward
 arm9 020f9ac8 g_lakituOldKartPos
 arm9 020f9ba8 g_lakituSignAnims
-arm9 020f9bb0 g_lakituSignSecondAnims
 arm9 020f9bf4 g_lakituCurvePoints
 arm9 020f9c00 g_lakituCurveSecondPoint
 arm9 020f9c0c g_lakituCurveThirdPoint

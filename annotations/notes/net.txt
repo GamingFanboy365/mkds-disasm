@@ -1,0 +1,254 @@
+# Networking. An overview is in docs/network.md.
+
+g_netRace:
+  State of the race data exchange over Wi-Fi, 0x760 bytes.
+  +0x0E state, +0x10 next state, +0x12 set when a change is due.
+  +0x14 + aid * 0x38: clock measurement for one console, 12 samples.
+  +0x104 + aid * 0x88: last race state received from that console; the
+  progress word is at +0x80 of the entry.
+  +0x324: 16 outgoing events of 12 bytes.
+  +0x728 frame counter, +0x736 countdown, +0x738 idle counter.
+  +0x740 frames of silence per console, +0x748 mask of lost consoles,
+  +0x749 mask of active ones, +0x74A the loss mask each peer reported.
+
+NetRace_SendPacket:
+  Header of 4 bytes: byte 0 has sender (2 bits), receiver (2 bits) and
+  packet type (4 bits), byte 1 the sender's phase, byte 2 the mask of
+  consoles the sender has lost, byte 3 the size of the body.
+  Types: 0 clock ping, 1 ready, 2 countdown, 3 race state.
+  Returns 0 while the previous packet is still waiting to be sent.
+
+NetRace_SendStateToNextPeer:
+  Every second frame the race state goes to one of the other consoles, in
+  turn, so with four players each of them hears from this one every six
+  frames.
+
+NetRace_ReceiveState:
+  The first word of the body carries a 24-bit frame counter. A packet whose
+  counter is not above the stored one is dropped, so late packets do no
+  harm.
+
+NetRace_CheckTimeouts:
+  A console is reported lost after 600 frames without any packet, or 300 if
+  it has been heard before. It is only removed when all other active
+  consoles say the same. When one or none is left the race ends and the loss
+  that was counted in advance (see Roster_CountLossesInAdvance) is taken
+  back. The jp and kr releases move the second half to a function of its own
+  and take the loss back only if the connection to the service is still
+  good.
+
+NetRace_AddRoundTrip:
+  Collects 12 round trips per console before the start. Values above 1000
+  are ignored; after more than 0x40 ignored ones the console counts as lost.
+
+Roster_CountLossesInAdvance:
+  Adds the losses of a whole series before it starts. They are taken back
+  when the series ends normally, so leaving early costs them.
+
+Roster_AddOrUpdate:
+  60 entries of 0x24 bytes. When all are used the oldest one that is not
+  locked is replaced. The 12-byte friend keys are kept in a second array,
+  and emblems in 12 pages of 5.
+
+FriendKey_GetFriendCode:
+  A friend code is a 12-digit number: the low 32 bits are the profile
+  number, above them are 7 bits of a CRC-8 (polynomial 7) over the profile
+  number and the game code. Codes of another game therefore fail the check.
+
+FriendKey_GetKind:
+  1 temporary login name, 2 friend code typed in, 3 profile number. Bit 2 of
+  the flags is set once both players have added each other.
+
+WifiConfig_LoadAndRepair:
+  Settings live at the end of the firmware memory: three slots of 0x100
+  bytes for access points and one page for the console's Wi-Fi ID, each with
+  a CRC-16. Broken slots are cleared and written back at power-on.
+
+Wifi_StepHello:
+  First step of the set-up between matched players. Messages are 0x44 bytes
+  (the player information is 0x244, the greeting 12) and are repeated until
+  answered. Types: 0 greeting, 1 player information, 2 its receipt, 3 choice
+  of character and kart, 4 choice complete, 5 course vote, 6 votes complete,
+  7 final values, 8 continue?, 9 answers complete.
+
+Wifi_TallyCourseVotes:
+  A tie is broken with a random number seeded by the sum of the clock values
+  that all players sent, so every console picks the same course.
+
+Wifi_ScoreRivals:
+  Rivals are searched with a rating within 1000 of the own one, 0 to 10000.
+
+BlockTransfer_ParseMessage:
+  Message types: 1 idle, 2 and 3 synchronise and reply, 4 and 5 ask for and
+  send a block, 6 and 7 ask for and send the description of an item, 8 and 9
+  finish and receipt, 10 nine bytes of user data, 11 receipt.
+  One bitmap per console remembers which blocks it still needs; the parent
+  sends each wanted block once for everybody.
+
+DownloadBeacon_SendPiece:
+  The program description (0x358 bytes: palette, icon, player name, title,
+  text) does not fit in a beacon. It is cut into pieces of 0x62 bytes, one
+  in every beacon, and the child puts them together again.
+
+DownloadParent_SetChildState:
+  States 1 to 14 of a child, from connected over asked to join, accepted,
+  sending, sent, to booted. The game is told of each change by callback.
+
+DownloadFile_ReadProgram:
+  Reads the program for the child straight from the card and restores the
+  part of the ARM9 code that the card returns in altered form.
+
+DownloadFile_IsSegmentAllowed:
+  Limits for a child program: ARM9 part within 02000000-022C0000, ARM7 part
+  within 02000000-02300000 or 037F8000-0380F000 and at most 0x40000 bytes.
+
+RemoteFs_ArchiveProc:
+  File system of a downloaded game. Reads are turned into requests to the
+  parent, which answers from its own card. Up to 8 requests at a time, each
+  with a window of 0x400 bytes.
+
+LocalNet_PickChannel:
+  Measures how busy each permitted channel is seven times and uses the
+  quietest one.
+
+LocalNet_SendFrame:
+  In a race each console shares 8 bytes per frame: the buttons, a check
+  value and flags. Everything else is computed by every console on its own,
+  so all of them have to stay exactly in step.
+
+LocalNet_MakeRaceBeacon:
+  Announces the lobby: player name, number of players and, for the exchange
+  of ghosts, what is offered.
+
+g_localNet:
+  Local wireless state, 0x1F00 bytes.
+  +0x00 role (1 parent, 2 child), +0x04 phase, +0x08 error (9 is none),
+  +0x0C step, +0x10 set while the driver is busy, +0x44 seven child slots,
+  +0xAC four parents found (0xE0 bytes each), +0x432 own number, +0x454
+  flags (0x40 this is a downloaded game), +0x45C player information (0x22C
+  bytes each), +0x15C8 shared frame blocks (8 bytes each), +0x16A0 twelve
+  file items (0x88 bytes each).
+
+NasAuth_HandleReply:
+  The reply gives a return code; the reported code is that plus 20000 and
+  values of 100 and more are errors. A refused HTTP request gives its status
+  plus 23000. The console ID is confirmed or made anew when asked for.
+
+NetCheck_Thread:
+  Loads a small test page. Status 200 means the internet is reachable. A
+  redirection means that a hotspot shows its login page: the page is passed
+  to the account server, which answers what to send to log in.
+
+ApConnect_ChooseNextScan:
+  Order of the search: listening on all 13 channels, then asking by name for
+  the saved access points and for the names Nintendo uses for its USB
+  adapter and its public hotspots.
+
+ApConnect_GetErrorCode:
+  Codes 50000 to 53299, shown to the player as a number. The hundreds tell
+  the step that failed, the last digits the slot (0 to 2 saved settings, 6
+  USB adapter, 7 and above public hotspots, 99 when no slot was involved).
+
+Available_Poll:
+  Before anything else the service is asked if online play is still offered
+  for the game. One bit of the answer means closed for good, another one
+  closed for now. Two tries of two seconds; no answer counts as open.
+
+Transport_Send:
+  Reliable messages over UDP. Each packet starts with a 2-byte mark. Resent
+  after one second, receipts held back up to 100 ms, a sign of life after 30
+  seconds of silence.
+
+NatPunch_Update:
+  Both consoles send packets to a helper server, which tells each the public
+  address of the other; then both send to each other until one gets through.
+
+Online_Process:
+  States: 0 off, 1 asking if online play is offered, 2 signing in, 3 signed
+  in, 4 updating friends, 5 matching, 6 connected.
+
+Online_StoreError:
+  Error 11 is final: later errors do not replace it and it is not cleared.
+
+OnlineLogin_StepNewUser:
+  Runs at the first sign-in. The temporary name made on the console is
+  replaced by a permanent one, and the profile number goes in the save file.
+
+OnlineFriends_Delete:
+  Used by Roster_DeleteEntry when the console is online. The friend's status
+  is dropped together with the key.
+
+OnlineMatch_HandleCommand:
+  Commands between consoles that want to play together. They are passed on
+  by the server list's computer in matches with anyone, and mostly as short
+  messages of the presence server in matches between friends. 1 ask to join,
+  2 accepted, 3 refused, 4 wait, 5 withdrawn, 6 address for opening a path,
+  7 a newcomer is on the way, 8 connect to this player, 9 connected, 10 move
+  to another host, 11 ask to join after such a move, 12 newcomer gave up, 13
+  to 15 agree that a player has left, 16 list of players to drop, 17 and 18
+  question and answer whether fewer players are enough.
+
+OnlineMatch_SendNewHost:
+  A host that joins another host passes the new one on to its own clients
+  and closes its connections, so that two groups can merge.
+
+g_onlineMatch:
+  +0x0D connected consoles, +0x0E those ready to play, +0x14 agreed ones,
+  +0x15 kind (0 anyone, 1 friends, 2 own open group, 3 joining a friend's
+  group), +0x16 number wanted, +0x20 newcomer's profile, +0x24 addresses,
+  +0xA4 ports, +0xF4 profiles, +0x198 state, +0x2B8 console numbers.
+
+OnlineMatch_RateServers:
+  Gives every open game found a rating: the game's own function decides (see
+  Wifi_ScoreRivals and its neighbours) and a random part mixes equal ones.
+  Games rated 0 or less are dropped from the list.
+
+SocketCore_Thread:
+  Every socket owns one or two threads. A call puts a command in the queue
+  of the thread and, unless the socket is set not to wait, sleeps until
+  done.
+
+SocketCore_OpenBaseSocket:
+  A hidden socket that is always open. Its thread serves all sockets that
+  have no sending thread of their own.
+
+TcpIp_SetConnection:
+  The TCP/IP library keeps the connection in the thread object (+0xA4), so
+  every thread has at most one, and calls take no connection argument.
+
+TcpIp_TimerThread:
+  Once per second: DHCP lease, age of hardware addresses, connections that
+  do not finish opening, incomplete fragments, old SSL sessions.
+
+TcpIp_CheckAddressInUse:
+  Asks the local network twice for the own address. An answer means that
+  another device has it, and the address is given up.
+
+TcpIp_Reassemble:
+  Up to 8 packets in pieces at a time, at most 0x1000 bytes each.
+
+g_tcpIpArpTable:
+  8 entries of 12 bytes: address, hardware address, time.
+
+Ssl_ClientHandshake:
+  SSL 3.0 with two cipher suites, RC4 with MD5 and RC4 with SHA-1. Up to
+  four sessions are remembered and resumed.
+
+Ssl_CheckCertificate:
+  Issuer, signature, date and host name are looked at. The certificates of
+  the accepted issuers are in the overlay; Http_Thread hands them over.
+
+Ssl_ServerHandshake:
+  The game never opens a secure listening socket; this half of the library
+  is unused.
+
+BigNumber_PowerModOdd:
+  Montgomery method, used with private keys. BigNumber_PowerMod is the plain
+  one, used with the public keys of servers.
+
+WifiStation_SendFrame:
+  Waits until the wireless driver has sent the frame. An empty frame is sent
+  whenever the link has been silent for a while, by alarm.
+
+WifiStation_RateSignal:
+  Mean of the last 16 signal values, turned into 0 to 3 bars.

@@ -1115,20 +1115,20 @@ arm9 0202a734 WifiCoursePage_LoadFiles
 arm9 0211a6bc CoursePage_LoadFiles
 arm9 0211dd44 RulePage_LoadFiles
 arm9 02116dd4 WaitMark_Init
-arm9 02116e70 WaitMark_LoadToVram
+arm9 02116e70 WaitMark_PrepareFiles
 arm9 02117224 KartIcon_Init
 arm9 021172a8 KartIcon_InitForRecord
-arm9 0211732c KartIcon_LoadToVram
-arm9 02117388 KartIcon_LoadToVramForRecord
+arm9 0211732c KartIcon_PrepareFiles
+arm9 02117388 KartIcon_PrepareFilesForRecord
 arm9 0211de40 CupName_Init
-arm9 0211de98 CupName_LoadToVram
+arm9 0211de98 CupName_PrepareFiles
 arm9 0211df44 CupMark_Init
 arm9 0211dfb4 CupMark_InitForRecord
 arm9 0217d33c g_kartIcon
 arm9 0217d334 g_waitMark
 arm9 0217d34c g_cupName
 arm9 0217d350 g_cupMark
-ov1 021a1f40 EngineClassPage_LoadToVram
+ov1 021a1f40 EngineClassPage_PrepareFiles
 ov3 021c2454 WifiSetup_Main
 
 # on-screen keyboard: keys, layouts, input (SoftKeys_), and the text being typed (Keyboard_)
@@ -2619,7 +2619,7 @@ ov1 0219e098 SceneCarry_IsAfterCredits
 ov1 0219e0a4 SceneCarry_SetAfterCredits
 
 # ghost choice, battle stage, missions, engine class
-ov1 0219848c TimeTrialMenuPage_LoadToVram
+ov1 0219848c TimeTrialMenuPage_PrepareFiles
 ov1 02198244 TimeTrialMenuPage_DimButton
 ov1 0219827c TimeTrialMenuPage_LightButton
 ov1 02198348 TimeTrialMenuPage_PlaceOffScreen
@@ -2629,7 +2629,7 @@ ov1 0219bfa0 GhostSelectPage_StoreChoice
 ov1 0219bfd4 GhostSelectPage_PreviousGhost
 ov1 0219c038 GhostSelectPage_NextGhost
 ov1 0219c09c GhostSelectPage_DrawGhost
-ov1 0219c6d0 GhostSelectPage_LoadToVram
+ov1 0219c6d0 GhostSelectPage_PrepareFiles
 ov1 0219c8a8 BattleStagePage_UpdateBounce
 ov1 0219c8cc BattleStagePage_UpdateButtons
 ov1 0219cea4 BattleStagePage_PlaceItems
@@ -2639,7 +2639,7 @@ ov1 0219f35c MissionLevelPage_StoreChoice
 ov1 0219f668 MissionLevelPage_IsLevelOpen
 ov1 0219f680 MissionLevelPage_GetWorstRank
 ov1 0219f6c0 MissionLevelPage_LoadFiles
-ov1 0219f83c MissionLevelPage_LoadToVram
+ov1 0219f83c MissionLevelPage_PrepareFiles
 ov1 021a06fc MissionStagePage_IsBouncing
 ov1 021a0600 MissionStagePage_BounceDetails
 ov1 021a0714 MissionStagePage_StoreChoice
@@ -2647,7 +2647,7 @@ ov1 021a0754 MissionStagePage_DrawDetails
 ov1 021a0de8 MissionStagePage_FormatNumber
 ov1 021a0e14 MissionStagePage_CheckAllCleared
 ov1 021a0e5c MissionStagePage_LoadFiles
-ov1 021a1098 MissionStagePage_LoadToVram
+ov1 021a1098 MissionStagePage_PrepareFiles
 ov1 021a1ae8 EngineClassPage_BounceDetails
 ov1 021a1b80 EngineClassPage_IsBouncing
 ov1 021a1b98 EngineClassPage_StoreChoice
@@ -2673,7 +2673,7 @@ ov1 021a1c90 EngineClassPage_ShowItems
 ov1 021a6410 MissionBossIcon_Load
 ov1 021a6480 MissionBossIcon_Exit
 ov1 021a648c MissionBossIcon_Init
-ov1 021a64fc MissionBossIcon_LoadToVram
+ov1 021a64fc MissionBossIcon_PrepareFiles
 ov1 021ca404 g_missionBossIcon
 
 # emblem editor: the picture (one byte per pixel, ordered in 8 by 8 tiles)

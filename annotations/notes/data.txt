@@ -1,7 +1,7 @@
 g_pads:
-  Array of 10 pads, 0x5C bytes each. Labels such as g_padsPressed are
+  Array of 10 pads, 0x5C bytes each. Labels such as g_padsHeld are
   fields of the first pad; the code adds the pad number times 0x5C.
-  +00 buttons held  +02 pressed now  +04 released now  +28 recorder
+  +00 pressed now  +02 held  +04 released now  +28 recorder
   +3C kind of pad  +40 buttons forced on  +42 mask of allowed buttons
   +48/+4A touch x and y  +4C touched  +54 touched in the frame before
   +58 frames since the pen left; below 5 it still counts as touched

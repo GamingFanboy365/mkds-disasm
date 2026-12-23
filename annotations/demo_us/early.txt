@@ -73,7 +73,7 @@ arm9 0201c37c OamRange_CopyMain
 arm9 0201c38c OamRange_CopySub
 arm9 0201c928 Bg_LoadScreenFile
 arm9 0201c9ac Bg_LoadGraphics
-arm9 0201ca0c Bg_LoadPaletteAsTilesFile
+arm9 0201ca0c Bg_LoadMapFile
 
 # putting a screen file on a background (one function per background and kind)
 arm9 0201ca50 Bg_LoadTilesFile
@@ -441,7 +441,7 @@ arm9 0207b654 ScriptExpr_Equal
 arm9 0207b684 ScriptExpr_And
 arm9 0207b6bc ScriptExpr_Or
 arm9 0207b714 Script_ReplaceFunctionCall
-arm9 0207b88c Script_GetVariable
+arm9 0207b88c Script_FindOrAddVariable
 arm9 020f9b14 g_scriptTest
 arm9 020f9d1c g_scriptVariables
 arm9 020f9eac g_scriptLines
@@ -635,7 +635,7 @@ arm9 02081204 E3Menu_ResetTimers
 
 # scene 10: result
 arm9 020fa908 g_e3Result
-arm9 0208f568 E3Result_DrawPoints
+arm9 0208f568 E3Result_DrawTime
 arm9 0208f76c E3Result_Exit
 arm9 0208f780 E3Result_Init
 arm9 0208ff8c E3Result_Update

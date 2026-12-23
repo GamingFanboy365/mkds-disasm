@@ -32,7 +32,7 @@ arm9 020d8db8 kart_shake_width_table
 arm9 020d8df8 kart_shake_height_table
 arm9 020d9044 kart_squash_kind0_height
 arm9 020d9080 kart_respawn_side_by_driver
-arm9 020d9244 kart_unused_damage5_identity_quat
+arm9 020d9244 kart_righting_identity_quat
 arm9 020d9254 kart_update_overturned_identity_quat
 arm9 020d9264 kart_yaw_quat_start
 arm9 020d9274 kart_ground_quat_start

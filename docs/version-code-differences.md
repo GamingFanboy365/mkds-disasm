@@ -1,9 +1,9 @@
 # Differences between the programs of the releases
 
-The four retail programs were compared function by function with
-`tools/port.py diff`, which leaves lists in `build/diff/`. Differences that are only another
-address, another register or another order of the same steps are left out here. Addresses
-are those of `us` unless a release is named.
+The four retail programs, and the Japanese trial version `demo_jp`, were compared function by
+function with `tools/port.py diff`, which leaves lists in `build/diff/`. Differences that are
+only another address, another register or another order of the same steps are left out here.
+Addresses are those of `us` unless a release is named.
 
 In order of the build: `us`, `eu`, `jp`, `kr`. Each keeps the changes of the ones
 before it, except where the region matters.
@@ -79,6 +79,16 @@ The rest is in the library for the online service in overlay 0 (`021A6F50` to
 `021AFE28`, `02185950`, `0219F510`): the version of 12 October instead of 7 October 2005.
 Fields of its connections are cleared at the right place, a thread is woken only if
 it sleeps, and the routine for incoming packets is split into more functions.
+In the encrypted connections (`Ssl_`):
+
+- A record announced as longer than 0x4805 bytes ends the connection. `us` does not check the
+  length.
+- `Ssl_ReceivePart` (`jp` `021A94A4`) collects what has come of a record without waiting for the
+  rest. `Ssl_GetReceivedSize` uses it, so asking how much is there no longer blocks, and
+  answers -1 when the connection is broken. In `us` it waits for the whole record.
+- `Ssl_HandleRecord` (`jp` `021AA118`) was cut out of `Ssl_ReceiveRecord`, as both ways need it.
+- Closing a socket only hands the job to the library's thread (`SocketCore_PostAnywhere`) and
+  does not wait for it.
 
 `0203FED4`, `0204DED2` and `020BEB9C` only look different: the same code was divided
 in another way.
@@ -112,4 +122,75 @@ different in content:
 - **Connection setup** (overlay 3): nearly every function has another number in it. These
   are the numbers of the messages: the Korean list is much shorter. It is started
   with language 6 and the option 0.
+- **Moving the setup to another console** (`SetupMove_GetLanguageDigit`, `kr` `021B99C4`): the
+  digit for the language in the message to the other console is 8 for Korean, and 7 for English
+  if the option 0x20 is set. `us` only counts from 1 by the language.
+- **Leaving the connection setup**: the two task lists have a switch now
+  (`SetupTask_SetEnabled`, `kr` `021CA238`). They are switched off before their memory is
+  freed.
 - **Online library** (overlay 0): version 1.0.10250 of January 2007, with changes everywhere.
+  What `jp` changed in the encrypted connections is in it too.
+- **Friends online** (`OnlineFriends_StartUpdate`, `kr` `02195794`). In `us` the update of the
+  list of friends first signs in to a statistics server and stores and reads values there. In
+  `kr` this step only keeps the arguments and counts as done; the functions of the client for
+  that server (`StatsServer_`) that connect, sign in and store are gone.
+- **Owner's settings** (`OwnerSettings_`, `kr` `020396C4` to `0203A124`). At the start `kr`
+  reads the settings again from their chip, both copies with checksum and counter, and puts the
+  better one at `027FFC80`. On consoles that have the longer settings with a second language
+  field, that field is used if the header of the card names China or Korea. Without a valid
+  copy the settings are zero. As the language of `kr` is fixed, nothing of this can be seen in
+  the game.
+- `Language_IsJapanese`, `RaceHudArt_IsJapanese` and `OpeningTitle_GetAlignment` answer 2 for
+  Korean.
+
+## `jp` and `demo_jp`
+
+`demo_jp` was built after `jp`, for consoles in shops. It has all courses and karts, and the
+repairs of `jp`. Addresses in this section are those of `demo_jp`.
+
+What can be played:
+
+- **Title** (`TitleState02_Update`, `020ADC8C`). Only the first entry works; touching another
+  gives the sound for "not possible". After it comes a page about the controls
+  (`TitleControls_`, `020AD8B8` to `020ADB98`), which waits for A or a touch. The name of the
+  player is not asked for.
+- **Modes** (`MenuPage_TopSelect_Update`, `020CBEC8`). Of the five modes only Grand Prix and
+  missions can be chosen.
+- **Classes** (`EngineClassPage_`). The mirror class is never shown, whatever is unlocked.
+- **Cups** (`CupPage_StateChoose`, `02118A84`). Only the first and the fifth place work, the
+  Mushroom and the Shell Cup. `CupPage_IsCupOpen` still calls four cups open.
+- **Missions** (`MissionLevelPage_CountOpenLevels`, overlay 1 `021A01D8`). Only the first level
+  is open.
+- The rules for the other modes are cut down too, though the menu does not lead there. A series
+  of races (`CourseOrder_Build`, `020461D4`) has the two cups and three battle courses that
+  `us` offers only when a console plays by download, three of the six battle courses can be
+  chosen, and two of the three entries of the time trial menu are refused.
+- The races behind the title come from the same two cups (`DemoRace_ChooseOpenCup`,
+  `0203BA88`).
+
+Nothing is kept:
+
+- `SaveIo_Init` (`0204BDAC`) notes that there is no memory for saving, without looking.
+- The functions that store a Grand Prix result, a time, a kart level and an unlocked item are
+  empty. Results of missions are kept in RAM for the first level, and are cleared when the menu
+  of the modes opens.
+- Pages for cups and courses show no trophies, times or ranks.
+
+How it ends:
+
+- **Playing time** (`TrialTime_CountFrame`, `0203A4D4`). Frames of races outside the Grand Prix
+  are counted, also over several races. After 36000, ten minutes, the closing screen comes. The
+  menu of the modes sets the counter back. A Grand Prix has no limit.
+- **Closing screen** (`Scene_RunThankYou`, `02062170`). This is a new scene, number 16. It
+  comes also after the results of a Grand Prix, when a race is left, and with the buttons that
+  lead to the title in `us`. It stays for six seconds, then the console restarts.
+- **Two minutes without a button or a touch** (`Scene_Run`, `0204888C`) restart the console
+  from every scene, without the closing screen.
+- **Restart** (`OS_ResetSystem`, `0200FD84`). The program is loaded from the card again. The
+  retail versions do not contain this part of the library.
+- **Restart by the card** (`TrialReset_Run`, `02061A10`). Before that the game reads the header
+  of the owner's settings. If the type byte there is 1, and another byte is not 0x18, the
+  console is one made for shops: the game tells the ARM7 that a restart comes and sends a
+  request over the lines on which cards otherwise have their memory for saving, again and
+  again, until it is turned off or restarted from outside. On any other console it does
+  nothing.

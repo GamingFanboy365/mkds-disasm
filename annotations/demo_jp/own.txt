@@ -1,0 +1,96 @@
+# Names read by hand: functions of demo_jp that have no certain counterpart in
+# us or exist only here.  Where a name is also used in us, the function plays
+# the same part there; docs/version-code-differences.md says what differs.
+
+# system library, parts that the finished game does not contain
+arm9 0200cd28 OS_UnlockCardShort
+arm9 0200ce04 OS_TryLockCard
+arm9 0200cec8 OS_TryLockByWord
+arm9 0200db84 STD_EmptyPrint
+arm9 0200ee18 DC_InvalidateAll
+arm9 0200eeec IC_InvalidateAll
+
+# restart of the console from the game
+arm9 0200fd84 OS_ResetSystem
+arm9 0200fe04 OS_SendResetCommand
+itcm 01ff81b4 OS_BootStartProgram
+itcm 01ff8264 OS_BootFillWords
+itcm 01ff8278 OS_BootReadCard
+itcm 01ff83a8 OS_BootLoadProgram
+itcm 01ff8488 OS_BootAfterReset
+arm9 0204a984 SceneRunner_RequestReset
+
+# restart by way of the card, on consoles for shops only
+arm9 020619e0 TrialReset_NotifyArm7
+arm9 02061a10 TrialReset_Run
+arm9 02061b6c TrialReset_RunEnd     # after the endless loop, never reached
+arm9 02061b8c TrialReset_OnNvramReply
+arm9 02061c78 TrialReset_RequestNvramRead
+arm9 02061dec TrialReset_ReadNvram
+arm9 02061e30 TrialReset_ReadByte
+arm9 02061e74 TrialReset_WriteByte
+arm9 02061ec0 TrialReset_SubmitCommand
+arm9 02061f70 TrialReset_IsBusy
+arm9 0206202c TrialReset_SendCommand
+arm9 0206213c TrialReset_InitCard
+
+# limit of the playing time
+arm9 0203a4d4 TrialTime_CountFrame
+arm9 020cc20c TrialTime_Reset
+
+# closing screen, scene 16
+arm9 02062170 Scene_RunThankYou
+arm9 020621b8 SceneThankYou_Update
+arm9 020621c4 SceneThankYou_LateUpdate
+arm9 020621d0 SceneThankYou_Exit
+arm9 020621dc SceneThankYou_Init
+arm9 020d2f04 ThankYouScene_Update
+arm9 020d2f54 ThankYouScene_Exit
+arm9 020d2f60 ThankYouScene_Init
+arm9 020d3130 ThankYouScene_SetSubBg3
+arm9 020d3164 ThankYouScene_SetSubBg2
+arm9 020d3198 ThankYouScene_SetMainBg2
+arm9 020d31cc ThankYouScene_GetHeap
+arm9 020d31e8 ThankYouScene_LateUpdate
+
+# race
+arm9 02059dc4 SceneResult_Exit
+arm9 0205b418 NetRace_RetirePeers
+
+# saving, mostly taken out
+arm9 0204bdac SaveIo_Init
+arm9 02056ed0 Save_SetGrandPrixRecord
+arm9 02056f80 Save_SetTimeTrialRecord
+arm9 02056f98 Unlocks_RaiseKartLevel
+arm9 02057028 Unlocks_Set
+arm9 02057478 MenuTop_ResetMissions
+
+# title screen, with a page about the controls
+arm9 020ad8b8 TitleControls_UpdatePressed
+arm9 020ad8f8 TitleControls_EnterPressed
+arm9 020ad8fc TitleControls_UpdateWait
+arm9 020adab0 TitleControls_EnterWait
+arm9 020adab4 TitleControls_UpdateSlideIn
+arm9 020adb34 TitleControls_EnterSlideIn
+arm9 020adb68 TitleControls_DrawItems
+arm9 020adc8c TitleState02_Update
+
+# menus
+arm9 02119828 CupPage_DrawDetails
+ov1 021a01d8 MissionLevelPage_CountOpenLevels
+
+# online library
+ov0 021a7e00 SocketCore_RunAnywhere
+ov0 021a7e74 SocketCore_PostAnywhere
+ov0 021a7ec8 SocketCore_GetAnyQueue
+ov0 021aa1e8 Ssl_GetReceivedSize
+ov0 021aa264 Ssl_ReceivePart
+ov0 021ab430 Ssl_IncrementSequence
+ov0 021aad98 Ssl_ReceiveRecord
+ov0 021aaed8 Ssl_HandleRecord
+arm9 020ade54 TitleState01_Enter
+arm9 020adda8 TitleState01_Update
+arm9 020add60 TitleState02_Enter
+arm9 020adc84 TitleState03_Enter
+arm9 020adbdc TitleState03_Update
+arm9 020adbd4 TitleState04_Enter

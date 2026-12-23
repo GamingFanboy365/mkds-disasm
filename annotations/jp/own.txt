@@ -1,0 +1,20 @@
+# Names read by hand: functions of jp that have no certain counterpart in us or
+# exist only here.  Where a name is also used in us, the function plays the
+# same part there; docs/version-code-differences.md says what differs.
+
+# the race.  02040000 is no function: a constant in the network library looks
+# like that address, it is the middle of RaceState_UpdateClock
+arm9 0203fef8 RaceState_UpdateClock
+arm9 0205b2e0 NetRace_RetirePeers
+
+# online library: sockets
+ov0 021a7040 SocketCore_RunAnywhere
+ov0 021a70b4 SocketCore_PostAnywhere
+ov0 021a7108 SocketCore_GetAnyQueue
+
+# online library: encrypted connections
+ov0 021a9428 Ssl_GetReceivedSize
+ov0 021a94a4 Ssl_ReceivePart
+ov0 021aa670 Ssl_IncrementSequence
+ov0 021a9fd8 Ssl_ReceiveRecord
+ov0 021aa118 Ssl_HandleRecord

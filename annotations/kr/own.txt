@@ -1,0 +1,30 @@
+# Names read by hand: functions of kr that have no certain counterpart in us or
+# exist only here.  Where a name is also used in us, the function plays the
+# same part there; docs/version-code-differences.md says what differs.
+
+# start-up: the owner's settings are read again from their chip
+arm9 0200ef20 OS_AllocFromArenaHi
+arm9 020396c4 OwnerSettings_Load
+arm9 02039d18 OwnerSettings_PickCopy
+arm9 0203a0a4 OwnerSettings_OnNvramReply
+arm9 0203a0d4 OwnerSettings_InitSystem
+
+# the race
+arm9 0205a5c4 NetRace_CheckTimeouts
+arm9 0205a700 NetRace_RetirePeers
+arm9 0205b748 NetRace_FormatDelays
+
+# online library
+ov0 0219ea64 SocketCore_RunAnywhere
+ov0 0219ead8 SocketCore_PostAnywhere
+ov0 0219eb2c SocketCore_GetAnyQueue
+ov0 021a0e4c Ssl_GetReceivedSize
+ov0 021a0ec8 Ssl_ReceivePart
+ov0 021a2094 Ssl_IncrementSequence
+
+# connection setup
+ov3 021b99c4 SetupMove_GetLanguageDigit
+ov3 021c6634 MoveBoot_EndIfAllBooted
+ov3 021ca238 SetupTask_SetEnabled
+ov0 021a19fc Ssl_ReceiveRecord
+ov0 021a1b3c Ssl_HandleRecord

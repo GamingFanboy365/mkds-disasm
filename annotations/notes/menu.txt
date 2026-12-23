@@ -253,3 +253,37 @@ g_emblemEditor:
   +1090 mode: 0 drawing, 1 templates (2 and 3 their list slides), 4 emblem
   on the kart (5 to 8 changes to and fro), a question before leaving, b
   saving, c done. +108c is called when the animation of a button ends.
+
+local_sync_state_table:
+  States of what consoles of a local group exchange between two scenes;
+  two functions each, on entry and every frame. 0 close, 1 to 4 a download
+  child gets the first files, 5 wait until all are in step, 6 files for
+  those without a card, 7 to 9 player cards, a and b names, c data share, d
+  and e emblems, f done, 10 to 13 files and music of the race or the
+  result, 14 beacon, 15 files of the menu, 16 random wait.
+
+DownloadPlay_CreateFileHeap:
+  Uses the empty variable area of overlay 2 (0x50000 bytes) for the files
+  a download child receives.
+
+BattleOpening_Draw:
+  The name of the kind of battle, drawn while the opening flight over the
+  stage is shown (race kind 4).
+
+Frame_EndWithSwap:
+  Like Frame_End, for the menu and result scenes: the argument says whether
+  the 3D pictures are swapped. Frame_EndMaySkip is used by all others; with
+  its argument set, a late frame is not shown and not waited for.
+
+Battle_Update:
+  Counts down to the end of a battle, checks which drivers pump up
+  a balloon, and handles karts that were hit.
+
+FpTrap_Raise:
+  Reports a floating point exception to the handler set in the C library.
+  The other FpTrap functions only bring one or two operands and the result
+  into the form it wants; their names say which.
+
+Main_OnCardOut:
+  Set as the pull-out callback at start: returns 1. Scenes replace it by
+  one that returns 0 and show their own notice instead.

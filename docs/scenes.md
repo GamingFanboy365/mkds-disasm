@@ -28,7 +28,7 @@ goes on as 3.
 |---|---|---|
 | 0 | `021804C0` | Wi-Fi menu, then the library for Nintendo's online service |
 | 1 | `021804C0` | most pages of the menus, records, options, emblem editor, nickname, ending, mission mode with its bosses |
-| 2 | `021804C0` | 32 bytes, nothing left. See "Test" below |
+| 2 | `021804C0` | no code; its variables are the buffer for the files a download child receives |
 | 3 | `021B7B60` | Wi-Fi connection setup |
 
 A console that got the game over download play has no overlays and stays in
@@ -68,8 +68,10 @@ logo scene follows.
 Scene 5 is a small test of the menu fonts that was left in. Nothing was found that
 asks for it. Its entry in `scene_run_table` is `021804C1`, the start of the overlay
 area. Group 0 always has overlay 1 loaded, and that overlay begins with
-`Scene_RunFontTest`. Overlay 2 lies at the same address and was probably its place
-at first; now it is 32 bytes of zeros with 0x50000 bytes for variables.
+`Scene_RunFontTest`. Overlay 2 lies at the same address but holds no code: it is 32
+bytes of zeros with 0x50000 bytes for variables. A console that plays by download
+loads it (`LocalSync_StateLoadOverlay`, `02058910`) and uses that space as the heap
+for the files the host sends (`DownloadPlay_CreateFileHeap`, `0205A108`).
 
 X changes between a list to choose from and one page for each of the three menu
 fonts; Left and Right turn pages of 96 characters. The scene's archive,

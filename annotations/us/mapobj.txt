@@ -320,6 +320,8 @@ arm9 02073f90 Camera_StartFixedShake
 arm9 02073fb0 Camera_Shake
 arm9 02073fc8 Camera_StartShake
 arm9 0207409c KartCamera_PlaceAt
+arm9 020741a0 KartCamera_MovePosition
+arm9 020745d4 KartCamera_MoveTarget
 arm9 02074828 Camera_ResetFov
 arm9 02074854 Camera_SetNormalFov
 arm9 02074874 Camera_SetFov
@@ -329,6 +331,7 @@ arm9 020748a8 Camera_GetKartCamera
 arm9 020748b8 Camera_StepLookAt
 arm9 02074978 Camera_StepRouteAndLookAt
 arm9 020749a4 Camera_MoveOnRoute
+arm9 02074b00 CourseCamera_UpdateCredits
 arm9 02074e6c Camera_UpdateAttached
 arm9 02075390 Camera_UpdateRouteLookAtKart
 arm9 02075424 OpeningCamera_Step
@@ -340,6 +343,7 @@ arm9 02075a94 CourseCamera_Update
 arm9 02075cf0 CourseCamera_RequestCut
 arm9 02075d08 CourseCamera_Restart
 arm9 02075eb8 Camera_StartGoal
+arm9 02075fe0 KartCamera_UpdateSlopeHeight
 arm9 020760ec KartCamera_Collide
 arm9 02076528 KartCamera_Update
 arm9 02076a5c KartCamera_Reset
@@ -1577,7 +1581,8 @@ arm9 0217b768 g_modelCarAShadow
 arm9 0217b76c g_animCarColors
 arm9 0217b770 g_modelCarTire
 arm9 0217b778 g_modelTruckAShadow
-arm9 0217b780 g_modelTruckA
+arm9 0217b774 g_modelTruckA
+arm9 0217b780 g_modelCarA
 arm9 0217b788 g_animTruckColors
 arm9 0217b78c g_modelBusA
 arm9 0217b790 g_modelBusAShadow

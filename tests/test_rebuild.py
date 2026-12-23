@@ -45,7 +45,18 @@ done:
     ldr r1, =0x02180000
     mov lr, pc
     bx r1
-    pop {r4, lr}
+    cmp r0, #2                  @ upper end first, then the lower one
+    bgt 5f
+    cmp r0, #0
+    addge pc, pc, r0, lsl #2
+    b 6f
+    b 7f
+    b 6f
+    b 7f
+5:  cmp r0, #9
+    beq 7f
+6:  mov r0, #0
+7:  pop {r4, lr}
     bx lr
     .ltorg
     .thumb
@@ -74,6 +85,20 @@ small:
     .thumb_func
 other:
     push {lr}
+    cmp r0, #1
+    bls 4f
+    b 7f
+4:  adds r1, r0, r0             @ the table's branch goes by way of r1
+    add r1, pc
+    ldrh r1, [r1, #8]
+    lsls r1, r1, #16
+    asrs r1, r1, #16
+    add r1, pc
+    bx r1
+5:  .short 6f - 5b + 1
+    .short 7f - 5b + 1
+6:  movs r0, #3
+7:
     ldr r0, =text
     ldrb r0, [r0]
     pop {pc}
@@ -141,7 +166,7 @@ class Rebuild(unittest.TestCase):
     def test_functions(self):
         unit = self.programs[0].by_name['arm9']
         self.assertEqual(sorted(unit.funcs.values()), [False, True, True])
-        self.assertEqual(len(unit.tables), 1)
+        self.assertEqual(len(unit.tables), 2)
         for name in ('ov0', 'ov1'):
             self.assertEqual(len(self.programs[0].by_name[name].funcs), 2)
 

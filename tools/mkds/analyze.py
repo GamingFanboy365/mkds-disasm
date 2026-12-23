@@ -187,9 +187,29 @@ class Program:
             bias = 2                # add pc, rN / table
         else:
             return None
+        if not thumb and insn.cond in (5, 10) and insn.ops.startswith('pc, pc,') \
+                and insn.ops.endswith('lsl #2'):
+            # Only the lower end is checked here (addpl, addge); values past
+            # the upper end were sorted out before.  The branches run up to
+            # the first place that they or a branch just before lead to.
+            at = insn.addr + 8
+            first = min([p.target for a, p in insns.items()
+                         if insn.addr - 24 <= a < insn.addr
+                         and p.kind == 'branch' and p.target >= at],
+                        default=unit.end)
+            word = unit.word(insn.addr + 4)
+            while at < first and at + 4 <= unit.end and word >> 24 == 0xEA:
+                target = unit.decode(at - 4, False, self.v5).target
+                if target >= at:
+                    first = min(first, target)
+                if at < first:
+                    word = unit.word(at)
+                    at += 4
+            limit = (at - insn.addr - 8) // 4
+            return 4 * limit, 0, [insn.addr + 8 + 4 * i for i in range(limit)]
         limit = None
         back = insn.addr
-        bounded = not thumb         # Thumb: the compare before `bhi default`
+        bounded = not thumb         # Thumb: the compare before the branch
         for _ in range(16):
             back -= 2 if thumb else 4
             p = insns.get(back)
@@ -197,14 +217,17 @@ class Program:
                 if thumb:
                     continue
                 break
-            if p.mnem == 'bhi':
+            if p.mnem in ('bhi', 'bls', 'bgt', 'ble'):
                 bounded = True
             elif bounded and p.mnem == 'cmp' and '#' in p.ops:
                 limit = int(p.ops.rsplit('#', 1)[1], 0)
                 break
         if limit is None and thumb:
             # no single bound: the table ends where its first case begins
-            at, limit, first = insn.addr + 2, -1, unit.end
+            at, limit = insn.addr + 2, -1
+            first = min([p.target for p in insns.values()
+                         if p.kind == 'branch' and p.target >= at],
+                        default=unit.end)
             while at + 2 * (limit + 1) < first and limit < 0x400:
                 limit += 1
                 off = unit.half(at + 2 * limit)

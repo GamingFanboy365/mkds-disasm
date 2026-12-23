@@ -15,7 +15,7 @@ import unittest
 TOOLS = os.path.join(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__))), 'tools')
 sys.path.insert(0, TOOLS)
-from mkds import analyze, emit, nds, symbols                    # noqa: E402
+from mkds import analyze, emit, match, nds, symbols             # noqa: E402
 
 spec = importlib.util.spec_from_file_location(
     'mkds_cli', os.path.join(TOOLS, 'mkds.py'))
@@ -144,6 +144,21 @@ class Rebuild(unittest.TestCase):
         self.assertEqual(len(unit.tables), 1)
         for name in ('ov0', 'ov1'):
             self.assertEqual(len(self.programs[0].by_name[name].funcs), 2)
+
+    def test_match_moved_program(self):
+        """The same source at another address, with one function added."""
+        base = 0x02005000
+        extra = '.thumb_func\nextra: movs r0, #9\n lsls r0, r0, #4\n bx lr\n'
+        moved = MAIN.replace('    .thumb_func\nother:',
+                             extra + '    .thumb_func\nother:')
+        main = nds.Module('arm9', base, machine_code(moved, base), 0x20, {})
+        prog = analyze.Program([main], True, [('arm9', base, False, 'entry')],
+                               []).run()
+        m = match.Match(self.programs[0], prog)
+        mine = [k for k in m.a if k[0] == 'arm9']
+        self.assertTrue(all(k in m.pair for k in mine))
+        self.assertEqual(m.changed(), {})
+        self.assertEqual(len([k for k in m.b if k not in m.back]), 1)
 
     def test_same_bytes(self):
         before = [m.data for m in self.rom.modules9 + self.rom.overlays +

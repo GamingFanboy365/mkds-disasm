@@ -23,9 +23,11 @@ class Symbols(dict):
         self.source = {}
 
 
-def load(root, release):
+def load(root, release, skip=()):
     table, seen = Symbols(), {}
     for path in sorted(glob.glob(os.path.join(root, release, '*.txt'))):
+        if os.path.basename(path) in skip:
+            continue
         with open(path, encoding='utf-8') as f:
             for n, line in enumerate(f, 1):
                 line = line.split('#', 1)[0].split()

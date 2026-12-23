@@ -46,7 +46,7 @@ A scene is started by a function in `scene_run_table` (`0215490C`). A second tab
 | 1 | Menu | `02039EEC` | all choices before a race |
 | 2 | Race | `02039F9C` | race, battle, mission, and the credits |
 | 3 | Emblem | `0204A550` | emblem editor |
-| 4 | Menu | `02046A88` | choices on a console that plays by download |
+| 4 | Menu | `02046A88` | empty, not reachable, see below |
 | 5 | Test | `021804C0` (overlay 1, `Scene_RunFontTest`) | test of the menu fonts, not reachable |
 | 6 | WLMenu | `0204AFD0` | search for groups over local wireless |
 | 7 | Option | `0219E90C` (overlay 1) | options |
@@ -61,7 +61,17 @@ A scene is started by a function in `scene_run_table` (`0215490C`). A second tab
 
 `g_sceneRequest` (`021653B8`) holds the previous, the current and the wanted scene.
 The scene's update function writes the wanted number; when none was written the
-logo scene follows.
+logo scene follows. Writing a number to `021653BC` from outside starts any scene, which
+was used for the tests below (`--scene`, see [emulator.md](emulator.md)).
+
+### Scene 4
+
+Its update functions consist of a return. Only the exit does something: it fills in race
+settings. In the emulator both screens stay black, no button has an effect, and the
+scene never ends by itself; it is the same when the program is told that it came over
+download play. Nothing was found that asks for it. A console that plays by download
+uses the pages of scene 1. In the spring trial versions number 4 is the setup menu, so
+this is probably what is left of it.
 
 ### Test
 
@@ -77,11 +87,19 @@ X changes between a list to choose from and one page for each of the three menu
 fonts; Left and Right turn pages of 96 characters. The scene's archive,
 `Scene/Test.carc`, still has the pictures for the list and four fonts.
 
-It no longer works. The list (`ChoiceList_Load`, `020CA6C4`) is shared with the
+It no longer works as it is. The list (`ChoiceList_Load`, `020CA6C4`) is shared with the
 emblem editor and reads its texts from `emblem.bmg`, which the archive does not have.
 When scene 5 is requested in the emulator by writing 5 to `021653BC`, it starts and
-then hangs in the search for the first text. With the three texts skipped it runs
-and reacts to X, but both screens stayed black; why was not looked into.
+then hangs in the search for the first text.
+
+With the three texts skipped (0x2100 written to `020CA700`) it works in the emulator.
+It starts on the page of the first font, and both screens are black, because
+characters are drawn only after Left or Right was pressed. Then the lower screen
+shows them, in white on black. Each font has nine pages: control characters (empty), ASCII, Latin
+letters in two overlapping pages, one page with nothing but the two forms of Œ,
+hiragana, katakana, punctuation and signs, and the symbols of the console: buttons,
+faces, weather, card suits, arrows. Below the symbols the fonts differ, for example "SNES GBA N64 GCN" in
+the third. After the third font X leads to the list: three empty bars and a cursor.
 
 ## The life of a scene
 
@@ -256,6 +274,11 @@ written in an alphabet of 32 characters without 0, 1, I and O. So such a code ca
 checked by whoever receives it. The game itself only writes such codes; there is no
 code that reads them.
 
+Tried in the emulator with best times written into the save data in memory: 1:23.456 gives the
+window, and the code in it, taken apart as described, holds that time, the course,
+the driver, the kart, the letters and the right check sum. With 4:00.000, with no time, or with L and R
+swapped nothing appears.
+
 ## The spring trial versions
 
 `demo_us` and `demo_eu` have no overlays and eleven scenes; the tables are at `020D83F0` and
@@ -268,23 +291,39 @@ code that reads them.
 | 1 | menu of the show version | title, wireless |
 | 2 | race | menu; title after 12 seconds without input (`demo_us`) |
 | 3 | emblem editor, an early one with `Oekaki…` files | nobody |
-| 4 | setup menu | the end of a race in mode 2 |
+| 4 | setup menu, works but draws nothing | the end of a race in mode 2 |
 | 5 | script test | nobody |
 | 6 | wireless connection | first scene after download play; end of a wireless race |
-| 7 | empty, a button leads to the title | nobody |
-| 8 | shows `snap01` to `snap03` of `Record.carc`, has no way out | nobody |
+| 7 | black screens, A leads to the title | nobody |
+| 8 | loads `snap01` to `snap03` of `Record.carc`, shows nothing, has no way out | nobody |
 | 9 | logo | first scene |
 | 10 | result | race |
 
 The **setup menu** lets one choose the way of playing, the course, and
 driver, kart and kind of player for each of the eight places, and starts any race
 with it. The only request for it comes from leaving a race in mode 2, and
-the show menu does not offer that mode, so it cannot be reached by playing.
+the show menu does not offer that mode, so it cannot be reached by playing. In the
+emulator both screens stay black: nothing is ever loaded or drawn. But the
+buttons work. A six times starts a race of eight, Right and A four times a time trial,
+and Right, Right and A five times a balloon battle against seven computers.
 
 The **script test** (`Test.carc`) moves figures on a scrolling background with
 variables called `state`, `count`, `move`, `objX0`, `scriptCount`. Both trial versions
 carry a small script language: lines with `:start`, `:end`, `goto(`, and expressions
 with `rand()`, `sin(` and `cos(`.
 
-To see one of the unused scenes, change the number that the scene loop starts with
-(`SceneGroup_Run`, register r4, value 9).
+In the emulator it shows three to four Marios walking about on a background of stars, behind the
+message "Communication Error. Please wait for the next race."; A leads to the title.
+
+The **emblem editor** works in the emulator: 32 x 32 points, 16 colours of which the first keeps
+changing, a cursor for the stylus or the buttons, and with START a menu in Japanese to
+stop or go on, with or without saving. The upper screen is plain red.
+
+Scene 8 reads the three **pictures** into memory, but its update functions are
+empty and no other code uses the pictures. They show races with Japanese text
+and a round speedometer.
+
+To see one of the unused scenes, write its number to `g_sceneRequest` + 4
+(`020E77D8` in `demo_us`), or change the number that the scene loop starts with
+(`SceneGroup_Run`, register r4, value 9). All of this was seen in `demo_us`;
+`demo_eu` was not tried.

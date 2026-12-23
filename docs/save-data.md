@@ -71,7 +71,9 @@ Writing goes through a thread of its own (`SaveThread_…`), so that menus keep
 moving; the library reads back what it wrote and tries again when it differs.
 
 Holding A, B, X, Y, L and R while the logo is shown leads to the question whether
-all data shall be erased.
+all data shall be erased, with No selected. Yes erases everything and asks for the
+nickname again. If the save data is empty, it is erased without a question. Both were
+seen in the emulator.
 
 ## Contents
 
@@ -101,7 +103,7 @@ rank of all 32 cups. If it is 5, 6 or 7 the player has one, two or three stars; 
 cup without a star, or not yet driven, is enough to have none.
 
 **Time trial** (`NKTA`): from `+4`, 28 bytes for each of 6 tables x 32 courses: driver, time,
-kart, name. Tables 0 to 4 are the five best times; table 5 is probably the best lap.
+kart, name. Tables 0 to 4 are the five best times; table 5 is the best lap.
 
 **Missions** (`NKMR`): from `+4`, a byte for each of the levels x 9 stages: bit 0 done,
 bits 1-7 rank.

@@ -75,6 +75,13 @@ them:
 - The eight racing ones have no staff ghost time and no race time. In the staff
   table, which has room for 40 courses, exactly their places are empty.
 
+None of the nine can be driven as it is: started in place of a mission's course in the
+emulator, `us` crashes while loading each of them. The loader (`0206331C`) asks
+for the textures as a file of their own, `course_model.nsbtx`, which these
+courses do not have. When it is given the model in place of the missing file,
+`mini_block_course` becomes playable. That is not enough for `old_mario_gc` and
+`test1_course`, for reasons not known; the others were not tried that way.
+
 | Course | Since the spring trial versions |
 |---|---|
 | `dokan_course`, `nokonoko_course`, `test1_course`, `test_circle`, `wario_course` | unchanged |

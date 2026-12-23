@@ -42,6 +42,10 @@ computer driver.
 | 0x10 | mirrored course | 46 |
 | 0x20 | camera in front of the kart | 14, 28, 47, 64, 69 |
 
+No mission uses flag 0x04, but it works. Set in memory for mission 46 in the emulator, it ends
+the mission at the first touch of a wall, with reason 3 and "MISSION FAILED!". Without
+it the same drive goes on.
+
 ## Types of goal
 
 | Type | What counts | When it is decided |
@@ -174,6 +178,12 @@ moment. It cannot be beaten by hits either.
 None of these has a map in the final game, but the records are complete, so the
 goals are known.
 
+Their records can be put in place of another mission in memory. In the emulator the game then
+crashes while loading, with black screens, because `CourseMap_Load` does not notice
+that the map is missing (tried with 5 and 18). If the ordinary map of the course is loaded
+instead, the mission starts: 5 shows "00/50" and counts down from 60 seconds, but there
+are no coins on the course; 46 is mirrored.
+
 | Mission | Course | Goal | Limit |
 |---:|---|---|---:|
 | 1 | `old_yoshi_gc` | reach one gate or area | 25 s |
@@ -209,3 +219,11 @@ Mission 52 would have been a boss on `mr_stage4`. No map names it, but the archi
 still holds a map for mission 49 with the Wiggler. In the same way
 `mini_block_course` holds a map for mission 10 with a single Big Bully, although
 that mission runs on `mr_stage1`.
+
+Both were tried in the emulator by changing the course in the record. The map on `mr_stage4`
+still works: a race of three laps against the Wiggler, on a stage that looks like
+`old_kinoko_gc`, with a lower map of lava that does not fit. The one on
+`mini_block_course` crashes while loading, but not because of the map: `0206331C` asks for
+`course_model.nsbtx`, and this course has its textures inside the model instead. When
+the loader is given the model in place of the missing file, the mission runs: one Big
+Bully, a counter "0/3" and 5 minutes, above the lower map of another course.

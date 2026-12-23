@@ -297,7 +297,8 @@ card.
 ## Shy Guys
 
 A group that joins by download play drives as Shy Guys. Each gets a colour of its
-own from `HH_color.NCLR` (`KartModels_ApplyShyGuyColours`, `0207800C`).
+own from `HH_color.NCLR` (`KartModels_ApplyShyGuyColours`, `0207800C`). He also works in
+a normal race when he is written into the settings, see `unused-code.md`.
 
 ## Ghosts
 

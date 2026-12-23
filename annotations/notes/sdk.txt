@@ -1,0 +1,238 @@
+# System library: structures and the odd corners.
+
+g_osThreadInfo:
+  +0 (half-word) a switch is wanted, +2 interrupt nesting, +4 current
+  thread, +8 list of all threads sorted by priority, +c switch callback.
+
+OS_CreateThread:
+  Arguments: thread, entry, argument, end of the stack (it grows down);
+  on the stack: stack size, priority (0 is the highest, 31 the idle
+  thread). The thread starts asleep; OS_WakeupThreadDirect starts it.
+  Thread fields: +0 saved registers, +64 state (1 = ready), +68 next in
+  the list, +6c id, +70 priority, +78/+7c queue links, +80 next in the
+  list of threads that an interrupt has to wake, +84 mutex it waits for,
+  +88/+8c mutexes it holds, +90/+94 ends of the stack, +98 fill mark,
+  +9c threads that wait for its end, +b0 alarm of a sleep, +b4 destructor.
+  Both ends of the stack hold a magic word so that an overflow can be seen.
+
+OS_InitMessageQueue:
+  Arguments: queue, array of words, number of words. Queue fields:
+  +0 threads waiting to send, +8 threads waiting to receive, +10 array,
+  +14 capacity, +18 first used entry, +1c number of used entries.
+
+OS_InitMutex:
+  Fields: +0 waiting threads, +8 owner, +c how often the owner locked it,
+  +10/+14 links in the owner's list. The owner may lock it again.
+
+OS_SetAlarm:
+  Arguments: alarm, delay in ticks (64 bits), callback, argument (on the
+  stack). A tick is 64 system clocks, about 1.9 microseconds.
+  Alarm fields: +0 callback, +4 argument, +c due time (64 bits), +14/+18
+  links, +1c period (64 bits, 0 = once), +24 start of the period.
+
+OS_SetIrqHandler:
+  Arguments: mask of interrupts, handler. Timers 0-3 and DMA channels 0-3
+  go into g_osDmaTimerIrqHandlers (handler, enabled, argument); all others
+  directly into the table at 027e0008.
+
+OS_IrqHandler:
+  Serves the pending interrupt with the highest number only, then goes
+  through OS_IrqReturn. Others are taken by the next interrupt.
+
+OS_IrqReturn:
+  Makes the threads ready that handlers put into the list at 027e0000,
+  and switches threads if one with a better priority can run.
+
+OS_GetInitialArenaLo:
+  Arena numbers: 0 main memory, 2 the extra main memory of a development
+  unit, 3 instruction memory, 4 data memory, 5 shared memory, 6 the
+  memory shared with the ARM7 (empty here). 1 is not used.
+
+PXI_Send:
+  Arguments: tag, data, error flag. One word goes to the other processor:
+  bits 0-4 tag, bit 5 error flag, bits 6-31 data. Tags are listed in
+  docs/system.md.
+
+PXI_IsCallbackReady:
+  Arguments: tag, processor (0 ARM9, 1 ARM7). Reads the word at 027fff88 or
+  027fff8c, where that processor sets one bit for each tag it listens to.
+
+MEM_Copy32:
+  All copies here take (source, destination, size), all fills
+  (value, destination, size). MEM_Fill8 is the exception: (destination,
+  value, size).
+
+DMA_Copy32:
+  Arguments: channel, source, destination, size.
+
+g_gxDmaChannel:
+  Channel for the GX_Load functions, 3 at the start; -1 lets the CPU do
+  the copies. DMA is used only for more than 30h bytes (words) or 1ch
+  bytes (half-words). RTC_DateToDays reads the days before each month from
+  this same address with an index that starts at 1, so the table really
+  begins one word later.
+
+g_vramBanks:
+  Half-words with the banks given to each use: +0 CPU, +2 main background,
+  +4 main sprites, +6 ARM7, +8 texture, +a texture palette, +c clear image,
+  +e and +10 extended palettes of main background and sprites, +12 sub
+  background, +14 sub sprites, +16 and +18 extended palettes of these.
+  The "Disable" functions switch the banks off, the "Release" functions
+  give them back to the CPU.
+
+vram_copy_function_table:
+  One function for each kind of queued copy. Entries 0-3 are for 3D
+  (texture, texture palette, clear colour, clear depth), then the main
+  screen, then the sub screen. The "Alt" functions do the same as the ones
+  without it; they are the entries for a second kind of background map.
+
+VramCopy_Add:
+  Arguments: kind, offset in video memory, source, size. Queues a copy for
+  the next vertical blank. Returns 0 if the queue is full. Queue entry:
+  +0 kind, +4 source, +8 offset, +c size.
+
+Heap_InitCommon:
+  Header of every heap: +0 kind as four letters (expandable or frame heap),
+  +4 link, +c list of the heaps inside this one, +18 start, +1c end,
+  +20 options (bit 0: clear memory when it is handed out).
+
+ExpHeap_Alloc:
+  Arguments: heap, size, alignment. A negative alignment takes the block
+  from the end of the heap. Each block has a header of 10h bytes: +0 mark
+  (used or free), +2 bits 0-7 group, 8-14 gap before the block, 15 taken
+  from the end, +4 size, +8 and +c links.
+
+FrameHeap_Alloc:
+  A heap with two ends. A positive alignment takes memory from the start, a
+  negative one from the end. Single blocks cannot be freed.
+
+FrameHeap_SaveState:
+  Stores both ends under a number; FrameHeap_RestoreState goes back to it
+  and so frees everything that was taken since then.
+
+FS_InitFile:
+  File fields: +0/+4 links, +8 archive, +c flags (bit 2 synchronous, bit 4
+  file is open, bit 5 directory), +10 command, +14 result, +18 waiting
+  threads, from +20 on arguments of the open file or the command.
+
+FS_RunCommand:
+  Arguments: file, command. Asks the archive's own function first (archive
+  +54, used if the command's bit is set in +58). Result 7 or 8 from it means
+  "do the normal thing" through fs_command_table; 8 also stops asking it
+  for this command. Result 6 means the command goes on in the background.
+
+FS_GetOverlayInfo:
+  Fills 24h bytes: the 20h byte entry of the overlay table (+0 id,
+  +4 address, +8 size, +c size of the cleared part, +10/+14 list of set-up
+  functions, +18 file id, +1c packed size with flags in the top byte: bit 0
+  packed, bit 1 signed), then +20 which processor it is for.
+
+FS_CheckOverlayHash:
+  Only used in a game that came over download play. Compares the overlay
+  with a hash from SHA1_Hmac.
+
+FS_StartOverlay:
+  Second half of loading: checks the hash in a download play game, unpacks
+  the overlay if needed and runs its set-up functions. The part to clear
+  was cleared by FS_ClearOverlayMemory before the file was read.
+
+g3d_command_table:
+  Commands of a model's draw list: 0 nothing, 1 end, 2 visibility of a
+  node, 3 load a matrix, 4 material, 5 shape, 6 node, 7 billboard,
+  8 billboard that turns around Y only, 9 mix several matrices, a call a
+  display list, b position scale, c environment map, d projection map. The
+  upper bits of the command byte are options.
+
+g_g3dDraw:
+  Points to the state of the model that is being drawn. The state is
+  188h bytes on the stack of the caller.
+
+g3d_tex_matrix_calc_table:
+  Index: bit 0 no scale, bit 1 no rotation, bit 2 no translation.
+
+SND_AllocCommand:
+  Command: +0 next, +4 number, +8 to +14 four arguments. There are 256. The
+  numbers are listed in docs/system.md.
+
+SND_FlushCommands:
+  Hands the collected commands to the ARM7 as one list. Up to eight lists
+  may be on their way. SND_WaitForTag waits until one of them is done.
+
+g_soundPlays:
+  16 entries of 44h bytes, one for each sequence that can play at once.
+
+g_soundPlayers:
+  32 entries of 24h bytes, one for each player of the sound archive.
+
+CARD_LockBackup:
+  The save memory and the ROM share a bus and a lock. This one is for the
+  save memory; CARD_LockRom also locks the slot against the ARM7.
+
+RTC_SendCommand:
+  Command numbers: 10h date and time, 11h date, 12h time, 13h pulse,
+  14h and 15h alarms, 16h and 17h status, 18h adjustment, 19h free register.
+  The same plus 10h writes instead of reading.
+
+PM_UtilityAsync:
+  Numbers: 1-3 modes of the power light, 4 and 5 lower light on and off,
+  6 and 7 upper light on and off, 8 and 9 both, eh switch the console off.
+
+PM_EnterSleep:
+  First argument: what may wake the console, one bit each (bit 3 is taken
+  back in a download play game, bit 4 if another game is in slot 2). Runs
+  the functions in g_pmBeforeSleepList, sleeps, puts screens and lights
+  back, then runs those in g_pmAfterSleepList. If the game card was pulled
+  out while it slept, the console is switched off instead.
+
+PM_SetLcdPower:
+  The screens can only be switched on again seven frames after they were
+  switched off.
+
+CP_SaveContext:
+  Saves the hardware divider and square root unit, so that a thread or an
+  interrupt can use them.
+
+C_ChangeFpControl:
+  Returns the old control word. Bits in the first argument are replaced by
+  those of the second.
+
+MATH_DivS32:
+  Quotient in r0, remainder in r1.
+
+wm_request_table:
+  2ch functions for the requests of the ARM9: 0 initialise, 1 reset, 2 end,
+  3 enable, 4 disable, 5 power on, 6 power off, 7 set parent data, 8 start
+  as parent, 9 end parent, a scan, b end scan, c connect, d disconnect,
+  e start multi-play, f set data to send, 10 end multi-play, 14 encryption
+  key, 18 game data in the beacon, 19 beacon messages, 1d measure a channel,
+  26 scan with more options, 27 key with more options.
+
+SPI_ThreadMain:
+  All four devices on this bus are served by this one thread: 0 touch
+  screen, 1 settings memory, 2 microphone, 3 power management.
+
+WVR_KeepWirelessModule:
+  First thing the ARM7 does. Puts a copy of the low level wireless code at
+  027e00dc in main memory (ends at 027fa6e0). Wvr_StartUpAsync on the ARM9
+  later gives video memory bank C or D (4, 8 or ch for both) to the ARM7,
+  and WVR_CopyWirelessModule copies the code to 06000000, where it runs.
+
+MicSignal_Analyse:
+  Goes over the newest microphone samples: peak level, number of samples
+  that are cut off, and how far apart the wave crosses the middle. Returns
+  whether the sound counts. Probably tells blowing from other noise.
+
+G3dJointAnim_CalcNode:
+  Moves one node of a model to a frame (fixed point, 12 bits fraction). The
+  "Smooth" functions also blend between two frames; they are used if the
+  frame has a fraction and the animation allows it. The "UseModel" ones take
+  a value from the model when the animation has none.
+
+G3dModel_DrawShape:
+  Arguments: model, material number, shape number, send the material too.
+  Draws one shape without running the model's draw list.
+
+G3dFifo_SetDmaMode:
+  How long display lists are sent: 0 in pieces from the interrupt of the 3D
+  command queue (DMA_SendToFifoByIrq), else in one transfer that the queue
+  itself times (DMA_SendToFifo).

@@ -342,6 +342,8 @@ class Program:
         first = unit.half(addr)
         if first in (0, 0xFFFF):
             return False
+        if first >> 8 == 0xBE:
+            return False        # a breakpoint: in fact a table of bytes
         text = [i.kind for i in trial.insns.values()]
         return first >> 9 == 0x5A or first & 0xFF80 == 0xB080 or \
             len(text) <= 12 and 'jump' in text or 'call' in text or \

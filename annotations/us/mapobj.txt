@@ -293,7 +293,7 @@ arm9 020d9bb8 CourseWater_InitBeach
 arm9 020d9c54 CourseWater_InitMiniStage3
 arm9 020d5dd0 ObjRock_Restart
 arm9 020d634c ObjRock_StartFalling
-arm9 020a1154 Battle_GetShineCount
+arm9 020a1154 Battle_GetScore
 
 # cameras
 arm9 0217ac74 g_kartCamera

@@ -141,8 +141,8 @@ gaps.
 
 * Two triangles of `mansion_course` (type 20, variant 4) have a driving sound,
   the alternating step pair 124/125, but the value for "none" as slipping
-  sound. The caller at `0210B52C` does not test for it and passes it on as an
-  effect number. What this does on a console was not tested.
+  sound. The driving code tests for it, but turning on the spot does not and
+  asks for effect 0xFFFF; see [unused-code.md](unused-code.md).
 * 33 triangles of `mini_dokan_gc` (type 15, variants 1-3) use a column one past
   the end of the rows. Slipping there gives the first landing sound; braking
   gives the number 0xD050, which is not an entry.

@@ -1,0 +1,181 @@
+g_raceSettings:
+  Pointer to what will be played, filled in by the menus.
+  +00 course  +08 mode: 0 Grand Prix, 1 time trial, 2 battle, 3 versus,
+  4 mission, 5 online
+  +0C scene kind: 0 normal, 2 replay, 5 award, 6 credits; 1, 3, 4 and 7 are
+  other scenes without a player
+  +10 engine class  +14 strength of the computers, 1 to 3  +18 battle kind,
+  0 balloons, 1 shines  +1C series is decided by wins if 1
+  +28 mission record; +2F of the block is the goal type
+  +44 limits of a mission  +54/+55 mission numbers  +57 mirrored
+  +58 teams  +60 races done  +62 driver of this console  +63 watched driver
+  +70 + n * 0x30 drivers: +00 kind, +04 team, +0C pad, +14 flags;
+  8 and 4 bytes before it are character and kart, +25 is the region
+  +244 copy of the random start value  +3D0 drivers  +3D1 people
+  +3D8 races in the series
+
+g_raceState:
+  Pointer to the state of the race, 0x524 bytes.
+  +00 frames  +04 clock runs  +08 clock  +0C target time
+  +0E drivers finished  +10 drivers who gave up
+  +14 + n * 0x8C status of a driver:
+    +00 state, 0 to 4  +0C five lap times  +20 total  +24 lap
+    +28 frames in the lead  +30 flags  +32 checkpoint  +34 key checkpoint
+    +36 next one  +38 section  +3A highest lap  +3C bits: place, driver
+    +44 progress in the race  +48 progress in the lap
+  +474 driver at each place  +47C, +498, +4B0 random generators
+  +4CC race is over  +4E0 how it ended  +4F0 watching  +4F4 time limit
+
+RaceState_Init:
+  Also gives the three random generators their start values, see
+  docs/race.md.
+
+g_raceMain:
+  +00 started  +04 frames  +08 frames drawn  +0C frame modulo 8
+  +10 frame modulo 2  +14 frame modulo the number of drivers
+  +20/24 white fog of the lightning, fades in 0x48 frames
+  +28 no player  +3C frame of the finish  +40 direction of the light
+
+g_karts:
+  Pointer to the karts, 0x5A8 bytes each.
+  +044 bits: 1 hop pressed, 2 hopping, 8 drifting, 0x10 on the ground,
+  0x40/0x80 at a wall, 0x100 backwards, 0x8000000 turning on the spot
+  +048 bits: 2 accelerator, 4 brake, 8/0x10 left/right, 0x20 boost,
+  0x40 falling, 0x10000 shot from a cannon, 0x80000 mini-turbo,
+  0x100000 mushroom, 0x4000000 flattened
+  +04C bits: 0x10 tumbling, 0x20 spinning, 0x40 star, 0x80 small,
+  0x2000 slipstream, 0x8000000 ink, 0x10000000 bullet, 0x20000000 stalled
+  +050 direction  +074 driver  +078 pad  +07C bits: 1 this console,
+  2 computer, 0x2000 invisible (Boo)
+  +080 position  +08C previous position  +0A4 velocity  +0CC/D0 speed limits
+  +120 matrix  +180 damage state  +238 frames of boost  +23C mini-turbo
+  +2A4 speed  +2BC height of the hop  +2C4 side of the drift
+  +2CC kart parameters  +2D0 character parameters  +2FC step of the
+  mini-turbo  +310 computer driver  +388 angle of the drift
+  +3C0 frames of falling  +3C4 return point  +3DC surface  +3E0/3E4 its type
+  and variant  +4D4 charge before the start  +518 sound  +590 model
+
+Kart_ChargeMiniTurbo:
+  Counts presses of left and right in turn at +300 and +302 of the kart. Two
+  steps are at least 10 frames apart. +2FC is 1 when the drift starts, 2
+  with the first sparks, 4 when the mini-turbo is ready.
+
+g_kartParams:
+  Pointers to the tables. A kart row has 0x98 bytes, a character row 8; the
+  offsets are in docs/race.md. Battles use kart row 0x25 + character.
+
+kart_surface_table:
+  A row for each of the 22 surface types: function and dust. 2, 3, 5
+  off-road; 7, 18 dash panels; 12 ramp; 15 cannon.
+
+g_kartAi:
+  Block of 0x144 bytes shared by all computer drivers.
+  +000 progress of each driver  +020 driver by place
+  +040 computers by place  +060 people by place  +080 last computer
+  +084 last person  +088 first person
+  +110 to +11C gap in points over the series
+  +128 random generator  +138 level, 0 to 2  +13C how many may chase
+
+KartAi_SetHandlers:
+  Sets eight function pointers from one of four groups: race, battle,
+  mission or award, credits. The other KartAi functions without a kind in
+  the name only call through these.
+
+g_itemKinds:
+  0x1C bytes per item: +00 enabled  +04 allowed online  +08 class
+  +0C number of objects  +10 lasts for a time  +14 how it is held: 0 used at
+  once, 1 one behind the kart, 2 box, 3 row of bananas, 4 ring of shells
+  +18 use function
+
+g_itemClasses:
+  Pointers to 14 classes: green shell, red shell, banana, mushroom, star,
+  spiny shell, lightning, fake box, dropped box, Bob-omb, Blooper, Boo,
+  golden mushroom, bullet. A class has 0xA8 bytes:
+  +00 size of an object  +04 most on the course  +08 same in missions
+  +14 load  +18 init  +1C activate  +20 update while held  +24 let go
+  +28 update  +2C draw  +30 hit test  +34 break  +38 dropped by a kart
+  +3C free  +48 pack for the network  +50 begin one received
+  +84 stops a kart  +88 breaks on a kart  +90 weight  +94 to +9C sounds
+
+g_driverItems:
+  0x210 bytes per driver. +000 roulette: +04 frame, +0C picture, +10 result
+  +030 slot: +00 item (0x13 none), +08 count, +0C timed, +10 timer
+  +058 held items: +00 class (15 none), +08 style, +14 three objects,
+  +20 count, +24 dropping, +170 let go at the next update
+  +1EC buttons  +1F8 driver  +1FC kart  +200 pad  +204 timed item runs
+
+ItemOdds_Roll:
+  Adds up the odds of the driver's place, leaves out items that cannot
+  appear now and draws one with the shared random generator. If nothing
+  is left it gives a banana, or a mushroom online.
+
+HeldItem_UpdateSingle:
+  Lets the item go at once when +170 is set. The use functions of the spiny
+  shell, Blooper and Boo set it, so these are never held.
+
+g_boostBlur:
+  +00 mode: 0 none, 1 3D on both screens, 2 blur. Nothing sets 2, see
+  docs/unused-code.md.  +08 flags  +0A least weight of the old picture
+  +0C amount
+
+g_raceHud:
+  +828 view of the lower screen, 0 to 6  +854 scale of the close map, set
+  once by RaceHud_Init
+
+map_icon_kinds:
+  47 rows of init, free, update, draw. Names MapIcon<number>_ carry the
+  object number in hexadecimal; the rest belongs to icons without one
+  object.
+
+g_battle:
+  Used in battles and in missions with a boss.
+  +n * 0x70: +08 0 plays, 1 or 2 out  +24 already bumped, a word per driver
+  +44 last hit by  +46 team  +48 place, 0 first  +4C balloons or shines
+  +50 spare balloons  +64 wants to blow up a balloon  +6C is doing so
+  +380 to +39C functions of the manager object: steal, trade, lose, out,
+  end, kart was moved  +3A0 shines given out  +3A2 seconds to the next cut
+  +3A8 wait at the end, 90 frames  +3AC highest and +3B0 lowest score
+  +3B4 winning team, -1 while undecided
+
+Battle_KnockOutLowest:
+  End of the countdown in a shine battle. Everybody with the lowest score is
+  out, unless all have the same.
+
+lakitu_state_table:
+  Pairs of init and update: 0 away, 1 wrong way, 2 lap board, 3 start
+  signal, 4 rescue, 5 flies away, 6 comes.
+
+g_lakituSign:
+  What he holds: 0 lap number, 1 last lap, 2 wrong way, 3 start signal,
+  4 nothing.
+
+GhostRecorder_ReadFrame:
+  State of a recorder: +00 buffer, 0xDCC bytes  +04 position  +06 frames of
+  this pair played  +08 0 off, 1 records, 2 plays, 3 full  +0C buffer clean
+
+KartModel_ApplyRegionColours:
+  Other palettes for R.O.B. (character 11) and his karts 34 and 35, when the
+  region of the driver is not 0 (Japan).
+
+KartModels_ApplyShyGuyColours:
+  Gives each driver with character 12 his own palette row.
+
+KartModels_IsHighDetail:
+  Two models exist per character. The better one is for the driver of this
+  console, the watched one, missions, time trials and scenes without a
+  player.
+
+SceneSound_Prepare:
+  The words after 0210766C are a jump table for the course number. The
+  splitter shows them as 30 small functions (02107674 to 021076E8).
+
+KartSound_UpdateSpinTurn:
+  Does not test the slipping sound for "none", see docs/unused-code.md.
+
+surface_sound_columns:
+  Column for each surface type and variant; the rows are in
+  surface_drive_sound_rows: driving, slipping, landing, braking.
+
+RaceSound_HitSoundTrigger:
+  Called when a kart is on ground that starts or stops a sound; the argument
+  is the variant, and the course chooses the row.

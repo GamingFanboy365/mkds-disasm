@@ -31,6 +31,7 @@ class Unit:
         self.raw = []               # ranges that must not be interpreted
         self.why = {}               # function address -> how it was found
         self.jumps = set()          # places reached by `bl` used as a jump
+        self.ends = set()           # unreached ends of functions
         self.tables = {}            # Thumb jump table -> offset bias
         self.lo, self.hi = self.end, self.base      # extent of known code
 
@@ -488,7 +489,99 @@ class Program:
             if not n:
                 break
         self.long_jumps()
+        self.unreached_ends()
         return self
+
+    def unreached_ends(self):
+        """Take back functions that are only the end of the one before.
+
+        Behind an endless loop the compiler still writes the function's exit,
+        and hand-written routines share their ends or jump into the middle of
+        an unrolled loop.  Nothing refers to such a piece.  It shows by being
+        run into, or by releasing stack that it never reserved."""
+        used = set()
+        for unit in self.units:
+            for _addr, insn in self.instructions(unit):
+                if insn.kind in ('call', 'branch'):
+                    used.add(insn.target)
+            for at in range(0, unit.size - 3, 4):
+                if unit.kind[at] not in (ARM, THUMB, CONT):
+                    used.add(struct.unpack_from('<I', unit.data, at)[0] & ~1)
+        for unit in self.units:
+            for addr in sorted(unit.funcs):
+                if unit.why.get(addr) != 'gap' or addr in used or \
+                        not self._same_code_before(unit, addr):
+                    continue
+                if self._runs_into(unit, addr) or \
+                        self._frees_foreign_stack(unit, addr):
+                    thumb = unit.funcs.pop(addr)
+                    if unit.kind[addr - unit.base - 1] == UNKNOWN:
+                        self._forget(unit, addr, thumb)     # it was data
+                    else:
+                        unit.ends.add(addr)
+
+    def _forget(self, unit, addr, thumb):
+        while unit.holds(addr) and \
+                unit.kind[addr - unit.base] == (THUMB if thumb else ARM):
+            insn = unit.decode(addr, thumb, self.v5)
+            for i in range(insn.size):
+                unit.kind[addr - unit.base + i] = UNKNOWN
+            addr += insn.size
+            if insn.ends:
+                break
+
+    def _before(self, unit, addr):
+        at = addr - unit.base - 1
+        while at >= 0 and unit.kind[at] == CONT:
+            at -= 1
+        return at
+
+    def _same_code_before(self, unit, addr):
+        """Whether the last code before addr has its instruction set."""
+        at = self._before(unit, addr)
+        stop = max(at - 0x400, 0)
+        while at > stop and unit.kind[at] in (POOL, TAB16, TAB32, UNKNOWN):
+            at -= 1
+        if unit.kind[at] == CONT:
+            at = self._before(unit, unit.base + at)
+        return at >= 0 and \
+            unit.kind[at] == (THUMB if unit.funcs[addr] else ARM)
+
+    def _frees_foreign_stack(self, unit, start):
+        """Whether some way from start pops what start never pushed."""
+        thumb = unit.funcs[start]
+        want = THUMB if thumb else ARM
+        todo, seen = [start], set()
+        while todo and len(seen) < 2000:
+            addr = todo.pop()
+            while addr not in seen and unit.holds(addr) and \
+                    unit.kind[addr - unit.base] == want:
+                seen.add(addr)
+                insn = unit.decode(addr, thumb, self.v5)
+                name, ops = insn.mnem, insn.ops
+                if name == 'push' or name.startswith('stm') and \
+                        ops.startswith('sp!') or \
+                        name.startswith('sub') and ops.startswith('sp, sp'):
+                    break               # keeps a frame of its own
+                if name.startswith(('pop', 'ldm')) and \
+                        (name.startswith('pop') or ops.startswith('sp!')) or \
+                        name.startswith('add') and ops.startswith('sp, sp'):
+                    return True
+                if insn.kind == 'branch' and insn.target is not None and \
+                        insn.target not in unit.funcs:
+                    todo.append(insn.target)
+                if insn.ends:
+                    break
+                addr += insn.size
+        return False
+
+    def _runs_into(self, unit, addr):
+        at = self._before(unit, addr)
+        if at < 0 or unit.kind[at] not in (ARM, THUMB):
+            return False
+        insn = unit.decode(unit.base + at, unit.kind[at] == THUMB, self.v5)
+        return not insn.ends or insn.kind == 'jump' and \
+            insn.mnem == 'add' and insn.ops.startswith('pc, pc')
 
     def long_jumps(self):
         """Take back functions that are really parts of a bigger one.

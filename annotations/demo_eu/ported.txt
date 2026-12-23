@@ -5980,8 +5980,11 @@ arm9 020d8a54 battle_ai_up_vector
 arm9 020d8a6c kart_sparks_zero_vector
 arm9 020d92f8 title_screen_setup
 arm9 020db07c race_map_zero_vector
+arm9 020ddbf4 map_obj_flag_no_lightning
 arm9 020ddc20 sphere_visible_bit
 arm9 020ddc24 hit_list_flag_disabled
+arm9 020ddc28 hit_list_flag_sort_again
+arm9 020ddc44 obj_rock_flag_no_lightning
 arm9 020dddd0 obj_rock_restart_x_axis
 arm9 020dddc4 obj_rock_restart_up_vector
 arm9 020dddb8 obj_rock_restart_z_axis
@@ -5991,13 +5994,17 @@ arm9 020def08 mapobj_goomba_logic_template
 arm9 020def30 mapobj_goomba_render_template
 arm9 020def5c mapobj_goomba_params_template
 arm9 020df420 mapobj_moving_item_box_logic_template
+arm9 020df4b4 obj_lava_bubble_flag_no_lightning
 arm9 020df4b8 mapobj_lava_bubble_logic_template
 arm9 020df594 mapobj_koopa_block_logic_template
 arm9 020df5bc mapobj_koopa_block_render_template
+arm9 020df620 moving_part_cylinder_surface_flag_top
+arm9 020df624 moving_part_cylinder_surface_flag_side
 arm9 020df9c0 mapobj_bridge_logic_template
 arm9 020df9e8 mapobj_bridge_render_template
 arm9 020dfb94 mapobj_rotator_logic_template
 arm9 020dfbbc mapobj_rotator_render_template
+arm9 020dfcc0 obj_cheep_cheep_flag_no_lightning
 arm9 020dfe40 mapobj_pipe_plant_logic_template
 arm9 020dfe68 mapobj_pipe_plant_render_template
 arm9 020dfe8c mapobj_pipe_plant_params_template
@@ -6014,6 +6021,7 @@ arm9 020e00a8 lakitu_curve_points
 arm9 020e0190 obj_wood_box_flag_no_hit_sound
 arm9 020e0194 obj_wood_box_flag_no_hit
 arm9 020e0198 obj_wood_box_flag_hidden
+arm9 020e019c obj_wood_box_flag_no_lightning
 arm9 020e01a0 mapobj_wood_box_logic_template
 arm9 020e01c8 mapobj_wood_box_render_template
 arm9 020e01ec mapobj_wood_box_params_template
@@ -6073,6 +6081,11 @@ arm9 020e6398 g_vramAllocPalette
 arm9 020e639c g_vramFreePalette
 arm9 020e63a0 vram_frame_compressed_region_order
 arm9 020e63a8 vram_frame_region_order
+arm9 020e63bc g_vramFrameTextureRegion0
+arm9 020e63d4 g_vramFrameTextureRegion1
+arm9 020e63ec g_vramFrameTextureRegion2
+arm9 020e6404 g_vramFrameTextureRegion3
+arm9 020e641c g_vramFrameTextureRegion4
 arm9 020e6434 particle_polygon_draw_functions
 arm9 020e643c particle_polygon_rotate_functions
 arm9 020e6538 main_mainproc_text
@@ -6375,7 +6388,9 @@ arm9 020eb93c kart_flattened_sound
 arm9 020e644c g_soundEffectMode
 arm9 020e6464 g_soundEffectDelaySamples
 arm9 020ebb90 g_stdin
-arm9 020ebc98 c_locale_character_functions
+arm9 020ebc98 c_locale
+arm9 020ebcc0 c_locale_collation
+arm9 020ebd48 c_locale_letter_order
 arm9 020ebe7c c_0x0p0_text
 arm9 020ebe84 g_randSeed
 arm9 020ebf08 c_390625_text
@@ -6477,6 +6492,8 @@ arm9 020ef418 g_sndCurrentTag
 arm9 020ef41c g_sndWaitingLists
 arm9 020ef440 g_sndSharedWorkBuffer
 arm9 020ef6c0 g_sndCommandBuffer
+arm9 020f06c0 g_sndCommandPool
+arm9 020f0ea8 g_sndCommandPoolLast
 arm9 020f0ec0 g_sndAlarmHandlers
 arm9 020f0f20 g_sndSharedWork
 arm9 020f2f64 g_cellTransferSlots
@@ -6762,6 +6779,8 @@ arm9 020fa614 g_wirelessInitialized
 arm9 020fa618 g_wirelessWork
 arm9 020fa61c g_wirelessCommandQueue
 arm9 020fa630 g_wirelessCommandQueueSlots
+arm9 020fa66c g_wirelessPortEventMac
+arm9 020fa67c g_wirelessPortEventSsid
 arm9 020fa6a0 g_wirelessCommandBuffers
 arm9 020fb0a0 g_cardIsEnabled
 arm9 020fb0c0 g_cardWorkBuffer
@@ -7426,6 +7445,7 @@ arm7_a 038075cc g_sndIntervalAlarm
 arm7_a 038075f8 g_sndThread
 arm7_a 03807a70 g_sndChannelsLockedWeakly
 arm7_a 03807a74 g_sndChannelsLockedFully
+arm7_a 03807a78 g_sndPrintVariables
 arm7_a 03807a7c g_sndSeqCacheStart
 arm7_a 03807a84 g_sndSeqCacheBytes
 arm7_a 03807a94 g_sndSharedWork
@@ -7478,6 +7498,7 @@ arm7_a 03809ac8 g_rtcReady
 arm7_a 03809acc g_rtcRequestQueue
 arm7_a 03809ae0 g_rtcRequestMessages
 arm7_a 03809af0 g_rtcThread
+arm7_a 03809bcc g_rtcRequestBase
 arm7_a 03809c68 g_rtcIsBusy
 arm7_a 03809e18 g_wvrState
 arm7_a 03809e20 g_wvrKeptModule
@@ -7485,6 +7506,7 @@ arm7_a 03809e1c g_wvrDriverParam
 arm7_a 03809e24 g_wvrThread
 arm7_a 03809e9c g_wlWork
 arm7_a 0380a45c g_wvrThreadStackEnd
+arm7_a 0380aa5c g_wlDriverWork
 arm7_b 06000000 WM_AllocRequest
 arm7_b 06000070 OS_DisableInterruptsVeneer
 arm7_b 06000078 OS_RestoreInterruptsVeneer
@@ -8088,6 +8110,7 @@ arm7_b 06017f14 g_wlConfirmQueue
 arm7_b 06017f28 g_wlConfirmMessages
 arm7_b 06017f38 g_wmRequestQueue
 arm7_b 06017f4c g_wmRequestMessages
+arm7_b 06018ed4 g_wmWorkUpperPart
 arm7_b 06018fcc g_wlIndicationStack
 arm7_b 060193cc g_wmReplyMutex
 arm7_b 060193f0 g_wmSignalSamples

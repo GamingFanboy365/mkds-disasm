@@ -37,7 +37,7 @@ entry:
     b case0
     b case1
 case0:
-    mov r0, #1
+    bl leaf
     b done
 case1:
     blx small
@@ -63,6 +63,18 @@ done:
     pop {r4, lr}
     bx lr
     .ltorg
+leaf:                           @ a table whose entries return by themselves
+    cmp r0, #9
+    bgt 2f
+    subs r1, r0, #4
+    addpl pc, pc, r1, lsl #2
+    bx lr
+    b 1f
+    bx lr
+    b 1f
+    bx lr
+1:  mov r0, #1
+2:  bx lr
     .thumb
     .thumb_func
 small:
@@ -169,7 +181,8 @@ class Rebuild(unittest.TestCase):
 
     def test_functions(self):
         unit = self.programs[0].by_name['arm9']
-        self.assertEqual(sorted(unit.funcs.values()), [False, True, True])
+        self.assertEqual(sorted(unit.funcs.values()),
+                         [False, False, True, True])
         self.assertEqual(len(unit.tables), 2)
         self.assertEqual(len(unit.ends), 1)
         for name in ('ov0', 'ov1'):

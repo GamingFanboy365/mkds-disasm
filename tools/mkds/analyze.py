@@ -15,6 +15,7 @@ from . import armdis
 UNKNOWN, ARM, THUMB, CONT, POOL, TAB16, TAB32 = range(7)
 
 PUSH_MASK, PUSH = 0xFFFF0000, 0xE92D0000        # stmdb sp!, {...}
+BX_LR = 0xE12FFF1E
 
 
 class Unit:
@@ -199,9 +200,10 @@ class Program:
                          and p.kind == 'branch' and p.target >= at],
                         default=unit.end)
             word = unit.word(insn.addr + 4)
-            while at < first and at + 4 <= unit.end and word >> 24 == 0xEA:
+            while at < first and at + 4 <= unit.end and \
+                    (word >> 24 == 0xEA or word == BX_LR):
                 target = unit.decode(at - 4, False, self.v5).target
-                if target >= at:
+                if target is not None and target >= at:
                     first = min(first, target)
                 if at < first:
                     word = unit.word(at)
@@ -650,8 +652,9 @@ def programs(rom):
     """Both processors' programs of a parsed cartridge image, analysed."""
     main = rom.modules9[0]
     raw = []
-    if main.base == 0x02000000:
-        # the first 2 KB are stored encrypted for the card protocol
+    if main.base & 0x3FFF == 0:
+        # the program starts the image's protected area, whose first 2 KB
+        # are stored encrypted for the card protocol
         raw.append(('arm9', main.base, main.base + 0x800))
     seeds = [('arm9', rom.entry9, False, 'entry')]
     if rom.autoload_done9:

@@ -45,6 +45,8 @@ g_karts:
   0x100000 mushroom, 0x4000000 flattened
   +04C bits: 0x10 tumbling, 0x20 spinning, 0x40 star, 0x80 small,
   0x2000 slipstream, 0x8000000 ink, 0x10000000 bullet, 0x20000000 stalled
+  +048 also: 1 on a dash panel that holds the kart, 0x1000 fallen,
+  0x2000 finished; +04C also: 0x1000 hit another kart, 0x800000 out of view
   +050 direction  +074 driver  +078 pad  +07C bits: 1 this console,
   2 computer, 0x2000 invisible (Boo)
   +080 position  +08C previous position  +0A4 velocity  +0CC/D0 speed limits
@@ -166,8 +168,7 @@ KartModels_IsHighDetail:
   player.
 
 SceneSound_Prepare:
-  The words after 0210766C are a jump table for the course number. The
-  splitter shows them as 30 small functions (02107674 to 021076E8).
+  Also replaces the sounds of a few surfaces, depending on the course.
 
 KartSound_UpdateSpinTurn:
   Does not test the slipping sound for "none", see docs/unused-code.md.
@@ -179,3 +180,35 @@ surface_sound_columns:
 RaceSound_HitSoundTrigger:
   Called when a kart is on ground that starts or stops a sound; the argument
   is the variant, and the course chooses the row.
+
+kart_ai_drag_rules:
+  Rules for holding an item behind the kart. The rules for using one have
+  0xC bytes per item and level: function, how it is used, waiting time as
+  minimum and random part, in units of 8 frames.
+
+RoutePos_NextRandom:
+  A route position has the next point, the previous point, the direction
+  between them and the driver.
+
+blast_kind_table:
+  0x2C bytes per kind: 0 Bob-omb, 1 spiny shell, 2 kart into water, 3 wave,
+  4 splash.
+
+ItemNet_AddReceived:
+  A list has 32 entries of 32 bytes. Events: 0 used or dropped, 1 made,
+  2 gone, 3 new target. ItemNet_RunDelayed runs an entry when its frame has
+  come.
+
+RaceMain_GetCameraKind:
+  0 behind a kart, 1 course camera, 2 opening, 3 credits.
+
+Battle_GetPumpButton:
+  Balloons can be blown up with a button or the microphone;
+  Battle_GetBlowFrames has the frames left since the last blow.
+
+HudStandings_DrawRace:
+  The wide version is for the list of places, the narrow one stands beside
+  the map.
+
+RaceResults_DrawTeams:
+  Two columns, one per team: a total and a row per driver.

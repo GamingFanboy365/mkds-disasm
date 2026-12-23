@@ -21,6 +21,7 @@ at 60 frames per second, and times below are frames.
 | `020797D8` | `KartModels_` | models and palettes of the drivers |
 | `020A0DBC` | `Battle_` | rules of the battles, also used by missions with a boss |
 | `020B03BC` | `RaceHud_`, `Hud`..., `RaceMap_`, `MapIcon` | both screens' displays, map |
+| `0208C4E8` | `KartSparks_`, `Blast_`, ... | effects, see below |
 | `020E7460` | `Lakitu_` | lap board, wrong way, rescue |
 | `020ED2F8` | `Item`..., `Shell_`, `RedShell_`, ... | items |
 | `02105504` | `RaceSound_`, `RaceMusic_`, `KartSound_`, `Emitter_` | sound of the race |
@@ -123,24 +124,101 @@ follows it, and chases a kart once it is near (`red_shell_state_table`, `0216C62
 A spiny shell joins the route of the leader, chases, circles, rises, dives and
 explodes (`0216C694`).
 
+**Online and local races.** Each console decides what happens to its own items and
+sends events to the others (`ItemNet_`, `020FE450` to `020FEC30`): 0 used or
+dropped, 1 made, 2 gone, 3 new target. An event that does not fit into the next
+packet waits in a list, and a received one waits until its frame has come. Karts of
+other consoles are drawn from the last known position, speed and angle, and go on by
+themselves for up to 25 frames if nothing arrives.
+
 ## Computer drivers
 
 Computers steer along the drivers' route of the course map. Their set of functions
 depends on the kind of race (`KartAi_SetHandlers`, `0208C284`): race, battle,
-mission or award scene, credits.
+mission or award scene, credits. `kartAIparam.bin` has a row per course and level.
+The level is the engine class in a Grand Prix and the chosen strength in the other
+modes.
 
-* **Speed.** `kartAIparam.bin` has a row per course and level. The level is the
-  engine class in a Grand Prix and the chosen strength in the other modes.
-* **Catching up.** Every 8 frames `KartAi_UpdateSpeed` (`0207DE84`) sets a new speed
-  for a driver. Each computer has a place it should hold. Ahead of that place it is
-  slowed to 0.9 of its speed, and too far behind the first computer it gets extra
-  speed that grows with the distance (`KartAi_CatchUpSpeed`, `0207D9F0`).
-* **Points.** In a Grand Prix the gap in points between the player and the best
-  computers is read before each race (`KartAi_ReadSeriesGap`, `02085BEC`) and
-  changes how the computers are set up.
-* **Items.** They wait for a time that depends on the level, and use some items only
-  when another kart is within a set distance.
-* With ink on them, computers weave (`KartAi_Steer`, `01FFD224`).
+**The way.** A computer keeps a route position (`RoutePos_`, `0207FD28` to
+`02080E2C`): the next point, the previous one and the direction between them. A
+point is passed when the kart is beyond it or within its width. Where the route
+forks, the next point is drawn at random (`RoutePos_NextRandom`, `02080B1C`); in the
+credits it follows from the number of the kart. The kart does not aim at the point
+itself but at a place beside it, with an offset that wanders
+(`KartAi_AimBesidePoint`, `0207F668`). With ink on them, computers weave
+(`KartAi_Steer`, `01FFD224`).
+
+**Drifts** are written in the route. A setting of the point (1 to 4) starts a drift
+to the left or right, with or without a mini-turbo, if the kart is fast enough and a
+draw allows it; 5 ends the drift (`KartAi_UpdateDrift`, `0207F05C`).
+
+**Stuck.** A kart that is slow and at a wall for 20 frames counts as stuck
+(`KartAi_CheckStuck`, `0207E668`). After 120 frames it goes back to the previous
+point, after 180 more it looks for an area of type 4, which names a point to go to,
+and after another 180 it is put back on the course.
+
+**Speed and catching up.** Every 8 frames `KartAi_UpdateSpeed` (`0207DE84`) sets a
+new speed. Each computer has a place it should hold, dealt out before the start: in
+a Grand Prix the strongest rivals get the first two, depending on the gap in points
+(`KartAi_ReadSeriesGap`, `02085BEC`), the others are drawn. `KartAi_CatchUpSpeed`
+(`0207D9F0`) then does this:
+
+* ahead of its place: x 0.9
+* too far ahead of the next computer, or too close to others: x 0.97
+* too far behind the first computer: extra speed that grows with the distance
+* otherwise x 1.05, up to the top speed, or x 0.98 when just behind the computer
+  ahead
+
+The gap that is allowed grows with the leader's progress through the race: a tenth
+of the full gap at the start, all of it after 30 percent. Computers go by the people
+in the race; only when no person is left against them do they go by each other.
+
+**Items.** When an item is ready, one rule says whether to hold it behind the kart
+(`KartAi_ChooseDragRule`, `0207BECC`) and one how to use it (`KartAi_ChooseUseRule`,
+`0207C144`). Each level has a table with a function and a waiting time per item.
+Shells, bananas, fake boxes and Bob-ombs can be held; a held item is used after a
+while or when the next one arrives.
+
+* Mushrooms are used only when the kart points at its aim: within 20 degrees in a
+  race and 10 in a battle.
+* The leader throws backwards and the last ones forwards; in between it depends on
+  the item (`KartAi_UseItemByRank`, `0207CD74`).
+* Only the highest level looks for a rival to throw at (`KartAi_UseItemAtRival`,
+  `0207D194`; `KartAi_FindRival`, `0207F2E4`).
+* The game presses the buttons of a pad for them (`Pads_PressForComputer`,
+  `0204360C`), so the item code does not know who plays.
+
+**Battles.** A computer looks at one other kart every 8 frames and takes it as
+target when it is near and at about the same height; the lowest level has no target.
+At forks it takes the branch towards the target or a shine, and away from a target
+with a star. After each hit it draws how many balloons it wants to have, 0 to 3, and
+blows them up when there is time (`KartAi_CheckRefillBalloon`, `02088D34`).
+
+## Effects
+
+Particle effects belong to small objects with a block per driver, most of them made
+by a `..._Create` and moved by a `..._Update` function.
+
+* **Dust, splashes, landing** (`KartEffects_`, `g_kartEffects`, `0217AE64`). The
+  surface gives a kind of dust from 0 to 8, and each kind has a function that sets
+  up both wheels. The local driver gets a richer version than the others.
+* **Drift sparks** (`KartSparks_`, `g_kartSparks`, `0217B058`). Two layers for the
+  local driver, one for the rest. The first charge of the mini-turbo shows a burst
+  for 8 frames, the full charge one for 10.
+* **Blasts** (`Blast_`, `g_blasts`, `0217B060`). One pool for five kinds
+  (`blast_kind_table`, `0216618C`): Bob-omb, spiny shell, a kart falling into water,
+  wave, splash.
+* **Weather** (`CourseWeather_Create`, `02082AEC`). Falling particles follow the
+  camera on `old_frappe_64` and `old_luigi_agb`, leans with the speed and fades when
+  the race is over.
+* **Lightning** (`LightningEffect_`) puts one bolt at each kart in turn. Boost
+  flames, slipstream, star and the jet of the Bullet Bill are separate objects.
+* **Trails** (`g_trails`, `0217B06C`) of the spiny shell and of the tyres in the
+  award scene.
+* **Signs** (`RaceSigns_`, `g_raceSigns`, `0217B014`): start, goal, win and the like
+  are models, placed as if they were flat.
+* **Name plates** (`NamePlates_`, `g_namePlates`, `0217AEB0`) with emblem and name,
+  sorted by distance from the camera.
 
 ## Laps, places and finish
 
@@ -245,6 +323,16 @@ What is shown is at `+828` of `g_raceHud` (`0217B330`):
 The map shows objects, not only karts. `map_icon_kinds` (`021691E4`) has 47 rows
 with four functions each, and a row is used if the course has its object. In time
 trials Select shows the path driven so far (`MapTrail_Update`, `020C43C4`).
+
+## Sound of the karts
+
+The engine has a number of revs that moves in steps towards a target, which depends
+on the accelerator and the speed (`KartSound_UpdateEngineRevs`, `02024A88`); the
+revs give the pitch. Sounds of other karts start later the further away they are
+(`SoundDelay_Add`, `0210DDF4`). The music gets quieter next to a Boo and faster in
+the last lap. Some objects move to the music: `MusicCue_` (`0210F744`) counts the
+frames since the sequence last changed one of its variables. Tables of the sounds
+are described in `sound.md`.
 
 ## Lakitu
 

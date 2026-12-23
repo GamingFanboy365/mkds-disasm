@@ -106,7 +106,6 @@ arm9 02005144 FS_UnloadOverlay
 arm9 02005198 FS_LoadOverlay
 arm9 020051f4 FS_StopOverlay
 arm9 02005210 FS_RunOverlayDestructors
-arm9 02005304 FS_UnusedEmpty
 arm9 02005314 FS_StartOverlay
 arm9 02005414 FS_CheckOverlayHash
 arm9 020054b8 FS_ReadOverlay
@@ -466,7 +465,6 @@ arm9 0200f34c OS_DisableProtectionUnit
 arm9 0200f35c OS_SetProtectionRegion1
 arm9 0200f364 OS_SetProtectionRegion2
 arm9 0200f36c OS_ExceptionEntry
-arm9 0200f3cc OS_ExceptionReturn
 arm9 0200f3e0 OS_HandleException
 arm9 0200f3f4 OS_SaveExceptionContext
 arm9 0200f484 OS_CallExceptionHandler
@@ -976,7 +974,6 @@ arm9 02023d84 TextCanvas_DrawGlyphInTile
 arm9 02024000 TextCanvas_FillInTile
 arm9 02024168 TextCanvas_GetObjShape
 arm9 02024184 TextCanvas_GetObjTileOffset
-arm9 0202427c TextCanvas_UnusedEmpty
 arm9 0202428c Text_DrawAligned
 arm9 02024340 Text_DrawBlock
 arm9 020243f0 Text_DrawLines
@@ -1924,7 +1921,6 @@ arm9 0204bb0c SaveIo_SetIdle
 arm9 0204bb1c RemoteFs_StopReadThread
 arm9 0204bb68 RemoteFs_StartReadThread
 arm9 0204bbc4 RemoteFs_ReadThread
-arm9 0204bd18 RemoteFs_UnusedEmpty
 arm9 0204bd30 RemoteFs_WakeReadThread
 arm9 0204bd44 RemoteFs_SetPlayerMask
 arm9 0204bd6c RemoteFs_GetState
@@ -4045,14 +4041,14 @@ arm9 020ad370 TitleScene_NothingOnEnter
 arm9 020ad374 TitleState00_Update
 arm9 020ad3a4 TitleState00_EmptyEnter
 arm9 020ad3a8 TitleScene_UpdateLogoFade
-arm9 020ad41c SceneCarry_SetWord0
+arm9 020ad41c SceneCarry_SetLogoShown
 arm9 020ad430 TitleScene_SetMainBlendAlpha
 arm9 020ad46c TitleScene_Exit
 arm9 020ad484 TitleScene_Init
-arm9 020ad960 SceneCarry_SetWord14
-arm9 020ad974 SceneCarry_SetWord10
+arm9 020ad960 SceneCarry_SetMissionWellDone
+arm9 020ad974 SceneCarry_SetBossBeaten
 arm9 020ad988 SceneCarry_SetMenuEntry
-arm9 020ad99c SceneCarry_SetWord4
+arm9 020ad99c SceneCarry_SetCourseOrderNeeded
 arm9 020ad9b0 TitleScene_SetSubWindows
 arm9 020ad9cc TitleScene_SetMainWindows
 arm9 020ad9e4 TitleScene_SetSubBlendAlpha
@@ -4062,7 +4058,7 @@ arm9 020ada64 TitleScene_SetSubBg3
 arm9 020ada98 TitleScene_SetMainBg3
 arm9 020adacc TitleScene_SetMainBg2
 arm9 020adb00 TitleScene_SetMainBg1
-arm9 020adb3c SceneCarry_GetWord0
+arm9 020adb3c SceneCarry_IsLogoShown
 arm9 020adb50 TitleScene_GetHeap
 arm9 020adb6c TitleScene_Update
 arm9 020adbbc TitleScene_CountFrame
@@ -4177,7 +4173,7 @@ arm9 020b26b4 RacePause_UpdateInput
 arm9 020b2af0 RacePause_GetPlayMode
 arm9 020b2b04 RacePause_CanPauseRacing
 arm9 020b2b8c RacePause_IsRaceOver
-arm9 020b2ba0 RacePause_SetCarryWord14
+arm9 020b2ba0 RacePause_SetMissionWellDone
 arm9 020b2bb4 RacePause_IsJustTouched
 arm9 020b2bd4 RacePause_IsJustTouchedAt
 arm9 020b2c08 RacePause_IsNewContact
@@ -4186,7 +4182,7 @@ arm9 020b2c5c RacePause_IsTouchDown
 arm9 020b2c64 RacePause_IsPadPressed
 arm9 020b2c80 Pad_IsPressed
 arm9 020b2c94 RacePause_GetConsolePad
-arm9 020b2c9c RacePause_GetCarryWord10
+arm9 020b2c9c RacePause_IsBossBeaten
 arm9 020b2cb0 RacePause_CanOpenEndMenu
 arm9 020b2d08 RacePause_IsEndMenuPhase
 arm9 020b2d30 RacePause_IsSaving
@@ -4345,7 +4341,7 @@ arm9 020b9f3c HudRank_Draw
 arm9 020ba52c HudRank_Update
 arm9 020ba64c HudRank_Free
 arm9 020ba660 HudRank_Init
-arm9 020ba760 HudRank_GetWord8
+arm9 020ba760 HudRank_DidGhostFit
 arm9 020ba77c HudItemWindow_Draw
 arm9 020bac94 HudItemWindow_Update
 arm9 020bb65c HudItemWindow_Free
@@ -4593,14 +4589,14 @@ arm9 020cbadc MenuScene_GetHeap
 arm9 020cbaf8 MenuScene_Exit
 arm9 020cbb70 MenuScene_SetSubBlendAlpha
 arm9 020cbbac MenuScene_SetMainBlendAlpha
-arm9 020cbbe8 MenuScene_SetCarryWord10
+arm9 020cbbe8 MenuScene_SetBossBeaten
 arm9 020cbbfc MenuScene_SetEntryKind
 arm9 020cbc10 MenuScene_IsDownloadChild
 arm9 020cbc1c MenuScene_IsBootDownload
 arm9 020cbc44 MenuScene_GetBootInfo
 arm9 020cbc50 MenuScene_Init
-arm9 020cc224 MenuScene_GetCarryWord14
-arm9 020cc238 MenuScene_GetCarryWord10
+arm9 020cc224 MenuScene_IsMissionWellDone
+arm9 020cc238 MenuScene_IsBossBeaten
 arm9 020cc24c MenuScene_SetCourseOrderNeeded
 arm9 020cc260 MenuScene_GetEntryKind
 arm9 020cc274 MenuScene_SetSubWindows
@@ -4739,7 +4735,7 @@ arm9 020ce8ec MenuPage_GetBootInfo
 arm9 020ce8f8 MenuPage_VsCourse_Update
 arm9 020ce924 MenuPage_VsCourse_Vblank
 arm9 020ce97c MenuPage_VsCup_Update
-arm9 020ce9d4 MenuPage_VsCup_SetCarryWord4
+arm9 020ce9d4 MenuPage_VsCup_SetCourseOrderNeeded
 arm9 020ce9e8 MenuPage_VsCup_SetMenuEntry
 arm9 020ce9fc MenuPage_VsCup_GetPlayMode
 arm9 020cea10 MenuPage_VsCup_Vblank
@@ -4750,7 +4746,7 @@ arm9 020ceb04 MenuPage_VsKart_Vblank
 arm9 020ceb30 MenuPage_VsCharacter_Update
 arm9 020ceb68 MenuPage_VsCharacter_Vblank
 arm9 020ceba0 MenuPage_BattleStage_Update
-arm9 020cec38 MenuPage_BattleStage_SetCarryWord4
+arm9 020cec38 MenuPage_BattleStage_SetCourseOrderNeeded
 arm9 020cec4c MenuPage_BattleStage_SetMenuEntry
 arm9 020cec60 MenuPage_BattleStage_Vblank
 arm9 020cec94 MenuPage_BattleSetSubPlanes
@@ -5082,7 +5078,7 @@ arm9 020dd7e0 ObjChomp_GetRender
 arm9 020dd83c ObjChomp_GetParams
 arm9 020dd88c ObjChompChain_ResetLinks
 arm9 020dd92c ObjChompChain_InitLinks
-arm9 020dda08 ObjChompChain_ClearWord8
+arm9 020dda08 ObjChompChain_DetachFromPost
 arm9 020dda14 ObjChompChain_DrawPost
 arm9 020dda7c ObjChompChain_DrawLinks
 arm9 020ddb20 ObjChompChain_StepLinks
@@ -5268,7 +5264,7 @@ arm9 020e4fa4 ObjCheepCheep_GetLogic
 arm9 020e5000 ObjCheepCheep_GetRender2
 arm9 020e505c ObjCheepCheep_GetRender
 arm9 020e50b8 ObjCheepCheep_GetParams
-arm9 020e5108 ObjItemBox_TestGroundBit24
+arm9 020e5108 ObjItemBox_IsOnUpperLayer
 arm9 020e5148 ObjShadow_PlaceOnGround
 arm9 020e5298 ObjShadow_LoadModels
 arm9 020e5324 ObjDraw_ShadowWithAlpha
@@ -5811,20 +5807,48 @@ arm9 02100070 MapObjClass_GetCount
 arm9 021000a4 MapObj_GetCountOfType
 arm9 021000ac MapObj_FindRenderClass
 arm9 02100114 MapObj_FindType
+arm9 0210017c MapItemIcons_GetHeightDivisor
 arm9 02100188 BooItem_Draw
+arm9 021003c4 BooItem_ApplyNetEvent
 arm9 02100438 BooItem_BeginReceived
 arm9 021004a0 BooItem_Serialize
 arm9 021004e8 BooItem_Free
+arm9 02100540 BooItem_UpdateVanish
+arm9 021006dc BooItem_EnterVanish
+arm9 021006e0 BooItem_UpdateReturn
+arm9 021009d8 BooItem_EnterReturn
+arm9 02100b30 BooItem_JoinDrawPosition
+arm9 02100b54 BooItem_SplitDrawPosition
+arm9 02100b60 BooItem_UpdateWait
+arm9 02100ba4 BooItem_EnterWait
+arm9 02100bcc BooItem_UpdateLeaveTarget
+arm9 02100db4 BooItem_EnterLeaveTarget
+arm9 02100dc0 BooItem_UpdateAttack
+arm9 02100ff0 BooItem_StealFromTarget
+arm9 02101154 BooItem_EnterAttack
+arm9 02101348 BooItem_UpdateChoose
+arm9 02101398 BooItem_EnterChoose
+arm9 021013e8 BooItem_UpdateLaunch
+arm9 0210147c BooItem_StepApproach
+arm9 021015f4 BooItem_StepDeparture
+arm9 02101728 BooItem_FollowPath
+arm9 0210187c BooItem_EnterLaunch
+arm9 02101940 BooItem_PlaceAtKart
 arm9 02101c60 BooItem_Update
 arm9 02101cf4 BooItem_Release
+arm9 02101d6c BooItem_PickTargetInBattle
+arm9 02101f58 BooItem_PickTargetByRank
 arm9 021025b4 BooItem_InitObject
 arm9 02102644 Boo_Use
+arm9 02102650 BooItem_CreateEaseFactors
 arm9 021026f4 Blooper_Load
 arm9 02102720 Blooper_BeginReceived
 arm9 02102740 Blooper_Serialize
 arm9 02102788 Blooper_Draw
 arm9 02102968 Blooper_Update
 arm9 02102e68 Blooper_Release
+arm9 02102e94 Blooper_Start
+arm9 02102fe8 Blooper_NextFlightKey
 arm9 02103188 Blooper_InitObject
 arm9 021031c4 Blooper_Use
 arm9 021031d0 Blooper_ChooseVictims
@@ -5858,6 +5882,7 @@ arm9 02104ef0 DroppedBox_Free
 arm9 02104f34 DroppedBox_DropFromKart
 arm9 02104f60 DroppedBox_Allow
 arm9 02104fd4 DroppedBox_GiveToOutPlayers
+arm9 02105138 DriverItems_EndBullet
 arm9 021051b0 Bullet_Use
 arm9 021051f0 CarriedBox_CreateAll
 arm9 021052cc CarriedBox_Attach
@@ -5868,7 +5893,7 @@ arm9 021053c0 CarriedBox_Show
 arm9 02105418 CarriedBox_Take
 arm9 02105440 ObjPlainItemBox_Init
 arm9 0210545c ObjPlainItemBox_GetParams
-arm9 021054ac SceneSound_IsMissionKind9
+arm9 021054ac SceneSound_IsBossMission
 arm9 021054e0 RaceSound_IsActive
 arm9 0210552c MissionPageMusic_Stop
 arm9 02105560 MissionPageMusic_StopAtSlideOut
@@ -6729,8 +6754,8 @@ arm9 02128170 ChoiceWindow_Destroy
 arm9 0212817c ChoiceWindow_Create
 arm9 021282d8 ChoiceWindow_ClearShown
 arm9 021282ec ReturnButton_SetSound
-arm9 02128300 ReturnButton_SetFlagOnDownloadChild
-arm9 02128320 ReturnButton_ClearDownloadChildFlag
+arm9 02128300 ReturnButton_ShowBackground
+arm9 02128320 ReturnButton_HideBackground
 arm9 02128334 ReturnButton_HitTest
 arm9 02128368 Ui_GetHideOffset
 arm9 02128380 Ui_GetShowOffset
@@ -7144,7 +7169,6 @@ arm9 02141dbc C_DecimalMul
 arm9 02142038 C_DecimalFromU64
 arm9 021421e4 C_DecimalRound
 arm9 02142270 C_DecimalIncrement
-arm9 0214233c C_DecimalUnusedEmpty
 arm9 02142348 C_DecimalCheckRound
 arm9 021423c4 C_CountTrailingZeros
 arm9 0214248c C_CompareNoCaseThunk
@@ -7984,7 +8008,7 @@ arm9 021569d0 map_obj_remove_flag_no_hit
 arm9 021569d4 map_obj_remove_flag_hidden
 arm9 021569dc map_obj_remove_flag_asleep
 arm9 021569e0 map_obj_flag_removed
-arm9 021569e4 map_obj_flag_in_mission
+arm9 021569e4 map_obj_flag_in_trial_or_online
 arm9 021569e8 map_obj_create_flag_no_hit
 arm9 021569ec map_obj_flag_no_push
 arm9 021569f0 map_obj_create_flag_hidden
@@ -10219,7 +10243,7 @@ arm9 0217b550 g_mapObjPolygonIdSpecial
 arm9 0217b554 g_mapObjGroupConfig
 arm9 0217b558 g_courseWaterLevel
 arm9 0217b55c g_mapObjPushVectors
-arm9 0217b560 g_mapObjIsMission
+arm9 0217b560 g_mapObjIsTrialOrOnline
 arm9 0217b564 g_courseWater
 arm9 0217b568 g_mapObjFoundList
 arm9 0217b56c g_mapObjTypeCount
@@ -11046,7 +11070,7 @@ ov0 021884c4 ApConnect_IsBeaconLost
 ov0 02188564 ApConnect_FreeScanWork
 ov0 02188594 ApConnect_SlotToEntry
 ov0 021885a0 ApConnect_SetConnectedSlot
-ov0 021885b8 ApConnect_ReadWorkWordC
+ov0 021885b8 ApConnect_GetFailReason
 ov0 021885c4 ApConnect_Fail
 ov0 021885e4 ApConnect_GetState
 ov0 021885f0 ApConnect_SetState
@@ -13287,7 +13311,7 @@ ov1 02185200 EmblemItems_Get
 ov1 0218520c EmblemItems_Draw
 ov1 02185398 EmblemItems_Load
 ov1 021854d8 MenuPage_GrandPrixCup_Update
-ov1 0218551c MenuPage_GrandPrixCup_SetCarryWord4
+ov1 0218551c MenuPage_GrandPrixCup_SetCourseOrderNeeded
 ov1 02185530 MenuPage_GrandPrixCup_SetMenuEntry
 ov1 02185544 MenuPage_GrandPrixCup_Vblank
 ov1 02185578 MenuPage_GrandPrix_SetSubPlanes
@@ -13311,7 +13335,7 @@ ov1 02185860 MenuPage_TimeTrialGhost_SetBg1Scroll
 ov1 0218588c MenuPage_TimeTrialCourse_Update
 ov1 021858c8 MenuPage_TimeTrialCourse_Vblank
 ov1 021858fc MenuPage_TimeTrialCup_Update
-ov1 02185940 MenuPage_TimeTrialCup_SetCarryWord4
+ov1 02185940 MenuPage_TimeTrialCup_SetCourseOrderNeeded
 ov1 02185954 MenuPage_TimeTrialCup_SetMenuEntry
 ov1 02185968 MenuPage_TimeTrialCup_Vblank
 ov1 0218599c MenuPage_TimeTrialKart_Update
@@ -13319,7 +13343,7 @@ ov1 021859c8 MenuPage_TimeTrialKart_Vblank
 ov1 021859f4 MenuPage_TimeTrialCharacter_Update
 ov1 02185a20 MenuPage_TimeTrialCharacter_Vblank
 ov1 02185a58 MenuPage_TimeTrialMenu_Update
-ov1 02185ab4 MenuPage_TimeTrialMenu_SetCarryWordC
+ov1 02185ab4 MenuPage_TimeTrialMenu_SetGhostPage
 ov1 02185ac8 MenuPage_TimeTrialMenu_Vblank
 ov1 02185afc MenuPage_MissionStage_Update
 ov1 02185b28 MenuPage_MissionStage_Vblank
@@ -14675,6 +14699,7 @@ ov3 021b7f8c Aoss_Htonl
 ov3 021b7fc4 Aoss_SocketClose
 ov3 021b7fcc Aoss_SocketBind
 ov3 021b7fd8 Aoss_SocketOpen
+ov3 021b7fe0 Aoss_SetSocketOption
 ov3 021b7fe4 Aoss_SocketSendTo
 ov3 021b7ffc Aoss_SocketPoll
 ov3 021b8048 Aoss_SocketReceiveFrom
@@ -14707,6 +14732,7 @@ ov3 021b886c Aoss_SendHello
 ov3 021b89c4 Aoss_SendForStep
 ov3 021b8a28 Aoss_IsBodyEncrypted
 ov3 021b8a38 Aoss_ParseSettings
+ov3 021b8b5c Aoss_ParseEntry70
 ov3 021b8ba0 Aoss_ParseWpaSettings
 ov3 021b8c70 Aoss_ParseWepSettings
 ov3 021b8dd4 Aoss_ReadLittleEndian
@@ -14971,6 +14997,7 @@ ov3 021c2ff8 SetupScrMain_StepFadeOut
 ov3 021c307c SetupScrMain_BeginFadeOut
 ov3 021c30b4 SetupScrMain_BeginLeave
 ov3 021c30d4 SetupScrMain_ReadButtons
+ov3 021c311c SetupScrMain_EmptyUpdate
 ov3 021c3120 SetupScrMain_ReadInput
 ov3 021c320c SetupScrMain_StepRun
 ov3 021c3224 SetupScrMain_StepButtonsIn
@@ -14984,6 +15011,7 @@ ov3 021c340c SetupScrErase_StepFadeOut
 ov3 021c3494 SetupScrErase_BeginFadeOut
 ov3 021c34dc SetupScrErase_BeginLeave
 ov3 021c34fc SetupScrErase_ReadButtons
+ov3 021c3550 SetupScrErase_EmptyUpdate
 ov3 021c3554 SetupScrErase_ReadInput
 ov3 021c3580 SetupScrErase_StepRun
 ov3 021c3598 SetupScrErase_StepButtonsIn
@@ -14995,6 +15023,7 @@ ov3 021c36c4 SetupScrErased_StepPowerOff
 ov3 021c36f0 SetupScrErased_BeginFadeOut
 ov3 021c3728 SetupScrErased_BeginLeave
 ov3 021c3748 SetupScrErased_ReadButtons
+ov3 021c376c SetupScrErased_EmptyUpdate
 ov3 021c3770 SetupScrErased_ReadInput
 ov3 021c378c SetupScrErased_StepRun
 ov3 021c37a4 SetupScrErased_StepButtonsIn
@@ -15006,6 +15035,7 @@ ov3 021c389c SetupScrInfo_StepFadeOut
 ov3 021c38f0 SetupScrInfo_BeginFadeOut
 ov3 021c392c SetupScrInfo_BeginLeave
 ov3 021c394c SetupScrInfo_ReadButtons
+ov3 021c3970 SetupScrInfo_EmptyUpdate
 ov3 021c3974 SetupScrInfo_ReadInput
 ov3 021c3990 SetupScrInfo_StepRun
 ov3 021c39a8 SetupScrInfo_StepButtonsIn
@@ -15020,6 +15050,7 @@ ov3 021c3c84 SetupScrOptions_StepFadeOut
 ov3 021c3d5c SetupScrOptions_BeginFadeOut
 ov3 021c3da4 SetupScrOptions_BeginLeave
 ov3 021c3dc4 SetupScrOptions_ReadButtons
+ov3 021c3e3c SetupScrOptions_EmptyUpdate
 ov3 021c3e40 SetupScrOptions_ReadInput
 ov3 021c3efc SetupScrOptions_StepRun
 ov3 021c3f14 SetupScrOptions_StepButtonsIn
@@ -15030,6 +15061,8 @@ ov3 021c40b4 SetupScrOptions_Enter
 ov3 021c416c SetupScrMoveSend_OnResult
 ov3 021c41d0 SetupScrMoveSend_StepFadeOut
 ov3 021c4244 SetupScrMoveSend_BeginFadeOut
+ov3 021c4264 SetupScrMoveSend_EmptyUpdate
+ov3 021c4268 SetupScrMoveSend_EmptyInput
 ov3 021c426c SetupScrMoveSend_StepRun
 ov3 021c4280 SetupScrMoveSend_StepFadeIn
 ov3 021c42a8 SetupScrMoveSend_BeginFadeIn
@@ -15039,6 +15072,7 @@ ov3 021c4364 SetupScrMoveDone_StepPowerOff
 ov3 021c4390 SetupScrMoveDone_BeginFadeOut
 ov3 021c43c8 SetupScrMoveDone_BeginLeave
 ov3 021c43e8 SetupScrMoveDone_ReadButtons
+ov3 021c440c SetupScrMoveDone_EmptyUpdate
 ov3 021c4410 SetupScrMoveDone_ReadInput
 ov3 021c442c SetupScrMoveDone_StepRun
 ov3 021c4444 SetupScrMoveDone_StepButtonsIn
@@ -15050,6 +15084,7 @@ ov3 021c4520 SetupScrMoveExplain_StepFadeOut
 ov3 021c455c SetupScrMoveExplain_BeginFadeOut
 ov3 021c458c SetupScrMoveExplain_BeginLeave
 ov3 021c45ac SetupScrMoveExplain_ReadButtons
+ov3 021c45d0 SetupScrMoveExplain_EmptyUpdate
 ov3 021c45d4 SetupScrMoveExplain_ReadInput
 ov3 021c45f0 SetupScrMoveExplain_StepRun
 ov3 021c4608 SetupScrMoveExplain_StepButtonsIn
@@ -15061,6 +15096,7 @@ ov3 021c46f0 SetupScrMoveWarn_StepFadeOut
 ov3 021c4778 SetupScrMoveWarn_BeginFadeOut
 ov3 021c47c0 SetupScrMoveWarn_BeginLeave
 ov3 021c47e0 SetupScrMoveWarn_ReadButtons
+ov3 021c4820 SetupScrMoveWarn_EmptyUpdate
 ov3 021c4824 SetupScrMoveWarn_ReadInput
 ov3 021c4850 SetupScrMoveWarn_StepRun
 ov3 021c4868 SetupScrMoveWarn_StepButtonsIn
@@ -15071,6 +15107,7 @@ ov3 021c4950 SetupScrMoveWarn_Enter
 ov3 021c4988 SetupScrMoveCancelled_Count
 ov3 021c49b0 SetupScrMoveCancelled_StepFadeOut
 ov3 021c49fc SetupScrMoveCancelled_BeginFadeOut
+ov3 021c4a28 SetupScrMoveCancelled_EmptyUpdate
 ov3 021c4a2c SetupScrMoveCancelled_StepRun
 ov3 021c4a40 SetupScrMoveCancelled_StepFadeIn
 ov3 021c4a68 SetupScrMoveCancelled_BeginFadeIn
@@ -15080,6 +15117,7 @@ ov3 021c4b0c SetupScrMoveFailed_StepFadeOut
 ov3 021c4b8c SetupScrMoveFailed_BeginFadeOut
 ov3 021c4bd4 SetupScrMoveFailed_BeginLeave
 ov3 021c4bf4 SetupScrMoveFailed_ReadButtons
+ov3 021c4c34 SetupScrMoveFailed_EmptyUpdate
 ov3 021c4c38 SetupScrMoveFailed_ReadInput
 ov3 021c4c64 SetupScrMoveFailed_StepRun
 ov3 021c4c7c SetupScrMoveFailed_StepButtonsIn
@@ -15091,6 +15129,8 @@ ov3 021c4db4 SetupScrMoveFound_OnEvent
 ov3 021c4dc0 SetupScrMoveFound_StepLeave
 ov3 021c4e58 SetupScrMoveFound_StepFadeOut
 ov3 021c4ea4 SetupScrMoveFound_StepAnswerGone
+ov3 021c4ee4 SetupScrMoveFound_EmptyUpdate
+ov3 021c4ee8 SetupScrMoveFound_EmptyInput
 ov3 021c4eec SetupScrMoveFound_StepAsk
 ov3 021c4f44 SetupScrMoveFound_StepAskIn
 ov3 021c4f64 SetupScrMoveFound_StepFadeIn
@@ -15102,6 +15142,7 @@ ov3 021c50f4 SetupScrMoveWait_StepFadeOut
 ov3 021c51ac SetupScrMoveWait_BeginFadeOut
 ov3 021c5204 SetupScrMoveWait_BeginLeave
 ov3 021c5234 SetupScrMoveWait_ReadButtons
+ov3 021c525c SetupScrMoveWait_EmptyUpdate
 ov3 021c5260 SetupScrMoveWait_ReadInput
 ov3 021c5290 SetupScrMoveWait_StepRun
 ov3 021c52a8 SetupScrMoveWait_StepButtonsIn
@@ -15119,6 +15160,7 @@ ov3 021c549c SetupScrAoss_StepFadeOut
 ov3 021c5538 SetupScrAoss_BeginFadeOut
 ov3 021c5580 SetupScrAoss_BeginLeave
 ov3 021c55b0 SetupScrAoss_ReadButtons
+ov3 021c55d0 SetupScrAoss_EmptyUpdate
 ov3 021c55d4 SetupScrAoss_ReadInput
 ov3 021c5604 SetupScrAoss_StepRun
 ov3 021c5694 SetupScrAoss_StepButtonsIn
@@ -15130,6 +15172,7 @@ ov3 021c5808 SetupScrAoss_IsLidClosed
 ov3 021c5828 SetupScrAossDone_Count
 ov3 021c5850 SetupScrAossDone_StepFadeOut
 ov3 021c58a4 SetupScrAossDone_BeginFadeOut
+ov3 021c58d0 SetupScrAossDone_EmptyUpdate
 ov3 021c58d4 SetupScrAossDone_StepRun
 ov3 021c58e8 SetupScrAossDone_StepFadeIn
 ov3 021c5908 SetupScrAossDone_BeginFadeIn
@@ -15174,6 +15217,7 @@ ov3 021c6cf8 SetupScrTextEntry_Leave
 ov3 021c6dac SetupScrTextEntry_StepKeyboardOut
 ov3 021c6e38 SetupScrTextEntry_CloseKeyboard
 ov3 021c6e60 SetupScrTextEntry_BeginLeave
+ov3 021c6e7c SetupScrTextEntry_EmptyUpdate
 ov3 021c6e80 SetupScrTextEntry_ReadKeyboard
 ov3 021c6fbc SetupScrTextEntry_StepRun
 ov3 021c6fd0 SetupScrTextEntry_StepKeyboardIn
@@ -15193,6 +15237,7 @@ ov3 021c750c SetupScrAddressEntry_Leave
 ov3 021c7584 SetupScrAddressEntry_StepKeypadOut
 ov3 021c75f4 SetupScrAddressEntry_CloseKeypad
 ov3 021c761c SetupScrAddressEntry_BeginLeave
+ov3 021c7638 SetupScrAddressEntry_EmptyUpdate
 ov3 021c763c SetupScrAddressEntry_IsNumberFull
 ov3 021c76ac SetupScrAddressEntry_ReadKeypad
 ov3 021c78c4 SetupScrAddressEntry_StepRun
@@ -15206,6 +15251,7 @@ ov3 021c7b30 SetupScrError_StepFadeOut
 ov3 021c7bb8 SetupScrError_BeginFadeOut
 ov3 021c7bf4 SetupScrError_BeginLeave
 ov3 021c7c14 SetupScrError_ReadButtons
+ov3 021c7c38 SetupScrError_EmptyUpdate
 ov3 021c7c3c SetupScrError_ReadInput
 ov3 021c7c58 SetupScrError_StepRun
 ov3 021c7c70 SetupScrError_StepButtonsIn
@@ -15256,6 +15302,8 @@ ov3 021c97e0 SetupScrManual_LoadGraphics
 ov3 021c993c SetupScrManual_Enter
 ov3 021c9aa0 SetupScrSaved_StepFadeOut
 ov3 021c9ae4 SetupScrSaved_BeginFadeOut
+ov3 021c9b10 SetupScrSaved_EmptyUpdate
+ov3 021c9b14 SetupScrSaved_EmptyInput
 ov3 021c9b18 SetupScrSaved_StepRun
 ov3 021c9b3c SetupScrSaved_StepFadeIn
 ov3 021c9b74 SetupScrSaved_BeginFadeIn
@@ -15268,6 +15316,7 @@ ov3 021c9cec SetupScrSimpleStartPress_StepFadeOut
 ov3 021c9d7c SetupScrSimpleStartPress_BeginFadeOut
 ov3 021c9dcc SetupScrSimpleStartPress_BeginLeave
 ov3 021c9dec SetupScrSimpleStartPress_ReadButtons
+ov3 021c9e14 SetupScrSimpleStartPress_EmptyUpdate
 ov3 021c9e18 SetupScrSimpleStartPress_ReadInput
 ov3 021c9e48 SetupScrSimpleStartPress_StepRun
 ov3 021c9e68 SetupScrSimpleStartPress_StepButtonsIn
@@ -15283,6 +15332,7 @@ ov3 021ca074 SetupScrSimpleStartHold_StepFadeOut
 ov3 021ca0fc SetupScrSimpleStartHold_BeginFadeOut
 ov3 021ca144 SetupScrSimpleStartHold_BeginLeave
 ov3 021ca164 SetupScrSimpleStartHold_ReadButtons
+ov3 021ca18c SetupScrSimpleStartHold_EmptyUpdate
 ov3 021ca190 SetupScrSimpleStartHold_ReadInput
 ov3 021ca1c0 SetupScrSimpleStartHold_StepRun
 ov3 021ca1e0 SetupScrSimpleStartHold_StepButtonsIn
@@ -15294,6 +15344,7 @@ ov3 021ca2e8 SetupScrSimpleStartHold_IsLidClosed
 ov3 021ca308 SetupScrSimpleStartDone_Count
 ov3 021ca330 SetupScrSimpleStartDone_StepFadeOut
 ov3 021ca384 SetupScrSimpleStartDone_BeginFadeOut
+ov3 021ca3b0 SetupScrSimpleStartDone_EmptyUpdate
 ov3 021ca3b4 SetupScrSimpleStartDone_StepRun
 ov3 021ca3c8 SetupScrSimpleStartDone_StepFadeIn
 ov3 021ca3e8 SetupScrSimpleStartDone_BeginFadeIn
@@ -15306,6 +15357,7 @@ ov3 021ca550 SetupScrSimpleStart_StepFadeOut
 ov3 021ca5e0 SetupScrSimpleStart_BeginFadeOut
 ov3 021ca630 SetupScrSimpleStart_BeginLeave
 ov3 021ca650 SetupScrSimpleStart_ReadButtons
+ov3 021ca678 SetupScrSimpleStart_EmptyUpdate
 ov3 021ca67c SetupScrSimpleStart_ReadInput
 ov3 021ca6ac SetupScrSimpleStart_StepRun
 ov3 021ca6cc SetupScrSimpleStart_StepButtonsIn
@@ -15320,6 +15372,7 @@ ov3 021ca890 SetupScrSearch_StepFadeOut
 ov3 021ca92c SetupScrSearch_BeginFadeOut
 ov3 021ca968 SetupScrSearch_BeginLeave
 ov3 021ca988 SetupScrSearch_ReadButtons
+ov3 021ca9b0 SetupScrSearch_EmptyUpdate
 ov3 021ca9b4 SetupScrSearch_ReadInput
 ov3 021ca9d4 SetupScrSearch_CheckFound
 ov3 021caa98 SetupScrSearch_StepRun
@@ -15338,6 +15391,7 @@ ov3 021cafdc SetupScrSlots_StepFadeOut
 ov3 021cb108 SetupScrSlots_BeginFadeOut
 ov3 021cb168 SetupScrSlots_BeginLeave
 ov3 021cb198 SetupScrSlots_ReadButtons
+ov3 021cb280 SetupScrSlots_EmptyUpdate
 ov3 021cb284 SetupScrSlots_ReadInput
 ov3 021cb34c SetupScrSlots_StepRun
 ov3 021cb364 SetupScrSlots_StepButtonsIn
@@ -15352,6 +15406,7 @@ ov3 021cb6b8 SetupScrMethod_StepFadeOut
 ov3 021cb7b0 SetupScrMethod_BeginFadeOut
 ov3 021cb7f8 SetupScrMethod_BeginLeave
 ov3 021cb818 SetupScrMethod_ReadButtons
+ov3 021cb85c SetupScrMethod_EmptyUpdate
 ov3 021cb860 SetupScrMethod_ReadInput
 ov3 021cb990 SetupScrMethod_StepRun
 ov3 021cb9a8 SetupScrMethod_StepButtonsIn
@@ -15365,6 +15420,9 @@ ov3 021cbbd0 SetupScrTest_TaskConnect
 ov3 021cbc28 SetupScrTest_Leave
 ov3 021cbca8 SetupScrTest_StepFadeOut
 ov3 021cbcc8 SetupScrTest_BeginFadeOut
+ov3 021cbce8 SetupScrTest_EmptyButtons
+ov3 021cbcec SetupScrTest_EmptyUpdate
+ov3 021cbcf0 SetupScrTest_EmptyInput
 ov3 021cbcf4 SetupScrTest_StepRun
 ov3 021cbd0c SetupScrTest_StepFadeIn
 ov3 021cbd34 SetupScrTest_BeginFadeIn
@@ -15374,6 +15432,7 @@ ov3 021cbe78 SetupScrTest_Enter
 ov3 021cbee0 SetupScrTestDone_Count
 ov3 021cbf30 SetupScrTestDone_StepFadeOut
 ov3 021cbfa8 SetupScrTestDone_BeginFadeOut
+ov3 021cbfe8 SetupScrTestDone_EmptyUpdate
 ov3 021cbfec SetupScrTestDone_StepRun
 ov3 021cc000 SetupScrTestDone_StepFadeIn
 ov3 021cc020 SetupScrTestDone_BeginFadeIn
@@ -15381,6 +15440,8 @@ ov3 021cc048 SetupScrTestDone_LoadGraphics
 ov3 021cc09c SetupScrTestDone_Enter
 ov3 021cc0c4 SetupScrAskTest_StepFadeOut
 ov3 021cc0f4 SetupScrAskTest_BeginFadeOut
+ov3 021cc11c SetupScrAskTest_EmptyUpdate
+ov3 021cc120 SetupScrAskTest_EmptyInput
 ov3 021cc124 SetupScrAskTest_StepAsk
 ov3 021cc158 SetupScrAskTest_StepFadeIn
 ov3 021cc1b0 SetupScrAskTest_BeginFadeIn
@@ -15389,6 +15450,7 @@ ov3 021cc240 SetupScrAskTest_Enter
 ov3 021cc284 SetupScrUsbDone_Count
 ov3 021cc2ac SetupScrUsbDone_StepFadeOut
 ov3 021cc300 SetupScrUsbDone_BeginFadeOut
+ov3 021cc32c SetupScrUsbDone_EmptyUpdate
 ov3 021cc330 SetupScrUsbDone_StepRun
 ov3 021cc344 SetupScrUsbDone_StepFadeIn
 ov3 021cc364 SetupScrUsbDone_BeginFadeIn
@@ -15398,6 +15460,7 @@ ov3 021cc424 SetupScrUsb_StepFadeOut
 ov3 021cc4ac SetupScrUsb_BeginFadeOut
 ov3 021cc4f4 SetupScrUsb_BeginLeave
 ov3 021cc514 SetupScrUsb_ReadButtons
+ov3 021cc554 SetupScrUsb_EmptyUpdate
 ov3 021cc558 SetupScrUsb_ReadInput
 ov3 021cc584 SetupScrUsb_StepRun
 ov3 021cc59c SetupScrUsb_StepButtonsIn
@@ -15414,6 +15477,7 @@ ov3 021cc888 SetupScrUsbWait_StepFadeOut
 ov3 021cc938 SetupScrUsbWait_BeginFadeOut
 ov3 021cc984 SetupScrUsbWait_BeginLeave
 ov3 021cc9a4 SetupScrUsbWait_ReadButtons
+ov3 021cc9dc SetupScrUsbWait_EmptyUpdate
 ov3 021cc9e0 SetupScrUsbWait_ReadInput
 ov3 021cca10 SetupScrUsbWait_StepRun
 ov3 021cca28 SetupScrUsbWait_StepButtonsIn
@@ -15699,6 +15763,8 @@ ov3 021d3030 SetupInput_Init
 ov3 021d3084 SetupIrq_OnVBlank
 ov3 021d30ac SetupIrq_Restore
 ov3 021d30dc SetupIrq_Install
+ov3 021d3130 SetupList_InsertLast
+ov3 021d313c SetupList_InsertFirst
 ov3 021d3148 SetupList_InsertAfter
 ov3 021d3170 SetupList_Remove
 ov3 021d3198 SetupList_Free
@@ -16309,6 +16375,7 @@ arm7_b 037f8b64 OS_TryLock
 arm7_b 037f8be8 OS_Unlock
 arm7_b 037f8c74 OS_Lock
 arm7_b 037f8cbc OS_InitLocks
+arm7_b 037f8d34 SND_OnAlarmErrorEmpty
 arm7_b 037f8d38 OS_SetThreadDestructor
 arm7_b 037f8d40 OS_EnableScheduler
 arm7_b 037f8d78 OS_DisableScheduler
@@ -16356,6 +16423,7 @@ arm7_b 037f9b6c OS_GetInitialArenaHi
 arm7_b 037f9bdc OS_GetArenaLo
 arm7_b 037f9bf0 OS_GetArenaHi
 arm7_b 037f9c04 OS_InitArenas
+arm7_b 037f9ca8 OS_CheckHeap
 arm7_b 037f9e4c OS_CreateHeap
 arm7_b 037f9ef4 OS_InitHeapTable
 arm7_b 037f9f9c OS_SetCurrentHeap
@@ -16458,6 +16526,8 @@ arm7_b 037fc094 SND_CalcTimer
 arm7_b 037fc1bc SND_PitchTable
 arm7_b 037fc1c8 SND_ThreadMain
 arm7_b 037fc248 SND_IntervalAlarm
+arm7_b 037fc294 SND_EndArchiveReadEmpty
+arm7_b 037fc298 SND_BeginArchiveReadEmpty
 arm7_b 037fc29c SND_WakeThread
 arm7_b 037fc2b8 SND_WaitForInterval
 arm7_b 037fc2e4 SND_StopIntervalAlarm
@@ -16668,7 +16738,6 @@ arm7_b 03803530 MIC_Init
 arm7_b 03803570 MIC_Read12Bit
 arm7_b 03803638 MIC_Read8Bit
 arm7_b 03803700 OS_FastIrqEntry
-arm7_b 038037ec OS_FastIrqReturn
 arm7_b 03803884 OS_RemoveFastIrqEntry
 arm7_b 038038d0 OS_InstallFastIrqEntry
 arm7_b 0380393c OS_SetIrqHandlerQuick
@@ -16747,6 +16816,7 @@ arm7_b 03806128 RTC_ReceiveBytes
 arm7_b 038061e0 WVR_ShutDownThread
 arm7_b 03806404 WL_GetWorkVeneer
 arm7_b 0380640c WL_GetRequestThreadVeneer
+arm7_b 03806414 WL_StopDriverVeneer
 arm7_b 0380641c WL_GetIndicationThreadVeneer
 arm7_b 03806424 WVR_StartShutDown
 arm7_b 038064e0 WVR_StartUpThread
@@ -17096,6 +17166,7 @@ arm7_c 06007e1c WM_InitState
 arm7_c 06007f70 OS_CreateAlarmVeneer
 arm7_c 06007f78 WM_DoEnable
 arm7_c 06007fe4 WM_DoDisable
+arm7_c 06008054 WM_PresetMacRegisters
 arm7_c 0600808c WM_SetupDriver
 arm7_c 060082ac OS_ChooseWirelessChannelsVeneer
 arm7_c 060082b4 WM_DoPowerOn
@@ -17192,6 +17263,8 @@ arm7_c 0600aa54 WL_LeaveParent
 arm7_c 0600aabc WL_SetOwnId
 arm7_c 0600ab00 WL_SetGameInfo
 arm7_c 0600abac WL_SetFirstGameInfo
+arm7_c 0600abf8 WL_SetTxPowerBit1
+arm7_c 0600ac28 WL_ClearTxPowerBit1
 arm7_c 0600ac7c WL_SetMaxQueueTime
 arm7_c 0600ace4 WL_PowerUp
 arm7_c 0600ad78 WL_PowerDown
@@ -17248,6 +17321,7 @@ arm7_c 0600cf6c WL_IrqTransmitDone
 arm7_c 0600d1dc WL_IrqReceiveEvent
 arm7_c 0600d3a0 WL_IrqTransmitEvent
 arm7_c 0600d4cc WL_IrqCounterOverflow
+arm7_c 0600d508 WL_AckIrqBit11
 arm7_c 0600d51c WL_IrqActiveZoneEnd
 arm7_c 0600d598 WL_IrqBeaconTime
 arm7_c 0600d894 WL_IrqBeforeBeacon
@@ -17296,11 +17370,13 @@ arm7_c 0600efd8 WL_WaitRadioBus
 arm7_c 0600f00c WL_WaitBasebandBus
 arm7_c 0600f040 WL_WaitTransmitterIdle
 arm7_c 0600f078 WL_WaitWithAlarm
+arm7_c 0600f0ec WL_WaitRfPinBit7
 arm7_c 0600f118 WL_InitCommands
 arm7_c 0600f134 WL_TaskSendReports
 arm7_c 0600f19c WL_SendReport
 arm7_c 0600f22c WL_DoInvalid
 arm7_c 0600f234 WL_TaskRunCommands
+arm7_c 0600f54c WL_ClearCommandState
 arm7_c 0600f58c WL_ReportBeacon
 arm7_c 0600f6b8 WL_ReportBeaconSent
 arm7_c 0600f720 WL_ReportBeaconLost
@@ -17484,6 +17560,8 @@ arm7_c 060187ec SPI_UnlockBusVeneer
 arm7_c 060187f4 WL_ReadFlash
 arm7_c 06018844 WL_ReadFlashCopy
 arm7_c 060188a4 WL_WaitFlash
+arm7_c 060188e4 NVRAM_ReadStatusVeneer
+arm7_c 060188ec NVRAM_ResetChipVeneer
 arm7_c 060188f4 WL_CheckFlashSettings
 arm7_c 060189a0 wm_request_table
 arm7_c 06018a50 wl_task_table

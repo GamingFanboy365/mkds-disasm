@@ -129,7 +129,6 @@ arm9 02008c08 OS_EnableProtectionUnit
 arm9 02008c18 OS_DisableProtectionUnit
 arm9 02008c28 OS_SetProtectionRegion1
 arm9 02008c30 OS_ExceptionEntry
-arm9 02008c90 OS_ExceptionReturn
 arm9 02008ca4 OS_HandleException
 arm9 02008cb8 OS_SaveExceptionContext
 arm9 02008d48 OS_CallExceptionHandler
@@ -893,7 +892,8 @@ arm9 0209b1b0 ObjPipe_Draw
 arm9 0209b188 ObjPipe_BeginDraw
 arm9 0209b254 ObjItemBox_BeginDraw2
 arm9 0209b4a8 ObjItemBox_BeginDraw3
-arm9 0209b9e8 ObjLavaBubble_BeginUpdate
+arm9 0209c3d8 ObjLavaBubble_HitItem
+arm9 0209c8ac ObjLavaBubble_BeginUpdate
 arm9 0209c8c4 ObjKoopaBlock_IsType
 arm9 0209c8dc ObjKoopaBlock_DrawAll
 arm9 0209c9cc ObjKoopaBlock_EnterState2
@@ -1268,7 +1268,6 @@ arm9 020c50e0 C_DecimalMul
 arm9 020c5360 C_DecimalFromU64
 arm9 020c550c C_DecimalRound
 arm9 020c5598 C_DecimalIncrement
-arm9 020c5668 C_DecimalUnusedEmpty
 arm9 020c5674 C_DecimalCheckRound
 arm9 020c56f0 C_CountTrailingZeros
 arm9 020c57b8 C_DebugPutChar
@@ -1935,8 +1934,6 @@ arm9 020f976c g_modelKuribo
 arm9 020f97a4 g_modelEarthenPipe2
 arm9 020f97ac g_modelQuestion
 arm9 020f97bc g_modelBox
-arm9 020f97b8 g_animLavaBubble
-arm9 020f9804 g_objKoopaBlockRenderClass
 arm9 020f9844 g_modelChoropu
 arm9 020f984c g_objBridgeRenderClass
 arm9 020f9860 g_objRotatorRenderClass
@@ -2203,6 +2200,7 @@ arm7_a 037f98e4 OS_GetInitialArenaHi
 arm7_a 037f9954 OS_GetArenaLo
 arm7_a 037f9968 OS_GetArenaHi
 arm7_a 037f997c OS_InitArenas
+arm7_a 037f9a20 OS_CheckHeap
 arm7_a 037f9bc4 OS_CreateHeap
 arm7_a 037f9c6c OS_InitHeapTable
 arm7_a 037f9d14 OS_SetCurrentHeap
@@ -2296,6 +2294,8 @@ arm7_a 037fbe0c SND_CalcTimer
 arm7_a 037fbf34 SND_PitchTable
 arm7_a 037fbf40 SND_ThreadMain
 arm7_a 037fbfc0 SND_IntervalAlarm
+arm7_a 037fc00c SND_EndArchiveReadEmpty
+arm7_a 037fc010 SND_BeginArchiveReadEmpty
 arm7_a 037fc014 SND_WakeThread
 arm7_a 037fc030 SND_WaitForInterval
 arm7_a 037fc05c SND_StopIntervalAlarm
@@ -2447,7 +2447,6 @@ arm7_a 038030a8 MIC_Init
 arm7_a 038030e8 MIC_Read12Bit
 arm7_a 038031b0 MIC_Read8Bit
 arm7_a 03803278 OS_FastIrqEntry
-arm7_a 03803364 OS_FastIrqReturn
 arm7_a 038033fc OS_RemoveFastIrqEntry
 arm7_a 03803448 OS_InstallFastIrqEntry
 arm7_a 038034b4 OS_SetIrqHandlerQuick
@@ -2525,6 +2524,7 @@ arm7_a 03805c8c RTC_ReceiveBytes
 arm7_a 03805d44 WVR_ShutDownThread
 arm7_a 03805f68 WL_GetWorkVeneer
 arm7_a 03805f70 WL_GetRequestThreadVeneer
+arm7_a 03805f78 WL_StopDriverVeneer
 arm7_a 03805f80 WL_GetIndicationThreadVeneer
 arm7_a 03805f88 WVR_StartShutDown
 arm7_a 03806044 WVR_StartUpThread

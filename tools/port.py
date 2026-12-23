@@ -39,6 +39,7 @@ def names(source, target, matches, table):
     own = symbols.load(NOTES, target, skip=(PORTED,))
     taken = {(k[0].startswith('arm7'), n) for k, n in own.items()}
     order = [u.name for m in matches for u in m.pa.units]
+    claims = {}                 # place -> [(votes, name)]
     for key, name in sorted(table.items(),
                             key=lambda i: (order.index(i[0][0]), i[0][1])):
         place = None
@@ -49,7 +50,17 @@ def names(source, target, matches, table):
             lost.append(name)
         elif place not in own and (place[0].startswith('arm7'), name) \
                 not in taken:
-            out.append('%s %08x %s' % (place[0], place[1], name))
+            votes = max(m.data[key][place] if key in m.data else 0
+                        for m in matches)
+            claims.setdefault(place, []).append((votes, name))
+    for place, found in claims.items():
+        # two variables may have become one, or one of them is misjudged
+        found.sort(reverse=True)
+        if len(found) > 1 and found[0][0] < 2 * found[1][0] + 1:
+            lost += [name for _v, name in found]
+            continue
+        lost += [name for _v, name in found[1:]]
+        out.append('%s %08x %s' % (*place, found[0][1]))
     folder = os.path.join(NOTES, target)
     os.makedirs(folder, exist_ok=True)
     with open(os.path.join(folder, PORTED), 'w') as f:

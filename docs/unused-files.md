@@ -212,6 +212,10 @@ The other way round, the program names `/Net/net_course_map.nkm` and
 - `Static2D.carc`: a Japanese font and texts for download play, also in the
   western releases.
 - `Scene/Menu.carc`: `gp/select_engine_m_leaf.NSCR` has no tiles that fit it.
+- `title_s.nce.ncer`, the pictures of the title menu: cells 0 to 2 say "Press the A
+  button" in the language of the archive. The layout `title_s.bncl`, from which the
+  program makes all it draws there (`TitleScene_DrawItems`), places only the other
+  twelve. This is so in every language of `us` and `kr`.
 - `title_m1_EU.NSCR` and `title_true_m1_EU.NSCR`, the title logo with TM instead
   of R, are also in `us`, `jp` and `kr`, which do not name them.
 - `Course/MR_stage4Tex.carc` has a map screen, `local3.NSCR`, that belongs to

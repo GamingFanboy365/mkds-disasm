@@ -27,6 +27,7 @@ rights notice.
 `eu` program names it.
 
 The Japanese title logo has the name in Japanese below, the Korean one in Korean.
+The Korean title picture gives the years 2005-2007, that of `us` only 2005.
 
 ## Names
 

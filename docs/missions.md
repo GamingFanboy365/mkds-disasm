@@ -161,11 +161,13 @@ pushes karts further. It cannot be beaten by hits.
 
 A race as well. It is a chain of parts: 508 is the head, and each of four 510
 follows the part before it. Its speed comes from the second setting of the route
-points; two factors in the `.prm` file lower it while the score that the battle
-code keeps for the player is small (what sets it here is not traced). At points
-whose first setting is 1 or more its mood moves on: calm, steaming, angry, calm
-again, one part after the other. It bites at karts close to its head and is slower
-for that moment. It cannot be beaten by hits either.
+points. Two factors in the `.prm` file lower it for a player with few balloons:
+one for a battle score of 0 or 1, one for a score of 2. The score starts at 0 and
+only balloons and shines change it. The map of mission 49 has neither, so the
+first factor always applies and full speed is never used. At points whose first
+setting is 1 or more its mood moves on: calm, steaming, angry, calm again, one
+part after the other. It bites at karts close to its head and is slower for that
+moment. It cannot be beaten by hits either.
 
 ## Missions that are not in the menu
 

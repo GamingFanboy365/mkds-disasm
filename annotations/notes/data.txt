@@ -1,0 +1,59 @@
+g_pads:
+  Array of 10 pads, 0x5C bytes each. Labels such as g_padsPressed are
+  fields of the first pad; the code adds the pad number times 0x5C.
+  +00 buttons held  +02 pressed now  +04 released now  +28 recorder
+  +3C kind of pad  +40 buttons forced on  +42 mask of allowed buttons
+  +48/+4A touch x and y  +4C touched  +54 touched in the frame before
+  +58 frames since the pen left; below 5 it still counts as touched
+
+mapobj_kart_reactions_normal_from_0:
+  Rows with this kind of name hold one byte per type of object. The number
+  at the end is the first object number of the row, and the object number
+  modulo 100 is the index. Rows exist for 0, 100, 200, 300, 400 and 500.
+  "kart_reactions" is what happens to a kart in the named state,
+  "item_reactions" what happens to the named item, and
+  "object_reactions_to" what the object does when that kart or item
+  touches it. The meaning of the values is at mapobj_kart_reaction_table.
+
+fx_sin_cos_table:
+  4096 pairs of sine and cosine, 1.0 is 4096. The index is the angle, 0 to
+  65535, divided by 16. Labels inside the table, such as 0215d6b4, come
+  from fixed angles that the compiler resolved. 0215f023 is not a real
+  label: a value in the table looks like that address.
+
+camera_distance_table:
+  Two rows of distance, height and height of the target, 0xC bytes. The
+  camera setting of a mission picks the row; the labels
+  camera_height_table and camera_look_height_table are the other columns.
+
+archive_slot_preloaded_numbers:
+  Column of a table with 0x18 bytes for each archive slot. The labels from
+  archive_slot_mounts_next to archive_slot_mounts are other columns.
+
+http_root_certificates:
+  List of 11 pointers. Each record has the name of the issuer, the length
+  of the modulus, the modulus, the length of the exponent and the
+  exponent.
+
+ap_name_unscramble_order:
+  Hotspot names of the USB access point carry data in scrambled form:
+  base64, then a key by exclusive or, then this order of the 24 bytes,
+  then a second key.
+
+character_battle_first_karts:
+  Kart that is selected first for each character in battle mode; the other
+  modes use character_usual_first_karts.
+
+lakitu_lap_board_offset:
+  Places of Lakitu relative to the kart. When the race is only watched,
+  lakitu_lap_board_offset_spectating is used instead.
+
+obj_flipper_first_area_max:
+  A flipper has two wings. For each, the hit test first tries a large
+  area, then the wing itself. "max" and "min" tables hold how far the box
+  reaches from the centre along its axes in the positive and the negative
+  direction; two rows, for a flipper on the left and on the right.
+
+g_vramBanksMainBg:
+  First of a row of 16-bit values, one for each use of video memory. A bit
+  is set for each bank, A to I, that is given to that use.

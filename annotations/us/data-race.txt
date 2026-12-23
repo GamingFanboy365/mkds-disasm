@@ -888,7 +888,7 @@ arm9 0217c7dc g_soundFadeTargetVolumes
 arm9 0217c7e4 g_soundFadePlayerMasks
 arm9 0217c7ec g_soundFadeSteps
 arm9 0217c7fc g_starMusicHandle
-arm9 0217c81c g_bossSoundHandle
+arm9 0217c81c g_missionSoundHandle
 arm9 0217c820 g_missionPageSecondHandle
 arm9 0217c834 g_ambienceHandle
 arm9 0217c8d8 g_emitterReachOtherKarts

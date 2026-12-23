@@ -1637,7 +1637,7 @@ arm9 02086f24 KartEmblem_Load
 arm9 02087000 KartEmblems_FindAll
 arm9 0207926c KartModels_LoadTyresFromFile
 arm9 0207940c KartModels_LoadBodyPalette
-arm9 02079988 KartModel_SetTurn
+arm9 02079988 KartModel_SetKartOfThree
 arm9 02079a04 KartModel_ClearAnim
 arm9 02079a14 KartModel_InitClock
 arm9 02079a3c KartModel_Clear
@@ -1754,7 +1754,7 @@ arm9 02024a28 Emitter_PlayHitSound
 arm9 02024a88 KartSound_UpdateEngineRevs
 arm9 02024eec KartSound_ApproachRevs
 arm9 02024fc0 KartSound_PlayEngineLoop
-arm9 02024fe8 KartSound_PlayDriveLoop
+arm9 02024fe8 KartSound_PlayBrakeLoop
 arm9 02025030 KartSound_PlayIdleLoop
 arm9 0202506c KartSound_PlayRunningLoop
 arm9 020250a8 KartSound_InitRevSteps

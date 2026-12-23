@@ -1919,7 +1919,7 @@ ov0 021b5f40 g_wifiStationSignalCount
 ov0 021b5f44 g_wifiStationSignals
 
 # sockets: start and stop, every socket has its own threads that carry out queued commands
-ov0 021a6d28 SocketCore_UseDhcpAddress
+ov0 021a6d28 SocketCore_OnDhcpDone
 ov0 021a6d38 SocketCore_UseFixedAddress
 ov0 021a6d7c SocketCore_StartStack
 ov0 021a6e80 SocketCore_OpenBaseSocket

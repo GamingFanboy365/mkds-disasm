@@ -36,7 +36,7 @@ OS_SetIrqHandler:
   directly into the table at 027e0008.
 
 OS_IrqHandler:
-  Serves the pending interrupt with the highest number only, then goes
+  Serves the pending interrupt with the lowest number only, then goes
   through OS_IrqReturn. Others are taken by the next interrupt.
 
 OS_IrqReturn:
@@ -128,8 +128,8 @@ FS_GetOverlayInfo:
   packed, bit 1 signed), then +20 which processor it is for.
 
 FS_CheckOverlayHash:
-  Only used in a game that came over download play. Compares the overlay
-  with a hash from SHA1_Hmac.
+  Only used in a game that came over download play. Compares an
+  overlay, or the table of overlays, with a hash from SHA1_Hmac.
 
 FS_StartOverlay:
   Second half of loading: checks the hash in a download play game, unpacks

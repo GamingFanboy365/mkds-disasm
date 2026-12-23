@@ -76,9 +76,9 @@ g_saveData:
   level among them.
 
 Unlocks_CheckAll:
-  Called after a cup. Result bits: 1, 2, 4, 8 a new cup, 10 mirror class,
-  20 Dry Bones, 40 Daisy, 80 Waluigi, 100 R.O.B., 200, 400, 800 karts. Bit n
-  belongs to message n of secret.bmg.
+  Called after a cup and when the save is reset. Result bits: 1, 2, 4, 8 a
+  new cup, 10 mirror class, 20 Dry Bones, 40 Daisy, 80 Waluigi, 100 R.O.B.,
+  200, 400, 800 karts. Bit n belongs to message n of secret.bmg.
 
 GrandPrix_PickCreditsRoute:
   0 no credits, 1 trophies in both the Special and the Lightning Cup of the

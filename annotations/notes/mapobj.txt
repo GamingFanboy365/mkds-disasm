@@ -20,6 +20,9 @@ MapObj_Create:
   +94 sound emitter  +98 hit rules  +9C map record
   Flags: 1 cannot be hit, 2 not drawn, 4 not updated, 0x10 out of view,
   0x40 does not push, 0x80 limited to a part of the race, 0x100 removed.
+  Two more bits in +78: 0x40000000 leaves out the usual hit sound,
+  0x80000000 plays the sound for hits by items also when the reaction
+  is not 1. The second one is cleared after use.
   The upper four bits keep the lower four while an object is removed.
   Fields from +A0 on belong to the type; many types keep a StateMachine
   at +80.
@@ -331,7 +334,8 @@ Boss_SetState:
 
 Boss_LoadParamFile:
   The first words are the same for every boss: +00 hits to beat it
-  +04 scale  +08 size of the hit shape  +10 friction on the ground
+  +04 scale  +08 height of the centre of the hit shape  +0C its radius
+  +10 friction on the ground
   +14 in the air  +18 smallest speed  +1C gravity  +20 bounce
   +24/28 push for a kart and back  +2C push by an item  +30 push off a
   wall. From +34 on: animations, speeds and times of the states.

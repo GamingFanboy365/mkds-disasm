@@ -105,7 +105,7 @@ right. If not, the overlay is erased and the game stops.
 
 ## Interrupts
 
-`OS_IrqHandler` (`01FF8000`) takes the pending interrupt with the highest
+`OS_IrqHandler` (`01FF8000`) takes the pending interrupt with the lowest
 number and jumps through the table at `027E0008`. `OS_IrqReturn` wakes the
 threads that the handler named and switches to another thread if needed.
 Handlers are set with `OS_SetIrqHandler`; timers and DMA channels go through a

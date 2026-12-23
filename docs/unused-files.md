@@ -154,7 +154,16 @@ beginning of that scene.
 4, 7, 106, 108, 111, 112, 311, 315, 321, 323, 327, 330, 404, 407, 415, 418, 427,
 430, 505, 506, 510
 
-Some may be created by the program during a race. Four of them were placed in the
+Read against the code ([map-objects.md](map-objects.md)), they fall into groups:
+
+| | Numbers |
+|---|---|
+| created by other objects during a race, so in use | 106, 108, 112, 315, 407, 415, 418, 427, 430, 510 |
+| working code that nothing uses | 111, 321, 323, 327 |
+| a row in the program's table without a definition | 404 |
+| no code at all | 4, 7, 311, 330, 505, 506 |
+
+Four of them were placed in the
 spring trial versions: 4 in `mario_course`, 7 in `koopa_course`, 321 in
 `town_course` (18 times) and 323 in `snow_course` (22 times).
 

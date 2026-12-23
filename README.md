@@ -107,6 +107,9 @@ kept as they are, so the few routines in there are not disassembled.
 
 - [docs/unused-files.md](docs/unused-files.md): files and data the game leaves unused
 - [docs/regional-data.md](docs/regional-data.md): differences between regions and trial versions
+- [docs/system.md](docs/system.md): memory map, start-up, overlays, threads, the ARM7 side
+- [docs/map-objects.md](docs/map-objects.md): map objects, their settings and code
+- [docs/network.md](docs/network.md): local wireless, download play and Wi-Fi
 - [docs/files.md](docs/files.md): what is where in the file system
 - [docs/sound.md](docs/sound.md): music and effects
 - Formats: [data](docs/formats-data.md), [2D](docs/formats-2d.md), [3D](docs/formats-3d.md), [sound](docs/formats-sound.md)

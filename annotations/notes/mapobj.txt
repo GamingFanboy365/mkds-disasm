@@ -1,0 +1,300 @@
+mapobj_object_table:
+  Rows of three words: object number, definition, argument for the init
+  function. A zero number ends the table. Rows whose definition lies in an
+  overlay that is not loaded are skipped.
+  Definition, 0x34 bytes:
+  +00 u16 number of instances, counted while loading  +04 instance size
+  +08 init(object, map record or 0, argument)  +0C getter of the hit rules
+  +10/14/18 getters of up to three render classes  +1C getter of the logic
+  +20 hit rules  +24/28/2C render classes  +30 logic class
+  A copied object passes the original instead of the argument.
+
+MapObj_Create:
+  Allocates and sets up one instance and adds it to the lists of its type.
+  Instance:
+  +00 number  +02 flags  +04 position  +10 velocity  +1C scale
+  +28 matrix  +58 size, three words  +64 index in the hit list
+  +66 alpha, 0 to 31  +68 radius for the view test  +6C far distance
+  +70 sound distance  +74 groups that hide it  +78 visibility bits and
+  distance  +7C near-only switch  +7E angle about the y axis
+  +94 sound emitter  +98 hit rules  +9C map record
+  Flags: 1 cannot be hit, 2 not drawn, 4 not updated, 0x10 out of view,
+  0x40 does not push, 0x80 limited to a part of the race, 0x100 removed.
+  The upper four bits keep the lower four while an object is removed.
+  Fields from +A0 on belong to the type; many types keep a StateMachine
+  at +80.
+
+MapObjParams_New:
+  Hit rules, 0x40 bytes:
+  +00 hit by kart(object, kart, byte: object's reaction, byte: kart's)
+  +04 hit by item, same form  +08 shape: 0 none, 1 sphere, 2 cylinder,
+  3 and 4 boxes, 5 own test  +0C/10/14 size, multiplied by the scale
+  +18 own test  +1C zero if it does not push  +20 kind of movement
+  +24/28 hit sounds, -1 none  +2C radius for the view test
+  +30 far distance  +34 near-only switch  +38/3C lowest and highest
+  difference in height at which it is still drawn
+  Arguments here: hit by kart, hit by item, own test, movement; on the
+  stack the push switch.
+
+MapObjRender_New:
+  Render class, 0x2C bytes:
+  +00 list of instances  +04 count  +08 load(class)  +0C begin(class)
+  +10 draw(class, object, view)  +14 end  +18 pass, 1 or 2
+  +1C sort by distance  +20 drawn before the others  +24 sorted list
+  +28 address of the pointer to the class
+  Arguments: load, draw, begin.
+
+MapObjLogic_New:
+  Logic class, 0x28 bytes:
+  +00 list of instances  +04 count  +08 init(class)  +0C begin(class)
+  +10 update(class, object)  +14 end  +18 kind of movement
+  +1C hit by lightning(object, 0, two bytes)
+  +24 address of the pointer to the class
+  Arguments: init, update, begin.
+
+MapObjLogic_NotifyLightning:
+  Calls the function at +1C for every instance that is not removed.
+
+g_mapObjects:
+  Manager of all instances, 0x2BC bytes:
+  +000 list  +004 count  +008 render classes, up to 24
+  +068 classes of the first pass  +0C8 classes of the second pass
+  +128 number of render classes  +130 set when all are ready
+  +134 logic classes, up to 16  +174 their number
+  +17C to +188 which kinds of moving solid parts the course has
+  +2B8 logic is running
+
+mapobj_kart_reaction_table:
+  Row by object number / 100, column by state of the kart, then one byte
+  per object number % 100. The other three tables work the same way; the
+  item tables have 14 columns, one per kind of item.
+
+MapObj_HitByKart:
+  Looks up both reactions, lets the type change them, counts the object
+  for missions. MapObj_HitByItem does the same for items.
+
+MapObj_HitBySpecialKart:
+  Returns 1 and plays a sound if the kart is in one of the two states that
+  knock objects away. Most hit functions start with it.
+
+MapObj_DecodeHideGroups:
+  Turns the last setting of an object into bits, one per decimal digit.
+
+MapObj_SetHideGroups:
+  A setting of 10000 or more marks the object as one that only exists in
+  the first part of the race.
+
+MapObj_GetSyncedRandom:
+  Generator that runs alike on all consoles; MapObj_GetRandom gives the
+  local one. Both return the address of the state.
+
+MapObj_CreateMany:
+  Arguments: number, count, parent. The copies start removed; the parent
+  brings them back with MapObj_RestoreFirstRemoved.
+
+MapObj_CreateEmitterNear:
+  Makes the sound emitter at +94 and sets the distance at which it can be
+  heard. Near, Middle and Far differ in that distance; Pair makes two.
+
+MapObj_FindType:
+  Returns the logic class of an object number, or 0.
+
+HitList_Add:
+  Karts, items and objects share a list of 256 entries that is kept sorted
+  by position along one axis. HitList_Query returns the entries whose
+  range touches that of the caller.
+
+CourseCollision_SetFile:
+  Copies the 0x3C byte header of the file and turns its four offsets into
+  addresses.
+
+CourseCollision_ChooseSurface:
+  Argument: mask of surface kinds. Of the surfaces found by the last
+  lookup returns the one with the highest masked attribute, or -1.
+
+g_routeData:
+  12 bytes per route: pieces, their number, and data of the route. A piece
+  is 0x54 bytes: +00 start  +0C first control point  +18 second control
+  point  +24 end  +30 length of the straight line  +34 its inverse
+  +48 direction
+
+PathCursor_Init:
+  Arguments: cursor, route number, speed. Cursor:
+  +00 route data  +04 speed  +08 route number  +0C piece
+  +10 progress per frame  +14 progress, 24 bits of fraction
+  +18 set while going forwards  +1C/20 previous and next map point
+  +24 speed per unit of the points' own speed  +28 speed for points
+  without one  +2C/30/34 speeds the cursor moves between
+
+PathCursor_InitWithSpeeds:
+  Takes the speed from the points; for PathCursor_AdvanceWithSpeeds.
+
+PathCursor_Advance:
+  Returns nonzero when the cursor reached the next point.
+
+RouteData_CreateSideVectors:
+  Makes one vector across each piece of a route; rocks use them to spread
+  to the sides.
+
+RouteData_UseCurveLengths:
+  Replaces the length of each piece by the length of its curve.
+
+Bezier_GetWeights:
+  The four weights of a cubic curve; progress has 24 bits of fraction.
+
+g_courseMap:
+  0x110 bytes. A pointer and a u16 count for each section:
+  +00 OBJI  +08 PATH  +10 POIT  +18 STAG, no count  +1C KTPS  +24 KTPJ
+  +2C KTP2  +34 KTPC  +3C KTPM  +44 CPOI  +4C CPAT  +54 IPOI  +5C IPAT
+  +64 EPOI  +6C EPAT  +74 AREA  +7C CAME  +84 MEPO  +8C MEPA
+  +94 first point of each route  +98 number of key checkpoints
+  +A0 to +C0 item, enemy and battle graphs  +C4/C8 opening cameras
+  +CC goal camera  +D0 battle camera  +D4 camera for the end of a mission
+  +D8 eight lists of areas that hide a group of objects
+  +F8 index of the respawn points
+  +FC index of the cannon points  +104 length of the course
+  +10C version of the file
+
+coursemap_section_handler_table:
+  17 functions in the order of the sections in the file.
+
+ObjectCountAreas_Update:
+  For each area of type 5 counts the objects of the number at +3C of the
+  area that are inside, and compares with the number at +3E.
+
+ObjModel_Load:
+  Every load function of the group returns a bundle of 0x2C bytes:
+  +00 defaults  +0C billboard  +10 model  +14 simple model  +18 file
+  +1C joint animation  +20 texture pattern animation
+  +24 material animation  +28 texture coordinate animation
+
+CourseWater_InitCommon:
+  Shared end of the setup functions of the five waters. The object is at
+  g_courseWater: +04 height now  +170 set if it has a surface.
+
+ObjRotator_Init:
+  The argument of the table holds +00 a switch, +04/08 radius and half
+  height, +0C which of five models, +18 a sound. A black cog wheel turns
+  white if the sixth setting is not zero. Settings: speed in percent of
+  0x80, frames at full speed, frames of rest, frames of speeding up,
+  other direction.
+
+ObjTraffic_Init:
+  The argument holds the sizes of car, truck or bus and which model to use.
+
+ObjItemBox_HitKart:
+  Setting 2 of the map record is the item set for players, setting 3 that
+  for computer drivers. Setting 6 removes the box for good.
+
+ObjWoodBox_Break:
+  Not in net play: rolls 0 to 99 and drops an item if the roll is below
+  setting 2. Setting 1 is the item set, 0 for none.
+
+ObjSnowman_Update:
+  State at +C8: 0 stands, 1 falls apart, 2 waits, 3 grows back. With a
+  first setting above zero the object is removed after state 1.
+
+ObjCoin_Update:
+  State at +F8, ten values. Follows a route if the record names one;
+  with a second setting the coin shows when a kart is that near. When a
+  lost coin has lain long enough it returns to its place, or, with the
+  third setting, is added to the loose coins of the mission.
+
+ObjBalloonManager_Init:
+  Makes the balloons and hands the callbacks of the battle to the referee
+  object. Only the first instance stays.
+
+ObjShineManager_Init:
+  The first instance makes 20 shines and one balloon per driver.
+
+PullPoint_GetPosition:
+  Argument: the number the ground refers to. Karts on that ground are
+  pulled towards the point; PullPoint_GetStrength gives the limit.
+
+g_missionState:
+  0x68 bytes: +04 count reached  +06 coins that were taken from the driver
+  and lie about  +08 coins still to be added  +0A coins still to be lost
+  after a hit  +0C coins still to be stolen by a boss  +0E coin timer
+  +10/12/14/16 its start, limit, and what a new or regained coin adds
+  +18/1C/20 callbacks for a coin gained, dropped, stolen
+  +24 callback when the timer ends  +28 position of the kart
+  +34 the one before  +44 number of bosses  +48 the bosses
+
+Mission_OnObjectHit:
+  Counts the object if its number is one of the four in the mission
+  record, or, if the record names none, if it is from 401 to 499.
+
+Camera_Init:
+  Camera, 0x270 bytes:
+  +00 right  +0C up  +18 point it looks at  +24 position  +30 matrix
+  +60 field of view  +64 field of view wanted  +68/6A its sine and cosine
+  +6C aspect  +70 near  +74 far  +78 to +84 edges  +F0 1, or -1 to stand
+  in front of the kart (mission flag 20)
+  +130 light shaking  +140 to +158 shake
+  after a blow  +15C direction  +194 route cursor  +210 driver
+  +214 number  +218 CAME record  +228 goal camera is running
+  +23C frames since the record began  +240/244 progress of field of view
+  and of the point it looks at
+
+Camera_UpdateFromRecord:
+  Switches on the type at +3E of the CAME record. Record:
+  +00 position  +18/24 first and last point to look at  +32/34 and +38/3A
+  sine and cosine of the first and last field of view  +3C its speed
+  +40 route  +42 speed on it  +44 speed of the point it looks at
+  +46 frames  +48 next record  +4A mark of the opening  +4B light shaking
+
+Camera_Shake:
+  Arguments: position, strength. The effect falls off with the distance.
+
+Camera_InitSettings:
+  The camera number of the mission record picks one of two rows of
+  camera_distance_table: distance, height, height of the look point.
+
+CameraRoute_Init:
+  Camera routes are smooth curves through at least four points and do not
+  use g_routeData.
+
+CourseMap_UpdateHiddenGroups:
+  Once a frame, for the local kart: tests the eight lists of areas of type
+  3 and sets one bit of g_hiddenGroups for each list with a hit. Objects
+  whose own bits meet these are not drawn.
+
+mapobj_goomba_state_table:
+  A state table holds two functions per state, one called when the state
+  is entered, one every frame. Functions that serve two states carry the
+  number of the first.
+  Goomba: 0 walks along the route, 1 marks time, 2 was hit and swells,
+  3 shrinks, 4 waits 300 frames or is removed (second setting), 5 grows
+  back.
+
+ObjGoomba_DropItem:
+  Not if the third setting is set.
+
+mapobj_monty_mole_state_table:
+  0 waits for the first time, 1 rises, 2 waits 20 frames, 3 goes back
+  down, 4 jumps out, 5 waits for the period, 6 and 7 was hit.
+
+mapobj_cheep_cheep_state_table:
+  0 jumps, 1 was hit, removed or waiting by the first setting,
+  2 waits 300 frames, 3 comes up again.
+
+mapobj_wood_box_state_table:
+  0 stands, 1 broken for 900 frames or for good with the third setting,
+  2 falls from above, 3 settles.
+
+mapobj_lava_bubble_state_table:
+  0 jumps, 1 waits for the time in the first setting.
+
+mapobj_rotator_state_table:
+  0 speeds up, 1 turns, 2 slows down, 3 rests. ClockHand is the same.
+
+mapobj_drum_state_table:
+  0 rests, 1 stands until the type starts all drums together, 2 speeds up,
+  3 turns, 4 slows down, 5 turns on to the next flat side.
+
+mapobj_koopa_block_state_table:
+  0 starts to move, 1 moves, 2 slows down for a point with a waiting time.
+
+ObjDrum_BeginUpdate:
+  Waits until every drum stands, then gives each one of three speeds, in
+  one of six orders picked at random, and starts them together.

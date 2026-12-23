@@ -23,12 +23,29 @@ this repository, not the game.
 
 `tools/mkds/versions.py` lists the accepted SHA-1 values.
 
+## Building
+
+You need Python 3.10 or newer, the GNU assembler and linker for ARM
+(`binutils-arm-none-eabi` on Debian and Ubuntu) and your own cartridge image.
+
+```
+python3 tools/mkds.py split game.nds     # write the source to build/<release>/asm
+python3 tools/mkds.py build game.nds     # assemble it and rebuild the image
+python3 tools/mkds.py verify game.nds    # do both and compare with the input
+```
+
+`build/` is ignored by git and should stay that way: the source it holds
+contains the game's data.
+
 ## State
 
-The cartridge container is done: an image is split into its programs,
-overlays, file system and tables, and put back together byte for byte,
-including the compression of the ARM9 program and the overlays. The
-disassembler proper is next.
+All seven releases are split into source that assembles back to the exact
+input image. Code is told apart from data by following it from the entry
+points, through calls, jump tables and stored function addresses. Most of it
+still has generated names (`sub_` plus the address).
+
+The first 2 KB of the ARM9 program are encrypted in retail images. They are
+kept as they are, so the few routines in there are not disassembled.
 
 ## Self-test
 

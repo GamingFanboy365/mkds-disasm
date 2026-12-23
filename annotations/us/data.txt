@@ -2791,7 +2791,7 @@ ov0 021b3df4 stats_server_gstats_source_name
 ov0 021b3e00 stats_server_dot_text
 ov0 021b3e04 stats_server_cd_key_or_challenge_text
 ov0 021b3e24 stats_server_hash_response_format
-ov0 021b3e2c transport_auth_3b8dd8995f7c40a9a5c5b7dd5b481341_text
+ov0 021b3e2c transport_auth_shared_key
 ov0 021b3e50 transport_auth_buffer_text
 ov0 021b3e58 transport_auth_gt2auth_source_name
 ov0 021b3e64 transport_buffer_check_start_len

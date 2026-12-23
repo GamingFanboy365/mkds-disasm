@@ -113,6 +113,7 @@ kept as they are, so the few routines in there are not disassembled.
 - [docs/unused-code.md](docs/unused-code.md): features that are switched off or never reached
 - [docs/version-code-differences.md](docs/version-code-differences.md): what differs in the program between releases
 - [docs/regional-data.md](docs/regional-data.md): differences between regions and trial versions
+- [docs/demos.md](docs/demos.md): the two spring demos and what is hidden in them
 - [docs/race.md](docs/race.md): karts, items, computer drivers, laps, random numbers
 - [docs/scenes.md](docs/scenes.md): scenes, menus, unlocking, hidden code
 - [docs/save-data.md](docs/save-data.md): layout of the save file

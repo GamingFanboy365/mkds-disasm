@@ -112,6 +112,7 @@ kept as they are, so the few routines in there are not disassembled.
 | `tools/wiki.py` | check the wiki articles, or pack them into one file for a wiki's import page |
 | `tools/survey.py` | look at files, courses, missions, texts and tables, and compare releases |
 | `tools/sound_survey.py` | look at the sound archive |
+| `tools/extract_all.py` | run the four extraction scripts below on your ROMs; `--zip DIR` packs the result of each release |
 | `tools/extract_data.py` | unpack every file; messages, course maps and tables as JSON, a drawing of each course map |
 | `tools/extract_sound.py` | sequences as MIDI, waves as WAV, instruments as SF2 |
 | `tools/extract_2d.py` | palettes, tiles, screens, metasprites, their animations (animated PNG), fonts and layouts as pictures |

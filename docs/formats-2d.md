@@ -246,6 +246,8 @@ Without a palette the output is grey, and its JSON says so.
 
 `python3 tools/extract_2d.py ROM [-o OUT] [--only PATTERN] [--list] [-j N]`
 
+The single pictures of a file are in `FILE.cells`, `FILE.animations` or
+`FILE.textures`, so all extraction scripts can write to the same place.
 An archive becomes a directory, and `FILE.json` beside each picture names the
 tiles and palette used, how well their names agree, and what is missing.
 
@@ -254,8 +256,8 @@ tiles and palette used, how well their names agree, and what is missing.
 | palette | swatches, 16 in a row |
 | tiles | a sheet of all tiles |
 | screen | the picture |
-| cells | `FILE/`: a PNG for each cell; `FILE.png`: all, with their numbers |
-| animation | `FILE/`: an animated PNG each; times in the JSON |
+| cells | `FILE.cells/`: a PNG for each cell; `FILE.png`: all, with their numbers |
+| animation | `FILE.animations/`: an animated PNG each; times in the JSON |
 | font | all glyphs; characters and widths in the JSON |
 | layout list | the records; for cells also the assembled screen |
 | particles | the textures, singly and together |

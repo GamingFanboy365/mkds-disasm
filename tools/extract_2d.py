@@ -134,6 +134,13 @@ class Job:
         where.parent.mkdir(parents=True, exist_ok=True)
         return where
 
+    def folder(self, where, what):
+        """Directory for the pictures of one file.  Its name differs from
+        the file's, which extract_data.py puts in the same place."""
+        place = where.with_name('%s.%s' % (where.name, what))
+        place.mkdir(exist_ok=True)
+        return place
+
     def note(self, where, **facts):
         with open(str(where) + '.json', 'w', encoding='utf-8') as out:
             json.dump(facts, out, ensure_ascii=False, indent=1)
@@ -393,10 +400,10 @@ class Job:
                 turns = [self.palette(p) for p in turns or [pal]]
                 pictures = [c.render(tiles, turns[i % len(turns)])
                             for i, c in enumerate(bank.cells)]
-                where.mkdir(exist_ok=True)
+                place = self.folder(where, 'cells')
                 for i, picture in enumerate(pictures):
                     if picture:
-                        picture.save(str(where / ('cell_%03d.png' % i)))
+                        picture.save(str(place / ('cell_%03d.png' % i)))
                         self.done['cells rendered'] += 1
                 sheet = gfx2d.contact_sheet(pictures)
                 if sheet:
@@ -418,7 +425,7 @@ class Job:
             if tiles is None:
                 raise gfx2d.FormatError('no tiles for this animation')
             where = self.target(path, home)
-            where.mkdir(exist_ok=True)
+            place = self.folder(where, 'animations')
             facts.update(source=path, cells=near, time_unit='1/60 second',
                          animations=[])
             for i, anim in enumerate(anims):
@@ -427,7 +434,7 @@ class Job:
                 name = 'anim_%03d.png' % i
                 if shots:
                     png.write_apng(
-                        str(where / name), shots[0].width, shots[0].height,
+                        str(place / name), shots[0].width, shots[0].height,
                         [(s.tobytes(), min(65535, st.delay), 60)
                          for s, st in zip(shots, anim.steps)],
                         0 if anim.mode in (2, 4) else 1)
@@ -512,15 +519,15 @@ class Job:
         home, name = split_path(path)
         textures = gfx2d.read_particle_textures(self.homes[home][name])
         where = self.target(path)
-        where.mkdir(exist_ok=True)
+        place = self.folder(where, 'textures')
         for i, texture in enumerate(textures):
-            texture.picture.save(str(where / ('texture_%03d.png' % i)))
+            texture.picture.save(str(place / ('texture_%03d.png' % i)))
         self.done['particle textures rendered'] += len(textures)
         sheet = gfx2d.contact_sheet([t.picture for t in textures])
         if sheet:
             sheet.save(str(where) + '.png')
         # next to the pictures: the 3D tool writes a X.spa.json of its own
-        self.note(where / 'textures', source=path, textures=[dict(
+        self.note(place / 'textures', source=path, textures=[dict(
             width=t.picture.width, height=t.picture.height, layout=t.form,
             flags='%#x' % t.flags) for t in textures])
 

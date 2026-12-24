@@ -1787,7 +1787,6 @@ arm9 02035db4 ResyncMenuPage_Update
 arm9 02035e64 ResyncResultPage_Update
 arm9 02035ee0 ResyncRacePage_Update
 arm9 02035e38 ResyncPage_StopMusic
-arm9 0203636c ResyncPage_Nothing
 arm9 020360e4 DownloadJoinPage_IsDownloadMode
 arm9 0203606c DownloadJoinPage_IsSaving
 arm9 02036044 DownloadJoinPage_SetEntryKind

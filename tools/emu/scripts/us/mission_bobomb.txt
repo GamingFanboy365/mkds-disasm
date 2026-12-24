@@ -1,0 +1,17 @@
+# The boss of level 5, which throws Bob-ombs and picks up items.
+mission 5 9
+include mission.txt
+repeat 4
+item 0
+wait 12
+press L 20
+wait 200
+item 2
+wait 12
+press L 20
+wait 200
+end
+hold A+LEFT
+wait 900
+shot mission_bobomb
+release

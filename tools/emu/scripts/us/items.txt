@@ -1,0 +1,95 @@
+# A versus race in which the first driver gets one item after the other.
+include versus.txt
+hold A
+repeat 2
+item 4
+wait 20
+press L
+wait 60
+item 5
+wait 20
+press L
+wait 40
+press L
+wait 40
+press L
+wait 60
+item 0
+wait 10
+press L 20
+wait 60
+item 1
+wait 10
+press L 30
+wait 120
+item 2
+wait 10
+press L 30
+wait 60
+item 3
+wait 10
+press L 30
+wait 60
+item 6
+wait 10
+press L 20
+wait 60
+item 9
+wait 20
+press L
+wait 40
+press L
+wait 20
+press L
+wait 60
+item 10
+wait 20
+press L
+wait 40
+press L
+wait 20
+press L
+wait 60
+item 11
+wait 20
+press L
+wait 40
+press L
+wait 20
+press L
+wait 120
+item 7
+wait 10
+press L
+wait 200
+item 8
+wait 10
+press L
+wait 120
+item 15
+wait 10
+press L
+wait 120
+item 16
+wait 10
+press L
+wait 200
+item 12
+wait 10
+press L
+wait 480
+item 13
+wait 10
+press L
+wait 30
+press L
+wait 30
+press L
+wait 480
+item 14
+wait 10
+press L
+wait 500
+end
+shot items
+release

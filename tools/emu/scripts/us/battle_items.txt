@@ -1,0 +1,92 @@
+# A balloon battle in which the first driver gets one item after the other.
+# The three of a triple item are thrown forwards and backwards.
+include battle.txt
+hold A+RIGHT
+repeat 2
+item 10
+wait 12
+press L
+wait 20
+wait 60
+press L
+wait 20
+press DOWN+L
+wait 20
+press UP+L
+wait 40
+item 11
+wait 12
+press L
+wait 20
+press L
+wait 20
+press L
+wait 20
+press L
+wait 20
+wait 30
+item 9
+wait 12
+press L
+wait 20
+press L
+wait 20
+press L
+wait 20
+press L
+wait 20
+wait 30
+item 5
+wait 12
+press L
+wait 20
+press L
+wait 20
+press L
+wait 20
+wait 30
+item 3
+wait 12
+press L 60
+wait 20
+wait 30
+item 2
+wait 12
+press L 60
+wait 20
+wait 30
+press UP+L
+wait 30
+item 6
+wait 12
+press L 40
+wait 20
+wait 30
+item 1
+wait 12
+press L 40
+wait 20
+wait 30
+item 0
+wait 12
+press L 40
+wait 20
+wait 30
+item 16
+wait 12
+press L
+wait 20
+wait 200
+item 12
+wait 12
+press L
+wait 20
+wait 60
+item 10
+wait 12
+press L
+wait 20
+wait 200
+end
+shot battle_items
+release

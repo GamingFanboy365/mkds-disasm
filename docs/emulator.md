@@ -30,7 +30,7 @@ Scripts are timed in frames, so each belongs to one release:
 
 | folder | scripts |
 |---|---|
-| `us` | `title`, `first_start`, `modes`, `grand_prix`, `time_trial`, `versus`, `battle`, `mission`, `records`, `options`, `emblem`, `multiplayer`, `wfc`, `wfc_settings`, `attract` |
+| `us` | `title`, `first_start`, `modes`, `grand_prix`, `time_trial`, `versus`, `battle`, `mission`, `mission_goomboss`, `mission_bobomb`, `items`, `items_held`, `battle_items`, `records`, `options`, `emblem`, `multiplayer`, `wfc`, `wfc_settings`, `attract` |
 | `demo_us` | `title`, `grand_prix`, `attract` |
 | `demo_jp` | `title`, `modes`, `grand_prix`, `mission` |
 
@@ -50,9 +50,20 @@ It works by writing to `g_sceneRequest`. Checked in all seven releases. `demo_us
 and 5 show their pictures, while 1, 2, 4 and 7 stayed black. A scene that expects something from the one before it can hang or stay
 black.
 
+`item N` puts an item into the slot of the first driver, whatever the item boxes would
+give. The numbers are those of the item table in `docs/race.md`.
+
+`mission LEVEL STAGE`, before the menu, starts that mission whichever is chosen there,
+also one that is still closed. Stage 9 is the boss of the level.
+
 Two runs of a script reach the same screens, but they are not identical to the
-last bit: the random number generator is seeded from a timer whose value can
-differ by a tick, so opponents and items can change.
+last bit: the console asks the computer for the time of day, and it goes into the
+random numbers, so opponents and items can change. With the helper `tools/emu/clock.c`
+the time stands still, and two runs of the time trial script were equal in all of main
+memory:
+
+    cc -shared -fPIC -o clock.so tools/emu/clock.c
+    LD_PRELOAD=./clock.so python3 tools/emu/session.py game.nds SCRIPT -o /tmp/out
 
 ## Recording
 

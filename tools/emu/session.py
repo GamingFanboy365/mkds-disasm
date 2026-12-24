@@ -21,6 +21,9 @@ Input scripts are plain text, one command per line, `#` starts a comment:
                         write to memory: hexadecimal address, value in any
                         notation, 1, 2 or 4 bytes (default 4)
     scene N             go to scene N; docs/scenes.md lists the numbers
+    item N              put item N in the slot of the first driver
+    mission LEVEL STAGE start this mission when any mission is chosen in the
+                        menu; stage 9 is the boss
     mark NAME           a named point: tools can act on it (see trace.py)
     include FILE        run another script, relative to this one
     repeat N ... end    run the commands in between N times
@@ -200,6 +203,25 @@ class Session:
             raise ScriptError('scenes are numbered 0 to %d' % (SCENES - 1))
         self.poke(self.symbol(SCENE_SYMBOL) + 4, number, 2)
 
+    def item(self, number):
+        """Give an item to the first driver, if there is a race."""
+        slot = self.u32(self.symbol('g_driverItems')) + 0x30
+        kind = self.u32(self.symbol('g_itemKinds')) + number * 0x1C
+        if slot > 0x02000000 and kind > 0x02000000:
+            self.poke(slot, number)
+            self.poke(slot + 8, self.u32(kind + 0xC))
+
+    def mission(self, level, stage):
+        """Replace the mission that the menu is about to look up."""
+        address = self.symbol('MissionTable_GetMission')
+
+        def hook(_address, _size):
+            choices = self.u32(self.symbol('g_menuChoices'))
+            self.poke(choices + 0xFC, level, 1)
+            self.poke(choices + 0xFD, stage, 1)
+            self.cpu[CPU_REGS + 1], self.cpu[CPU_REGS + 2] = level, stage
+        self.on_exec(address, hook, 4)
+
     def symbol(self, name):
         """Address of a name in the annotations of this release."""
         for path in sorted(glob.glob(os.path.join(
@@ -302,6 +324,10 @@ class Session:
             self.poke(int(args[0], 16), int(args[1], 0), *map(int, args[2:]))
         elif cmd == 'scene':
             self.scene(int(args[0]))
+        elif cmd == 'item':
+            self.item(int(args[0]))
+        elif cmd == 'mission':
+            self.mission(int(args[0]), int(args[1]))
         elif cmd == 'mark':
             self.marks.append((self.frame, args[0]))
             for call in self.on_mark:

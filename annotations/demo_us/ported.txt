@@ -219,8 +219,8 @@ arm9 0200a31c G3dState_SetSpecularEmission
 arm9 0200a340 G3dState_SetDiffuseAmbient
 arm9 0200a364 G3dState_SetLightColor
 arm9 0200a378 G3dState_SetLightVector
-arm9 0200a3b0 G3dState_SetBaseTranslation
-arm9 0200a3d8 G3dState_SetBaseScale
+arm9 0200a3b0 G3dState_SetBaseScale
+arm9 0200a3d8 G3dState_SetBaseTranslation
 arm9 0200a400 G3dState_Flush
 arm9 0200a440 G3dState_Init
 arm9 0200a5ac G3dAnim_BlendVisibility
@@ -575,7 +575,7 @@ arm9 02022974 Vram_ClearAll
 arm9 02022a1c Arm7Vram_SetIdle
 arm9 02023008 SceneRace_IsOpeningOver
 arm9 0202301c SceneRace_IsScreenTouched
-arm9 02023078 SceneRace_GetPressedButtons
+arm9 02023078 SceneRace_GetHeldButtons
 arm9 0202309c SceneRace_GetConsolePad
 arm9 020236e0 SceneRace_SetupScreens
 arm9 02023b3c RaceState_GetFrames
@@ -634,8 +634,8 @@ arm9 0202add0 TouchInput_Start
 arm9 0202ae34 Touch_Clear
 arm9 0202ae98 TouchInput_LoadCalibration
 arm9 0202c7e4 SceneRunner_Init
-arm9 0202c8b4 SceneRunner_PowerOffHook
-arm9 0202c908 SceneRunner_ResetHook
+arm9 0202c8b4 SceneRunner_AfterSleep
+arm9 0202c908 SceneRunner_BeforeSleep
 arm9 0202ca4c SceneRunner_GetFadeInFrames
 arm9 0202ccdc GhostRecorder_ReadFrame
 arm9 0202ce3c GhostRecorder_AddFrame
@@ -813,7 +813,7 @@ arm9 02046920 Camera_LookAt
 arm9 02046b9c Camera_LookAtPlain
 arm9 02046d44 Camera_UpdateProjection
 arm9 020463a4 Camera_Init
-arm9 02048184 KartModel_SetAlpha
+arm9 02048184 KartModel_ShowTyreMaterial
 arm9 02048960 Kart_SetMaterialMode
 arm9 02048a2c Kart_SetAllFog
 arm9 02048ab4 Race_GetKartSurfaceBit24
@@ -905,7 +905,7 @@ arm9 0204d7a8 KartAi_GetComputerBehind
 arm9 0204d7c8 KartAi_GetPlaceAmongComputers
 arm9 0204d838 KartAi_SortDrivers
 arm9 0204d9e8 KartAi_UpdateOrder
-arm9 0204e258 Kart_GetSoundDelay
+arm9 0204e258 Kart_GetViewDistanceSq
 arm9 0204e270 NamePlate_DrawPart
 arm9 0204e55c NamePlates_Draw
 arm9 0204e898 NamePlates_Update
@@ -1153,8 +1153,8 @@ arm9 02088668 MapIcons_Free
 arm9 02089730 MapIcons_GetInverseScale
 arm9 02089744 MapIcons_GetScale
 arm9 02089758 MapIcons_GetLayer
-arm9 0208d89c MapIcon410_Update
-arm9 0208d9f4 MapIcon410_Free
+arm9 0208d89c MapIcon19A_Update
+arm9 0208d9f4 MapIcon19A_Free
 arm9 0208da24 MapIcon0CD_Draw
 arm9 0208e458 MapIcon0CD_Free
 arm9 0208e4b8 MapKartIcons_Draw
@@ -1364,7 +1364,7 @@ arm9 020a5740 ObjDraw_GetFacingMatrix
 arm9 020a5750 ObjDraw_GetUprightMatrix
 arm9 020a5760 ObjDraw_PlaceLevel
 arm9 020a5798 ObjDraw_PlaceAlongUp
-arm9 020a57d0 Billboard_LoadMatrixAt
+arm9 020a57d0 ObjDraw_PlaceUpright
 arm9 020a5808 ObjDraw_PlaceFacing
 arm9 020a59dc ObjDraw_UpdateMatrices
 arm9 020a5c40 MapObjLogic_NotifyLightning
@@ -1501,9 +1501,9 @@ arm9 020b6598 Item_PlaceObject
 arm9 020b6624 Item_FreeObject
 arm9 020b6684 Item_ResetObject
 arm9 020b67a0 Item_UpdateFallAway
-arm9 020b6898 Item_RemoveFromMapGrid
+arm9 020b6898 Item_RemoveFromHitList
 arm9 020b68c4 Item_AddBlastToHitList
-arm9 020b6900 Item_AddToMapGrid
+arm9 020b6900 Item_AddToHitList
 arm9 020b6940 SpinyShell_GrowBlast
 arm9 020b6a48 Item_UpdateBounce
 arm9 020b6bb8 Item_ApplyStretch
@@ -1551,8 +1551,8 @@ arm9 020ba91c Emitter_PlayLoop
 arm9 020ba9c4 Listener_Init
 arm9 020baa00 Sound_GetSourceDistance
 arm9 020bb0c8 Sound_GetSourcePan
-arm9 020bb1a0 KartSound_GetDriftSound
-arm9 020bb1b0 KartSound_GetFlattenedSound
+arm9 020bb1a0 KartSound_GetDriftExtraDistance
+arm9 020bb1b0 KartSound_GetLoopExtraDistance
 arm9 020bb258 KartSound_ApplyNormal
 arm9 020bc888 Listener_SetVolumeFunction
 arm9 020bc898 Listener_SetDistanceFunction
@@ -1568,10 +1568,10 @@ arm9 020bd2c0 SoundState_Init
 arm9 020bd2dc SceneMusic_FreeSet
 arm9 020bd308 SceneMusic_StopHandle
 arm9 020bd318 SceneMusic_PlayVeneer
-arm9 020bd360 SoundDelay_Update
-arm9 020bd4d0 SoundDelay_Clear
-arm9 020bd528 SoundDelay_Create
-arm9 020ba70c KartSound_PlayShrinkDelayed
+arm9 020bd360 SoundQueue_Update
+arm9 020bd4d0 SoundQueue_Clear
+arm9 020bd528 SoundQueue_Create
+arm9 020ba70c KartSound_QueueShrink
 arm9 020177d4 Sound_AfterSleep
 arm9 020177e0 Sound_BeforeSleep
 arm9 0201781c Sound_SetMono
@@ -1807,7 +1807,7 @@ arm9 020c6684 C_ConsoleClose
 arm9 020c668c C_ConsoleWrite
 arm9 020c66c4 C_ConsoleRead
 arm9 020c675c C_RunDestructors
-arm9 020c67b4 Wireless_RunStaticSetup
+arm9 020c67b4 C_RunStaticSetup
 arm9 020c67ec C_GetFpStatus
 arm9 020c67f8 C_GetFpHandlers
 arm9 020c6804 C_HaltProgram
@@ -2259,7 +2259,7 @@ arm9 020d9ccc battle_ai_up_vector
 arm9 020d9ce4 kart_sparks_zero_vector
 arm9 020da570 title_screen_setup
 arm9 020dc2f4 race_map_zero_vector
-arm9 020dee98 sphere_visible_bit
+arm9 020dee98 sphere_beyond_far_distance_bit
 arm9 020dee9c hit_list_flag_disabled
 arm9 020deea0 hit_list_flag_sort_again
 arm9 020deebc obj_rock_flag_no_lightning
@@ -2428,7 +2428,7 @@ arm9 020e8644 camera_handheld_target_follow_rate
 arm9 020e864c camera_handheld_shake_scale
 arm9 020e8648 camera_handheld_position_follow_rate
 arm9 020e8638 camera_handheld_speed_damping
-arm9 020e8654 camera_collision_diameter
+arm9 020e8654 camera_collision_size
 arm9 020e8650 camera_handheld_shake_strength
 arm9 020e8668 camera_handheld_spring_strengths
 arm9 020e868c menu_kart_camera_target
@@ -2662,8 +2662,8 @@ arm9 020ecaf0 item_odds_item_itemslotlist_dat_name
 arm9 020ecb08 item_sound_start
 arm9 020ecb9c bobomb_state_table
 arm9 020ecbd4 sound_init_sound_sound_data_sdat_name
-arm9 020ecc74 kart_drift_sound
-arm9 020ecc70 kart_flattened_sound
+arm9 020ecc74 kart_drift_sound_extra_distance
+arm9 020ecc70 kart_loop_sound_extra_distance
 arm9 020e76ac g_soundEffectMode
 arm9 020e76c4 g_soundEffectDelaySamples
 arm9 020ecec4 g_stdin
@@ -2735,8 +2735,8 @@ arm9 020ed6cc g_g3dCameraMatrix
 arm9 020ed700 g_g3dLightVectors
 arm9 020ed728 g_g3dLightColours
 arm9 020ed73c g_g3dBaseRotation
-arm9 020ed760 g_g3dBaseScale
-arm9 020ed76c g_g3dBaseTranslation
+arm9 020ed760 g_g3dBaseTranslation
+arm9 020ed76c g_g3dBaseScale
 arm9 020ed780 g_g3dInverseCamera
 arm9 020ed7b0 g_g3dCameraSrt
 arm9 020ed7e0 g_g3dInverseCameraSrt
@@ -2765,7 +2765,7 @@ arm9 020f0704 g_sndMutex
 arm9 020f0718 g_sndFreeCommands
 arm9 020f071c g_sndFinishedTag
 arm9 020f0720 g_sndPendingCommands
-arm9 020f0724 g_sndFirstAppendedCommand
+arm9 020f0724 g_sndLastPendingCommand
 arm9 020f0728 g_sndLastFreeCommand
 arm9 020f072c g_sndWaitingReadPos
 arm9 020f0730 g_sndWaitingWritePos
@@ -2774,7 +2774,7 @@ arm9 020f0738 g_sndCurrentTag
 arm9 020f073c g_sndWaitingLists
 arm9 020f0760 g_sndSharedWorkBuffer
 arm9 020f09e0 g_sndCommandBuffer
-arm9 020f19e0 g_sndCommandPool
+arm9 020f19e0 g_sndCommandPoolLastBase
 arm9 020f21c8 g_sndCommandPoolLast
 arm9 020f21e0 g_sndAlarmHandlers
 arm9 020f2240 g_sndSharedWork
@@ -2801,7 +2801,7 @@ arm9 020f46f4 g_raceSettings
 arm9 020f46f8 g_touchInput
 arm9 020f4700 g_sceneRunner
 arm9 020f4704 g_system
-arm9 020f471c g_remoteFsThread
+arm9 020f471c g_remoteFsReadThreadStack
 arm9 020f4bb4 g_remoteFsWork
 arm9 020f4bc0 g_remoteFs
 arm9 020f8e40 g_localNet
@@ -2895,7 +2895,7 @@ arm9 020fa8a0 g_hudTimer
 arm9 020fa8a4 g_hudLap
 arm9 020fa8a8 g_hudStandings
 arm9 020fa8ac g_mapIcons
-arm9 020fa8f4 g_mapIcon410List
+arm9 020fa8f4 g_mapIcon19AList
 arm9 020fa8f8 g_mapIcon0CDState
 arm9 020fa8fc g_mapKartIcons
 arm9 020fa910 g_courseWater
@@ -2903,7 +2903,7 @@ arm9 020fa90c g_mapObjPushVectors
 arm9 020fa920 g_mapObjFoundList
 arm9 020fa918 g_mapObjects
 arm9 020fa924 g_mapObjView
-arm9 020fa92c g_mapObjViewShadowOrigin
+arm9 020fa92c g_mapObjViewCameraPos
 arm9 020fa9d8 g_hitListFoundCount
 arm9 020fa9dc g_hitListNextFree
 arm9 020fa9d4 g_hitListCount
@@ -2961,7 +2961,7 @@ arm9 020fac9c g_lakituWrongWayTimer
 arm9 020fac7c g_lakituKart
 arm9 020fac60 g_lakituRiseSpeed
 arm9 020fac74 g_lakituFlyInSpeed
-arm9 020facb0 g_lakituViewWidth
+arm9 020facb0 g_lakituWidth
 arm9 020fac64 g_lakituIsShown
 arm9 020fac80 g_lakituRise
 arm9 020fac70 g_lakituIsVisible
@@ -2992,7 +2992,7 @@ arm9 020fadb8 g_lakituInverseFrame
 arm9 020faddc g_lakituInverseFramePos
 arm9 020fade8 g_lakituFrame
 arm9 020fadf4 g_lakituFrameUp
-arm9 020fae00 g_lakituFrameForward
+arm9 020fae00 g_lakituFrameBack
 arm9 020fae0c g_lakituOldKartPos
 arm9 020faeec g_lakituSignAnims
 arm9 020faf38 g_lakituCurvePoints
@@ -3001,7 +3001,7 @@ arm9 020faf50 g_lakituCurveThirdPoint
 arm9 020faf8c g_lakituCurveEndPoint
 arm9 020fae98 g_lakituCurveCursor
 arm9 020fb07c g_objWoodBoxRenderClass
-arm9 020fb074 g_objWoodBoxHeld
+arm9 020fb074 g_objWoodBoxReturning
 arm9 020fb078 g_objWoodBoxLogicClass
 arm9 020fb084 g_itemModels
 arm9 020fb0bc g_itemClasses
@@ -3028,7 +3028,7 @@ arm9 020fb2ac g_effectHandle
 arm9 020fb2f0 g_musicHandle
 arm9 020fb2b4 g_soundState
 arm9 020fb384 g_soundMainArchive
-arm9 020fb1a4 g_shrinkSoundDelays
+arm9 020fb1a4 g_shrinkSoundQueue
 arm9 020f2244 g_soundUnusedByte
 arm9 020f2248 g_soundUnusedFlag
 arm9 020f224c g_soundInitialized
@@ -3042,7 +3042,7 @@ arm9 020f2280 g_soundPlayPriorityList
 arm9 020f228c g_soundPlays
 arm9 020f26cc g_soundPlayers
 arm9 020f2b4c g_waveStreamList
-arm9 020f2b58 g_soundPanVolumes
+arm9 020f2b58 g_soundChannelVolumeOffsets
 arm9 020f2bdc g_soundCaptureThreadReady
 arm9 020f2bd8 g_waveStreamMessagePos
 arm9 020f2be0 g_waveStreamQueue
@@ -3343,7 +3343,7 @@ arm7_a 037fb36c PXI_Send
 arm7_a 037fb410 PXI_IsCallbackReady
 arm7_a 037fb438 PXI_SetCallback
 arm7_a 037fb4a4 PXI_InitFifo
-arm7_a 037fb580 GPIO_SelectSerial
+arm7_a 037fb580 GPIO_SelectMode
 arm7_a 037fb59c GPIO_ChangeBits
 arm7_a 037fb5bc PAD_ReadExtraButtonsAlarm
 arm7_a 037fb5fc PAD_StartExtraButtonPolling
@@ -3664,7 +3664,7 @@ arm7_a 03806558 MATH_ModU64
 arm7_a 038065a4 MATH_DivS64
 arm7_a 03806754 MATH_DivS32
 arm7_a 03806960 MATH_DivU32
-arm7_a 03806968 MATH_DivU32Checked
+arm7_a 03806968 MATH_DivU32Unchecked
 arm7_a 03806b64 snd_quarter_sine_table
 arm7_a 03806b88 snd_volume_attenuation_table
 arm7_a 03806c88 snd_volume_shift_table
@@ -3850,7 +3850,7 @@ arm7_b 06000ce4 WM_OnDriverError
 arm7_b 06001174 OS_CancelAlarmVeneer
 arm7_b 06000dbc WM_OnDataReceived
 arm7_b 06000e94 WM_OnMpAckReceived
-arm7_b 0600117c WL_AllocFrame
+arm7_b 0600117c WM_MpAckTimeoutAlarm
 arm7_b 06001214 OS_AllocFromHeapVeneer
 arm7_b 0600121c WM_OnMpFrameReceived
 arm7_b 060014fc MATH_DivS32Veneer
@@ -4030,7 +4030,7 @@ arm7_b 06008b74 WL_TaskReportErrors
 arm7_b 06008bfc WL_NoteError
 arm7_b 06008c40 WL_CheckFrameGuards
 arm7_b 06008d40 WL_RebuildFrame
-arm7_b 06008d8c WL_StopReceiver
+arm7_b 06008d8c WL_PauseMac
 arm7_b 06008dd0 WL_RepairFrameGuard
 arm7_b 06008e64 WL_AddCrc16
 arm7_b 06008edc WL_Random

@@ -57,7 +57,7 @@ In a [[Time trials|time trial]] a new fastest time gives the best jingle, any ot
 After a cup, a place among the first three gets one tune and all others another. VS and battle series end with one of three tunes: for a win, a loss or a draw. The award ceremony and the two versions of the credits have their own music.
 
 == Engines and ground ==
-Your own engine has separate sounds for standing, revving, accelerating and rolling without gas, and they change with the speed. During the countdown its pitch follows the charge for the start, see [[Driving]]. All other karts have a single engine sound that only gets higher and lower. What others do is heard a little later the farther away it is, and a kart that rushes past changes its pitch, as in real life.
+Your own engine has separate sounds for standing, revving, accelerating and rolling without gas, and they change with the speed. During the countdown its pitch follows the charge for the start, see [[Driving]]. All other karts have a single engine sound that only gets higher and lower. When several karts make the same kind of sound at once, only the nearest few are heard. A kart that rushes past changes its pitch, as in real life.
 
 Bullet Bill has a sound of its own instead of the engine.
 

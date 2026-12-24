@@ -105,7 +105,7 @@ Effects of the crowd, for good and middling, then for poor: <code>0x105</code> a
 == Karts ==
 <code>Kart_GetEngineSoundKind</code> (<code>0202578C</code>) sorts the 37 karts into three kinds of engine. From <code>engine_sound_revving_by_kind</code> (<code>02161AE8</code>) on, each kind has seven effects, <code>0xAC</code> to <code>0xC0</code> in all: revving, accelerating, other karts, coasting fast, middle and slow, standing loop. <code>KartSound_UpdateEngineRevs</code> (<code>02024A88</code>) moves the revs in steps towards a target made from accelerator and speed. A Bullet Bill has effect <code>0xFC</code>.
 
-<code>SoundDelay_Add</code> (<code>0210DDF4</code>) holds back the sounds of other karts, longer the farther away they are.
+<code>SoundQueue_Add</code> (<code>0210DDF4</code>) sorts the sounds asked for in a frame by distance, and only the nearest few of each kind are played.
 
 === Surfaces ===
 <code>Surface_GetDriveSound</code> (<code>0210BB74</code>) takes a column by type and variant of the [[Courses (technical)|surface]] from <code>surface_sound_columns</code> (<code>0215A6FC</code>) and then one of four rows, driving, slipping, landing or braking, from <code>surface_drive_sound_rows</code> (<code>0216CA64</code>). <code>SceneSound_Prepare</code> (<code>021074AC</code>) puts in other effects on some courses.

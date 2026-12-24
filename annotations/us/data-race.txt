@@ -8,8 +8,8 @@
 arm9 02153158 kart_engine_volume_by_speed
 arm9 0215316c course_music_table
 arm9 02154064 trophy_by_grand_prix_rank
-arm9 0215406c start_grid_side_by_count
-arm9 0215406d start_grid_rows_back
+arm9 0215406c start_grid_front_row_sizes
+arm9 0215406d start_grid_back_row_sizes
 arm9 02154970 toon_table_star_colours
 arm9 02154980 toon_table_grey_levels
 arm9 02154a20 course_model_scale
@@ -86,7 +86,7 @@ arm9 021557c4 ai_up_vector
 arm9 021557d0 ai_zero_vector
 arm9 021557dc scripted_route_anim_by_point_setting
 arm9 021557ec route_pos_zero_vector
-arm9 021557f8 boost_flame_particle_ids
+arm9 021557f8 boost_lines_particle_ids
 arm9 02155800 wheel_dust_side_offsets
 arm9 02155808 lightning_effect_states
 arm9 02155818 wheel_dust_axes
@@ -102,7 +102,7 @@ arm9 021559e8 kart_dust_kind8_def
 arm9 02155a08 weather_up_vector
 arm9 02155a14 kart_effect_zero_vector
 arm9 02155a28 name_plate_team_colours
-arm9 02155a2c name_plate_friend_colours
+arm9 02155a2c name_plate_region_colours
 arm9 02155a34 name_plate_pointer_palette
 arm9 02155a3c name_plate_distances_kart_camera
 arm9 02155a48 name_plate_distances_other_camera
@@ -264,13 +264,13 @@ arm9 021656dc menu_kart_model_pitch
 arm9 021656e0 menu_kart_full_scale
 arm9 021656e4 menu_kart_model_scale
 arm9 021656e8 menu_kart_turn_rate
-arm9 021656ec menu_kart_field_of_view
+arm9 021656ec menu_kart_target_y_offset
 arm9 021656f0 menu_kart_camera_target
 arm9 021656fc menu_kart_camera_position
 arm9 02165708 menu_kart_light_direction
 arm9 021658bc g_nearRivalCount
 arm9 021658c0 g_nearestBooDistance
-arm9 021658f0 g_catchUpFollowDistance
+arm9 021658f0 g_catchUpPlacesBehind
 arm9 021658f4 ai_finished_place_gaps
 arm9 021658f8 ai_start_boost_levels_strength1
 arm9 02165900 ai_start_boost_levels_strength3
@@ -741,7 +741,7 @@ arm9 0217ae48 g_aiMiniTurboChances
 arm9 0217ae4c g_courseDustColour
 arm9 0217ae50 g_kartEffectsCount
 arm9 0217ae58 g_weatherParticles
-arm9 0217ae60 g_boostFlameParticle
+arm9 0217ae60 g_boostLinesParticle
 arm9 0217ae68 g_weatherSecondParticles
 arm9 0217ae6c g_kartDustVariants
 arm9 0217ae70 g_lightningOpponentsAreOdd
@@ -756,7 +756,7 @@ arm9 0217aec0 g_namePlateProjection
 arm9 0217af00 g_modelAnimWorkSize
 arm9 0217af08 g_kartFileName
 arm9 0217b008 g_battleAiChaseDriver
-arm9 0217b00c g_battleAiShineRange
+arm9 0217b00c g_battleAiShineMaxHeight
 arm9 0217b010 g_battleAiGoals
 arm9 0217b020 g_raceParticleHeap
 arm9 0217b038 g_kartAiUpdate
@@ -894,10 +894,10 @@ arm9 0217c834 g_ambienceHandle
 arm9 0217c8d8 g_emitterReachOtherKarts
 arm9 0217c8fc g_emitterPoolSounds
 arm9 0217cc8c g_shineSoundRise
-arm9 0217cc90 g_kartPitchByDistance
+arm9 0217cc90 g_kartPitchByDepth
 arm9 0217cc94 g_soundVibratoPitch
 arm9 0217cc98 g_soundVibratoPhase
-arm9 0217cc9c g_shellPitchByDistance
+arm9 0217cc9c g_shellPitchByDepth
 arm9 0217cca0 g_kartVoiceQueue
 arm9 0217cff0 g_emitterUpdateTurn
 arm9 0217cff4 g_listenerVolumeFunction
@@ -945,7 +945,7 @@ arm9 0217d234 g_musicCues
 arm9 0217d238 g_musicCueFrames
 arm9 0217d24c g_kartSoundQueue
 arm9 0217d254 g_engineSoundQueues
-arm9 0217d264 g_driftSoundQueue
+arm9 0217d264 g_kartLoopSoundQueue
 arm9 0217d26c g_shrinkSoundQueue
 arm9 0217d274 g_shellSoundQueue
 arm9 0217d27c g_shineSoundQueue
@@ -1033,7 +1033,7 @@ ov3 021d63d0 wifi_setup_error_message_area
 ov3 021d63d8 wifi_setup_error_code_positions
 ov3 021d63da wifi_setup_error_code_tops
 ov3 021d63f0 wifi_setup_manual_button_palettes
-ov3 021d63f4 wifi_setup_manual_message_letters
+ov3 021d63f4 wifi_setup_manual_message_digit_indexes
 ov3 021d63fc wifi_setup_manual_row_button_area
 ov3 021d6404 wifi_setup_manual_second_switch_area
 ov3 021d640c wifi_setup_manual_first_switch_area
@@ -1042,12 +1042,12 @@ ov3 021d6438 wifi_setup_manual_icon_cells
 ov3 021d6448 wifi_setup_manual_line_tiles
 ov3 021d6476 wifi_setup_manual_frame_tops
 ov3 021d6478 wifi_setup_manual_frame_rights
-ov3 021d64a8 wifi_setup_erase_question_letters
+ov3 021d64a8 wifi_setup_erase_question_digit_indexes
 ov3 021d64b2 wifi_setup_slot_icon_tops
 ov3 021d6502 wifi_setup_slot_frame_tops
 ov3 021d6504 wifi_setup_slot_frame_rights
 ov3 021d6506 wifi_setup_slot_frame_bottoms
-ov3 021d6538 wifi_setup_method_message_letters
+ov3 021d6538 wifi_setup_method_message_digit_indexes
 ov3 021d65a2 wifi_setup_method_frame_tops
 ov3 021d65a4 wifi_setup_method_frame_rights
 ov3 021d65a6 wifi_setup_method_frame_bottoms
@@ -1120,7 +1120,7 @@ ov3 021d7bcc wifi_setup_font_files
 # Wireless and Wi-Fi settings screens (ov3): strings.
 ov3 021d62cc aoss_console_name
 ov3 021d6798 wifi_setup_archive_name
-ov3 021d6828 aoss_packet_magic
+ov3 021d6828 aoss_setup_key
 ov3 021d6830 aoss_network_name
 ov3 021d6880 simple_start_setup_network_name
 ov3 021d6890 simple_start_console_name
@@ -1294,7 +1294,7 @@ ov3 021d7be4 wifi_setup_lc_s_font_name
 ov3 021d7c00 g_aossBodiesAreEncrypted
 ov3 021d7c04 g_aossFoundAccessPoints
 ov3 021d7c08 g_aossRandomIsSeeded
-ov3 021d7c0c g_aossLinkConfig
+ov3 021d7c0c g_aossConnectedAccessPoint
 ov3 021d7c14 g_aossPacket
 ov3 021d7c18 g_aossSessionId
 ov3 021d7c20 g_aossRandom
@@ -1504,7 +1504,7 @@ arm7_b 03809938 g_spiThread
 arm7_b 03809bdc g_spiRequestQueue
 arm7_b 03809bfc g_spiRequestMessages
 arm7_b 03809c3c g_spiRequests
-arm7_b 03809c40 g_spiRequestArguments
+arm7_b 03809c40 g_spiRequestCommands
 arm7_b 03809dc0 g_spiWaitingThreads
 arm7_b 03809dcc g_tpSteadyCount
 arm7_b 03809dd0 g_tpNoisyCount
@@ -1536,7 +1536,7 @@ arm7_b 0380a340 g_wvrKeptModule
 arm7_b 0380a344 g_wvrDriverParam
 arm7_b 0380a348 g_wvrKeptModuleSize
 arm7_b 0380a34c g_wvrThread
-arm7_b 0380a3f0 g_wlWork
+arm7_b 0380a3f0 g_wlStations
 arm7_b 0380a9b0 g_wvrThreadStackEnd
 
 # Second processor (arm7_c).

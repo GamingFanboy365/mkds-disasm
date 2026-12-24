@@ -148,7 +148,7 @@ arm9 0206174c GhostHeader_IsValid
 # game side of the Wi-Fi connection
 arm9 0217d364 g_wifi
 arm9 0216e1fc wifi_state_table
-arm9 0211f6b0 Wifi_OnRosterSynced
+arm9 0211f6b0 Wifi_OnNewFriend
 arm9 0211f6cc Wifi_OnFriendStatus
 arm9 0211f6e8 Wifi_OnRosterEntryDeleted
 arm9 0211f77c Wifi_OnLoginDone
@@ -1007,7 +1007,7 @@ ov0 0218ae90 ServerQueue_AddFirst
 ov0 0218aea8 ServerQueue_AddLast
 
 # online library: one entry of the server list and its key/value pairs
-ov0 0218aec8 Server_IsAllocFailure
+ov0 0218aec8 Server_IsNone
 ov0 0218aedc Server_GetState
 ov0 0218aee0 Server_SetState
 ov0 0218aee4 Server_SetIcmpIp
@@ -1097,7 +1097,7 @@ ov0 0218cefc ServerList_OnClosed
 ov0 0218cf84 ServerList_Init
 ov0 0218d094 ServerList_StringSize
 ov0 021b4cd8 g_serverStringPool
-ov0 021b4cdc g_serverAllocFailure
+ov0 021b4cdc g_serverNone
 ov0 021b4ce0 g_serverListHostOverride
 ov0 021b4ce8 g_onlineAvailable
 ov0 0218d0b0 StringPool_Release
@@ -2086,7 +2086,7 @@ ov0 021aae10 Ssl_CheckCertificate
 ov0 021aaf04 Ssl_CheckSignature
 ov0 021ab068 Ssl_ParseCertificate
 ov0 021ab414 Ssl_ReadCertificateDate
-ov0 021ab47c Ssl_AppendSubjectText
+ov0 021ab47c Ssl_AppendNameText
 ov0 021ab4c4 Ssl_ReadDerLength
 ov0 021ab514 Ssl_FindRootCertificate
 ov0 021ab560 Ssl_SetRootCertificates
@@ -2274,9 +2274,9 @@ ov0 021b6348 g_tcpIpIsLinkedCallback
 ov0 021b634c g_tcpIpDhcpServer
 ov0 021b6350 g_tcpIpYieldTime
 ov0 021b6354 g_tcpIpFrameWritePos
-ov0 021b6358 g_tcpIpFixedAddress
+ov0 021b6358 g_tcpIpUsesFixedAddress
 ov0 021b635c g_tcpIpGateway
-ov0 021b6360 g_tcpIpLeaseTimer
+ov0 021b6360 g_tcpIpLeaseRetryTime
 ov0 021b6364 g_tcpIpAlloc
 ov0 021b6368 g_tcpIpTimerCallback
 ov0 021b636c g_tcpIpFree

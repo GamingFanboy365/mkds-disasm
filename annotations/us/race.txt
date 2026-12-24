@@ -182,7 +182,7 @@ arm9 02071e28 Kart_InitFlags
 arm9 02071ddc Kart_ClearTimers
 arm9 02072600 Kart_ResetMotion
 arm9 020710b0 Kart_StopForLaunch
-arm9 020705fc Kart_LaunchFromCannon
+arm9 020705fc Kart_WarpToCannonPoint
 arm9 02071318 Kart_StartSquashBounce
 arm9 02071788 Kart_UpdateSquashBounce
 arm9 020713a0 Kart_UpdateStartBurnout
@@ -394,8 +394,8 @@ arm9 020f5b84 RedShell_UpdateLooking
 arm9 020f5978 RedShell_UpdateFollowRoute
 arm9 020f5824 RedShell_UpdateChase
 arm9 020f572c RedShell_UpdateHit
-arm9 020f5968 RedShell_BeginFollowRoute
-arm9 020f5b74 RedShell_BeginLooking
+arm9 020f5968 RedShell_BeginChase
+arm9 020f5b74 RedShell_BeginFollowRoute
 arm9 020f5fb8 RedShell_PlaySound
 arm9 020f5cc4 RedShell_SetTarget
 arm9 020f5614 RedShell_NoteBlocked
@@ -489,7 +489,7 @@ arm9 020ed2f8 ItemModels_Load
 arm9 020ed4d0 ItemModel_CreateShape
 arm9 020ed490 ItemModel_CreateFull
 arm9 020ed548 ItemModel_FindFile
-arm9 020ed5c0 Item_DrawWithAnim
+arm9 020ed5c0 Item_DrawShape
 arm9 020ed718 ItemPool_DrawByClass
 arm9 020ed79c ItemPool_DrawShapes
 arm9 020f1258 RedShell_CanTarget
@@ -801,7 +801,7 @@ arm9 0207a84c Kart_IsDriverGone
 arm9 0207a9f4 Kart_DrawAll
 arm9 02063cc4 Kart_Draw
 arm9 0207b054 Kart_PlayDriverAnimOnce
-arm9 0207b354 Kart_UpdateIdleAnim
+arm9 0207b354 Kart_UpdateWinAnim
 arm9 0207b44c Kart_ChooseEndPose
 arm9 0207b708 Kart_SetFace
 arm9 0207b734 Kart_UpdateSteerAnim
@@ -846,7 +846,7 @@ arm9 0207fe70 KartAi_GetRouteSpeed
 arm9 02085390 KartAi_IsOnlyComputer
 arm9 020853a4 KartAi_GetProgress
 arm9 020853dc KartAi_GetLevel
-arm9 020853f0 KartAi_GetSeat
+arm9 020853f0 KartAi_GetIntendedPlace
 arm9 02085408 KartAi_GetDriverAtRank
 arm9 02085424 KartAi_GetSpeedParams
 arm9 02085434 KartAi_GetMiddleHuman
@@ -903,7 +903,7 @@ arm9 0217b1dc g_battle
 arm9 020a0e00 Battle_Init
 arm9 020a0dbc Battle_EndMission
 arm9 020a0f0c Battle_PickNextShinePoint
-arm9 020a0ff0 Battle_GetDriverShineData
+arm9 020a0ff0 Battle_GetDriverPosition
 arm9 020a100c Battle_IsWinner
 arm9 020a1084 Battle_IsDriverOut
 arm9 020a10ac Battle_AddSpare
@@ -1156,7 +1156,7 @@ itcm 01ffb9cc Kart_ApplyGravity
 itcm 01ffbfe4 Kart_SavePreviousSphere
 itcm 01ffc064 Kart_CalcSphereCentre
 itcm 01ffc008 Kart_CalcMovedSphereCentre
-itcm 01ffc8cc Kart_UpdateRankVoice
+itcm 01ffc8cc Kart_UpdateBumpVoice
 itcm 01ffc92c Kart_UpdateRank
 itcm 01ffc9e8 Kart_QueueDrivingSound
 itcm 01ffcac0 Kart_BeginFrame
@@ -1213,7 +1213,7 @@ arm9 020681e0 KartHit_NoEffect
 arm9 02068494 Kart_PlaceForEnding
 arm9 02068640 Kart_FinishRound
 arm9 02068a00 Kart_QueueVoice
-arm9 02068a10 Kart_Cheer
+arm9 02068a10 Kart_PlayHurtReaction
 arm9 02068b5c Kart_RemoveFromBattle
 arm9 02068b98 Kart_UpdateRemoved
 arm9 0206a784 Kart_UpdateBigTumble
@@ -1648,7 +1648,7 @@ arm9 02079f70 KartModel_StartLightFade
 arm9 0207a104 KartModels_GetAmbient
 arm9 0207a11c KartModels_GetEmission
 arm9 0207a134 KartModels_GetDiffuse
-arm9 02061768 RaceMain_GetParticleCapacity
+arm9 02061768 RaceMain_GetParticleMaxPolygonId
 
 arm9 0208afe4 AwardParticles_Create
 arm9 0208b190 StadiumParticles_Update
@@ -1809,7 +1809,7 @@ arm9 0210ab30 KartSound_DisableStart
 arm9 0210ab40 KartSound_NoStart
 arm9 0210ab44 KartSound_StartNothing
 arm9 0210abf4 KartVoice_Start
-arm9 0210b12c KartVoice_PlayRank
+arm9 0210b12c KartVoice_PlayBump
 arm9 0210b610 SoundVibrato_Update
 arm9 0210b6a0 SoundVibrato_Init
 arm9 0210b708 Sound_PlayLoopAtHandle
@@ -1856,9 +1856,9 @@ arm9 0210d890 SoundHeap_NoCallback
 arm9 0210d894 Sound_InitArchiveAndHeap
 arm9 0210d980 Sound_IsArchiveOpen
 arm9 0210d990 Sound_SetArchiveOpen
-arm9 0210d9a0 SoundState_Stop
-arm9 0210dc48 SoundState_GetResultStopKind
-arm9 0210dc50 SoundState_StopVeneer
+arm9 0210d9a0 SoundState_Set
+arm9 0210dc48 SoundState_GetResultFadeFrames
+arm9 0210dc50 SoundState_Restore
 arm9 0210dc60 SoundState_Init
 arm9 0210dc7c SceneMusic_FreeSet
 arm9 0210dca8 SceneMusic_StopHandle
@@ -2013,7 +2013,7 @@ arm9 020f9334 Item_CollideWithCourse
 arm9 020f9b0c Item_UpdateFallAway
 arm9 020f9ba8 Item_FadeIfOld
 arm9 020f9c6c Item_AddBlastToHitList
-arm9 020f9ce8 SpinyShell_GrowBlast
+arm9 020f9ce8 SpinyShell_StretchInDive
 arm9 020f9fa8 Item_SetBlastSize
 arm9 020fa0e8 ItemNet_GetEventSize
 arm9 020fad9c SpinyShell_GetBlastForMap
@@ -2023,7 +2023,7 @@ arm9 020fc654 SpinyShell_UpdateHover
 arm9 020fcb3c SpinyShell_GetSoundReach
 arm9 020fcce4 SpinyShell_MoveAboveTarget
 arm9 020fce94 SpinyShell_MoveOnCircle
-arm9 020fcedc SpinyShell_MoveBehindTarget
+arm9 020fcedc SpinyShell_MoveAheadOfTarget
 arm9 020fcf10 SpinyShell_MoveAroundTarget
 arm9 020fd254 SpinyShell_ClearTarget
 arm9 020fd308 Bobomb_GetBlastForMap
@@ -2071,7 +2071,7 @@ arm9 020b19a0 RaceHud_IsUpdated
 arm9 020b19f8 RaceHud_HasGhost
 arm9 020b1a0c RaceHud_GetLapTimeFrame
 arm9 020b1d0c RaceHud_IsFinishShown
-arm9 020b1d20 RaceHud_IsSignalShown
+arm9 020b1d20 RaceHud_IsFinishArtLoaded
 arm9 020b1de4 RacePause_Free
 arm9 020b24a4 RacePause_DrawTextBlock
 arm9 020b24cc RacePause_SetTextRect
@@ -2127,7 +2127,7 @@ arm9 020c3654 RaceResults_UpdateHeading
 arm9 020c3b6c RaceResults_DrawRowPlate
 arm9 020c3e00 RaceResults_GetOffset
 arm9 020c4e48 OpeningTitle_CopyToOam
-arm9 020c541c HudFinish_DrawPlace
+arm9 020c541c HudFinish_DrawMissionGrade
 arm9 020c55b0 HudFinish_DrawCountMessage
 arm9 020c5dd8 TimeTrialResults_ClearBusy
 arm9 020c5df0 TimeTrialResults_StateWaitBeforeEnd
@@ -2166,7 +2166,7 @@ arm9 020629a4 Scene_InitTextureVram
 arm9 02062ed8 CourseModel_GetTexturePatternFrame
 arm9 0217aafc g_courseModel
 arm9 020a1048 Battle_IsLastPlace
-arm9 020a1748 Battle_FinishLocalMission
+arm9 020a1748 Battle_LoseBalloon
 arm9 020a1e3c Battle_OnStarNothing
 arm9 020a223c Battle_GetPumpButton
 arm9 020a2264 Battle_GetBlowFrames

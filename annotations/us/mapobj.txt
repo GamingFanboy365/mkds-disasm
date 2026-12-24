@@ -152,7 +152,7 @@ arm9 0217b650 g_routeData
 arm9 020d7df8 RouteData_InitAll
 arm9 020d7e44 RouteData_Build
 arm9 020d80e4 RouteSegment_Build
-arm9 020d7d80 RouteData_UseCurveLengths
+arm9 020d7d80 RouteData_UseStraightLengths
 arm9 020d8654 RouteData_CreateSideVectors
 arm9 020d7db4 PathCursor_Init
 arm9 020d7da8 PathCursor_InitFromObject
@@ -166,7 +166,7 @@ arm9 020d90a8 PathCursor_SetPoint
 arm9 020d8cac PathCursor_GetProgress
 arm9 020d879c PathCursor_GetLinearPositionXZ
 arm9 020d8828 PathCursor_GetFarthestPointDistance
-arm9 020d88fc PathCursor_GetSegmentDirection
+arm9 020d88fc PathCursor_GetSegmentUp
 arm9 020d8918 PathCursor_GetLinearPositionAndVelocity
 arm9 020d8a5c PathCursor_GetLinearPosition
 arm9 020d8b18 PathCursor_GetCurveXZAndVelocity
@@ -245,7 +245,7 @@ arm9 0209b77c ObjModel_SetJointFrame
 arm9 0209b940 ObjModel_SetPolygonId
 arm9 0209b9a4 ObjModel_SetAlpha
 arm9 0209ba08 ObjModel_SetLightMask
-arm9 0209ba58 ObjModel_DrawAtWithAlpha
+arm9 0209ba58 ObjModel_DrawPart
 arm9 0209ba88 ObjModel_DrawAt
 arm9 0209bb2c ObjModel_DrawObject
 arm9 0209bbd0 ObjModel_BeginBillboards
@@ -292,7 +292,7 @@ arm9 020d9b20 CourseWater_InitTown
 arm9 020d9bb8 CourseWater_InitBeach
 arm9 020d9c54 CourseWater_InitMiniStage3
 arm9 020d5dd0 ObjRock_Restart
-arm9 020d634c ObjRock_StartFalling
+arm9 020d634c ObjRock_BreakAndRestart
 arm9 020a1154 Battle_GetScore
 
 # cameras
@@ -340,8 +340,8 @@ arm9 02075694 OpeningCamera_UpdateBoth
 arm9 020757d8 Camera_StartMissionEnd
 arm9 02075900 Camera_UpdateFromRecord
 arm9 02075a94 CourseCamera_Update
-arm9 02075cf0 CourseCamera_RequestCut
-arm9 02075d08 CourseCamera_Restart
+arm9 02075cf0 CourseCamera_Disable
+arm9 02075d08 CourseCamera_SetPaused
 arm9 02075eb8 Camera_StartGoal
 arm9 02075fe0 KartCamera_UpdateSlopeHeight
 arm9 020760ec KartCamera_Collide
@@ -434,7 +434,7 @@ arm9 020a0028 ObjAirship_MulFx
 arm9 020a0044 ObjAirship_Cos
 arm9 020a7894 ObjPokey_MulFx
 arm9 020a78b0 ObjPokey_Sin
-arm9 020a35b0 ObjBattleBalloon_FaceCamera
+arm9 020a35b0 ObjBattleBalloon_SetScreenTilt
 arm9 020a5608 ObjShine_DropFromKart
 arm9 020a5744 ObjShine_SpawnAt
 arm9 020a5848 ObjShine_RemoveAll
@@ -1359,16 +1359,16 @@ arm9 020dadfc ObjGoomba_UpdateState0
 arm9 020daf0c ObjGoomba_EnterState0
 arm9 020dc354 ObjWalkingChomp_UpdateState5
 arm9 020dc428 ObjWalkingChomp_EnterState5
-arm9 020dc444 ObjWalkingChomp_UpdateState4
-arm9 020dc448 ObjWalkingChomp_EnterState4
-arm9 020dc474 ObjWalkingChomp_UpdateState3
-arm9 020dc5dc ObjWalkingChomp_EnterState3
-arm9 020dc608 ObjWalkingChomp_UpdateState2
-arm9 020dc788 ObjWalkingChomp_EnterState2
-arm9 020dc7c0 ObjWalkingChomp_UpdateState1
-arm9 020dcc0c ObjWalkingChomp_EnterState1
-arm9 020dccc8 ObjWalkingChomp_UpdateState0
-arm9 020dd0d8 ObjWalkingChomp_EnterState0
+arm9 020dc444 ObjChomp_UpdateState4
+arm9 020dc448 ObjChomp_EnterState4
+arm9 020dc474 ObjChomp_UpdateState3
+arm9 020dc5dc ObjChomp_EnterState3
+arm9 020dc608 ObjChomp_UpdateState2
+arm9 020dc788 ObjChomp_EnterState2
+arm9 020dc7c0 ObjChomp_UpdateState1
+arm9 020dcc0c ObjChomp_EnterState1
+arm9 020dccc8 ObjChomp_UpdateState0
+arm9 020dd0d8 ObjChomp_EnterState0
 arm9 020df83c ObjLavaBubble_UpdateState1
 arm9 020df85c ObjLavaBubble_EnterState1
 arm9 020df890 ObjLavaBubble_UpdateState0
@@ -1436,7 +1436,7 @@ arm9 020ffd94 ObjDrum_EnterState2
 arm9 020ffda0 ObjDrum_UpdateState0
 arm9 020ffdc0 ObjDrum_EnterState0
 arm9 0216be48 mapobj_goomba_state_table
-arm9 0216bedc mapobj_walking_chomp_state_table
+arm9 0216bedc mapobj_chomp_state_table
 arm9 0216bfa0 mapobj_lava_bubble_state_table
 arm9 0216bfd8 mapobj_koopa_block_state_table
 arm9 0216c0c8 mapobj_monty_mole_state_table
@@ -1688,7 +1688,7 @@ ov1 02187b74 Boss_ThrowObject
 ov1 02187bdc Boss_ThrowHeldItem
 ov1 02187c2c Boss_HoldsItem
 ov1 02187c40 Boss_TakeItem
-ov1 02187c68 Boss_TrackNamedNode
+ov1 02187c68 Boss_TrackNodeWithOffset
 ov1 02187cb4 Boss_TrackNode
 ov1 02187cf4 Boss_StoreNodePosition
 ov1 02187db4 Boss_CreateGoomba
@@ -1836,7 +1836,7 @@ ov1 0218c694 BossKuriking_SetShapeLevel1
 ov1 0218c708 BossKuriking_SetShapeLevel0
 ov1 0218c770 BossHanachan_GetPatternFrame
 ov1 0218cbbc BossHanachan_HitKart
-ov1 0218cfc8 HanachanBody_EnterIntroMoving
+ov1 0218cfc8 HanachanBody_EnterIntroFirstWait
 ov1 0218cffc HanachanBody_EnterDemo
 ov1 0218d030 HanachanBody_EnterDemoLoop
 ov1 0218d054 HanachanBody_EnterIntro
@@ -1856,7 +1856,7 @@ ov1 0218d354 BossHanachan_EnterPlayerLost
 ov1 0218d3cc BossHanachan_EnterWalk
 ov1 0218d4a8 BossHanachan_StartWalk
 ov1 0218d500 BossHanachan_UpdateWalk
-ov1 0218d7e0 BossHanachan_EndBite
+ov1 0218d7e0 BossHanachan_EndLook
 ov1 0218d804 BossHanachan_SetHeadSpeed
 ov1 0218d85c BossHanachan_SetBodyDelay
 ov1 0218d8d4 BossHanachan_SetAnimationSpeed
@@ -1907,7 +1907,7 @@ ov1 0218f38c BossTeresa_UpdateGrab
 ov1 0218f3cc BossTeresa_UpdateGrabbed
 ov1 0218f434 BossTeresa_EnterLaugh
 ov1 0218f4fc BossTeresa_EnterHideCoins
-ov1 0218f55c BossTeresa_EnterBackAway
+ov1 0218f55c BossTeresa_EnterTurnAway
 ov1 0218f614 BossTeresa_UpdateFacePlayer
 ov1 0218f668 BossTeresa_UpdateVanish
 ov1 0218f6b8 BossTeresa_MoveWithPlayer
@@ -1956,8 +1956,8 @@ ov1 02191014 BossIwante_EnterLastHurtLoop
 ov1 02191044 BossIwante_EnterHurt
 ov1 021910b4 BossIwante_UpdateHurtAir
 ov1 021910dc BossIwante_UpdateHurtLanded
-ov1 02191110 BossIwante_EnterLieOpen
-ov1 0219114c BossIwante_EnterGetUp
+ov1 02191110 BossIwante_EnterStandUp
+ov1 0219114c BossIwante_EnterCloseAfterHurt
 ov1 02191188 BossIwante_EnterStamp
 ov1 02191238 BossIwante_EnterStampLanded
 ov1 021912f8 BossIwante_EnterRise
@@ -1988,7 +1988,7 @@ ov1 02191fc8 BossIwante_EnterOpenGlide
 ov1 02192060 BossIwante_EnterClosedGlide
 ov1 021920bc BossIwante_EnterFollowOpen
 ov1 02192154 BossIwante_EnterFollowClosed
-ov1 021921c4 BossIwante_SetShapeLying
+ov1 021921c4 BossIwante_SetShapeStandingUp
 ov1 0219224c BossIwante_SetShapeHurt
 ov1 021922c0 BossIwante_SetShapeClosed
 ov1 02192338 BossIwante_SetShapeOpen
@@ -2118,7 +2118,7 @@ arm9 020ea1d4 Lakitu_MoveOnCurve
 arm9 020ea37c Lakitu_InitOffsets
 arm9 020ea868 ObjDraw_FadedShadowModel
 arm9 020ea8a8 ObjDraw_FadedModel
-arm9 020ea94c Velocity_BounceOffUprightWall
+arm9 020ea94c Velocity_BounceOffPushVector
 arm9 020eaa14 Velocity_BounceOffWall
 arm9 020eac20 Vec_TurnToVertical
 arm9 020eacc0 Vec_TurnToward

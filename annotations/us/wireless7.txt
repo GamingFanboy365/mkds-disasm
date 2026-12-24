@@ -48,7 +48,7 @@ arm7_c 06002168 WL_CmdGetMacAddress
 arm7_c 06002180 WL_CmdSetGameInfo
 arm7_c 06002214 WL_CmdSetBeaconPeriod
 arm7_c 06002274 WL_CmdSetEmptyReplies
-arm7_c 060022d4 WL_CmdSetBeaconSentReport
+arm7_c 060022d4 WL_CmdSetBeaconReports
 arm7_c 06002334 WL_CmdSetMaxStations
 arm7_c 06002394 WL_CmdSetLifetime
 arm7_c 06002400 WL_CmdSetPreamble
@@ -223,7 +223,7 @@ arm7_c 0600b39c WL_SetDtimPeriod
 arm7_c 0600b448 WL_SetSsid
 arm7_c 0600b564 WL_SetBssid
 arm7_c 0600b5cc WL_SetEmptyReplies
-arm7_c 0600b628 WL_SetBeaconSentReport
+arm7_c 0600b628 WL_SetBeaconReports
 arm7_c 0600b668 WL_SetDiversity
 arm7_c 0600b744 WL_SetMainAntenna
 arm7_c 0600b7ac WL_SetCarrierSense
@@ -356,7 +356,7 @@ arm7_c 06011140 WL_DoGetBeaconPeriod
 arm7_c 06011168 WL_DoGetSsid
 arm7_c 060111b4 WL_DoGetBssid
 arm7_c 060111ec WL_DoGetEmptyReplies
-arm7_c 06011228 WL_DoGetBeaconSentReport
+arm7_c 06011228 WL_DoGetBeaconReports
 arm7_c 06011264 WL_DoGetDiversity
 arm7_c 060112c4 WL_DoGetMainAntenna
 arm7_c 06011300 WL_DoGetMaxStations
@@ -383,7 +383,7 @@ arm7_c 06011820 WL_DoSetBeaconPeriod
 arm7_c 06011864 WL_DoSetSsid
 arm7_c 06011884 WL_DoSetBssid
 arm7_c 0601189c WL_DoSetEmptyReplies
-arm7_c 060118e4 WL_DoSetBeaconSentReport
+arm7_c 060118e4 WL_DoSetBeaconReports
 arm7_c 0601192c WL_DoSetDiversity
 arm7_c 06011974 WL_DoSetMainAntenna
 arm7_c 060119bc WL_DoSetMaxStations

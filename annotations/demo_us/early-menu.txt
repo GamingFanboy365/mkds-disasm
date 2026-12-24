@@ -31,7 +31,7 @@ arm9 02044b9c Camera_UpdateAttached
 arm9 02044fb4 Camera_UpdateRouteLookAtKart
 arm9 0204541c CourseCamera_Update
 arm9 020456b4 OpeningCamera_CreateBoth
-arm9 020457bc CourseCamera_RequestCut
+arm9 020457bc CourseCamera_Disable
 arm9 020457d4 Camera_StartGoal
 arm9 020458d0 CourseCamera_Create
 arm9 02046f4c Camera_InitSettings

@@ -36,7 +36,7 @@ MapObjParams_New:
   3 and 4 boxes, 5 own test  +0C/10/14 size, multiplied by the scale
   +18 own test  +1C zero if it does not push  +20 kind of movement
   +24/28 hit sounds, -1 none  +2C radius for the view test
-  +30 far distance  +34 near-only switch  +38/3C lowest and highest
+  +30 far distance  +34 near-only switch  +38/3C highest and lowest
   difference in height at which it is still drawn
   Arguments here: hit by kart, hit by item, own test, movement; on the
   stack the push switch.
@@ -122,8 +122,9 @@ CourseCollision_ChooseSurface:
 g_routeData:
   12 bytes per route: pieces, their number, and data of the route. A piece
   is 0x54 bytes: +00 start  +0C first control point  +18 second control
-  point  +24 end  +30 length of the straight line  +34 its inverse
-  +48 direction
+  point  +24 end  +30 length used for the speed  +34 its inverse
+  +38/3C estimated length of the curve and its inverse  +40/44 length of the
+  straight line and its inverse  +48 up vector, square to the direction
 
 PathCursor_Init:
   Arguments: cursor, route number, speed. Cursor:
@@ -143,8 +144,9 @@ RouteData_CreateSideVectors:
   Makes one vector across each piece of a route; rocks use them to spread
   to the sides.
 
-RouteData_UseCurveLengths:
-  Replaces the length of each piece by the length of its curve.
+RouteData_UseStraightLengths:
+  Replaces the length of each piece, that of its curve, by the length of the
+  straight line.
 
 Bezier_GetWeights:
   The four weights of a cubic curve; progress has 24 bits of fraction.

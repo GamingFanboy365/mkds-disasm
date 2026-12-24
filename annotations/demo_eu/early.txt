@@ -123,7 +123,7 @@ arm7_a 03806cb8 card_command_table
 arm7_b 0600027c WM_GetSignalLevel
 arm7_b 06001e00 WM_DoNothing
 arm7_b 0600d96c WL_TaskAgeStations
-arm7_b 060104e8 WL_DoGetBeaconSentReport
+arm7_b 060104e8 WL_DoGetBeaconReports
 arm7_b 06010d8c WL_DoSetCarrierSense
 arm7_b 060136dc WL_DropFramesForAddress
 arm7_b 06014350 WL_StartBroadcastQueue

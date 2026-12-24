@@ -162,7 +162,7 @@ arm9 0200e670 OS_NextThreadId
 arm9 0200e688 OS_InitThreadContext
 arm9 0200e6ec OS_SaveContext
 arm9 0200e738 OS_LoadContext
-arm9 0200e77c OS_IsDownloadedBoot
+arm9 0200e77c OS_IsDebuggerConnected
 arm9 0200e7b0 OS_DetectDebugHardware
 arm9 0200e884 OS_GetConsoleType
 arm9 0200e8fc OS_IsRunOnEmulator
@@ -384,7 +384,7 @@ arm9 020155d8 G3dColorAnim_GetColor
 arm9 02015788 G3dTexMatrixAnim_Apply
 arm9 020157d8 G3dTexMatrixAnim_Init
 arm9 02015894 G3dTexMatrixAnim_Calc
-arm9 02015994 G3dTexMatrixAnim_GetHalf
+arm9 02015994 G3dTexMatrixAnim_GetSinCos
 arm9 02015aa0 G3dTexMatrixAnim_GetWord
 arm9 02015b9c G3dPatternAnim_Apply
 arm9 02015c24 G3dPatternAnim_SetPalette
@@ -844,12 +844,12 @@ arm7_b 037ff6c0 SND_StartChannelsTimed
 arm7_b 037ff7b4 SND_SetChannelsPan
 arm7_b 037ff7fc SND_SetChannelsVolume
 arm7_b 037ff854 SND_SetChannelsTimer
-arm7_b 037ff89c SND_InitCommandQueue
+arm7_b 037ff89c SND_SetCommandPxiCallback
 arm7_b 037ff8b4 SND_CommandPxiCallback
 arm7_b 037ff908 SND_ProcessCommands
 arm7_b 037fac9c OS_SetPeriodicVcountAlarm
 arm7_b 037fad34 OS_SetVcountAlarm
-arm7_b 037ffd80 SND_InitCommandThread
+arm7_b 037ffd80 SND_InitCommandQueue
 arm7_b 037ffdc0 FS_Init
 arm7_b 037ffdf4 FS_InitRom
 arm7_b 037ffe4c CARD_SetThreadPriority
@@ -1570,7 +1570,7 @@ arm9 021803f4 g_micWork
 arm9 0218041c g_pmBeforeSleepList
 arm9 02180424 g_pmAfterSleepList
 arm9 02180428 g_pmWork
-arm9 02180470 g_sha1BlockFunction
+arm9 02180470 g_sha1UsesAlternateBlocks
 itcm 01ff8000 OS_IrqHandler
 itcm 01ff8058 OS_IrqReturn
 itcm 01ff81b4 G3dCmd_ApplyPositionScale
@@ -1834,7 +1834,7 @@ arm9 0212c8a4 WaveStream_SetVolume
 arm9 0212c918 WaveStream_Stop
 arm9 0212c948 WaveStream_StartChannels
 arm9 0212c9a4 WaveStream_FreeChannels
-arm9 0212c9d4 WaveStream_AlarmHandler
+arm9 0212c9d4 SoundCapture_AlarmHandler
 arm9 0212cad8 SoundCapture_AfterSleep
 arm9 0212cb78 SoundCapture_BeforeSleep
 arm9 0212cbd8 SoundCapture_Stop
@@ -1843,7 +1843,7 @@ arm9 0212d03c SoundCapture_Update
 arm9 0212d0ec SoundCapture_Init
 arm9 0212d10c SoundCapture_StopEffect
 arm9 0212d154 SoundCapture_StartEffect
-arm9 0212d214 SoundArchive_FatFreed
+arm9 0212d214 SoundArchive_SymbolsFreed
 arm9 0212d220 SoundArchive_FileTableFreed
 arm9 0212d22c SoundArchive_InfoFreed
 arm9 0212d238 SoundArchive_SetFileAddress
@@ -2022,7 +2022,7 @@ arm9 02134f18 C_FillBytes
 arm9 02135014 sprintf
 arm9 02135048 snprintf
 arm9 02135078 vsnprintf
-arm9 02135144 fprintf
+arm9 02135144 printf
 arm9 02135258 C_WriteToString
 arm9 021352a8 C_WriteFormatted
 arm9 021352e0 C_Format

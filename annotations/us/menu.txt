@@ -93,7 +93,7 @@ arm9 020b4a7c Gfx_LoadPalette
 arm9 02124ed0 UiItem_CreateArray
 arm9 02124efc UiItem_InitArray
 arm9 02124c30 UiItem_DrawAll
-arm9 02124bf0 UiItem_DrawAllBehind
+arm9 02124bf0 UiItem_DrawAllSharedAffine
 arm9 02124bc8 UiItem_DrawOne
 arm9 02124c70 UiItem_Draw
 arm9 021243ac UiLabel_Create
@@ -1155,7 +1155,7 @@ arm9 020aa810 SoftKeys_GetTypedKey
 arm9 020aa81c SoftKeys_Poll
 arm9 020aa89c SoftKeys_Update
 arm9 020aab40 SoftKeys_IsTouchOnPressedKey
-arm9 020aaf70 SoftKeys_FindKeyForCode
+arm9 020aaf70 SoftKeys_FindFirstCharKey
 arm9 020ab028 SoftKeys_NotifyPress
 arm9 020ab058 SoftKeys_SetPressCallback
 arm9 020ab064 SoftKeys_SetLeaveCallback
@@ -1377,7 +1377,7 @@ arm9 02027084 CharacterPage_SetItemsAngleScale
 arm9 020270fc CharacterPage_SelectDriver
 arm9 0202719c CharacterPage_HighlightSelected
 arm9 020271e8 CharacterPage_MoveCursor
-arm9 0202721c CharacterPage_CopyPortrait
+arm9 0202721c CharacterPage_CopyName
 arm9 020272ec CharacterPage_ClearHighlight
 arm9 0202734c CharacterPage_ShowDrivers
 arm9 020273c0 CharacterPage_GoBack
@@ -1406,7 +1406,7 @@ arm9 02028e38 KartPage_ShowStats
 arm9 02028ec0 KartPage_SetStatBar
 arm9 02028f20 KartPage_DrawKartName
 arm9 02028fac KartPage_SlideStats
-arm9 02029008 KartPage_SlideKart
+arm9 02029008 KartPage_SlideMainItems
 arm9 020290fc KartPage_FindTouchedButton
 arm9 02029248 KartPage_SelectPreviousKart
 arm9 020292bc KartPage_SelectNextKart
@@ -1497,7 +1497,7 @@ arm9 020cc654 LastRace_GetMode
 arm9 020cc668 LastRace_GetDriverCount
 arm9 020cc67c LastRace_GetCpuLevel
 arm9 020cc690 LastRace_GetCup
-arm9 020cc6a4 LastRace_GetDriverPad
+arm9 020cc6a4 LastRace_GetDriverRival
 arm9 020cc6c0 LastRace_GetDriverTeam
 arm9 020cc6dc LastRace_AreTeamsEnabled
 arm9 020cc6f0 LastRace_GetDriverKind
@@ -1798,9 +1798,9 @@ arm9 02031ba4 LobbyPage_UpdateItems
 arm9 02031b6c LobbyPage_ShowPlayerCount
 
 # choosing the way of playing
-arm9 020328c8 GameModePage_SetTitleShown
+arm9 020328c8 GameModePage_SetChoicesShown
 arm9 020329dc GameModePage_SetIconsShown
-arm9 02032940 GameModePage_SlideTitle
+arm9 02032940 GameModePage_SlideScreens
 arm9 020329a0 GameModePage_SlideItems
 arm9 02032aa8 ResultScene_ApplyRegisters
 arm9 02032ab0 ResultScene_DestroyMenuParts
@@ -2113,7 +2113,7 @@ arm9 021139a0 RecordVsPage_NextPage
 arm9 021139b4 RecordVsPage_DrawNames
 arm9 02113a3c RecordVsPage_DrawDetails
 arm9 02113d84 RecordVsPage_UpdateItems
-arm9 02113ef0 RecordVsPage_IsRowEmpty
+arm9 02113ef0 RecordVsPage_IsRowUsed
 arm9 02113f1c RecordVsPage_GetFirstRow
 arm9 02113f34 RecordVsPage_LoadFiles
 arm9 02114158 RecordRoster_GetFriendCode
@@ -2226,7 +2226,7 @@ arm9 02116230 RecordErasePage_NextPage
 arm9 02116244 RecordErasePage_DrawNames
 arm9 021162cc RecordErasePage_DrawDetails
 arm9 02116624 RecordErasePage_UpdateItems
-arm9 02116844 RecordErasePage_IsRowEmpty
+arm9 02116844 RecordErasePage_IsRowUsed
 arm9 02116870 RecordErasePage_GetFirstRow
 arm9 02116888 RecordErasePage_LoadFiles
 arm9 02118400 CupPage_ResetPictureTimer
@@ -2243,7 +2243,7 @@ arm9 0211baec RulePage_PlaceOffScreen
 arm9 0211bd10 RulePage_InitPlayerCount
 arm9 0211bd84 RulePage_RestoreChoices
 arm9 0211bf94 RulePage_HandleTeamTouch
-arm9 0211c14c RulePage_UpdateArrows
+arm9 0211c14c RulePage_UpdateLrButtons
 arm9 0211c474 RulePage_StoreChoices
 arm9 0211ca8c RulePage_DecreaseCount
 arm9 0211cafc RulePage_IncreaseCount
@@ -2271,7 +2271,7 @@ arm9 0211d844 RulePage_SetRaceCount
 arm9 0211d910 RulePage_SetWinCount
 arm9 0211d9dc RulePage_UpdateHighlight
 arm9 0211db30 RulePage_GetRowRect
-arm9 0211db90 RulePage_LoadChildFiles
+arm9 0211db90 RulePage_QueueVramCopies
 
 # cup, course and ghost helpers
 arm9 0211de34 CupName_Exit
@@ -2883,8 +2883,8 @@ arm9 02125960 MenuParts_LoadBackground
 arm9 0212481c CharacterPage_LoadCellTiles
 arm9 02118b48 CupPage_QueueVramCopies
 arm9 0211a3bc CoursePage_QueueVramCopies
-ov0 021804c0 WifiMenu_GetSprites
-ov0 021804d4 WifiMenu_GetScreenSetup
+ov0 021804c0 WifiMenu_GetSubOam
+ov0 021804d4 WifiMenu_GetMainOam
 ov0 021805e0 WifiMenu_IsIdleOnLidClose
 ov0 021805e8 WifiMenu_IsIdle
 ov0 021806a0 WifiMenu_GetPreviousPage
@@ -3122,11 +3122,11 @@ arm9 0202b8c0 MultiSelect_IsTimeUp
 arm9 0202b6f0 MultiSelect_ShowTeams
 arm9 0202b554 MultiSelect_ShowPositionInList
 arm9 0202afe4 WifiCourseVote_UpdateTimer
-arm9 0202b264 WifiCourseVote_SlideTitle
+arm9 0202b264 WifiCourseVote_SlideList
 arm9 0202b3f4 WifiCourseVote_SlideVotes
-arm9 0202b4bc WifiCourseVote_SetTitle
-arm9 0211a908 RulePage_DrawPressedRow
-arm9 0211a964 RulePage_DrawPressedLabel
+arm9 0202b4bc WifiCourseVote_DrawList
+arm9 0211a908 RulePage_DrawRowShadow
+arm9 0211a964 RulePage_DrawLabelShadow
 arm9 0211c0cc RulePage_ShowTeamText
 arm9 0211c5ac RulePage_PickRivals
 arm9 0211c810 RulePage_SetRival
@@ -3161,7 +3161,7 @@ arm9 02030274 GroupListPage_IsButtonOfRow
 arm9 020303a8 GroupMemberPage_SetSubPlanes
 arm9 0203062c GroupMemberPage_PlayMenuEffect
 arm9 0203063c GroupMemberPage_PlayEffect
-arm9 02030654 GroupMemberPage_PlaySceneEffect
+arm9 02030654 GroupMemberPage_PlayCommonEffect
 arm9 020306a4 GroupMemberPage_GetPressedButtons
 arm9 020306d8 GroupMemberPage_ReadTouchY
 arm9 020306e0 GroupMemberPage_GetTouchX
@@ -3188,7 +3188,7 @@ arm9 02033e6c BattleResult_ReadPlaces
 arm9 02034024 BattleResult_SortPlaces
 arm9 02034188 BattleResult_SortByTeam
 arm9 02034e68 GhostReceivePage_IsOtherGhost
-arm9 02034ef0 GhostReceivePage_DrawSenderNames
+arm9 02034ef0 GhostReceivePage_MarkSelectedSender
 arm9 02034f60 GhostReceivePage_DrawDetails
 arm9 02034fec GhostReceivePage_ApplySlide
 arm9 02035060 GhostReceivePage_ApplySenderSlides
@@ -3237,9 +3237,9 @@ arm9 0203f2b4 Race_HasDriverLeft
 arm9 0203f2dc Race_IsDriverHuman
 arm9 0203f320 RaceSettings_GetDriverCount
 arm9 020431bc CourseMap_AllocMap
-arm9 020431cc ObjectCountAreas_GetLimitA
-arm9 020431d4 ObjectCountAreas_GetLimitB
-arm9 020431dc ObjectCountAreas_GetLimitC
+arm9 020431cc ObjectCountAreas_GetHalfWidthScale
+arm9 020431d4 ObjectCountAreas_GetHeightScale
+arm9 020431dc ObjectCountAreas_GetRadiusScale
 arm9 020431e4 Pads_AssignForRace
 arm9 02043410 Pads_ResetForScene
 arm9 0204359c Pads_IsPauseSet
@@ -3275,10 +3275,10 @@ arm9 02092194 MapIcon19F_IsShown
 arm9 020931ac MapIcon1A4_GetSize
 arm9 020946b8 ObjGhostSpawner_ResetGhosts
 arm9 02095f30 MapIcon1A7_GetHeight
-arm9 02095f38 MapIcon1A7_IsLit
+arm9 02095f38 MapIcon1A7_IsMoleUp
 arm9 0209fc2c ObjTownMonte_ResetDraw
 arm9 020a2e68 ObjBattleBalloon_ResetSway
-arm9 020a3690 ObjBattleBalloon_GetDistance
+arm9 020a3690 ObjBattleBalloon_GetViewDistanceSq
 arm9 020a369c ObjBattleBalloon_IsHidden
 arm9 020a392c ObjBattleBalloon_SetColour
 arm9 020a6cb4 ObjShine_FreePoint
@@ -3306,7 +3306,7 @@ arm9 020ad85c SceneCarry_SetCourseOrderNeeded
 arm9 020ad8e0 TitleScene_SetSubObjMapping
 arm9 020ad904 TitleScene_SetMainObjMapping
 arm9 020ad9fc SceneCarry_IsLogoShown
-arm9 020add80 Ui_GetCellTileNumber
+arm9 020add80 Ui_GetGlyphByteSize
 arm9 020adddc NamePlate_DrawName
 arm9 020ade08 NamePlate_PlotTiles
 arm9 020adfb0 NoticeScreen_DrawTextBlock
@@ -3323,7 +3323,7 @@ arm9 020ae564 Fx_CosOfIndex
 arm9 020ae584 Ui_GetSlideOutOffset
 arm9 020ae718 FontTest_StoreTick
 arm9 020ae754 MapIcon_GetTaskHeap
-arm9 0211c818 RulePage_ShowRowFrames
+arm9 0211c818 RulePage_ShowRowArrows
 arm9 0203f280 Race_GetLeader
 arm9 020a08ec Battle_Update
 arm9 020b29b0 RacePause_GetPlayMode
@@ -3385,7 +3385,7 @@ arm9 020d1630 SearchIcon_Get
 arm9 020d2090 RaceHud_EmptyUpdate
 arm9 020d2234 HeldItem_CanHitObject
 arm9 020d26e0 ObjGhostSpawner_PlayLoop
-arm9 020d6538 ObjRock_StoreFallPath
+arm9 020d6538 ObjRock_SetBreakParticles
 arm9 020dda2c ObjChompChain_DetachFromPost
 arm9 020de9ec Boss_PrepareItemBox
 arm9 020dff4c ObjKoopaBlock_GetRouteProgress
@@ -3437,7 +3437,7 @@ ov0 02184a1c WifiKartPage_EmptyInit
 ov0 02184b18 WifiCoursePage_EmptyInit
 ov0 02185920 NasAuth_SetState
 ov0 021884c8 ApConnect_GetFailReason
-ov0 02188eac ApConnect_FindSpecialPoint
+ov0 02188eac ApConnect_ChooseSlot
 ov0 02189228 ApConnect_StopSocketLibrary
 ov0 0218aae0 QueryEngine_AlwaysTrue
 ov0 02194b68 PresenceProfile_Compare
@@ -3469,8 +3469,8 @@ arm9 020360a0 DownloadJoinPage_TestSaving
 # Wi-Fi setup: empty hooks of its screens, list helpers; ARM7 leftovers
 ov3 021b7cc0 Aoss_SetSocketOption
 ov3 021b883c Aoss_ParseEntry70
-ov3 021d2e10 SetupList_InsertLast
-ov3 021d2e1c SetupList_InsertFirst
+ov3 021d2e10 SetupList_InsertFirst
+ov3 021d2e1c SetupList_InsertLast
 arm7_b 037f8d34 SND_OnAlarmErrorEmpty
 arm7_b 037f9ca8 OS_CheckHeap
 arm7_b 037fc294 SND_EndArchiveReadEmpty

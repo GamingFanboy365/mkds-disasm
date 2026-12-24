@@ -34,12 +34,12 @@ arm9 021534bc character_page_places_8
 arm9 021534dc character_page_places_9
 arm9 02153500 character_page_places_10
 arm9 02153528 character_page_places_11
-arm9 021537dc kart_page_picture_cells
+arm9 021537dc kart_page_name_cells
 arm9 021539e0 wifi_course_vote_digit_cells
 arm9 02153a4c wifi_course_vote_courses
 arm9 02153d20 group_member_page_choice_items
-arm9 02153d44 lobby_page_first_player_items
-arm9 02153d46 lobby_page_player_item_ends
+arm9 02153d44 lobby_page_title_frame_items
+arm9 02153d46 lobby_page_title_frame_durations
 arm9 02153e08 select_game_battle_s_bncl_name_ptr
 arm9 02153e0c select_game_battle_s_bnbl_name_ptr
 arm9 02153e20 game_mode_page_label_table
@@ -60,7 +60,7 @@ arm9 021541ac scene_archive_unused_sizes
 arm9 021543e4 archive_slot_mounts_next
 arm9 021543e8 archive_slot_preloaded_numbers
 arm9 021543f4 archive_slot_unused_sizes
-arm9 0215470c remote_fs_empty_request
+arm9 0215470c remote_fs_empty_item_info
 arm9 0215472c local_net_download_program
 arm9 02154768 local_net_ghost_test_text
 arm9 02154788 local_net_empty_beacon
@@ -120,10 +120,10 @@ arm9 021567e4 obj_pokey_flag_no_hit
 arm9 021567ec obj_iron_ball_flag_no_hit
 arm9 021567f0 obj_iron_ball_flag_hidden
 arm9 021567fc keyboard_first_focus_codes
-arm9 02156808 keyboard_leave_name_up_codes
-arm9 0215680a keyboard_leave_name_down_codes
-arm9 0215680c keyboard_leave_done_up_codes
-arm9 0215680e keyboard_leave_done_down_codes
+arm9 02156808 keyboard_leave_ok_up_codes
+arm9 0215680a keyboard_leave_ok_down_codes
+arm9 0215680c keyboard_leave_cancel_up_codes
+arm9 0215680e keyboard_leave_cancel_down_codes
 arm9 02156838 obj_shine_balloon_flag_hidden
 arm9 02156840 title_screen_setup
 arm9 02156868 ui_nudge_offsets
@@ -398,7 +398,7 @@ arm9 021594d8 obj_wood_box_flag_no_hit
 arm9 021594dc obj_wood_box_flag_hidden
 arm9 02159578 knock_away_flag_no_hit
 arm9 0215957c knock_away_side_x_axis
-arm9 02159588 knock_away_spin_x_axis
+arm9 02159588 knock_away_other_side_x_axis
 arm9 02159594 knock_away_launch_by_item_zero_vector
 arm9 0215a030 obj_solid_box_flag_no_hit
 arm9 0215a0a8 obj_drum_rest_time_orders
@@ -436,7 +436,7 @@ arm9 0215c82c cup_page_move_right
 arm9 0215c83c cup_page_mark_items
 arm9 0215c84c cup_page_move_up
 arm9 0215c85c cup_page_place_cups
-arm9 0215c87c cup_page_place_marks
+arm9 0215c87c cup_page_rank_marks
 arm9 0215c89c cup_page_first_courses
 arm9 0215c8bc cup_page_unlock_flags
 arm9 0215c8dc cup_page_box_places
@@ -466,8 +466,8 @@ arm9 0215ccfc rule_page_engine_class_places
 arm9 0215cd08 rule_page_cpu_level_places
 arm9 0215cd18 rule_page_engine_classes
 arm9 0215cd28 rule_page_cpu_levels
-arm9 0215ce0c rule_page_row_rects_versus
-arm9 0215ce70 rule_page_row_rects_battle
+arm9 0215ce0c rule_page_row_rects
+arm9 0215ce70 rule_page_row_rects_download_battle
 arm9 0215ced4 cup_name_cells
 arm9 0215cee4 cup_mark_cells
 arm9 0215cef4 cup_picture_page_label_widths
@@ -1294,7 +1294,7 @@ arm9 02169624 race_start_gp_m_o_nclr_name
 arm9 0216963c race_start_gp_m_o_ncgr_name
 arm9 02169654 race_start_gp_m_ncer_name
 arm9 021696b8 map_item_icon_kinds
-arm9 02169708 choice_list_file_kinds
+arm9 02169708 choice_list_message_ids
 arm9 02169714 choice_list_choises_s_b_nclr_name
 arm9 02169728 choice_list_choises_s_b_ncgr_name
 arm9 0216973c choises_s_3_nscr_name
@@ -1891,7 +1891,7 @@ arm9 0216fc28 g_downloadBeaconSendCallback
 arm9 0216fc2c g_downloadBeaconSendState
 arm9 0216fc40 g_downloadBeaconToSend
 arm9 0216fcc0 g_downloadBeaconScanCopy
-arm9 0216fd80 g_downloadParentPort
+arm9 0216fd80 g_downloadParentDmaChannel
 arm9 0216fd84 g_downloadParentWirelessWork
 arm9 0216fda0 g_downloadParentScanSettings
 arm9 0216fdc4 g_downloadChildInitialized
@@ -1966,7 +1966,7 @@ arm9 02175654 g_padsTouchDown
 arm9 0217565c g_padsTouchWasDown
 arm9 02175660 g_padsTouchUpFrames
 arm9 02175db8 g_remoteFsReadThread
-arm9 02175e84 g_remoteFsWork
+arm9 02175e84 g_remoteFsIsInitialized
 arm9 0217a9f0 g_overlayManager
 arm9 0217ac8c g_cameraSettingsChanged
 arm9 0217b0b8 g_objGhostCount
@@ -2044,8 +2044,8 @@ arm9 0217b6dc g_objItemBoxSpinAngle
 arm9 0217b700 g_objItemBoxDrawMatrix
 arm9 0217b730 g_objMovingItemBoxBobPhase
 arm9 0217b734 g_objMovingItemBoxBobHeight
-arm9 0217b73c g_objMovingItemBoxShadowScaleJg
-arm9 0217b740 g_objMovingItemBoxShadowScale
+arm9 0217b73c g_objMovingItemBoxShadowScale
+arm9 0217b740 g_objMovingItemBoxShadowScaleJg
 arm9 0217b7ac g_animBridge
 arm9 0217b7b4 g_modelGearWhite
 arm9 0217b7b8 g_modelGearBlack
@@ -2055,7 +2055,7 @@ arm9 0217b7e0 g_objCheepCheepDrawMatrix
 arm9 0217b858 g_lakituCurveSwayPhase
 arm9 0217b8b4 g_lakituHeight
 arm9 0217b8bc g_lakituWidth
-arm9 0217b8d8 g_lakituIsMirrored
+arm9 0217b8d8 g_lakituIsNotMirrored
 arm9 0217b940 g_lakituRescueOffset
 arm9 0217b958 g_lakituLapBoardOffset
 arm9 0217b970 g_lakituFlagOffset
@@ -2083,7 +2083,7 @@ arm9 0217ca4c g_emitterReaches
 arm9 0217d080 g_soundMainArchive
 arm9 0217d19c g_raceMicHardwareReady
 arm9 0217d1ec g_bossTeresaMusicMix
-arm9 0217d1fc g_bossTeresaMusicState
+arm9 0217d1fc g_bossTeresaPreviousMix
 arm9 0217d328 g_recordVsPage
 arm9 0217d330 g_recordErasePage
 arm9 0217d340 g_cupPage
@@ -2103,9 +2103,9 @@ arm9 0217d430 g_soundPlayPriorityList
 arm9 0217dcfc g_waveStreamList
 arm9 0217dd08 g_soundChannelVolumeOffsets
 arm9 0217dd88 g_soundCaptureThreadReady
-arm9 0217dd8c g_waveStreamMessagePos
-arm9 0217dd90 g_waveStreamQueue
-arm9 0217de04 g_waveStreamMessages
+arm9 0217dd8c g_soundCaptureMessagePos
+arm9 0217dd90 g_soundCaptureQueue
+arm9 0217de04 g_soundCaptureMessages
 arm9 0217dea8 g_soundWaveTableHeader
 arm9 0217dee4 g_streamPlayerCurrentCommand
 arm9 0217dee8 g_streamPlayerFreeCommands
@@ -2401,7 +2401,7 @@ ov0 021b2134 ap_name_ndwcshap_text
 ov0 021b2140 query_engine_final_key
 ov0 021b2148 query_engine_basic_info_key
 ov0 021b2158 query_engine_status_key
-ov0 021b216c server_normal_keys
+ov0 021b216c server_skipped_keys
 ov0 021b217c server_parse_full_reply_format
 ov0 021b2188 server_ping_text
 ov0 021b2190 server_server_text
@@ -2922,7 +2922,7 @@ ov0 021b4bec tcp_ip_broadcast_address
 ov0 021b4bf4 tcp_ip_nintendods_text
 
 # ov0, variables
-ov0 021b4c20 g_wifiMenuScreen
+ov0 021b4c20 g_wifiMenuOam
 ov0 021b4c28 g_wifiConnectPage
 ov0 021b4c2c g_wifiTopPage
 ov0 021b4c30 g_wifiVsSettingPage
@@ -2996,7 +2996,7 @@ ov1 021a65a4 boss_iwante_flag_item_hit_sound
 ov1 021a65a8 boss_iwante_flag_hidden
 ov1 021a65b0 boss_iwante_flag_no_hit
 ov1 021a65b4 boss_iwante_flag_no_hit_sound
-ov1 021a6674 record_grand_prix_page_cup_places
+ov1 021a6674 record_grand_prix_page_row_classes
 ov1 021a66e0 record_grand_prix_page_unlock_flags
 ov1 021a6700 record_grand_prix_page_cup_messages
 ov1 021a6720 record_grand_prix_page_cup_numbers

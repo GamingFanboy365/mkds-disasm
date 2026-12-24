@@ -194,7 +194,7 @@ ov3 021da0c8 g_setupButtons
 ov3 021bf3d0 SetupMessage_Hide
 ov3 021bf3fc SetupMessage_Show
 ov3 021bf490 SetupMessage_Reset
-ov3 021bf538 SetupTitle_Show
+ov3 021bf538 SetupBodyText_Show
 ov3 021bf5e0 SetupFile_LoadTo
 ov3 021bf610 SetupFile_LocalizeName
 ov3 021bf658 SetupFrame_Hide
@@ -341,7 +341,7 @@ ov3 021da294 g_setupInput
 ov3 021d2d64 SetupIrq_OnVBlank
 ov3 021d2d8c SetupIrq_Restore
 ov3 021d2dbc SetupIrq_Install
-ov3 021d2e28 SetupList_InsertAfter
+ov3 021d2e28 SetupList_InsertBefore
 ov3 021d2e50 SetupList_Remove
 ov3 021d2e78 SetupList_Free
 ov3 021d2e8c SetupList_Create
@@ -900,7 +900,7 @@ ov3 021cc874 SetupScrUsbWait_IsLidClosed
 # settings program: background with the highlighted step
 ov3 021bf49c SetupText_GetLanguageFlags
 ov3 021bf4b4 SetupMessage_ShowWithName
-ov3 021bf588 SetupButtons_CreateIfForward
+ov3 021bf588 SetupButtons_CreateIfAsked
 ov3 021bf5ac SetupSteps_ShowFor
 ov3 021bf7d0 SetupStepBg_TaskUpload
 ov3 021bf7fc SetupStepBg_ShowForSlot
@@ -1227,7 +1227,7 @@ ov3 021da26c g_moveParent
 
 # tables
 ov3 021d5ebc wifi_setup_message_area
-ov3 021d5ecc wifi_setup_title_area
+ov3 021d5ecc wifi_setup_body_text_area
 ov3 021d5ec4 wifi_setup_language_letters
 ov3 021d5edc wifi_setup_text_flags
 ov3 021d5f70 wifi_setup_keyboard_positions

@@ -20,8 +20,8 @@ g_raceState:
   +0E drivers finished  +10 drivers who gave up
   +14 + n * 0x8C status of a driver:
     +00 state, 0 to 4  +0C five lap times  +20 total  +24 lap
-    +28 frames in the lead  +30 flags  +32 checkpoint  +34 key checkpoint
-    +36 next one  +38 section  +3A highest lap  +3C bits: place, driver
+    +28 frames in the lead  +30 flags  +32 checkpoint  +34 last key checkpoint
+    passed in order  +36 key checkpoint entered last  +38 section  +3A highest lap  +3C bits: place, driver
     +44 progress in the race  +48 progress in the lap
   +474 driver at each place  +47C, +498, +4B0 random generators
   +4CC race is over  +4E0 how it ended  +4F0 watching  +4F4 time limit

@@ -1053,7 +1053,7 @@ arm9 020ec2e0 town_waterb_nsbmd_name
 arm9 020ec31c beach_waterb_nsbmd_name
 arm9 020ec344 mapobj_goomba_state_table
 arm9 020ec3b0 obj_chomp_bark_parameters
-arm9 020ec3c0 mapobj_walking_chomp_state_table
+arm9 020ec3c0 mapobj_chomp_state_table
 arm9 020ec460 question_nsbmd_name
 arm9 020ec47c box_shadow_nsbmd_name
 arm9 020ec4a0 babble_nsbmd_name
@@ -1354,10 +1354,10 @@ arm9 020fa950 g_mapObjViewWorldRightNormal
 arm9 020fa95c g_mapObjViewWorldTopNormal
 arm9 020fa968 g_mapObjViewWorldBottomNormal
 arm9 020fa97c g_mapObjViewFrustum
-arm9 020fa99c g_mapObjViewLeftNormal
-arm9 020fa9a8 g_mapObjViewRightNormal
-arm9 020fa9b4 g_mapObjViewTopNormal
-arm9 020fa9c0 g_mapObjViewBottomNormal
+arm9 020fa99c g_mapObjViewRightNormal
+arm9 020fa9a8 g_mapObjViewLeftNormal
+arm9 020fa9b4 g_mapObjViewBottomNormal
+arm9 020fa9c0 g_mapObjViewTopNormal
 arm9 020faa3c g_courseHasMovingParts
 arm9 020faa40 g_courseCollisionHeader
 arm9 020faa80 g_objRockRenderClass
@@ -1368,9 +1368,9 @@ arm9 020fab04 g_objItemBoxRender2Class
 arm9 020fab08 g_itemBoxTurnTable
 arm9 020fab10 g_modelBoxShadow
 arm9 020fab14 g_itemBoxQuestionTurnTable
-arm9 020fab20 g_objMovingItemBoxShadowScaleJg
+arm9 020fab20 g_objMovingItemBoxShadowScale
 arm9 020fab24 g_objMovingItemBoxBobHeight
-arm9 020fab28 g_objMovingItemBoxShadowScale
+arm9 020fab28 g_objMovingItemBoxShadowScaleJg
 arm9 020fab34 g_modelLavaBubble
 arm9 020fab3c g_objLavaBubbleRenderClass
 arm9 020fab48 g_objKoopaBlockRenderClass
@@ -1417,7 +1417,7 @@ arm9 020fb81c g_stdinBuffer
 arm9 020fb99c g_wirelessPortEvent
 arm9 020fcb80 g_cardRomBase
 arm9 020fce68 g_gxSubBgExtPaletteBanks
-arm9 020fd878 g_sha1BlockFunction
+arm9 020fd878 g_sha1UsesAlternateBlocks
 
 # itcm and dtcm
 dtcm 027c0080 g_touchedSurfaceFlags

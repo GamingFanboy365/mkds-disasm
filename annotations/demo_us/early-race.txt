@@ -107,7 +107,7 @@ arm9 020a9768 Vec_TurnToVertical
 # routes
 arm9 02095a04 CurveCursor_StepRoute
 arm9 02095b00 CurveCursor_InitRoute
-arm9 02095efc PathCursor_GetSegmentDirection
+arm9 02095efc PathCursor_GetSegmentUp
 arm9 02096870 RouteData_InitAll
 arm9 02096fc8 RouteData_Build
 arm9 020973c0 RouteSegment_Build
@@ -145,10 +145,10 @@ arm9 02098cb4 ObjGoomba_UpdateState4
 arm9 02098db4 ObjGoomba_EnterState2
 arm9 02098dd4 ObjGoomba_UpdateState0
 arm9 02098e38 ObjGoomba_EnterState0
-arm9 02099db8 ObjWalkingChomp_EnterState4
-arm9 02099de4 ObjWalkingChomp_UpdateState3
-arm9 02099f78 ObjWalkingChomp_EnterState3
-arm9 0209a9ac ObjWalkingChomp_EnterState0
+arm9 02099db8 ObjChomp_EnterState4
+arm9 02099de4 ObjChomp_UpdateState3
+arm9 02099f78 ObjChomp_EnterState3
+arm9 0209a9ac ObjChomp_EnterState0
 arm9 0209aaf0 ObjChomp_Reset
 arm9 0209b444 ObjChompChain_DrawPost
 arm9 0209b4b0 ObjChompChain_DrawLinks

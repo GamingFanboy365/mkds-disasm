@@ -10974,6 +10974,7 @@ arm9 0216ece0 c_assert_fail_format
 arm9 0216ed18 c_float_infinity
 arm9 0216ed1c c_float_nan
 arm9 0216ed20 c_double_infinity
+arm9 0216ed28 c_locale_empty_text
 arm9 0216ed2c c_locale_time_format
 arm9 0216ed30 c_locale_am_pm_text
 arm9 0216ed38 c_locale_character_functions
@@ -11122,6 +11123,8 @@ arm9 021702d4 g_osTickHigh
 arm9 021702dc g_osAlarmsReady
 arm9 021702e0 g_osAlarmQueue
 arm9 021702e8 g_osVcountAlarmsReady
+arm9 021702ec g_osVcountAlarmUnused1
+arm9 021702f0 g_osVcountAlarmUnused2
 arm9 021702f4 g_osVcountAlarmQueue
 arm9 021702fc g_osResetReady
 arm9 02170300 g_osResetRequested
@@ -11258,6 +11261,7 @@ arm9 02175a50 g_system
 arm9 02175a54 g_saveIo
 arm9 02175a58 g_remoteFsThread
 arm9 02175e58 g_remoteFsReadQueue
+arm9 02175f20 g_remoteFsUnused
 arm9 02175f24 g_remoteFsWork
 arm9 02175f40 g_remoteFs
 arm9 02176380 g_remoteFsChildRequests
@@ -11279,10 +11283,12 @@ arm9 0217aab4 g_courseFogGreen
 arm9 0217aab8 g_courseFogColour
 arm9 0217aabc g_courseFogBlue
 arm9 0217aac0 g_courseFogRed
+arm9 0217aac4 g_flashFogAddedDensity
 arm9 0217aac8 g_courseFogOffset
 arm9 0217aacc g_flashFogIsFading
 arm9 0217aad0 g_courseFogAlpha
 arm9 0217aad4 g_raceMain
+arm9 0217aad8 g_flashFogLastCourseWord
 arm9 0217aadc g_mainCourseCamera
 arm9 0217aae0 g_flashFogStartAlpha
 arm9 0217aae4 g_lightningFlashActive
@@ -11312,6 +11318,7 @@ arm9 0217ad10 g_battleCameraCount
 arm9 0217ad14 g_kartCamera
 arm9 0217ad18 g_kartCameraLookHeight
 arm9 0217ad1c g_kartCameraHeight
+arm9 0217ad20 g_kartCameraUnused
 arm9 0217ad24 g_openingCameraLower
 arm9 0217ad28 g_cameraChanged
 arm9 0217ad2c g_cameraSettingsChanged
@@ -11371,6 +11378,7 @@ arm9 0217af4c g_namePlateExtraPixels
 arm9 0217af50 g_namePlates
 arm9 0217af54 g_namePlateEmblemPalette
 arm9 0217af58 g_namePlateDistances
+arm9 0217af5c g_namePlatesUnused
 arm9 0217af60 g_namePlateProjection
 arm9 0217afa0 g_modelAnimWorkSize
 arm9 0217afa4 g_kartFileFolder
@@ -11592,6 +11600,7 @@ arm9 0217b518 g_mapIcon1B5
 arm9 0217b51c g_hudFinishTimes
 arm9 0217b520 g_mapIcon1AF
 arm9 0217b524 g_cupPicture
+arm9 0217b528 g_battleOpening
 arm9 0217b52c g_staffRoll
 arm9 0217b530 g_searchIcon
 arm9 0217b534 g_hudRaceNumber
@@ -12028,6 +12037,8 @@ arm9 0217d49c g_busyIcon
 arm9 0217d4a0 g_noticeScreen
 arm9 0217d4a4 g_staffRollText
 arm9 0217d4a8 g_paletteBlink
+arm9 0217d4ac g_soundUnusedByte
+arm9 0217d4b0 g_soundUnusedFlag
 arm9 0217d4b4 g_soundInitialized
 arm9 0217d4b8 g_soundBeforeSleepEntry
 arm9 0217d4c4 g_soundAfterSleepEntry
@@ -12128,6 +12139,7 @@ arm9 021804b0 g_micInitialized
 arm9 021804b4 g_micWork
 arm9 021804d0 g_pmInitialized
 arm9 021804d4 g_pmSleepReplied
+arm9 021804d8 g_pmWakeReported
 arm9 021804dc g_pmBeforeSleepList
 arm9 021804e0 g_pmLcdOffTime
 arm9 021804e4 g_pmAfterSleepList
@@ -14646,6 +14658,7 @@ ov0 021b5954 g_onlineMatchFilter
 ov0 021b5958 g_onlineMatchAidList
 ov0 021b5978 g_onlineMatchKeys
 ov0 021b5979 g_onlineMatchKeysIsText
+ov0 021b597a g_onlineMatchKeysUnused
 ov0 021b597c g_onlineMatchKeysName
 ov0 021b5980 g_onlineMatchKeysValue
 ov0 021b60b0 g_onlineTransfer
@@ -18820,11 +18833,14 @@ arm7_b 0380906c g_sndCommandMessages
 arm7_b 0380908c g_fsReady
 arm7_b 03809090 g_fsRomDmaChannel
 arm7_b 03809094 g_fsRomLockId
+arm7_b 03809098 g_fsRomUnusedPair1
+arm7_b 038090a0 g_fsRomUnusedPair2
 arm7_b 038090a8 g_cardIsEnabled
 arm7_b 038090c0 g_cardWork
 arm7_b 03809108 g_cardThread
 arm7_b 038096e0 g_cardBackupUnprotected
 arm7_b 038096e4 g_cardBackupTransfer
+arm7_b 038096f4 g_cardUnused
 arm7_b 03809700 g_cardRomRead
 arm7_b 03809920 g_cardPullOutReported
 arm7_b 03809924 g_cardPullOutReady

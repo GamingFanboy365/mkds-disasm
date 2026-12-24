@@ -3218,6 +3218,7 @@ arm9 020eb800 spiny_shell_state_table
 arm9 020eb830 spiny_shell_jg_shadow_nsbmd_name
 arm9 020eb844 spiny_shell_koura_w_nsbmd_name
 arm9 020eb858 bobomb_blast_sound_params
+arm9 020eb880 g_raceMusicUnused
 arm9 020eb884 kart_driving_sound_limits
 arm9 020eb888 sound_delay_sizes
 arm9 020eb8bc listener_kind4_distances
@@ -3309,6 +3310,7 @@ arm9 020f33e8 g_wirelessCanvas
 arm9 020f33ec g_wirelessState
 arm9 020f33f0 g_saveIo
 arm9 020f3ce0 g_remoteFsStaticWork
+arm9 020f7b24 g_recordUnused
 arm9 020f7b28 g_recordPictureBuffers
 arm9 020f7b34 g_recordPictureFiles
 arm9 020f7b4c g_logo
@@ -3318,7 +3320,11 @@ arm9 020f7b60 g_boxShardsRandom
 arm9 020f7d70 g_startChargeFastLevel
 arm9 020f7d74 g_kartHitEffects
 arm9 020f7da0 g_kartHitReactions
+arm9 020f7e28 g_menuKartUnused1
+arm9 020f7e2c g_menuKartUnused2
 arm9 020f7e30 g_menuKart
+arm9 020f7e34 g_menuKartUnused3
+arm9 020f7e3c g_menuKartUnused4
 arm9 020f7e40 g_kartCount
 arm9 020f7f68 g_aiSteerSpeedFactor
 arm9 020f7f6c g_aiMiniTurboChances
@@ -3330,6 +3336,7 @@ arm9 020f7fc8 g_namePlateScreenY
 arm9 020f7fcc g_namePlateIsOnScreen
 arm9 020f7fd0 g_namePlateEmblemPixels
 arm9 020f7fd4 g_namePlateNamePalette
+arm9 020f7fd8 g_namePlatesUnused
 arm9 020f7fdc g_namePlateNamePixels
 arm9 020f80e8 g_raceSigns
 arm9 020f80ec g_kartParams
@@ -3684,6 +3691,7 @@ arm9 020f9f8c g_sceneMusicState
 arm9 020f9fb0 g_menuEffectPlayHandle
 arm9 020f9fb4 g_soundMemoryArchive
 arm9 020fa658 g_wirelessPortCallback
+arm9 020fb100 g_cardRomHeader
 arm9 020fb840 g_cardRomBase
 arm9 020fbb28 g_gxSubBgExtPaletteBanks
 arm9 020fbb50 g_downloadParentList
@@ -3751,6 +3759,7 @@ arm7_a 03800d78 SVC_UnpackHuffman
 arm7_a 03800d7c SVC_UnpackRle8
 arm7_a 03800d80 SVC_UnpackRle16
 arm7_a 03800d84 SVC_GetSineTable
+arm7_a 038098b0 g_spiWaitingThreadsBase
 arm7_b 06007f50 WM_DoDisconnectSilently
 arm7_b 0600a300 WL_SetOwnId
 # from us
@@ -6383,6 +6392,7 @@ arm9 020eb93c kart_flattened_sound
 arm9 020e644c g_soundEffectMode
 arm9 020e6464 g_soundEffectDelaySamples
 arm9 020ebb90 g_stdin
+arm9 020ebc74 c_locale_empty_text
 arm9 020ebc98 c_locale
 arm9 020ebcc0 c_locale_collation
 arm9 020ebd48 c_locale_letter_order
@@ -6437,6 +6447,8 @@ arm9 020ec318 g_osTickHigh
 arm9 020ec320 g_osAlarmsReady
 arm9 020ec324 g_osAlarmQueue
 arm9 020ec32c g_osVcountAlarmsReady
+arm9 020ec330 g_osVcountAlarmUnused1
+arm9 020ec334 g_osVcountAlarmUnused2
 arm9 020ec338 g_osVcountAlarmQueue
 arm9 020ec340 g_osResetReady
 arm9 020ec344 g_osResetRequested
@@ -6528,10 +6540,12 @@ arm9 020f7b88 g_courseFogGreen
 arm9 020f7b78 g_courseFogColour
 arm9 020f7b90 g_courseFogBlue
 arm9 020f7b8c g_courseFogRed
+arm9 020f7b94 g_flashFogAddedDensity
 arm9 020f7b9c g_courseFogOffset
 arm9 020f7bc4 g_flashFogIsFading
 arm9 020f7bd4 g_courseFogAlpha
 arm9 020f7ba0 g_raceMain
+arm9 020f7ba8 g_flashFogLastCourseWord
 arm9 020f7bb4 g_mainCourseCamera
 arm9 020f7bbc g_flashFogStartAlpha
 arm9 020f7bb0 g_lightningFlashActive
@@ -6556,6 +6570,7 @@ arm9 020f7d34 g_courseModelMatrix
 arm9 020f7dd4 g_kartCamera
 arm9 020e73fc g_kartCameraLookHeight
 arm9 020e7400 g_kartCameraHeight
+arm9 020f7dcc g_kartCameraUnused
 arm9 020f7ddc g_openingCameraLower
 arm9 020f7dd0 g_cameraChanged
 arm9 020e7404 g_kartCameraDistance
@@ -6735,6 +6750,8 @@ arm9 020f9fac g_musicHandle
 arm9 020f9f70 g_soundState
 arm9 020fa040 g_soundMainArchive
 arm9 020f9e60 g_shrinkSoundDelays
+arm9 020f0f24 g_soundUnusedByte
+arm9 020f0f28 g_soundUnusedFlag
 arm9 020f0f2c g_soundInitialized
 arm9 020f0f30 g_soundBeforeSleepEntry
 arm9 020f0f3c g_soundAfterSleepEntry
@@ -6817,6 +6834,7 @@ arm9 020fbc3c g_tpWork
 arm9 020fbc54 g_tpCalibration
 arm9 020fbc74 g_pmInitialized
 arm9 020fbc78 g_pmSleepReplied
+arm9 020fbc7c g_pmWakeReported
 arm9 020fbc80 g_pmBeforeSleepList
 arm9 020fbc84 g_pmLcdOffTime
 arm9 020fbc88 g_pmAfterSleepList
@@ -7453,10 +7471,13 @@ arm7_a 03808c2c g_sndCommandMessages
 arm7_a 03808c4c g_fsReady
 arm7_a 03808c50 g_fsRomDmaChannel
 arm7_a 03808c54 g_fsRomLockId
+arm7_a 03808c58 g_fsRomUnusedPair1
+arm7_a 03808c60 g_fsRomUnusedPair2
 arm7_a 03808c68 g_cardIsEnabled
 arm7_a 03808c80 g_cardWork
 arm7_a 03808cc0 g_cardThread
 arm7_a 03809260 g_cardBackupTransfer
+arm7_a 03809270 g_cardUnused
 arm7_a 03809280 g_cardRomRead
 arm7_a 038094a0 g_cardPullOutReported
 arm7_a 038094a4 g_cardPullOutReady

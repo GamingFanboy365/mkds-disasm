@@ -1330,7 +1330,7 @@ arm9 020a3280 ObjShadow_Draw
 arm9 020a33b8 ObjShadow_DrawNext
 arm9 020a3488 ObjShadow_BeginDraw
 arm9 020a3508 ObjShadow_Move
-arm9 020a353c ObjShadow_MoveSideways
+arm9 020a353c ObjShadow_MoveHorizontally
 arm9 020a3894 ObjClockHand_TestHit
 arm9 020a38e8 ObjClockHand_HitItem
 arm9 020a3924 ObjClockHand_UpdateState3
@@ -1500,7 +1500,7 @@ arm9 020b6578 Item_IsSolidForKart
 arm9 020b6598 Item_PlaceObject
 arm9 020b6624 Item_FreeObject
 arm9 020b6684 Item_ResetObject
-arm9 020b67a0 Item_UpdateFallAway
+arm9 020b67a0 Item_OnSurfaceTimeUp
 arm9 020b6898 Item_RemoveFromHitList
 arm9 020b68c4 Item_AddBlastToHitList
 arm9 020b6900 Item_AddToHitList
@@ -2209,7 +2209,7 @@ arm9 020d917c kart_regrow_scale_y
 arm9 020d91e0 kart_regrow_scale_z
 arm9 020d92c0 kart_forward_vector
 arm9 020d92cc kart_up_vector
-arm9 020d92d8 kart_right_vector
+arm9 020d92d8 kart_left_vector
 arm9 020d92e4 kart_zero_vector
 arm9 020d92fc camera_world_up
 arm9 020d9308 camera_init_x_axis

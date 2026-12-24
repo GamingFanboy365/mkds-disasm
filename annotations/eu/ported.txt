@@ -311,7 +311,7 @@ arm9 0200bc1c DownloadChild_OnSent
 arm9 0200bc78 DownloadChild_SendFrame
 arm9 0200bcd8 DownloadChild_OnPortReceive
 arm9 0200bd0c DownloadChild_IsReadyToSend
-arm9 0200bd34 DownloadChild_OnResetByUser
+arm9 0200bd34 DownloadChild_OnResetAtEnd
 arm9 0200bd7c DownloadChild_ResetWireless
 arm9 0200bdb4 DownloadChild_OnResetForBoot
 arm9 0200be00 DownloadChild_ResetForBoot
@@ -1342,7 +1342,7 @@ arm9 02030780 GroupMemberPage_IsShortBreak
 arm9 020307b0 GroupMemberPage_IsTouchDown
 arm9 020307b8 GroupMemberPage_Init
 arm9 0203091c GroupMemberPage_Clear
-arm9 02030930 GroupMemberPage_Fill
+arm9 02030930 GroupMemberPage_Fill32
 arm9 02030954 GroupMemberPage_DrawChoices
 arm9 020309d8 GroupMemberPage_SlideItems
 arm9 02030a10 GroupMemberPage_GetTextCount
@@ -3907,7 +3907,7 @@ arm9 020a9db0 ObjIronBall_Load
 arm9 020a9de4 ObjIronBall_HitKart
 arm9 020a9e04 ObjIronBall_Init
 arm9 020a9e80 SoftKeys_GetKanaModeKey
-arm9 020a9e90 SoftKeys_GetFocusedButton
+arm9 020a9e90 SoftKeys_GetFocusedChar
 arm9 020a9ea0 SoftKeys_FocusButton
 arm9 020a9ed8 SoftKeys_SetCancelRect
 arm9 020a9efc SoftKeys_SetOkRect
@@ -3978,7 +3978,7 @@ arm9 020ab758 Keyboard_SetMaxLength
 arm9 020ab798 Keyboard_GetText
 arm9 020ab7a4 Keyboard_SetText
 arm9 020ab848 Keyboard_GetFocusRect
-arm9 020ab8c4 Keyboard_GetFocusedButton
+arm9 020ab8c4 Keyboard_GetFocusedChar
 arm9 020ab8cc Keyboard_FocusButton
 arm9 020ab8d4 Keyboard_SetCancelRect
 arm9 020ab910 Keyboard_SetOkRect
@@ -5275,7 +5275,7 @@ arm9 020e53ac ObjShadow_Draw
 arm9 020e54e4 ObjShadow_DrawNext
 arm9 020e55b4 ObjShadow_BeginDraw
 arm9 020e5634 ObjShadow_Move
-arm9 020e5668 ObjShadow_MoveSideways
+arm9 020e5668 ObjShadow_MoveHorizontally
 arm9 020e5684 ObjClockHand_Init
 arm9 020e576c ObjClockHand_Load
 arm9 020e57a0 ObjClockHand_TestHit
@@ -5653,7 +5653,7 @@ arm9 020f98a0 Item_PlaceObject
 arm9 020f992c Item_FreeObject
 arm9 020f99b8 Item_SetOwner
 arm9 020f9a14 Item_ResetObject
-arm9 020f9b0c Item_UpdateFallAway
+arm9 020f9b0c Item_OnSurfaceTimeUp
 arm9 020f9ba8 Item_FadeIfOld
 arm9 020f9c08 Item_IsSettledLong
 arm9 020f9c40 Item_RemoveFromHitList
@@ -5734,7 +5734,7 @@ arm9 020fd938 Bobomb_Draw
 arm9 020fd9d8 Bobomb_BeginReceived
 arm9 020fda50 Bobomb_Serialize
 arm9 020fdae8 Bobomb_Update
-arm9 020fdc08 Bobomb_UpdateBody
+arm9 020fdc08 Bobomb_UpdateCargo
 arm9 020fdd78 Bobomb_ShortenFuse
 arm9 020fde18 Bobomb_MeasureNearestKart
 arm9 020fdf64 Bobomb_UpdateBlast
@@ -6114,7 +6114,7 @@ arm9 0210e680 Sound_LoadChildArchive
 arm9 0210e888 SceneMusic_LoadChosenSet
 arm9 0210e8f8 SceneGroupSound_LoadCommon
 arm9 0210e920 Sound_LoadMenuEffects
-arm9 0210e98c MusicSet_LoadShared
+arm9 0210e98c MusicSet_LoadWithAliases
 arm9 0210ed20 Sound_LoadCommonWaves
 arm9 0210ef34 MusicSet_UnloadCurrent
 arm9 0210ef50 SoundAlias_GetCommonList
@@ -6144,7 +6144,7 @@ arm9 0210f75c MusicCue_JustChanged
 arm9 0210f780 MusicCue_UpdateAll
 arm9 0210f808 MusicCue_InitAll
 arm9 0210f858 MusicCue_AnyEnabled
-arm9 0210f868 MusicCue_Enable
+arm9 0210f868 MusicCue_SetEnabled
 arm9 0210f8b0 SceneMusic_LoadWithCues
 arm9 0210f9ac KartSound_QueueShrink
 arm9 0210f9f0 KartSound_PlayShrinkNext
@@ -6330,7 +6330,7 @@ arm9 02116844 RecordErasePage_IsRowUsed
 arm9 02116870 RecordErasePage_GetFirstRow
 arm9 02116888 RecordErasePage_LoadFiles
 arm9 02116a4c RecordText_FormatDate
-arm9 02116b50 RecordText_FormatNumber
+arm9 02116b50 RecordText_FormatTwoDigits
 arm9 02116b80 RecordText_FormatTimeWide
 arm9 02116b8c RecordText_FormatTime
 arm9 02116b98 RecordText_FormatTimeAs
@@ -7944,7 +7944,7 @@ arm9 02154f54 kart_tumble_quat_start
 arm9 02154f64 kart_shake_scale_start
 arm9 02154f70 kart_forward_vector
 arm9 02154f7c kart_up_vector
-arm9 02154f88 kart_right_vector
+arm9 02154f88 kart_left_vector
 arm9 02154f94 kart_zero_vector
 arm9 02154fa0 camera_distance_table
 arm9 02154fa4 camera_height_table
@@ -8720,7 +8720,7 @@ arm9 0215c84c cup_page_move_up
 arm9 0215c85c cup_page_place_cups
 arm9 0215c87c cup_page_rank_marks
 arm9 0215c89c cup_page_first_courses
-arm9 0215c8bc cup_page_unlock_flags
+arm9 0215c8bc cup_page_mirror_unlock_flags
 arm9 0215c8dc cup_page_box_places
 arm9 0215c8fc cup_page_cup_places
 arm9 0215c91c cup_page_course_messages
@@ -10505,7 +10505,7 @@ arm9 0216c98c emitter_reach_course_sound_far
 arm9 0216c9a0 emitter_reach_spiny_shell
 arm9 0216c9b4 emitter_reach_course_sound_near
 arm9 0216c9c8 emitter_reach_far_objects
-arm9 0216c9dc emitter_reach_item_places
+arm9 0216c9dc emitter_reach_course_sound_demo
 arm9 0216c9f0 emitter_reach_middle_objects
 arm9 0216ca04 emitter_reach_near_objects
 arm9 0216ca18 emitter_reach_boss_hanachan

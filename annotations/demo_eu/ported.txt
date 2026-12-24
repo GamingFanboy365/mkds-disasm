@@ -1935,7 +1935,7 @@ arm9 020d116c DownloadChild_GetWorkSize
 arm9 020d1178 DownloadChild_Finish
 arm9 020d11c0 DownloadChild_End
 arm9 020d12e0 DownloadChild_ClearPort
-arm9 020d12f8 DownloadChild_OnResetByUser
+arm9 020d12f8 DownloadChild_OnResetAtEnd
 arm9 020d1388 DownloadChild_ResetWireless
 arm9 020d13f4 DownloadChild_OnDisconnected
 arm9 020d1488 DownloadChild_Disconnect
@@ -5063,7 +5063,7 @@ arm9 020a21fc ObjShadow_Draw
 arm9 020a2334 ObjShadow_DrawNext
 arm9 020a2404 ObjShadow_BeginDraw
 arm9 020a2484 ObjShadow_Move
-arm9 020a24b8 ObjShadow_MoveSideways
+arm9 020a24b8 ObjShadow_MoveHorizontally
 arm9 020a2810 ObjClockHand_TestHit
 arm9 020a2864 ObjClockHand_HitItem
 arm9 020a28a0 ObjClockHand_UpdateState3
@@ -5235,7 +5235,7 @@ arm9 020b564c Item_IsSolidForKart
 arm9 020b566c Item_PlaceObject
 arm9 020b56f8 Item_FreeObject
 arm9 020b5758 Item_ResetObject
-arm9 020b5874 Item_UpdateFallAway
+arm9 020b5874 Item_OnSurfaceTimeUp
 arm9 020b596c Item_RemoveFromHitList
 arm9 020b5998 Item_AddBlastToHitList
 arm9 020b59d4 Item_AddToHitList
@@ -5933,7 +5933,7 @@ arm9 020d7f04 kart_regrow_scale_y
 arm9 020d7f68 kart_regrow_scale_z
 arm9 020d8048 kart_forward_vector
 arm9 020d8054 kart_up_vector
-arm9 020d8060 kart_right_vector
+arm9 020d8060 kart_left_vector
 arm9 020d806c kart_zero_vector
 arm9 020d8084 camera_world_up
 arm9 020d8090 camera_init_x_axis

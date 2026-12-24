@@ -1,0 +1,53 @@
+'''Versions''' of Mario Kart DS were made for four regions: America, Europe, Japan and Korea. All four have the same courses, drivers, karts, missions, staff ghosts and music, and karts drive the same in each. What differs is the language, a few repaired mistakes, and some screens. There are also three trial versions, described in [[Spring demos]] and [[Shop demo]].
+
+The details of the program are on [[Versions (technical)]].
+
+{| class="wikitable"
+! Version !! Languages !! Data on the card built on
+|-
+| US || English, French, German, Italian, Spanish || 8 October 2005, 23:09
+|-
+| European || the same five || 8 October 2005, 23:05
+|-
+| Japanese || Japanese || 17 October 2005
+|-
+| Korean || Korean || 21 February 2007
+|}
+
+== US and Europe ==
+The two were built four minutes apart, and all their game data is the same, including all five languages in both. The game follows the language set on the console in either version. Only three small pieces of the program differ. What a player can notice:
+
+* The US version starts with a notice about online play from the ratings board, the European one with a notice that all rights are reserved.
+* The logo on the title screen and after the credits carries the sign ® in the US version and ™ in the European one.
+* Dates are written month first in the US version and day first in the European one.
+* When choosing opponents on Nintendo WFC in English, the third choice is called regional in the US version and continental in the European one.
+
+== Japan ==
+The Japanese version was built nine days later. It always runs in Japanese, and it repairs some mistakes of the first two:
+
+* A very long time trial could write a little past the end of the memory for its ghost. The recording now stops in time.
+* A short part of the credits can no longer be skipped.
+* After a lost Wi-Fi connection the console can go to sleep again when it is closed.
+* Players who vanish during an online race are handled more carefully.
+
+Many names were made anew for the western versions. R.O.B. is called HVC-012 in Japan, and his karts change their names with him. Delfino Square, Airship Fortress, DK Pass, Palm Shore and Desert Hills have names with another meaning in Japanese, and so do many karts, among them the Poltergust 4000.
+
+== Korea ==
+The Korean version came more than a year after the others. It is built on the Japanese one and has all of its repairs, plus:
+
+* Korean texts and new fonts
+* a title screen that gives the years 2005-2007
+* a changed picture of the console in the [[Emblems|emblem editor]], probably a DS Lite
+* other colours in many menus
+* a part for the Korean version in the credits
+* a [[Wi-Fi setup]] in Korean, with its own keyboards
+
+The card still holds the Japanese texts, and some files of the [[Shop demo|Japanese shop demo]] that nothing uses.
+
+R.O.B. is HVC-012 here too.
+
+== Mistakes that are in every version of a language ==
+* In the French list of ghosts, two retro courses show the name of the old console twice, before and after the course.
+* Some English messages about ghosts are worded differently depending on the menu they appear in.
+
+[[Category:Mario Kart DS]]

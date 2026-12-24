@@ -1,0 +1,93 @@
+'''Emblems''' are textures of 32 × 32 points with 16 colours that replace one texture of the kart model. This page has the format, the way onto the kart and the parts of the editor. How to draw one is on [[Emblems]].
+
+== Format ==
+A picture has 512 bytes: 4 bits per point, row by row from the top, 16 bytes per row. The lower half of a byte is the left one of its two points. This is the format of a DS texture with 16 colours. Colour 0 is transparent. The other fifteen are fixed and come from the first palette of <code>emblem_s_b.NCLR</code>, so no colours are stored or sent.
+
+The own picture lies at <code>+8</code> of the block <code>NKEM</code>; bit 0 at <code>+4</code> says that there is one. Bit 3 at <code>+31</code> of <code>NKSY</code> switches it off without erasing it. See [[Save data (technical)]]. <code>Save_SetEmblem</code> (<code>020569A8</code>) copies a new one in and saves it.
+
+A picture made elsewhere can be used if it keeps to this format, written into the block with a new check sum, or into memory at the address in <code>g_saveData</code> (<code>0217A9E8</code>) <code>+4</code>, plus 8. This follows from the code and was not tried out.
+
+== On the kart ==
+<code>KartEmblems_FindAll</code> (<code>02087000</code>) chooses picture and palette for each driver:
+
+{| class="wikitable"
+! Case !! Source
+|-
+| teams are on || <code>TeamRed_emblem.nsbtx</code> or <code>TeamBlue_emblem.nsbtx</code>
+|-
+| the driver has an own emblem || the picture in <code>g_raceSettings</code> (<code>021759A0</code>), palette <code>emblem_s_b.NCLR</code>
+|-
+| otherwise || the file of the driver, two letters from <code>character_emblem_codes</code> (<code>02155CF4</code>) and <code>_emblem.nsbtx</code>, for example <code>MR_emblem.nsbtx</code> for Mario
+|}
+
+<code>KartEmblem_Load</code> (<code>02086F24</code>) looks for the texture <code>kart_emblem</code> in the body of the kart and overwrites its place in video memory with the 512 bytes and the 32 bytes of the palette. The menu for choosing karts does the same for its own models (<code>MenuKart_UploadEmblem</code>, <code>02078E4C</code>).
+
+Other places:
+
+{| class="wikitable"
+! Where !! Routine
+|-
+| plate with the name above a kart || <code>NamePlate_PrepareEmblem</code> (<code>02087228</code>); colour 0 becomes white, or the colour of the team
+|-
+| list of friends || <code>RecordRoster_LoadEmblem</code> (<code>021141C8</code>)
+|-
+| search for opponents over Wi-Fi || <code>WifiMatchingPage_StateSearch</code> (ov0 <code>02183B4C</code>)
+|-
+| received ghost || <code>+30</code> of the <code>NKDG</code> block
+|}
+
+The emblems of people one has met are stored in the blocks <code>NKFE</code>, five in each, by <code>Roster_SaveEmblemsLocal</code> (<code>0205E900</code>) and <code>Roster_SaveEmblemsWifi</code> (<code>0205E67C</code>).
+
+== The editor ==
+The editor is scene 3 (<code>Scene_RunEmblem</code>, <code>0204A550</code>), with its code in overlay 1 and its files in <code>Scene/Emblem.carc</code>.
+
+{| class="wikitable"
+! Names !! Variable !! Part
+|-
+| <code>EmblemEditor_</code> || <code>g_emblemEditor</code> (ov1 <code>021CA3FC</code>) || the scene; mode at <code>+1090</code>
+|-
+| <code>EmblemCanvas_</code> || <code>g_emblemCanvas</code> (ov1 <code>021A9B68</code>) || the picture, one byte per point, and a copy for undo
+|-
+| <code>EmblemPen_</code> || <code>g_emblemPen</code> (ov1 <code>021CA400</code>) || tool, size, colour, position
+|-
+| <code>EmblemItems_</code> || || the buttons, read from a <code>.lld</code> file
+|}
+
+<code>EmblemEditor_PressItem</code> (ov1 <code>021A41A8</code>) reacts to the number of a button:
+
+{| class="wikitable"
+! Number !! Button
+|-
+| <code>0E</code> to <code>10</code> || pen, three sizes
+|-
+| <code>11</code> to <code>13</code> || eraser, three sizes
+|-
+| <code>14</code> || fill
+|-
+| <code>15</code> || colour picker
+|-
+| <code>16</code> || templates
+|-
+| <code>17</code> || undo
+|-
+| <code>18</code>, <code>2A</code> || grid
+|-
+| <code>19</code> || camera
+|-
+| <code>1A</code> || quit
+|-
+| <code>1B</code> to <code>29</code> || the 15 colours
+|}
+
+<code>EmblemCanvas_Undo</code> (ov1 <code>02181078</code>) swaps the picture with the copy, so there is one step, and a second press does it again.
+
+The 29 templates are in <code>emblem_template_b.NCGR</code>. They have two tones: <code>EmblemCanvas_DrawTemplate</code> (ov1 <code>0218109C</code>) replaces one with the chosen colour and the other with black, or with white if black is chosen.
+
+<code>Emblem_CanvasToTexture</code> (<code>020AC390</code>) and <code>Emblem_TextureToCanvas</code> (<code>020AC454</code>) convert between canvas and stored form.
+
+== Unused and different versions ==
+* <code>Scene/Edit.carc</code> has 13 files of an earlier editor. No program names it.
+* <code>demo_us</code> and <code>demo_eu</code> have a working early editor as their scene 3, which nothing asks for, see [[Spring demos (technical)]].
+* <code>kr</code> has a new picture of the console for the camera view, <code>emblem_camera_s_DS</code>.
+
+[[Category:Mario Kart DS (technical)]]

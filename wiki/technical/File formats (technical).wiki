@@ -1,0 +1,173 @@
+'''The files''' of Mario Kart DS are partly in the usual formats of the console's development kit and partly in formats of the game's own. This page lists all of them with the script that reads them, and describes the own ones. It belongs to [[Mario Kart DS (technical)]].
+
+All numbers are little-endian. fx32 and fx16 are signed numbers with 12 bits after the point.
+
+== Overview ==
+The scripts write to <code>build/RELEASE/assets</code>, which mirrors the directories of the card. An archive becomes a directory.
+
+{| class="wikitable sortable"
+! Ending !! Signature !! Content !! Script
+|-
+| <code>.carc</code> || <code>NARC</code>, packed || archive || all
+|-
+| <code>.nkm</code> || <code>NKMD</code> || course map || <code>extract_data.py</code>
+|-
+| <code>.kcl</code> || none || collision || <code>extract_3d.py</code>
+|-
+| <code>.bmg</code> || <code>MESGbmg1</code> || messages || <code>extract_data.py</code>
+|-
+| <code>.mr</code>, <code>.mtbl</code> || <code>NKMR</code>, <code>NKMT</code> || missions and their order || <code>extract_data.py</code>
+|-
+| <code>.rpt</code>, <code>.rtt</code>, <code>.ktbl</code> || <code>NKPT</code>, <code>NKTT</code>, <code>NKKT</code> || tables || <code>extract_data.py</code>
+|-
+| <code>.dat</code>, <code>.tbl</code>, <code>.bin</code> || none || tables || <code>extract_data.py</code>
+|-
+| <code>ghost_NNN.bin</code> || <code>NKDG</code> || staff ghost || <code>extract_2d.py</code>, the emblem only
+|-
+| <code>.bncl</code>, <code>.bnbl</code>, <code>.bnll</code> || <code>JNCL</code>, <code>JNBL</code>, <code>JNLL</code> || layout: cells, touch areas, texts || <code>extract_2d.py</code>
+|-
+| <code>.lld</code> || none || layout of the emblem editor || <code>extract_2d.py</code>
+|-
+| <code>.NCLR</code> || <code>RLCN</code> || palette || <code>extract_2d.py</code>
+|-
+| <code>.NCGR</code> || <code>RGCN</code> || tiles || <code>extract_2d.py</code>
+|-
+| <code>.NSCR</code> || <code>RCSN</code> || screen made of tiles || <code>extract_2d.py</code>
+|-
+| <code>.NCER</code>, <code>.NANR</code> || <code>RECN</code>, <code>RNAN</code> || cells made of sprites, their animation || <code>extract_2d.py</code>
+|-
+| <code>.NFTR</code> || <code>RTFN</code> || font || <code>extract_2d.py</code>
+|-
+| <code>.nsbmd</code>, <code>.nsbtx</code> || <code>BMD0</code>, <code>BTX0</code> || models, textures || <code>extract_3d.py</code>
+|-
+| <code>.nsbca</code>, <code>.nsbta</code>, <code>.nsbtp</code>, <code>.nsbma</code> || <code>BCA0</code>, <code>BTA0</code>, <code>BTP0</code>, <code>BMA0</code> || animation of joints, texture position, texture choice, colours || <code>extract_3d.py</code>
+|-
+| <code>.spa</code> || <code> APS</code> || particles || <code>extract_3d.py</code>
+|-
+| <code>.sdat</code> || <code>SDAT</code> || [[Music and sound (technical)|sound archive]] || <code>extract_sound.py</code>
+|}
+
+<code>python3 tools/survey.py files ROM PATTERN</code> lists files, also those inside archives.
+
+== Archives and packing ==
+A packed file starts with <code>10</code> and the unpacked size in three bytes. Then come groups of a flag byte and eight items, highest bit first. A clear bit is a plain byte. A set bit is two bytes: the high four bits plus 3 are a length, the other twelve plus 1 the distance back.
+
+Unpacked, a <code>.carc</code> has a header and three parts: BTAF with the number of files and start and end of each, BTNF with the names, and GMIF with the contents.
+
+== Course map (.nkm) ==
+Header: <code>NKMD</code>, version, size of the header (2 bytes each), then an offset for each section, counted from the end of the header. A section is a tag, the number of records in 2 bytes, 2 more bytes and the records. Only STAG has a single record right after its tag.
+
+{| class="wikitable"
+! Tag !! Bytes per record !! Content
+|-
+| OBJI || 60 || [[Course objects (technical)|objects]]
+|-
+| PATH, POIT || 4, 20 || routes for objects and cameras, their points
+|-
+| STAG || 40 || course number, laps or seconds, colours
+|-
+| KTPS || 28 || start; eight in battle maps
+|-
+| KTPJ || 32 || respawn points
+|-
+| KTP2, KTPC, KTPM || 28 || further places of the same form
+|-
+| CPOI, CPAT || 36, 12 || checkpoints and their groups
+|-
+| IPOI, IPAT || 20, 12 || route of the items
+|-
+| EPOI, EPAT || 24, 12 || route of the [[Computer drivers (technical)|computer drivers]]
+|-
+| MEPO, MEPA || 24, 20 || the same in battle maps
+|-
+| AREA || 72 || areas, for example for cameras
+|-
+| CAME || 76 || cameras
+|}
+
+Every map in use has version <code>0x25</code>. Abandoned [[Courses (technical)|courses]] have older ones down to <code>0x1E</code> with shorter records and fewer sections.
+
+=== Objects ===
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+00</code>, <code>+0C</code>, <code>+18</code> || 3 fx32 each || position, rotation in degrees, scale
+|-
+| <code>+24</code> || u16 || object number
+|-
+| <code>+26</code> || s16 || route, -1 for none
+|-
+| <code>+28</code> || 7 s16 || settings, different for each object
+|-
+| <code>+36</code> || s16 || groups that can be hidden
+|-
+| <code>+38</code> || u32 || bit 0: also there in time trials
+|}
+
+=== Checkpoints ===
+{| class="wikitable"
+! Offset !! Type !! Meaning
+|-
+| <code>+00</code> || 4 fx32 || both ends of the line: x, z, x, z
+|-
+| <code>+10</code> || 2 fx32 || its direction
+|-
+| <code>+18</code> || fx32 || distance to the next checkpoint
+|-
+| <code>+1C</code>, <code>+1E</code> || s16 || links at the end and start of a group
+|-
+| <code>+20</code> || s16 || key number, 0 is the finish line, -1 for ordinary ones
+|-
+| <code>+22</code> || u8 || respawn point
+|}
+
+A record of a group (CPAT, IPAT, EPAT) has the first point, the number of points, three groups that follow and three that come before, -1 for none. How laps are counted with them is on [[Lakitu and race flow (technical)]].
+
+== Messages (.bmg) ==
+Encoding 2 at <code>0x10</code> stands for UTF-16. INF1 has the number of messages, the size of an entry and an offset for each message, 0 for an empty slot. DAT1 has the texts, each ended by a zero. <code>1A</code> begins a control sequence, and the byte after it is its whole length.
+
+== Layouts of the menus ==
+JNCL, JNBL and JNLL have a head of 8 bytes: signature, 0 and number of records.
+
+{| class="wikitable"
+! List !! Record
+|-
+| JNCL || x, y (u16), cell (u32)
+|-
+| JNBL || x, y (u16), width, height (u8)
+|-
+| JNLL || x, y (u16), spacing, colour and font (u16), offset of a sample text (u32)
+|}
+
+The low 12 bits of x and y are a signed position. Bits 12 and 13 tell what stands there: left or upper edge, middle, right or lower edge.
+
+== Collision (.kcl) ==
+The header has offsets of corner points, directions, triangles (minus 16, as they are counted from 1) and a search tree. A triangle has 16 bytes: height, corner, the direction it faces, three directions across its edges, and an attribute. In the attribute bits 8 to 12 are the type of surface and bits 5 to 7 its variant. One unit of a course model is 16 units here.
+
+== Tables ==
+{| class="wikitable"
+! File !! Content !! Described on
+|-
+| <code>mission.mr</code>, <code>missionTable.mtbl</code> || missions || [[Missions (technical)]]
+|-
+| <code>ItemSlotList.dat</code> || item chances by place || [[Items (technical)]]
+|-
+| <code>rankpoint.rpt</code>, <code>ranktimeGP.rtt</code> || points, times for the driving score || [[Grand Prix (technical)]]
+|-
+| <code>kart_appear.ktbl</code> || who may use which kart || [[Unlocking (technical)]]
+|-
+| <code>kartphysicalparam.bin</code>, <code>charphysicalparam.bin</code>, <code>kartmenuparam.bin</code> || driving values || [[Characters and karts (technical)]]
+|-
+| <code>kartAIparam.bin</code> || values for computer drivers || [[Computer drivers (technical)]]
+|-
+| <code>grpconf.tbl</code> || sizes of objects || [[Course objects (technical)]]
+|-
+| <code>staff_ghost_time.bin</code>, <code>ghost_NNN.bin</code> || staff ghosts || [[Time trials (technical)]]
+|-
+| <code>*.prm</code> || numbers of the bosses || [[Bosses (technical)]]
+|}
+
+== Versions ==
+The formats are the same in all finished versions. <code>demo_eu</code> and <code>demo_us</code> have older ones: 42 instead of 44 bytes for a mission, fewer numbers for each kart, course maps of version <code>0x1E</code> to <code>0x22</code>, and 39 palettes with the signature <code>RPCN</code>.
+
+[[Category:Mario Kart DS (technical)]]

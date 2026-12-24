@@ -1,0 +1,94 @@
+'''Battle''' is game mode 2 of Mario Kart DS. The rules are in the functions named <code>Battle_</code>, <code>BalloonBattle_</code> and <code>ObjShineManager_</code> between <code>020A0DBC</code> and <code>020A7270</code>. Missions with a boss use some of them too. The rules as a player sees them are on [[Battle]].
+
+The kind is at <code>+18</code> of <code>g_raceSettings</code> (<code>021759A0</code>): 0 Balloon Battle, 1 Shine Runners.
+
+== Arenas ==
+{| class="wikitable"
+! Course !! Name !! File !! Places for Shines !! Used at the start
+|-
+| 0x2A || Block Fort || <code>mini_block_64</code> || 13 || 5
+|-
+| 0x2B || Pipe Plaza || <code>mini_dokan_gc</code> || 9 || 3
+|-
+| 0x2C || Nintendo DS || <code>mini_stage1</code> || 10 || 3
+|-
+| 0x2D || Twilight House || <code>mini_stage2</code> || 8 || 4
+|-
+| 0x2E || Palm Shore || <code>mini_stage3</code> || 8 || 5
+|-
+| 0x2F || Tart Top || <code>mini_stage4</code> || 7 || 4
+|}
+
+Course 0x29, <code>mini_block_course</code>, is a leftover that crashes when it is started.
+
+== State ==
+<code>g_battle</code> (<code>0217B1DC</code>) has a score for each driver: the balloons on the kart, with the spare ones counted apart, or the Shines. <code>Battle_AddScore</code> (<code>020A10F0</code>) and <code>Battle_AddSpare</code> (<code>020A10AC</code>) change them.
+
+== Balloon Battle ==
+<code>ObjBalloonManager_Init</code> (<code>020A49D4</code>), object 105 of the course, makes the balloons, and <code>ObjBalloonManager_Update</code> (<code>020A3FA8</code>) hands them out after 60 frames. The first two settings are the balloons on the kart and the spare ones: 1 and 4 on all arenas, and the same if both are 0. The maps of the [[Bosses (technical)#Balloons|bosses]] have 3 and 0.
+
+=== Inflating ===
+{| class="wikitable"
+! Part !! With Select !! With the microphone
+|-
+| First half || about 10 frames || about 10 frames
+|-
+| Second half || 128 || 50
+|-
+| Pause after a finished balloon || 30 || 30
+|}
+
+It needs a spare balloon, fewer than three on the kart, no accelerator, no brake and no damage. A press of the accelerator or the brake, or a hit, gives the spare one back.
+
+=== Losing and stealing ===
+<code>BalloonBattle_LoseBalloon</code> (<code>020A4D94</code>) is called when a kart gets a damage state, is flattened or falls. Then the kart blinks (<code>Kart_StartBlink</code>, <code>0206C17C</code>), and no hit counts. At zero <code>Battle_KnockOut</code> (<code>020A16D0</code>) takes the driver out, whatever he has in reserve.
+
+<code>Battle_HandleMushroomBump</code> (<code>020A1EE4</code>) runs when two karts touch and at least one is on a Mushroom:
+
+{| class="wikitable"
+! Case !! Result
+|-
+| one on a Mushroom || <code>BalloonBattle_StealBalloon</code> (<code>020A5268</code>); with three balloons already, the other just loses one
+|-
+| both on a Mushroom || <code>BalloonBattle_TradeBalloons</code> (<code>020A4F54</code>), one each
+|-
+| the other one blinks || nothing
+|}
+
+Each boost works once. <code>Battle_ClearBumpMarks</code> (<code>020A1DDC</code>) resets this when a new one starts.
+
+== Shine Runners ==
+<code>ObjShineManager_Update</code> (<code>020A6D8C</code>) puts a new Shine at a random free place (<code>ObjShineManager_SpawnAtRandomPoint</code>, <code>020A6F94</code>) after 91 frames when
+
+* fewer than 3 lie on the course, and
+* those lying and those held together are at most as many as the drivers.
+
+So the most is the number of drivers + 1. A hit drops one Shine (<code>ObjShineManager_DropShine</code>, <code>020A7270</code>).
+
+=== Countdown ===
+<code>RaceState_UpdateClock</code> (<code>0203FED4</code>) counts down from the time of the course, 60 seconds. At zero <code>Battle_KnockOutLowest</code> (<code>020A1520</code>) takes out all drivers with the lowest number, unless everybody has the same. The next countdown is <code>shine_battle_next_countdown_seconds</code> (<code>021565F0</code>), 30.
+
+== Items ==
+<code>Battle_GetItemPlace</code> (<code>020A1CD8</code>) gives the column 1 to 3 of the [[Items (technical)|item odds]]:
+
+{| class="wikitable"
+! Column !! Balloon Battle !! Shine Runners
+|-
+| 1 || 3 balloons || level with the best
+|-
+| 2 || 2 || 1 or 2 behind
+|-
+| 3 || 1 || 3 or more behind
+|}
+
+For Shines the formula is (best + 1 − own) / 2 + 1, at most 3.
+
+== End ==
+<code>Battle_CheckWinner</code> (<code>020A1790</code>) ends the battle when one driver or one team is left, after a wait of 90 frames. Drivers who are out get a box to drop every 600 frames (<code>DroppedBox_GiveToOutPlayers</code>, <code>02104FF8</code>).
+
+How computer drivers fight is on [[Computer drivers (technical)]].
+
+== Empty function ==
+<code>Kart_StartStar</code> (<code>02069C38</code>) calls <code>Battle_OnStarNothing</code> (<code>020A1E3C</code>) in battles, which does nothing. Something about the Star was probably planned here.
+
+[[Category:Mario Kart DS (technical)]]

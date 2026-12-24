@@ -109,6 +109,7 @@ kept as they are, so the few routines in there are not disassembled.
 | `tools/port.py` | carry names to other releases, list code differences |
 | `tools/emu/session.py`, `tools/emu/trace.py` | play scripted inputs in an emulator, record what runs (optional) |
 | `tools/check_trace.py` | compare such a recording with the disassembly |
+| `tools/wiki.py` | check the wiki articles, or pack them into one file for a wiki's import page |
 | `tools/survey.py` | look at files, courses, missions, texts and tables, and compare releases |
 | `tools/sound_survey.py` | look at the sound archive |
 | `tools/extract_data.py` | unpack every file; messages, course maps and tables as JSON, a drawing of each course map |
@@ -135,6 +136,14 @@ kept as they are, so the few routines in there are not disassembled.
 - [docs/sound.md](docs/sound.md): music and effects
 - [docs/emulator.md](docs/emulator.md): running and tracing the game in an emulator
 - Formats: [data](docs/formats-data.md), [2D](docs/formats-2d.md), [3D](docs/formats-3d.md), [sound](docs/formats-sound.md)
+
+## Wiki articles
+
+`wiki/` holds articles in MediaWiki format, written from what this project found.
+Most topics have two: one for players in `wiki/general/`, and one about the program,
+with addresses, structures and files, in `wiki/technical/`. A file's name is the title
+of its page. `python3 tools/wiki.py xml pages.xml` writes them all into one file that a
+wiki can import, and `python3 tools/wiki.py check` tests links, tables, names and addresses.
 
 ## Self-test
 

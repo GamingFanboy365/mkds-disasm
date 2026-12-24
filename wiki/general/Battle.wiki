@@ -1,0 +1,61 @@
+'''Battle''' is the mode of Mario Kart DS without laps. Two to eight drivers fight with items in a closed arena, everyone alone or in teams. There are two kinds: Balloon Battle and Shine Runners.
+
+The rules as the program has them are on [[Battle (technical)]].
+
+== Arenas ==
+There are six: Block Fort, Pipe Plaza, Nintendo DS, Twilight House, Palm Shore and Tart Top. The kart cannot be chosen, see [[Characters and karts]].
+
+== Balloon Battle ==
+Everybody starts with one full balloon and four spare ones. At most three can be on the kart at once.
+
+=== Blowing up balloons ===
+Hold Select or blow into the microphone. The accelerator and the brake must not be pressed. With the microphone a balloon takes about one second, with Select a little over two.
+
+If you stop too soon, the balloon slowly shrinks again. If you press the accelerator or the brake or are hit, it collapses, but the balloon goes back to your spare ones. After a finished balloon there is half a second of rest.
+
+=== Losing balloons ===
+Every hit costs one balloon, and so does being flattened or falling off the arena. After that the kart blinks for a moment and cannot be hit again.
+
+You are out when the last full balloon is gone. The spare ones do not help then, so it is dangerous to drive around with only one.
+
+=== Stealing balloons ===
+Ram another kart while your Mushroom boost lasts and you take one of its balloons. If you already carry three, the other one just loses it. If both of you are using a Mushroom, you swap one balloon each and nobody gains. Each boost works only once.
+
+== Shine Runners ==
+Shines lie in the arena, and everybody tries to hold as many as possible.
+
+* Up to three lie on the ground at a time. A new one appears about a second and a half later in a random place.
+* All in all there is at most one Shine more than there are drivers, so 9 with eight drivers.
+* A driver who is hit loses one Shine. Ramming with a Mushroom steals one, too.
+* A countdown runs from the start. After the first minute, and then every 30 seconds, all drivers with the fewest Shines are out. If everybody has the same number, nobody is.
+
+The battle is over when only one driver or one team is left.
+
+== Items ==
+The better you stand, the weaker the items. In Balloon Battle the number of balloons on your kart counts, in Shine Runners how many Shines you are behind the best. The table is for people, computer drivers have slightly different odds.
+
+{| class="wikitable"
+! Item !! Balloon Battle !! Shine Runners
+|-
+| Shells, Mushroom, Bob-omb || always || always
+|-
+| Banana, fake item box || with two or three balloons || when at most two behind
+|-
+| Star || with one or two balloons || when three or more behind
+|-
+| Boo, Triple Red Shells || with one balloon || when three or more behind
+|-
+| Golden Mushroom || with one balloon || never
+|-
+| Lightning || never || when three or more behind
+|}
+
+There is no Spiny Shell and no Bullet Bill in battles. A Blooper hits everybody else, not only those ahead. What the items do is on [[Items]].
+
+== After you are out ==
+Drivers who are out keep driving as onlookers. Every 10 seconds they get an item box that they can drop into the arena. Whoever drives into it gets an item.
+
+== Hidden arena ==
+The card still has the number of a seventh arena, probably an early Block Fort. Started by force it crashes the game. See [[Unused content]].
+
+[[Category:Mario Kart DS]]

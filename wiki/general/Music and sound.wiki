@@ -1,0 +1,76 @@
+'''Music and sound''' in Mario Kart DS follow what happens in the race: the tune changes with the last lap, a Star, a Boo or Lightning, and the engine you hear is not quite the one others hear.
+
+Where the tunes are kept and how the program picks them is on [[Music and sound (technical)]].
+
+== Before the race ==
+The title, the menus, the records and the options each have a tune of their own. So do the wireless menu, which is also played while ghosts are exchanged, and the menu of Nintendo WFC. Drawing an [[Emblems|emblem]] is silent.
+
+The camera flight over a race course has one of three tunes:
+
+* one for Figure-8 Circuit, Mario Circuit, GCN Luigi Circuit and Waluigi Pinball
+* one for Wario Stadium alone
+* one for all others
+
+Battles and [[Bosses|boss fights]] have their own flight music, while time trials and ordinary missions have none. A fanfare follows, one for Grand Prix, one for VS and time trials and one for battles and missions. Then comes the countdown without music. The tune of the course begins a moment after START, about two thirds of a second.
+
+== During the race ==
+Most courses have their own tune. These pairs share one:
+
+* Figure-8 Circuit and Mario Circuit
+* Waluigi Pinball and Wario Stadium
+* GBA Peach Circuit and GBA Luigi Circuit
+* GCN Yoshi Circuit and GCN Luigi Circuit
+
+All battle courses have the same music. The bosses with an arena of their own share a tune, while Goomboss and Wiggler are fought to the music of the course they live on. [[Missions]] about collecting coins have a tune of their own.
+
+{| class="wikitable"
+! What happens !! What you hear
+|-
+| Last lap || The music stops for a jingle of a little over 3 seconds. Then the course tune starts from the beginning, one sixth faster and a semitone higher.
+|-
+| You use a Star || The Star tune, as long as the Star lasts. The course tune goes on silently, so it comes back at a later place. If the jingle of the last lap is playing, the Star tune waits for it.
+|-
+| You are a Boo || The music fades away in less than half a second and a ghostly sound takes its place.
+|-
+| Another driver near you is a Boo || The music gets quieter and the sound of the Boo fades in.
+|-
+| Lightning makes you small || The music gets quieter and about two semitones higher, and it wobbles.
+|}
+
+There is no last lap in a battle, so its music stays the same.
+
+== After the finish ==
+There are three jingles for the finish and two tunes for the results that follow a few seconds later. With eight drivers they go by place:
+
+{| class="wikitable"
+! Place !! Jingle !! Results
+|-
+| 1st || the best one || the good tune
+|-
+| 2nd and 3rd || the second one || the good tune
+|-
+| 4th to 8th || the poor one || the poor tune
+|}
+
+In a [[Time trials|time trial]] a new fastest time gives the best jingle, any other new record or a best lap the second one, and a run without a record the poor one. Grand Prix, time trials, VS, battles and missions have different jingles for a good finish. Beating a boss has one of its own. The poor one is the same everywhere except in a Grand Prix.
+
+After a cup, a place among the first three gets one tune and all others another. VS and battle series end with one of three tunes: for a win, a loss or a draw. The award ceremony and the two versions of the credits have their own music.
+
+== Engines and ground ==
+Your own engine has separate sounds for standing, revving, accelerating and rolling without gas, and they change with the speed. During the countdown its pitch follows the charge for the start, see [[Driving]]. All other karts have a single engine sound that only gets higher and lower. What others do is heard a little later the farther away it is, and a kart that rushes past changes its pitch, as in real life.
+
+Bullet Bill has a sound of its own instead of the engine.
+
+The ground makes four kinds of sounds: for driving, sliding, landing and braking. Ordinary road is silent to drive on. Dirt, sand, grass, water, carpet and so on each sound different, and a few courses replace some of these sounds with their own.
+
+== Drivers and crowd ==
+Each driver has a set of 14 calls, among them ones for the start, a hit, a spin and the finish. Shy Guy has a full set as well.
+
+Three courses have an audience that cheers when you finish, in one way for a good result and in another for a poor one: Figure-8 Circuit, Mario Circuit and Wario Stadium. In Wario Stadium the crowd can also be heard during the race and changes in the last lap. In that lap, and in Waluigi Pinball at any time after the first four seconds, there is a sound when you gain a place. Time trials and battles do without it.
+
+== Hidden and unused ==
+* '''The jingle at power-on''' has four versions. Its two parts are each drawn from a common and a rare form, and the rare one is meant to come about one time in five.
+* '''One tune is never played.''' It is complete, repeats without end and is stored between the tunes of the menus. See [[Unused content]].
+* All versions of the finished game and the Japanese shop demo have exactly the same music and sounds. The [[Spring demos|two spring demos]] have an older collection with 36 pieces instead of 76. Most are earlier arrangements of tunes that are still in the game.
+
+[[Category:Mario Kart DS]]

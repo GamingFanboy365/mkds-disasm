@@ -1,0 +1,114 @@
+'''Items''' in Mario Kart DS come out of item boxes and are used to attack, to defend yourself or to go faster. There are 17 of them. Which one you get depends mostly on your place, and a little on your kart.
+
+The program side is on [[Items (technical)]].
+
+== What each item does ==
+{| class="wikitable"
+! Item !! Effect !! How long
+|-
+| Green Shell || Flies straight and bounces off walls. A kart that is hit tumbles over once. || nine bounces forward, four backward
+|-
+| Red Shell || Flies straight at first, then follows the course and chases a kart. Same hit as the Green Shell. || until it hits something
+|-
+| Banana || Lies on the course. Who touches it spins round once. || until touched
+|-
+| Fake item box || Looks like an item box. Same hit as a shell. || until touched
+|-
+| Mushroom || One boost || 1.5 seconds
+|-
+| Triple Mushrooms || Three boosts, used one by one || 1.5 seconds each
+|-
+| Bob-omb || Explodes after a while or when a kart comes near. Karts caught by the start of the blast are thrown into the air, those that drive into it a moment later only spin. || about 5 seconds until the blast
+|-
+| Spiny Shell || Flies to the driver who is first when it is thrown, circles over the kart and dives. The blast also hits others nearby. || until it explodes
+|-
+| Lightning || All others spin, lose their items and become small and slow. || 8.5 seconds for the first, 1 second less for each place behind, 1.5 seconds for the eighth
+|-
+| Star || Nothing can hurt you, karts you touch are hit, and you are faster on any ground. || 7.5 seconds
+|-
+| Golden Mushroom || As many boosts as you can press || 7.5 seconds from the first press
+|-
+| Bullet Bill || Drives you along the course at high speed. Nothing can hurt you. || 3 to 8 seconds
+|-
+| Blooper || Squirts ink on the screens of the drivers ahead of you, most of it on the first two. || 7.5 seconds
+|-
+| Boo || Makes you invisible and steals an item from another driver. || 7.5 seconds
+|-
+| Triple Green Shells, Triple Bananas, Triple Red Shells || Three of the single item, around or behind the kart || until used up
+|}
+
+Bullet Bill lets go early, but not before 3 seconds have passed, when you are in first place or have gained enough places: three in a race with seven or eight drivers, two with five or six, one with fewer.
+
+The ink can be blown off. After a Mushroom, a dash panel, a Star or a Boo it is gone within a second, after a Bullet Bill at once.
+
+Lightning does nothing to drivers with a Star, a Bullet Bill or a Boo. Small karts reach 70 percent of their normal speed. Being run over by a big kart flattens you: you stand still for 2.5 seconds and are just as slow for 7.5 more.
+
+== Opening a box ==
+The pictures run for about 3.5 seconds. After the first second you can press the item button to stop them sooner. This does not change what you get. In an online race they run for about 2 seconds and cannot be stopped.
+
+== Place and item ==
+The game draws the item with odds that depend on your place at that moment. In a Grand Prix with eight drivers you can get:
+
+{| class="wikitable"
+! Item !! Places
+|-
+| Banana, Green Shell || 1st to 4th
+|-
+| Fake item box, Triple Bananas || 1st to 3rd
+|-
+| Red Shell || 2nd to 6th
+|-
+| Mushroom || 2nd to 7th
+|-
+| Bob-omb, Triple Green Shells || 2nd to 5th
+|-
+| Triple Mushrooms || 3rd to 8th
+|-
+| Triple Red Shells, Blooper || 3rd to 6th
+|-
+| Boo || 3rd to 7th
+|-
+| Spiny Shell || 4th to 6th
+|-
+| Star || 5th to 8th
+|-
+| Lightning, Bullet Bill, Golden Mushroom || 6th to 8th
+|}
+
+VS races use slightly different odds: only the last driver gets Lightning, the Bullet Bill starts at 7th, the Blooper already at 2nd, and the Spiny Shell reaches down to 7th. Online there are no Triple Green or Red Shells and no Triple Bananas.
+
+When fewer than eight people race without computer drivers, the places are spread out over the whole list. Of two drivers, the leader draws like a 1st and the other like a 5th. With four they count as 1st, 3rd, 5th and 7th.
+
+[[Battle|Battles]] have odds of their own, which follow balloons or Shines.
+
+=== Your kart matters ===
+The item bar of a kart changes the odds of the strong items: the three kinds of triple shells and bananas, Star, Golden Mushroom, Bullet Bill, Blooper and Boo. With the second kart of a driver their odds are a quarter of what the standard kart gets, with the third three times as high. See [[Characters and karts]].
+
+=== When an item is not given ===
+* The Spiny Shell and Lightning are held back for the first 30 seconds of a race and for 30 seconds after one was used, the Blooper for 15 seconds in both cases. This counts for all drivers together.
+* Only one Spiny Shell, one Lightning, one Bob-omb, one Blooper and one Bullet Bill can be about at a time, and no more than three fake item boxes.
+* When very many items lie on the course, no new ones of the larger kinds are given.
+
+== Holding an item behind the kart ==
+Keep the item button pressed and the item stays behind your kart until you let go. This works with Green Shells, Red Shells, Bananas, fake item boxes and Bob-ombs. While you hold one, you can pick up the next item.
+
+The Triple Shells circle the kart and the Triple Bananas trail behind it by themselves, one is used with each press. While you have a triple out, or the Golden Mushroom, the next box gives only the simpler items.
+
+Press up or down with the item button to throw forward or backward.
+
+=== What it protects against ===
+A shell, a Banana or a Bob-omb behind the kart meets an arriving shell, and both are gone. A fake item box does not stop shells. Nothing you can hold stops a Spiny Shell.
+
+=== Losing items ===
+* A Banana, a shell or a fake item box makes you drop only the single item you hold behind the kart. What is in the slot stays, and so do triples.
+* Blasts, Lightning, a crash that throws you into the air and being flattened take everything, even an item that is still being drawn.
+
+Dropped items stay on the course and work for whoever drives into them. A dropped Mushroom gives a boost, a dropped Star makes you invincible, and dropped Lightning strikes everybody else. In online races nothing lands on the course and what you hold behind the kart stays, but a heavy hit still takes the item from the slot.
+
+== Boo ==
+A Boo only takes what is in the slot of another driver. An item held behind the kart is safe from it, and so is another Boo. Drivers with a Star, a Bullet Bill or a Boo of their own are not robbed. In a race it prefers drivers close to your own place. While you are invisible, items do not touch you.
+
+== Hidden: holding the Spiny Shell ==
+The Spiny Shell leaves the kart as soon as you press the button. The game could do more: everything needed to hold it behind the kart like a red one is there, but its own rule lets it go at once. With that one rule changed in the emulator, it stayed behind the kart as long as the button was held and flew off afterwards.
+
+[[Category:Mario Kart DS]]

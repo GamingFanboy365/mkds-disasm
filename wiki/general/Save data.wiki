@@ -1,0 +1,69 @@
+'''Save data''' in Mario Kart DS is kept on the game card itself. The game saves by itself after each result, and nothing is stored in the console except the settings for the internet connection.
+
+Where each thing lies and how it is protected is on [[Save data (technical)]].
+
+== What is kept ==
+{| class="wikitable"
+! What !! How much
+|-
+| Nickname || up to ten characters
+|-
+| [[Emblems|Emblem]] || one, and whether it is used
+|-
+| [[Grand Prix]] || the best result of each of the eight cups in each of the four classes: trophy, rank, points, time, driver and kart
+|-
+| [[Unlocking|Unlocked]] cups, drivers and karts || all
+|-
+| [[Time trials]] || five best times and the best lap for each of 32 courses
+|-
+| Your own ghosts || one for each course
+|-
+| Ghosts from others || ten, one for each course at most
+|-
+| [[Missions]] || for each mission whether it is done, and the rank
+|-
+| Friends and people you met || 60, with their emblems and your results against them; when the list is full, a new entry replaces an old one
+|-
+| [[Online play]] || your rating, which starts at 5000, and the identity of your card
+|}
+
+One card holds the data of one player. There are no separate files to choose from.
+
+== What happens to broken data ==
+Nearly everything is stored twice, one copy after the other. If the power fails while the game is saving, one of the copies is still whole, and the game uses that one at the next start without a word.
+
+If both copies of a part are damaged, a message tells you so, and the game deletes only that part. You may lose the times, for example, and still have your trophies.
+
+Ghosts are the exception. They are large and are stored only once.
+
+If not even the beginning of the data can be recognized, the game takes the card for a new one and starts from nothing, without asking.
+
+{| class="wikitable"
+! What you see !! What it means
+|-
+| "Corrupted data deleted." || Some parts were damaged in both copies and are empty now. The rest is still there.
+|-
+| "Unable to load data." || The game cannot read the card. It asks you to turn the console off and to insert the card again.
+|-
+| "The data could not be written." || The same for saving.
+|-
+| "Game Card was removed." || The card was taken out while the game was running. It can only be started anew.
+|}
+
+== Erasing ==
+There are four ways to erase something:
+
+* Everything, under Options, Erase Data.
+* Everything, by holding A, B, X, Y, L and R while the company logo is shown at the start. See [[Menus and secrets]].
+* The times of one course, with X under Records, Time Trials.
+* One person, under Records, Friends.
+
+Erased data cannot be brought back. After everything was erased the game asks for a nickname again.
+
+== Changing consoles ==
+The save data does not depend on the console. You can put the card into another one and go on. Only [[Online play]] is tied to both: your friend code belongs to this card in this console, and in another one you get a new code.
+
+== Differences between the versions ==
+All four versions keep their data in the same form. The [[Shop demo]] keeps nothing: it does not even look for a place to save.
+
+[[Category:Mario Kart DS]]

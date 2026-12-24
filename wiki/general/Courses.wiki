@@ -1,0 +1,121 @@
+'''Courses''' are the places where races and battles are held. Mario Kart DS has 32 courses for races, in eight cups of four, and 6 for battles.
+
+How the program numbers and loads them is on [[Courses (technical)]].
+
+== New courses ==
+Four cups hold courses made for this game. Every race is three laps.
+
+{| class="wikitable"
+! Cup !! Course !! What to look out for
+|-
+| rowspan="4" | Mushroom || Figure-8 Circuit || No hazards on the road
+|-
+| Yoshi Falls || Three places in the river pull karts towards them, harder in the faster classes
+|-
+| Cheep Cheep Beach || Crabs, Cheep Cheeps, and a tide that rises and falls once in 13 seconds
+|-
+| Luigi's Mansion || Walking trees and ghosts
+|-
+| rowspan="4" | Flower || Desert Hills || Pokeys, and a sun that drops fire
+|-
+| Delfino Square || Two drawbridges that open and close
+|-
+| Waluigi Pinball || Rolling iron balls, bumpers, flippers and turning drums
+|-
+| Shroom Ridge || Cars, buses and trucks on the road
+|-
+| rowspan="4" | Star || DK Pass || Falling rocks and snowmen
+|-
+| Tick-Tock Clock || Cog wheels, a pendulum and clock hands to drive on or around
+|-
+| Mario Circuit || Goombas, plants in pipes, and two large plants that spit fire
+|-
+| Airship Fortress || A cannon with bullets, flame jets and Rocky Wrenches
+|-
+| rowspan="4" | Special || Wario Stadium || Four turning fire bars
+|-
+| Peach Gardens || Chain Chomps that walk around, and Monty Moles
+|-
+| Bowser Castle || Thwomps, flame jets, moving blocks, a turning room and a turning bridge
+|-
+| Rainbow Road || No enemies, but edges to fall off
+|}
+
+[[Course objects]] says what each of these things does to a kart and how to get rid of it.
+
+== Courses from earlier games ==
+The letters in front of the name tell which system the course comes from.
+
+{| class="wikitable"
+! Cup !! Course !! What to look out for
+|-
+| rowspan="4" | Shell || SNES Mario Circuit 1 || Pipes on the road
+|-
+| N64 Moo Moo Farm || Twelve Monty Moles
+|-
+| GBA Peach Circuit || No hazards on the road
+|-
+| GCN Luigi Circuit || A Chain Chomp on a post
+|-
+| rowspan="4" | Banana || SNES Donut Plains 1 || Pipes on the road
+|-
+| N64 Frappe Snowland || Seventeen snowmen, and falling snow
+|-
+| GBA Bowser Castle 2 || Thwomps, and lava bubbles that jump
+|-
+| GCN Baby Park || The shortest lap of the game. The race is '''five''' laps
+|-
+| rowspan="4" | Leaf || SNES Koopa Beach 2 || Cheep Cheeps
+|-
+| N64 Choco Mountain || Falling rocks
+|-
+| GBA Luigi Circuit || Rain and puddles. An airship rises when a driver has begun the second lap
+|-
+| GCN Mushroom Bridge || Cars, buses and trucks
+|-
+| rowspan="4" | Lightning || SNES Choco Island 2 || Sixteen plants in pipes
+|-
+| N64 Banshee Boardwalk || Bats, ghosts and a large fish that jumps
+|-
+| GBA Sky Garden || Edges to fall off. An airship crosses the sky from the start
+|-
+| GCN Yoshi Circuit || Plants in pipes
+|}
+
+[[Unlocking]] tells how the later cups are opened, and [[Grand Prix]] how a cup is scored.
+
+== Long and short ==
+Measured along the middle of the course, a lap of Waluigi Pinball is the longest, about five times one of GCN Baby Park. Counted over the whole race, SNES Koopa Beach 2 is the shortest and Waluigi Pinball again the longest, about three times as long.
+
+== Battle courses ==
+{| class="wikitable"
+! Course !! Item boxes !! Places for shines !! What is special
+|-
+| Block Fort || 20 || 13 || Four blocks with several floors
+|-
+| Pipe Plaza || 15 || 9 || Pipes that throw karts across the arena
+|-
+| Nintendo DS || 14 || 10 || A console lying on its back
+|-
+| Twilight House || 16 || 8 || A house with walled yards around it
+|-
+| Palm Shore || 12 || 8 || An island. The sea rises and falls once in 18 seconds
+|-
+| Tart Top || 8 || 7 || Cream and berries that throw karts back and splash the screen
+|}
+
+The rules are on [[Battle]].
+
+== Stages for missions ==
+Three more arenas are used only by [[Bosses|bosses]] in [[Missions]]. Many missions also change an ordinary course: they add gates, coins or walls, and some start at another place or go round the wrong way.
+
+== Racing with one card ==
+When friends join by download play and have no card of their own, the host has only the Mushroom Cup and the Shell Cup to choose from. Five of those eight courses have a second, smaller version for the guests. The road is the same, the pictures are simpler. More is on [[Local multiplayer]].
+
+== Courses nobody gets to see ==
+The card still holds nine courses that were given up, eight for races and one for battles, and a variant of GCN Mushroom Bridge made for a boss. None of the nine can be driven as it is. See [[Unused content]].
+
+== Other languages ==
+A few names mean something else in the Japanese version, among them Delfino Square, Airship Fortress, DK Pass, Palm Shore and Desert Hills. The courses are the same in all [[Versions|versions]].
+
+[[Category:Mario Kart DS]]

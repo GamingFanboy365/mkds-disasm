@@ -1,0 +1,163 @@
+A '''course''' of Mario Kart DS is a number, a row in a table of archive names and a pair of archives in <code>Course/</code>. This page has the numbers, what the archives hold and where the program treats a single course differently. What a player meets on each course is on [[Courses]].
+
+== Numbers and files ==
+<code>course_file_table</code> (<code>02154228</code>) has a row of two words for each course: a pointer to the name and a flag, see [[#Archives for download play|below]]. Row 0 is empty. The name is the one of the archive without its ending.
+
+{| class="wikitable sortable"
+! Number !! Name !! Course !! Cup
+|-
+| <code>0x01</code> || <code>old_yoshi_gc</code> || GCN Yoshi Circuit || Lightning 4
+|-
+| <code>0x02</code> - <code>0x08</code> || <code>old_mario_gc</code>, <code>luigi_course</code>, <code>dokan_course</code>, <code>test1_course</code>, <code>donkey_course</code>, <code>wario_course</code>, <code>nokonoko_course</code> || abandoned || -
+|-
+| <code>0x09</code> || <code>old_baby_gc</code> || GCN Baby Park || Banana 4
+|-
+| <code>0x0A</code> || <code>old_mario_sfc</code> || SNES Mario Circuit 1 || Shell 1
+|-
+| <code>0x0B</code> || <code>old_momo_64</code> || N64 Moo Moo Farm || Shell 2
+|-
+| <code>0x0C</code> || <code>old_koopa_agb</code> || GBA Bowser Castle 2 || Banana 3
+|-
+| <code>0x0D</code> || <code>old_peach_agb</code> || GBA Peach Circuit || Shell 3
+|-
+| <code>0x0E</code> || <code>old_luigi_gc</code> || GCN Luigi Circuit || Shell 4
+|-
+| <code>0x0F</code> || <code>old_noko_sfc</code> || SNES Koopa Beach 2 || Leaf 1
+|-
+| <code>0x10</code> || <code>old_frappe_64</code> || N64 Frappe Snowland || Banana 2
+|-
+| <code>0x11</code> || <code>clock_course</code> || Tick-Tock Clock || Star 2
+|-
+| <code>0x12</code> || <code>mansion_course</code> || Luigi's Mansion || Mushroom 4
+|-
+| <code>0x13</code> || <code>airship_course</code> || Airship Fortress || Star 4
+|-
+| <code>0x14</code> || <code>cross_course</code> || Figure-8 Circuit || Mushroom 1
+|-
+| <code>0x15</code> || <code>test_circle</code> || abandoned || -
+|-
+| <code>0x16</code> || <code>bank_course</code> || Yoshi Falls || Mushroom 2
+|-
+| <code>0x17</code> || <code>old_hyudoro_64</code> || N64 Banshee Boardwalk || Lightning 2
+|-
+| <code>0x18</code> || <code>ridge_course</code> || Shroom Ridge || Flower 4
+|-
+| <code>0x19</code> || <code>mario_course</code> || Mario Circuit || Star 3
+|-
+| <code>0x1A</code> || <code>garden_course</code> || Peach Gardens || Special 2
+|-
+| <code>0x1B</code> || <code>desert_course</code> || Desert Hills || Flower 1
+|-
+| <code>0x1C</code> || <code>town_course</code> || Delfino Square || Flower 2
+|-
+| <code>0x1D</code> || <code>rainbow_course</code> || Rainbow Road || Special 4
+|-
+| <code>0x1E</code> || <code>snow_course</code> || DK Pass || Star 1
+|-
+| <code>0x1F</code> || <code>beach_course</code> || Cheep Cheep Beach || Mushroom 3
+|-
+| <code>0x20</code> || <code>koopa_course</code> || Bowser Castle || Special 3
+|-
+| <code>0x21</code> || <code>pinball_course</code> || Waluigi Pinball || Flower 3
+|-
+| <code>0x22</code> || <code>stadium_course</code> || Wario Stadium || Special 1
+|-
+| <code>0x23</code> || <code>old_donut_sfc</code> || SNES Donut Plains 1 || Banana 1
+|-
+| <code>0x24</code> || <code>old_choco_64</code> || N64 Choco Mountain || Leaf 2
+|-
+| <code>0x25</code> || <code>old_luigi_agb</code> || GBA Luigi Circuit || Leaf 3
+|-
+| <code>0x26</code> || <code>old_kinoko_gc</code> || GCN Mushroom Bridge || Leaf 4
+|-
+| <code>0x27</code> || <code>old_choco_sfc</code> || SNES Choco Island 2 || Lightning 1
+|-
+| <code>0x28</code> || <code>old_sky_agb</code> || GBA Sky Garden || Lightning 3
+|-
+| <code>0x29</code> || <code>mini_block_course</code> || abandoned battle course || -
+|-
+| <code>0x2A</code> || <code>mini_block_64</code> || Block Fort || battle
+|-
+| <code>0x2B</code> || <code>mini_dokan_gc</code> || Pipe Plaza || battle
+|-
+| <code>0x2C</code> || <code>mini_stage1</code> || Nintendo DS || battle
+|-
+| <code>0x2D</code> || <code>mini_stage2</code> || Twilight House || battle
+|-
+| <code>0x2E</code> || <code>mini_stage3</code> || Palm Shore || battle
+|-
+| <code>0x2F</code> || <code>mini_stage4</code> || Tart Top || battle
+|-
+| <code>0x30</code> - <code>0x33</code> || <code>MR_stage1</code> - <code>MR_stage4</code> || stages of the [[Bosses (technical)|bosses]]; the last one is not used || -
+|-
+| <code>0x34</code> || <code>Award</code> || the award ceremony || -
+|-
+| <code>0x35</code>, <code>0x36</code> || <code>StaffRoll</code>, <code>StaffRollTrue</code> || the two credits || -
+|}
+
+The number of the running course is the first word of <code>g_raceSettings</code>. <code>course_name_messages</code> turns a number into a text; the abandoned courses have -1 there.
+
+== Order of the cups ==
+<code>GrandPrix_GetCourse</code> reads <code>grand_prix_cup_courses</code> (<code>0216801C</code>), a list of words, four per cup. The menus have a table of their own, <code>course_order_cup_courses</code> (<code>02154128</code>).
+
+After the eight cups, the first list goes on with two more groups of four: <code>0x03</code> to <code>0x06</code>, and <code>0x07</code>, <code>0x08</code>, <code>0x02</code>, <code>0x15</code>. These are exactly the eight abandoned race courses. The battle courses, the mission stages and the three courses of the closing scenes follow. No cup has a number that leads there.
+
+== What an archive holds ==
+{| class="wikitable"
+! File !! Content
+|-
+| <code>course_model.nsbmd</code>, <code>course_model_V.nsbmd</code> || the course, and the sky around it
+|-
+| <code>course_model.nsbtx</code> in <code>…Tex.carc</code> || their textures
+|-
+| <code>course_collision.kcl</code> || the surfaces that karts and items touch
+|-
+| <code>course_map.nkm</code> || objects, routes, start and return points, checkpoints, areas and cameras
+|-
+| <code>MissionRun/mrNN_tool.nkm</code> || a map that replaces the last one in mission NN
+|-
+| <code>MapObj/</code> || models of the [[Course objects (technical)|objects]]
+|}
+
+The formats are on [[File formats (technical)]].
+
+<code>CourseMap_Load</code> (<code>02042064</code>) loads the map and gives each of its sections to a function from a table of 17 (<code>0215407C</code>). The object at <code>g_courseMap</code> (<code>02175600</code>) keeps a pointer and a count per section. The length of a lap is measured along the checkpoints while loading.
+
+The laps are in the section <code>STAG</code> of the map: 5 in <code>old_baby_gc</code> and 3 in all others that are raced on. <code>RaceSettings_GetLapCount</code> (<code>02044618</code>) returns 1 in a battle, and prefers the number at <code>g_raceSettings</code> <code>+64</code> when that is not zero.
+
+== Archives for download play ==
+<code>cross_course</code>, <code>beach_course</code>, <code>mansion_course</code>, <code>old_momo_64</code> and <code>old_luigi_gc</code> have a second pair of archives with a <code>D</code> after the name. <code>ArchivePath_Course</code> takes it when two things are true: the flag in the row of the table is 1, and the halfword at <code>027FFC40</code> is 2, which means that the program itself was started by download play. The host uses the ordinary files.
+
+The <code>D</code> archives have the same collision, course map and objects. Most have smaller models or textures, the textures by up to half; some moving textures, the sky of <code>mansion_courseD</code> and the maps for missions are missing.
+
+A guest needs only these two cups, which are listed in <code>course_order_cups_guest</code> (<code>021540C0</code>).
+
+== Courses with code of their own ==
+Most of what sets a course apart is an object of its map. In some places the program compares the course number instead.
+
+* '''Kart against wall.''' <code>KartHit_InitTables</code> (<code>02073630</code>) picks the test that tells ground from wall: <code>KartWallHit_TestSteep</code> on Rainbow Road and GBA Sky Garden, <code>KartWallHit_TestGround</code> for battles on Block Fort and Pipe Plaza, <code>KartWallHit_TestSide</code> elsewhere.
+* '''Cannons.''' Airship Fortress and Waluigi Pinball have one, and <code>Kart_MoveFromCannon</code> and <code>Kart_StopForLaunch</code> know both by number: a flash of the screen and a sound in the first, a sound in the second. The four pipes of Pipe Plaza use the same ground type.
+* '''Weather.''' <code>CourseWeather_Create</code> (<code>02082AEC</code>) makes the snow of N64 Frappe Snowland and the rain of GBA Luigi Circuit out of particles.
+* '''Lower screen.''' <code>RaceHud_Init</code> (<code>020B03BC</code>) sets the scale of the map to <code>0x64</code> for battle and mission stages, <code>0x40</code> for Palm Shore and <code>0x86</code> for all others.
+* '''Light.''' <code>CourseModel_InitLight</code> gives Bowser Castle a third light.
+* '''Music.''' Four pairs share a tune: Waluigi Pinball and Wario Stadium, the two GBA circuits, the two GCN circuits, Figure-8 Circuit and Mario Circuit. All battle courses have the same. The table is <code>course_music_table</code> (<code>0215316C</code>), see [[Music and sound (technical)]].
+
+=== Tides ===
+The water of Cheep Cheep Beach and Palm Shore moves. <code>CourseWater_InitCommon</code> gets a highest and a lowest level, the length of a full wave in frames, and a wait at each end. <code>CourseWater_Update</code> follows a sine between them.
+
+{| class="wikitable"
+! Course !! Difference in height !! Up and down !! Wait at each end !! Together
+|-
+| <code>beach_course</code> || 22 units || 500 frames || 150 || 800 frames
+|-
+| <code>mini_stage3</code> || 35 units || 500 frames || 300 || 1100 frames
+|}
+
+The first row was also measured in the emulator. Delfino Square, GCN Yoshi Circuit and Banshee Boardwalk use the same code with both levels at 0, so their water stays where it is.
+
+== Abandoned and missing ==
+Nine archives are left from courses that were given up. They crash while loading, because <code>CourseModel_Load</code> asks for the textures as a file of their own and these courses still have them inside the model. [[Unused content (technical)]] has what they show and what happened when that was worked around.
+
+The [[Spring demos (technical)|spring demos]] offer eight courses in two cups, though their cards hold many more.
+
+[[Category:Mario Kart DS (technical)]]

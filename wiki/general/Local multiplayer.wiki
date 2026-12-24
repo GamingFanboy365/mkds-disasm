@@ -1,0 +1,85 @@
+'''Local multiplayer''' lets two to eight consoles race and battle over their own wireless link. Every player can have a card, or some can join by download play from a single card.
+
+The program side is on [[Local multiplayer (technical)]].
+
+== Starting a group ==
+One player creates a group, the others pick it from a list that shows up to four groups nearby. The host first says who may join:
+
+* only players who have Mario Kart DS, or
+* also players who do not have it. They choose DS Download Play on their console and receive the game from the host's card.
+
+The host touches Cut Off to stop accepting entries. At least one other player must have joined.
+
+All groups can play VS, Balloon Battle and Shine Runners. Grand Prix, time trials and missions are for one player.
+
+== Rules ==
+The host sets the rules, and has no time limit for that.
+
+{| class="wikitable"
+! Rule !! Everyone has a card !! Group with download play
+|-
+| VS class || 50cc, 100cc, 150cc or Mirror || always 100cc
+|-
+| VS courses || every cup that one player of the group has open || Mushroom Cup and Shell Cup
+|-
+| Battle stages || all six || Nintendo DS, Tart Top and Pipe Plaza
+|-
+| Length || colspan="2" | VS: 1 to 32 races, or 1 to 10 wins; battles: 1 to 10 wins
+|-
+| Teams || colspan="2" | off, or the host sorts the players into two teams
+|-
+| Computer drivers || colspan="2" | off, easy, normal or hard
+|}
+
+With computer drivers on, all free places are filled up to eight drivers. With eight players there is no room for them.
+
+The limits of download play hold for the whole group, also for those who have a card.
+
+== What everyone brings along ==
+In a group where everyone has a card, unlocked things are shared in part:
+
+* Cups and the Mirror class are open to all if one player has them.
+* Drivers and karts follow each player's own save. Nobody can borrow a kart from a friend.
+* Computer drivers use only karts that every player of the group has.
+
+Players have 30 seconds in all to choose a driver and a kart, and the last five seconds are counted by a ticking sound. When the time is up, the highlighted choice is taken.
+
+== Download players ==
+A player without the card always drives as Shy Guy in his standard kart. Each Shy Guy gets a different colour. Players with a card in the same group choose their driver as usual.
+
+Nothing is saved on the consoles of download players, and they are not entered in anyone's friend roster. They need the host all the time, because their game reads its files from the host's card.
+
+== Points ==
+In VS without teams, the points of a race depend on how many drivers there are:
+
+{| class="wikitable"
+! Drivers !! 1st !! 2nd !! 3rd !! 4th !! 5th !! 6th !! 7th !! 8th
+|-
+| 8 || 10 || 8 || 6 || 4 || 3 || 2 || 1 || 0
+|-
+| 4 || 10 || 7 || 4 || 1 || || || ||
+|-
+| 3 || 10 || 7 || 4 || || || || ||
+|-
+| 2 || 10 || 5 || || || || || ||
+|}
+
+In team races the winner gets 15 points, and the rest depends on the size of the teams.
+
+== When somebody leaves ==
+* '''A player drops out''', because the console is switched off or too far away. The driver is taken out of the race, those behind move up a place, and the others go on. In a battle the driver counts as knocked out.
+* '''The host drops out''', or nobody else is left. The game ends for all with a message about a communication error.
+
+== Friend roster and results ==
+Players with a card who meet in a group are entered in each other's friend roster with name and [[Emblems|emblem]]. The roster then counts wins and losses against each of them: in every VS race you win against those who finish behind you and lose to those ahead. In team games the winning team counts. Races, battles and [[Online play|online play]] are counted separately.
+
+The roster has 60 places. When it is full, a new player takes the place of the oldest entry that is not locked.
+
+== Other uses of the wireless link ==
+* A ghost can be sent from one console to another one. See [[Time trials]].
+* With Locate Friend switched on in the options, an icon shows that people nearby are using PictoChat or playing VS, or that a friend is looking for opponents on Nintendo WFC.
+
+== Differences between versions ==
+The European spring demo has a multiplayer game of its own, in which the consoles find each other without a menu. See [[Spring demos]].
+
+[[Category:Mario Kart DS]]

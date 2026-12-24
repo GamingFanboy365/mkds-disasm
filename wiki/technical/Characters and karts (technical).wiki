@@ -1,0 +1,124 @@
+'''Characters and karts''' are numbered in the program of Mario Kart DS, and their values come from four parameter files. What the values mean for a player is on [[Characters and karts]].
+
+== Numbers ==
+{| class="wikitable sortable"
+! Character !! Name !! Karts
+|-
+| 0 || Mario || 0-2
+|-
+| 1 || Donkey Kong || 3-5
+|-
+| 2 || Toad || 6-8
+|-
+| 3 || Bowser || 9-11
+|-
+| 4 || Peach || 12-14
+|-
+| 5 || Wario || 15-17
+|-
+| 6 || Yoshi || 18-20
+|-
+| 7 || Luigi || 21-23
+|-
+| 8 || Dry Bones || 24-26
+|-
+| 9 || Daisy || 27-29
+|-
+| 10 || Waluigi || 30-32
+|-
+| 11 || R.O.B. || 33-35
+|-
+| 12 || Shy Guy || 36
+|}
+
+A kart number is the character × 3, plus 0 for the standard kart, 1 or 2. <code>KartModel_SetKartOfThree</code> (<code>02079988</code>) stores this remainder at <code>+68</code> of the kart model. It is also the item value that [[Items (technical)|the item odds]] use. The names are found with <code>character_name_messages</code> (<code>02167FAC</code>) and <code>kart_name_messages</code> (<code>021532DC</code>).
+
+== Files ==
+{| class="wikitable"
+! File !! Archive !! Rows !! Bytes per row !! Used by
+|-
+| <code>kartphysicalparam.bin</code> || <code>KartModelMainA.carc</code> || 50 || 0x98 || race
+|-
+| <code>charphysicalparam.bin</code> || <code>KartModelMainA.carc</code> || 13 || 8 || race
+|-
+| <code>kartmenuparam.bin</code> || folder <code>KartModelMenu/</code> || 50 || 12 || menu, bars of the kart
+|-
+| <code>charmenuparam.bin</code> || folder <code>KartModelMenu/</code> || 13 || 2 || menu, weight of the driver
+|}
+
+The race and the menu do not share numbers. A row of the menu file has six values of 16 bits: speed, acceleration, weight, handling, drift, items. <code>KartPage_ShowStats</code> (<code>02028E38</code>) shows them, 100 being a full bar; the weight of the driver is added to that of the kart. The archive <code>KartModelMenu.carc</code> has older files with the same names and other numbers.
+
+Rows 0 to 36 are the karts, rows 37 to 49 the drivers in a battle. <code>KartModelMain.carc</code> holds an older <code>kartphysicalparam.bin</code> with 37 rows of 144 bytes.
+
+== The kart row ==
+Numbers of 32 bits are fixed point with 0x1000 as 1.
+
+{| class="wikitable"
+! Offset !! Size !! Meaning
+|-
+| <code>+00</code> || 4 || size of the kart
+|-
+| <code>+0C</code> || 2 || weight
+|-
+| <code>+0E</code> || 2 || length of a mini-turbo in frames, 19 to 73
+|-
+| <code>+10</code> || 4 || top speed, 7.26 to 7.72
+|-
+| <code>+14</code> || 3 × 4 || acceleration in three steps
+|-
+| <code>+20</code> || 3 × 4 || the same while drifting
+|-
+| <code>+2C</code> || 2 || slowing down
+|-
+| <code>+30</code>, <code>+32</code>, <code>+34</code> || 2 each || turning, turning while drifting, way back from a drift
+|-
+| <code>+38</code> || 12 × 4 || grip on 12 kinds of ground: how fast the direction of travel follows the kart
+|-
+| <code>+68</code> || 12 × 4 || part of the speed that is left on the same kinds of ground
+|}
+
+The character row has two numbers: a factor for the ground at <code>+0</code>, from 0.91 to 1, and the weight at <code>+4</code>.
+
+== Loading ==
+<code>KartParam_Load</code> (<code>0208AF40</code>) opens both files and keeps them in <code>g_kartParams</code> (<code>0217B018</code>). <code>KartParam_CopyForDriver</code> (<code>0208AEA8</code>) makes a copy for each driver. In game mode 2, battle, it ignores the kart and takes row 0x25 + character. All these rows have weight 0.5 and a mini-turbo of 35 frames. Their speeds lie between 7.31 and 7.39.
+
+<code>Kart_LoadPhysicalParams</code> (<code>020726BC</code>) then changes the copy:
+
+{| class="wikitable"
+! Class !! Top speed <code>+10</code> !! Turning in a drift <code>+32</code>
+|-
+| 50cc || × 0.7 || − 0x28
+|-
+| 100cc || × 0.85 || − 0x14
+|-
+| 150cc, Mirror || unchanged || unchanged
+|}
+
+It also multiplies each ground speed below 1 by the factor of the character. This and the weight are the only values of the character that the driving code reads.
+
+== Weight ==
+<code>Kart_PushApart</code> (<code>0206D7C8</code>) adds the weights of kart and character. The push that one kart gives another is
+
+: own weight × (own weight / weight of the other, at most 5) × speed factor
+
+{| class="wikitable"
+! Case !! Change
+|-
+| Both karts, when the pushing one is small || weight / 8
+|-
+| The pushing kart is on a Mushroom || own weight × 2
+|-
+| The pushed kart is on a Mushroom || own weight / 4
+|}
+
+Characters weigh between 0.2 (Dry Bones) and 0.8 (Bowser, R.O.B.). Standard karts weigh 0.5, second karts 0.2 to 0.45 and third karts 0.55 to 0.8.
+
+== R.O.B.'s colours ==
+The model files are the same in all versions. When a driver is loaded, <code>KartModel_ApplyRegionColours</code> (<code>020792C8</code>) replaces the palettes of R.O.B. and of karts 34 and 35, unless the region of the driver is 0. The region number is a constant in <code>System_ReadOwnerInfo</code> (<code>0204AD44</code>): 0 in <code>jp</code>, 1 in <code>us</code>, 2 in <code>eu</code>, 4 in <code>kr</code>. It is sent along with the driver in races over the network.
+
+== Shy Guy ==
+<code>CharacterPage_Update</code> (<code>02026120</code>) has a step at <code>020261C4</code> that sets character 12 with kart 36. It is entered only when the program was started by download play. <code>KartModels_ApplyShyGuyColours</code> (<code>0207800C</code>) gives each Shy Guy his colour from <code>HH_color.NCLR</code>. His rows are copies of the Standard YS and of Yoshi.
+
+With 12 and 36 written into the settings of a Grand Prix in the emulator, he drives a normal race, with his own icon in the list and on the map.
+
+[[Category:Mario Kart DS (technical)]]

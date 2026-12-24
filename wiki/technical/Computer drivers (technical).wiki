@@ -1,0 +1,147 @@
+'''Computer drivers''' are steered by the functions named <code>KartAi_</code>, from <code>0207BECC</code> on. Each has a block of its own, found at <code>+310</code> of his kart, and all share <code>g_kartAi</code> (<code>0217AE9C</code>). What a player notices of them is on [[Computer drivers]].
+
+<code>KartAi_SetHandlers</code> (<code>0208C284</code>) chooses one of four sets of functions: race, battle, mission or award scene, and credits. In the end a computer driver only presses buttons of a pad (<code>Pads_PressForComputer</code>, <code>0204360C</code>). The code for karts and items does not know who drives.
+
+== Shared block ==
+<code>g_kartAi</code> points to 0x144 bytes:
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+000</code> || progress of each driver
+|-
+| <code>+020</code> || drivers by place
+|-
+| <code>+040</code> || computers by place
+|-
+| <code>+060</code> || people by place, only filled when there is one computer
+|-
+| <code>+08C</code> || size of the allowed gaps, 0.1 to 1
+|-
+| <code>+090</code> || place each driver is meant to hold
+|-
+| <code>+110</code> || 0 people are behind in points, 1 normal, 2 people are ahead
+|-
+| <code>+120</code> || 1 if there is exactly one computer driver
+|-
+| <code>+128</code> || random numbers
+|-
+| <code>+138</code> || level, 0 to 2
+|}
+
+The level is the engine class in a Grand Prix and the chosen strength otherwise (<code>+14</code> of <code>g_raceSettings</code>, 1 to 3). For a Grand Prix the menu fills in the strength too, as class + 1, and the item rules read that.
+
+== Rivals and places ==
+Two computer drivers are marked as rivals: bit 0 at <code>+84</code> of their entry in <code>g_raceSettings</code> (<code>021759A0</code>), copied to <code>+154</code> of their own block. <code>MenuScene_FillGrandPrixDrivers</code> (<code>020CCBB8</code>) draws them when a cup begins, <code>RulePage_PickRivals</code> (<code>0211C5AC</code>) for VS. In a team race it takes one from each team if it can.
+
+<code>KartAi_InitIntendedPlaces</code> (<code>02085AD8</code>) deals out places among the computers before each race. The rivals get 1 and 2, the rest is drawn. <code>KartAi_ReadSeriesGap</code> (<code>02085BEC</code>) compares the points of the best person and the best computer in a Grand Prix:
+
+{| class="wikitable"
+! Person − computer !! Places of the rivals
+|-
+| −5 or less || 1 for the rival with fewer points, 2 for the other
+|-
+| −4 to 3 || 1 and 2 in the order of their marks
+|-
+| 4 or more, not at level 0 || 1 for both
+|}
+
+== Speed ==
+<code>KartAi_UpdateSpeed</code> (<code>0207DE84</code>) runs every 8 frames. The most a computer may drive is the limit of his kart plus an extra from <code>kartAIparam.bin</code> in <code>KartModelMainA.carc</code>, and never more than 10. With ink on him it is × 0.7.
+
+The file has 12 rows for each of 40 courses. The row is the class in a Grand Prix and (class + 1) × 3 + strength − 1 otherwise. A row has three numbers:
+
+{| class="wikitable"
+! Number !! Grand Prix, 50cc !! 100cc !! 150cc !! VS and others
+|-
+| extra speed || −0.3 to 0.1 || 0.1 to 0.75 || 0.72 to 1.8 || 0, 0.5, 1 by strength
+|-
+| allowed gap || 0.65 || 0.5 || 0.4, on three courses 0.5 || 0.65, 0.5, 0.4 by strength
+|-
+| least speed || 3.5 to 3.9 || 4.5 to 4.9 || 5.5 to 5.8 || 3.5, 4.5, 5.5 by class
+|}
+
+In the Grand Prix the numbers differ from course to course; outside it they are the same on all but one. <code>KartModelMain.carc</code> holds an older file with other numbers, which the finished game does not read.
+
+=== Catching up ===
+<code>KartAi_CatchUpSpeed</code> (<code>0207D9F0</code>) changes the speed. The first rule that fits counts, and places are those among the computers:
+
+{| class="wikitable"
+! Case !! Speed
+|-
+| ahead of the intended place || × 0.9
+|-
+| first, and further ahead of the fourth computer than allowed || × 0.97
+|-
+| further behind the first computer than allowed || + 3 × the distance that is too much
+|-
+| closer to the next computer ahead than allowed, while that one is not at the least speed || × 0.98
+|-
+| none of these || × 1.05
+|}
+
+The gap allowed is the number from the file, times a part for the place (<code>ai_place_gaps_for_8</code>, <code>021555EC</code>, and its neighbours: 0 for the first up to 0.8 for the last of eight), times <code>+08C</code>. That one grows with the progress of the leader, from 0.1 to 1 after 30 percent of the race.
+
+People do not appear in these rules. The exception is a race with a single computer driver (<code>KartAi_IsOnlyComputer</code>, <code>02085390</code>): his extra speed is halved, and he gets × 0.97 when he is too far ahead of the person in the middle of the people's order.
+
+In a Grand Prix the roles can change after 16 percent of the race. If the driver meant for place 1 is fourth or lower and the rival meant for place 2 is among the first three, they swap.
+
+== Start and drifts ==
+<code>KartAi_ChooseStartBoost</code> (<code>0207E088</code>) draws once per race. The tables have a chance for each intended place, and column 0 is for both rivals.
+
+{| class="wikitable"
+! Level !! Table for a boost !! Rivals !! Places 1 to 4
+|-
+| 0 || <code>ai_start_boost_chance_level0</code> (<code>02155630</code>) || 70% || none
+|-
+| 1 || <code>ai_start_boost_chance_level1</code> (<code>02155654</code>) || 100% || 100, 90, 50, 20%
+|-
+| 2 || <code>ai_start_boost_chance_level2</code> (<code>02155678</code>) || 100% || 100, 100, 100, 80%
+|}
+
+A second set of tables gives the chance to stall, 10 to 70 percent from place 5 on at level 0 and 20 to 30 percent for places 7 and 8 at level 1. <code>KartAi_PickStartBoost</code> (<code>0207D8E4</code>) draws the boost level: 1 to 3, 2 to 4 or 3 to 5 by strength. Rivals always get the highest of the three.
+
+Drifts are part of the route. A setting of the route point, 1 to 4, starts one to the left or right, with or without a mini-turbo, and 5 ends it (<code>KartAi_UpdateDrift</code>, <code>0207F05C</code>). Whether a driver uses it is drawn with <code>ai_drift_chance_level0</code> (<code>0215572C</code>) and the two tables after it. The mini-turbo has a chance of 0 at level 0, 40 percent at level 1 (rivals 70) and 80 at level 2 (rivals 100).
+
+== The way ==
+A computer driver keeps a position on the route of the course: the next point, the last one and the direction. At a fork the next point is random (<code>RoutePos_NextRandom</code>, <code>02080B1C</code>). He aims at a place beside the point, and the offset wanders (<code>KartAi_AimBesidePoint</code>, <code>0207F668</code>).
+
+<code>KartAi_CheckStuck</code> (<code>0207E668</code>) calls a kart stuck when it is slower than 3 at a wall for 20 frames. After 120 frames it goes for the point before. After 180 more it looks for an area of the course that names a point to go to, and after another 180 it is put back.
+
+== Items ==
+<code>KartAi_InitItemRules</code> (<code>0207C78C</code>) sets a table of rules by strength. A row has a function, a waiting time and a random part of it.
+
+{| class="wikitable"
+! Strength !! Table for using
+|-
+| 1 || <code>kart_ai_use_rules_level1</code> (<code>021554A4</code>)
+|-
+| 2 || <code>kart_ai_use_rules_level2</code> (<code>021552F4</code>)
+|-
+| 3 || <code>kart_ai_use_rules_level3</code> (<code>021553CC</code>)
+|}
+
+<code>kart_ai_drag_rules</code> (<code>0215524C</code>) is for items held behind the kart. Only rivals hold a single Green Shell or Banana, with a chance of 25 percent at strength 2 and 75 at strength 3.
+
+<code>KartAi_UseItemByRank</code> (<code>0207CD74</code>) throws backward for the first and forward for the last. In between the rule of the item decides. At strength 3 <code>KartAi_FindRival</code> (<code>0207F2E4</code>) looks for a target every 8 frames: the driver one place ahead, else the one behind, not one who is invisible. Computers are targets only when no person on another team is left in the race. The name has nothing to do with the two rivals.
+
+Mushrooms wait until the kart points at its aim, within 20 degrees in a race and 10 in a battle.
+
+== Battle ==
+<code>KartAi_ChaseTarget</code> (<code>02088E44</code>) looks at one other kart every 8 frames and takes it as target when it is near and less than 60 units higher or lower. Strength 1 returns at once and never has a target. At forks the computer takes the branch towards the target or a Shine, or away from a target with a Star.
+
+After each hit <code>KartAi_ChooseBalloonGoal</code> (<code>02088C7C</code>) draws how many balloons to have:
+
+{| class="wikitable"
+! Strength !! 1 balloon !! 2 !! 3
+|-
+| 1 || 33% || 33% || 33%
+|-
+| 2 || || 50% || 50%
+|-
+| 3 || || 80% || 20%
+|}
+
+<code>KartAi_CheckRefillBalloon</code> (<code>02088D34</code>) blows them up when there is time and keeps 2, 1 or 0 spare balloons back by strength.
+
+[[Category:Mario Kart DS (technical)]]

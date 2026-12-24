@@ -1,0 +1,200 @@
+'''Items''' of a race are held in two places: <code>g_driverItems</code> (<code>027E00C8</code>) has what each driver carries, and the item classes have the objects on the course. The code runs from <code>020ED2F8</code> to <code>02105504</code>. What the items do for a player is on [[Items]].
+
+== Numbers ==
+{| class="wikitable"
+! Item !! Name !! Style !! Class
+|-
+| 0 || Green Shell || 1 || 0
+|-
+| 1 || Red Shell || 1 || 1
+|-
+| 2 || Banana || 1 || 2
+|-
+| 3 || Fake item box || 2 || 7
+|-
+| 4 || Mushroom || 0 || 3
+|-
+| 5 || Triple Mushrooms || 0 || 3
+|-
+| 6 || Bob-omb || 1 || 9
+|-
+| 7 || Spiny Shell || 1 || 5
+|-
+| 8 || Lightning || 0 || 6
+|-
+| 9 || Triple Green Shells || 4 || 0
+|-
+| 10 || Triple Bananas || 3 || 2
+|-
+| 11 || Triple Red Shells || 4 || 1
+|-
+| 12 || Star || 0 || 4
+|-
+| 13 || Golden Mushroom || 0 || 12
+|-
+| 14 || Bullet Bill || 0 || 13
+|-
+| 15 || Blooper || 1 || 10
+|-
+| 16 || Boo || 1 || 11
+|-
+| 17 || Box dropped by a driver who is out || 2 || 8
+|-
+| 19 || no item || ||
+|}
+
+The style says how the item is held: 0 used at once, 1 one behind the kart, 2 a box behind it, 3 a row of three Bananas, 4 a ring of three shells.
+
+<code>g_itemKinds</code> (<code>0217BC28</code>) points to a row of 0x1C bytes per item:
+
+{| class="wikitable"
+! Offset !! Size !! Meaning
+|-
+| <code>+00</code> || 4 || may appear
+|-
+| <code>+04</code> || 4 || may appear online, 0 for the three triples of shells and Bananas
+|-
+| <code>+08</code> || 4 || class of its objects
+|-
+| <code>+0C</code> || 4 || number of objects
+|-
+| <code>+10</code> || 4 || lasts for a time, set for the Golden Mushroom only
+|-
+| <code>+14</code> || 4 || style
+|-
+| <code>+18</code> || 4 || function that uses it, for example <code>Star_Use</code> (<code>020F6264</code>)
+|}
+
+== Classes ==
+<code>g_itemClasses</code> (<code>0217BC14</code>) points to 14 classes of 0xA8 bytes. A class is a table of functions and limits: load <code>+14</code>, init <code>+18</code>, let go <code>+24</code>, update <code>+28</code>, draw <code>+2C</code>, hit test <code>+30</code>, break <code>+34</code>, dropped by a kart <code>+38</code>, pack for the network <code>+48</code>. <code>+84</code> says whether it stops a kart and <code>+90</code> is its weight in the limit below. <code>g_itemPools</code> (<code>027E00CC</code>) has the objects of each class, 0x44 bytes of bookkeeping per pool.
+
+At most this many can be about at a time (<code>+04</code>; missions have a number of their own at <code>+08</code>): Green Shells, Red Shells and Mushrooms 8, Bananas 12, fake boxes and Stars 3, Boos and Golden Mushrooms 2, and one Spiny Shell, Lightning, Bob-omb, Blooper and Bullet Bill.
+
+== What a driver carries ==
+<code>g_driverItems</code> has 0x210 bytes per driver:
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+000</code> || roulette: frame <code>+04</code>, picture <code>+0C</code>, result <code>+10</code>
+|-
+| <code>+030</code> || slot: item <code>+00</code>, count <code>+08</code>, timer <code>+10</code>
+|-
+| <code>+058</code> || held objects: class <code>+00</code> (15 none), style <code>+08</code>, three objects <code>+14</code>, count <code>+20</code>
+|-
+| <code>+1EC</code> || buttons
+|-
+| <code>+1F8</code> || driver
+|-
+| <code>+1FC</code> || kart
+|}
+
+<code>DriverItems_Update</code> (<code>01FFF694</code>) works on it once per frame.
+
+== Drawing an item ==
+<code>ItemRoulette_Start</code> (<code>020F87A8</code>) and <code>ItemRoulette_Update</code> (<code>020F850C</code>) run the pictures for 213 frames. From frame 60 on the item button ends them. Then the result flashes for 32 frames. Online the time is 133 frames, and the item comes from the host.
+
+The item is drawn by <code>ItemOdds_Roll</code> (<code>020F8A04</code>). <code>ItemOdds_Load</code> (<code>020F7EC8</code>) reads <code>Item/ItemSlotList.dat</code> in <code>MainRace.carc</code>, which has 11 tables:
+
+{| class="wikitable"
+! Table !! Used for !! Columns
+|-
+| 0, 1 || Grand Prix, people and computers || 8 places
+|-
+| 2, 3 || VS || 8 places
+|-
+| 4, 5 || online, both the same || 8 places
+|-
+| 6 || missions || 16 sets
+|-
+| 7, 8 || Balloon Battle || 3
+|-
+| 9, 10 || Shine Runners || 3
+|}
+
+Each column in use adds up to 200, so one step is half a percent. With fewer than eight drivers and no computers, <code>ItemOdds_ReorderForDrivers</code> (<code>020F80C0</code>) picks columns by <code>item_odds_rank_picks_by_drivers</code> (<code>02159C3C</code>): 1 and 5 for two drivers, 1, 3, 6 for three, 1, 3, 5, 7 for four.
+
+Before the draw these are left out:
+
+* items with no free object
+* items that would bring the weight of all objects on the course above 40; not checked in missions
+* the Blooper while <code>g_blooperWait</code> (<code>0217BC38</code>) runs: 1200 frames at the start, 900 after one was used
+* the Spiny Shell and Lightning while <code>g_spinyShellWait</code> (<code>0217BC3C</code>) and <code>g_lightningWait</code> (<code>0217BC40</code>) run: 2100 and 1800 frames. The waits at the start begin 300 frames before the karts may drive
+
+For items 9 and up the odds are changed by the item value of the kart: 0 leaves them, 1 divides by 4, any other multiplies by 3. While an item of that group is out, only items 0 to 8 are drawn, with normal odds.
+
+The odds left are added up and one [[Random numbers (technical)|random number]] decides. If nothing is left, the result is a Banana, online a Mushroom.
+
+In a battle the column comes from <code>Battle_GetItemPlace</code> (<code>020A1CD8</code>), see [[Battle (technical)]].
+
+== Moving objects ==
+<code>GreenShell_Release</code> (<code>020F6150</code>) stores the number of bounces at <code>+154</code> of the object: 9 forward and 4 backward, in battles 5 and 2. After 600 frames the next wall breaks the shell in any case.
+
+A Red Shell has a state machine: straight, looking for the item route of the course, following it, chasing (<code>RedShell_UpdateChase</code>, <code>020F5824</code>). A Spiny Shell takes the driver in first place as its target when it is let go (<code>SpinyShell_Release</code>, <code>020FC79C</code>). It joins the route, chases, circles, rises, dives and explodes.
+
+A Bob-omb explodes 300 frames after it was made. Dropped by a kart that was hit, it has 90 frames after landing. A kart nearby cuts the time to a few frames.
+
+== Hitting a kart ==
+<code>Kart_CheckItemHits</code> (<code>0206D18C</code>) asks for the object that touches the kart and acts by its class:
+
+{| class="wikitable"
+! Class !! Effect
+|-
+| Green Shell, Red Shell, fake box || <code>Kart_Damage3</code> (<code>0206B4D0</code>), one tumble
+|-
+| Banana || <code>Kart_StartSpin</code> (<code>0206BCB0</code>) with one turn
+|-
+| Bob-omb, Spiny Shell || <code>Kart_Damage6</code> (<code>0206BAB8</code>) in the first 22 frames of the blast, then a spin with two turns
+|-
+| Mushroom || <code>Kart_StartBoost</code> (<code>0206D020</code>) with 90 frames
+|-
+| Star || <code>Kart_StartStar</code> (<code>02069C38</code>)
+|-
+| Lightning || <code>Kart_Shrink</code> (<code>0206A624</code>) for all other karts
+|-
+| dropped box || <code>DroppedBox_GiveItem</code> (<code>02104EE0</code>)
+|}
+
+So a Mushroom, a Star or Lightning that lies on the course works for whoever touches it. Karts with the bit 0x2000 at <code>+7C</code>, those with a Boo, are not tested. <code>Kart_TryBeginDamage</code> (<code>0206BE54</code>) refuses a hit when the bits 0x40 (Star), 0x10000000 (Bullet Bill) or 0x400000 (blinking) are set at <code>+4C</code>, and during a hit that is already running.
+
+=== Items against items ===
+<code>item_against_item_table</code> (<code>02159B78</code>) gives the reaction for each pair of classes. Shells, Bananas and Bob-ombs destroy each other, held ones too (<code>HeldItem_CollideWithItem</code>, <code>020EE160</code>). A fake box has no reaction to shells.
+
+=== Losing items ===
+{| class="wikitable"
+! Function !! When !! What is dropped
+|-
+| <code>DriverItems_DropHeldSingle</code> (<code>020EFEA4</code>) || spin, tumble by a shell || a held object of style 1 or 2
+|-
+| <code>DriverItems_DropAll</code> (<code>020EFF40</code>) || blast, Lightning, being flattened || held objects, slot and roulette
+|}
+
+Online the first does nothing, and the second takes only the slot, unless an item of the driver is still in use. The item is then lost: objects of an online race are removed instead of falling on the course (<code>Item_FallAway</code>, <code>020F7070</code>).
+
+== Times ==
+{| class="wikitable"
+! What !! Frames
+|-
+| Star, Boo, Golden Mushroom, ink || 450
+|-
+| Small after Lightning, by place || 510, 450, 390, 330, 270, 210, 150, 90 (<code>shrink_frames_by_rank</code>, <code>02154A54</code>)
+|-
+| Flattened (<code>Kart_Squash</code>, <code>0206A24C</code>) || 600, the first 150 without moving
+|-
+| Bullet Bill (<code>Kart_StartBullet</code>, <code>020695C4</code>) || 180 to 480
+|}
+
+The Bullet Bill ends after 180 frames once the kart is first or has gained the places of <code>bullet_places_gained_by_drivers</code> (<code>0216557C</code>): 1 with up to 4 drivers, 2 with 5 or 6, 3 with 7 or 8. A boost by a Mushroom, a dash panel or the start sets the ink counter to 400, so it ends 50 frames later.
+
+== Boo ==
+<code>BooItem_PickTargetByRank</code> (<code>02101F7C</code>) chooses a driver at random, with more weight for places near the own one. Battles use <code>BooItem_PickTargetInBattle</code> (<code>02101D90</code>), a random order. <code>BooItem_StealFromTarget</code> (<code>02101014</code>) takes the item from the slot only.
+
+== Online and wireless ==
+Each console decides about its own items and sends events to the others: 0 used or dropped, 1 made, 2 gone, 3 new target. See [[Local multiplayer (technical)]].
+
+== Unused: holding the Spiny Shell ==
+The Spiny Shell has style 1 in <code>item_kind_spiny_shell</code> (<code>02159CC0</code>), as the other shells. But <code>SpinyShell_Use</code> (<code>020FCB30</code>) sets the word <code>+170</code> of the held objects, and <code>HeldItem_UpdateSingle</code> (<code>020EF4A0</code>) then lets the shell go in its first update. <code>Blooper_Use</code> (<code>021031E8</code>) and <code>Boo_Use</code> (<code>02102668</code>) do the same.
+
+In the emulator, with <code>+170</code> cleared once, the shell stayed behind the kart as long as L was held and flew off when it was let go.
+
+[[Category:Mario Kart DS (technical)]]

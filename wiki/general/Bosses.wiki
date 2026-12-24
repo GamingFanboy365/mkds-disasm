@@ -1,0 +1,66 @@
+'''Bosses''' end each of the seven levels of [[Missions]]. Five of them are fights in an arena, and two are races.
+
+What their program does step by step is on [[Bosses (technical)]].
+
+{| class="wikitable"
+! Level !! Boss !! Where !! Goal !! Time limit !! Three stars
+|-
+| 1 || Big Bully || arena || Push him off once || 3 minutes || 14 seconds
+|-
+| 2 || Eyerok || arena || Hit the open eye three times || 5 minutes || 30 seconds
+|-
+| 3 || Goomboss || GCN Baby Park || Win a race of three laps || 5 minutes || 47 seconds
+|-
+| 4 || King Boo || arena || Collect 50 coins || 5 minutes || 90 seconds
+|-
+| 5 || Big Bob-omb || arena || Hit him three times || 5 minutes || 40 seconds
+|-
+| 6 || Chief Chilly || arena || Push him off three times || 5 minutes || 30 seconds
+|-
+| 7 || Wiggler || GCN Mushroom Bridge || Win a race of three laps || 5 minutes || 85 seconds
+|}
+
+The last column is the slowest time for three stars when nothing hits you and you never fall. It follows from the way the rank is worked out, see [[Missions#The rank|the rank]].
+
+== Your balloons ==
+Against every boss your kart starts with three balloons. Each hit and each fall costs one, and when the last is gone the mission has failed. They cannot be blown up again.
+
+== Big Bully and Chief Chilly ==
+Both walk around their platform and charge when you come near. After a charge they slow down and turn, which is the moment to push. A kart that is boosting pushes much further than one that is not.
+
+The item box always gives three mushrooms. It does not come back: Big Bully has one box, Chief Chilly four.
+
+Chief Chilly swims back and jumps up again after the first two falls. After the second he has a new move: he spins when you drive at him with a mushroom.
+
+== Eyerok ==
+Two stone hands circle around you. One of them opens and shows its eye, while the other attacks: it stamps, drops from above or sweeps over the ground.
+
+Only an item that flies into the open eye from the front counts. The three boxes give a Green Shell each. After a hit both hands lie still for a while. After the second hit they get angry, stamp five times in a row and hop about by turns.
+
+== Goomboss ==
+He runs three laps against you and cannot be beaten by hits. At certain places he throws Goombas behind him, takes a run and jumps, or grows. The bigger he is, the faster he runs and the further he pushes you.
+
+One throw in three has an item among the Goombas.
+
+== King Boo ==
+He is not hit at all. You need 50 coins, and all 50 lie in the arena.
+
+While you collect, he comes up from behind, unseen, and takes ten at a time. The coins then circle around him while he flees. He turns solid when you come near and look at him: drive into him then and you get the ten back. Each time he vanishes and returns with your coins he is faster, up to the third time.
+
+== Big Bob-omb ==
+He walks along a path and spits out bombs and an item box on the way. Now and then he walks up to you and throws a bomb instead. If an item lies near him he may pick it up and throw it.
+
+Any item that hits him counts, bombs above all. A hit makes him drop what he holds. After the second hit he also jumps, hangs in the air, drops three bombs and a box, and comes down hard. A kart underneath is flattened.
+
+== Wiggler ==
+The road is the usual GCN Mushroom Bridge, with its traffic, and moving item boxes with a mushroom or a star. Wiggler cannot be beaten by hits.
+
+His mood changes at certain places on the road, from calm to steaming to angry and back to calm. He bites at karts close to his head and is slower for that moment. If you have lost a balloon he also drives a little slower, by 4 percent with two left and by 10 percent with one.
+
+== After the last ones ==
+Beating Chief Chilly or Wiggler leads to the credits.
+
+== Left over ==
+An older arena still has a single Big Bully, who has to fall three times there, and a variant of GCN Mushroom Bridge has a Wiggler to race. Both can be brought back only by changing the game's memory, see [[Unused content]].
+
+[[Category:Mario Kart DS]]

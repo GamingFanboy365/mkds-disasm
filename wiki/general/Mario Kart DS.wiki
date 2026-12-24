@@ -1,0 +1,47 @@
+'''Mario Kart DS''' is a racing game for the Nintendo DS. Eight karts race around a course and use items against each other, and the best driver over four courses wins the cup.
+
+These articles were written from the program itself: every number comes from reading its code and data, and many were tried out in an emulator. Each topic has a second article for people who want to look inside or change the game; for this one it is [[Mario Kart DS (technical)]].
+
+== What is in the game ==
+* 32 race courses in 8 cups. 16 courses are new, and 16 come from earlier games in the series.
+* 6 battle courses.
+* 12 drivers with 3 karts each. A thirteenth, Shy Guy, is only for players who join by download play.
+* 63 missions in 7 levels, each level with a boss at its end.
+* Races for up to 8 players in one room, and for up to 4 over the internet.
+
+== Playing alone ==
+; [[Grand Prix]]
+: Four races for points, in classes from 50cc to mirror. The rank at the end depends on more than winning.
+; [[Time trials]]
+: One driver against the clock, with ghosts to race against.
+; VS
+: Single races or series with rules of your own, against [[Computer drivers|computer drivers]].
+; [[Battle]]
+: Balloon Battle and Shine Runners.
+; [[Missions]]
+: Short tasks with a time limit and a rank. Each level ends with one of the [[Bosses|bosses]].
+
+[[Unlocking]] lists everything that has to be earned.
+
+== Playing with others ==
+* [[Local multiplayer]]: with one card for each player, or with one card for all
+* [[Online play]]: Nintendo Wi-Fi Connection, with friends, rivals or anyone
+* [[Wi-Fi setup]]: the settings for the connection
+
+== On the road ==
+* [[Characters and karts]]: who drives what, and what the bars on the selection screen do
+* [[Driving]]: start boosts, power slides, slipstream and the ground under the wheels
+* [[Items]]: what each does, and who gets what
+* [[Courses]] and the [[Course objects|things that stand and move on them]]
+* [[Lakitu and race flow]]: the countdown, falls, laps and the finish
+* [[Music and sound]]
+
+== Everything else ==
+* [[Menus and secrets]]: hidden button combinations and screens
+* [[Emblems]]: drawing a picture for your kart
+* [[Save data]]: what the card remembers and how it protects it
+* [[Unused content]]: courses, missions, a tune and features that no player gets to see
+* [[Versions]]: the four releases compared
+* [[Spring demos]] and [[Shop demo]]: three trial versions, two of them from half a year before the game was finished
+
+[[Category:Mario Kart DS]]

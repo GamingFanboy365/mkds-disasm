@@ -1,0 +1,82 @@
+'''Characters and karts''' are chosen before every race in Mario Kart DS. There are 12 drivers and 36 karts, three for each driver, and a hidden 13th driver who only appears in download play.
+
+How the values are stored and read is on [[Characters and karts (technical)]]. How to get the karts and drivers that are not there from the start is on [[Unlocking]].
+
+== Drivers and their karts ==
+Every driver has a standard kart and two of his own. Once all karts are unlocked, everybody can drive every kart.
+
+{| class="wikitable sortable"
+! Driver !! Weight class !! Standard kart !! Second kart !! Third kart
+|-
+| Mario || 6 || Standard MR || Shooting Star || B Dasher
+|-
+| Luigi || 6 || Standard LG || Poltergust 4000 || Streamliner
+|-
+| Peach || 4 || Standard PC || Light Tripper || Royale
+|-
+| Yoshi || 3 || Standard YS || Egg 1 || Cucumber
+|-
+| Toad || 2 || Standard TD || Mushmellow || 4-Wheel Cradle
+|-
+| Donkey Kong || 8 || Standard DK || Wildlife || Rambi Rider
+|-
+| Wario || 9 || Standard WR || Brute || Dragonfly
+|-
+| Bowser || 10 || Standard BW || Hurricane || Tyrant
+|-
+| Daisy || 5 || Standard DS || Light Dancer || Power Flower
+|-
+| Dry Bones || 1 || Standard DB || Dry Bomber || Banisher
+|-
+| Waluigi || 7 || Standard WL || Gold Mantis || Zipper
+|-
+| R.O.B. || 10 || Standard RB || ROB-BLS || ROB-LGS
+|}
+
+The weight class goes from 1, the lightest, to 10. On the weight bar the driver adds between 14 in class 1 and 50 in class 10. A standard kart adds 32, a second kart 14 to 29 and a third one 35 to 50. Only Bowser and R.O.B. in the Tyrant fill the bar with 100.
+
+== What the driver changes ==
+Less than one might think. The driver brings two things only:
+
+* his weight
+* a small factor for driving off the road: light drivers lose up to a tenth less speed there than heavy ones
+
+Speed, acceleration, handling, drift and items all come from the kart. Dry Bones in the Hurricane is as fast as Bowser in it.
+
+== The six bars ==
+; Speed
+: The top speed. The bars go from 25 to 100, but the real speeds lie only about 6 percent apart. The Hurricane and ROB-BLS are the fastest, the Banisher is the slowest.
+; Acceleration
+: How soon the kart gets back to speed. The Dry Bomber has the best.
+; Weight
+: Who pushes whom away in a bump. The Tyrant is the heaviest.
+; Handling
+: How sharply the kart turns. The Dry Bomber is best here too.
+; Drift
+: How the kart turns while it drifts. The Light Tripper is best.
+; Items
+: How often the strong items come out of a box: 66 for standard karts, 33 for second and 100 for third karts. See [[Items]].
+
+So the three kinds follow a pattern. The second kart of a driver drives a little better than the standard kart, but is light and has bad luck with items. The third is heavy and has the best items.
+
+The bar for items also decides how many Mushrooms you start with in [[Time trials]]: two with a standard kart, one with a second, three with a third.
+
+== What the bars do not show ==
+=== Length of the mini-turbo ===
+It is very different from kart to kart, from 0.3 seconds with the Tyrant to 1.2 seconds with the Dry Bomber. In general the karts that belong to Dry Bones, Yoshi and Luigi have long ones, those of Bowser, Donkey Kong, Wario and Daisy short ones. Within one driver's karts the second has the longest and the third the shortest.
+
+=== Off the road ===
+Karts slow down by very different amounts on grass, sand and the like. The three karts of a driver are the same in this. Best are the karts of Dry Bones, then those of Yoshi, Luigi, and Toad and R.O.B. Those of Bowser are worst. On light ground a kart of Dry Bones keeps 90 percent of its speed and one of Bowser 60. On the deepest ground it is 48 against 20.
+
+== In battles ==
+In a [[Battle]] nobody chooses a kart. Each driver has one made for battles. They all have the same mini-turbo and the same kart weight, and their speeds are only 1 percent apart. The weight of the driver counts as usual, and light drivers turn a little better.
+
+== R.O.B. in other countries ==
+R.O.B. and his karts have other colours in the Japanese version than in the American, European and Korean ones. In a wireless or online race each R.O.B. keeps the colours of his owner's game. In Japan and Korea he is called HVC-012. More differences are on [[Versions]].
+
+== Shy Guy ==
+Shy Guy can not be chosen. He is the driver of people who join over [[Local multiplayer|DS Download Play]] and have no card of their own. Each of them gets another colour. His kart drives like the Standard YS, and he weighs as much as Yoshi.
+
+He was also put into a normal Grand Prix by changing the memory in the emulator. That works: he races in green and has his own picture in the list and on the map.
+
+[[Category:Mario Kart DS]]

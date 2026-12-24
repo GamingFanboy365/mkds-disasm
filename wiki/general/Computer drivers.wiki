@@ -1,0 +1,76 @@
+'''Computer drivers''' fill the grid in a [[Grand Prix]], in VS races and in [[Battle|battles]]. They use the same karts and the same items as you, but their speed follows rules of its own.
+
+The program side is on [[Computer drivers (technical)]].
+
+== Difficulty ==
+In VS and Battle you choose Easy, Normal or Hard. In a Grand Prix the class sets the level: 50cc is Easy, 100cc Normal, 150cc and Mirror are Hard. The level changes speed, start, mini-turbos and the way they use items.
+
+== Two rivals ==
+Not all computer drivers are equal. In a Grand Prix two of the seven are picked at random when the cup begins, and they stay your rivals for all four races. VS races also have two. If there are teams, one rival is on the other team and one on yours when that is possible.
+
+Before every race each computer driver gets a place he is meant to hold among the computer drivers. The rivals get the best two, the others are dealt out at random. In a Grand Prix your points play a part:
+
+* If you are 5 points or more behind the best computer driver, the rival with fewer points is meant to win. That gives you a chance to catch up.
+* If you are 4 points or more ahead, both rivals are meant to win. This does not happen in 50cc.
+
+== Catching up ==
+There is rubber banding, but it ties the computer drivers to each other and not to you. About seven times a second the game sets a new speed for each of them:
+
+* If he is ahead of the place he is meant to hold, he slows down by 10 percent.
+* If he leads the computer drivers and the fourth of them is too far back, he slows down a little.
+* If he is too far behind the first computer driver, he gets extra speed, and more the further back he is.
+* If he is close behind another computer driver, he holds back a little.
+* Otherwise he goes a bit faster each time until he reaches the limit.
+
+So a computer driver who was hit comes back quickly, but nobody slows down because you have fallen behind. Only when there is just one computer driver in the race does he go by the people: he slows down when he is too far ahead of them.
+
+In a Grand Prix the limit lies above the normal top speed of the kart in 100cc and 150cc, and on most courses a little below it in 50cc. In VS it is the top speed on Easy, and higher on Normal and Hard.
+
+The distances that count as too far are small at the start and grow until about a third of the race is over. So the field stays close together at first and spreads out later.
+
+In a Grand Prix the rivals can change roles on the way. If the one who should win has fallen back to fourth or lower while the other is among the first three, the other takes over.
+
+== The start ==
+{| class="wikitable"
+! Level !! Start boost !! Engine stalls
+|-
+| Easy || only the two rivals, in 7 of 10 races || often among those who are meant to be in the last places
+|-
+| Normal || always the rivals, sometimes the next two || sometimes for the last ones
+|-
+| Hard || always the rivals and the next one, often the others || never
+|}
+
+On higher levels the boosts are also longer, and the rivals always get the longest of their level: half a second on Easy, nearly one on Normal, 1.7 on Hard.
+
+== Drifts ==
+The places where computer drivers may drift are fixed in each course. On Normal and Hard the rivals use every one of them, on Easy 7 of 10. The others drift less often, the further back they are meant to be.
+
+On Easy nobody gets a mini-turbo out of a drift. On Normal the rivals do in 70 percent of the drifts and the others in 40, on Hard the rivals always and the others in 80.
+
+Unlike you they do not have to press left and right for it.
+
+== Items ==
+Computer drivers have their own odds. They never get Triple Red Shells. The leader can get a Red Shell or a Mushroom, and in a Grand Prix only the last driver can get Lightning.
+
+How they use what they have:
+
+* The first throws everything backwards, the last everything forwards.
+* In between they throw shells forwards, and drop Bananas, fake item boxes and Bob-ombs behind them.
+* On Hard they choose the direction by who is there: first the driver right ahead, else the one right behind. As long as people are in the race, they aim only at people.
+* They use Mushrooms only when the kart points straight along its way.
+* Triples always come out at once.
+* The rivals sometimes hold a Green Shell or a Banana behind the kart for protection, on Normal every fourth time, on Hard three times out of four, on Easy never.
+* A held item goes when the next one arrives.
+
+With ink on the screen they swerve from side to side.
+
+== Stuck ==
+A computer driver who stands at a wall tries another point of the way after about 2 seconds. If nothing helps, he is put back on the course after some more seconds.
+
+== In battles ==
+On Easy computer drivers have nobody in mind. On Normal and Hard they go for a driver who is near and at about the same height, or for a Shine, and avoid somebody with a Star.
+
+In Balloon Battle they blow up new balloons when they have time. After each hit they decide anew how many they want: on Easy one, two or three, on Normal two or three, on Hard mostly two.
+
+[[Category:Mario Kart DS]]

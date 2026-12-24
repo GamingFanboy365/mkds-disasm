@@ -1,0 +1,81 @@
+'''Wi-Fi setup''' is overlay 3, from <code>021B7B60</code> to <code>021DA2F0</code>, almost all Thumb code. It has its own heap, sprites, text, fades, tasks and sound, and calls only the operating system and the sound library of the main program. The player's side is on [[Wi-Fi setup]].
+
+== Start ==
+<code>SceneGroup_RunWifiSetup</code> (<code>0205DEE0</code>) loads the overlay and gives <code>WifiSetup_SetOptions</code> (<code>021C2400</code>) a language and a number. The lowest four bits of the number are the first screen: 0 the main menu, 1 the choice of a connection. The bits above are options:
+
+{| class="wikitable"
+! Bit !! Effect !! Set by
+|-
+| 0x10 || other layout of the menu with the ways to connect || <code>jp</code>
+|-
+| 0x20 || American message file for English || <code>us</code>
+|}
+
+<code>eu</code> gives 0. <code>kr</code> uses language 6, which only its program knows. <code>WifiSetup_Main</code> (<code>021C2454</code>) runs until the player leaves.
+
+== Files ==
+Everything is in <code>dwc/utility.bin</code>, which is a file system of its own and is mounted as <code>dwc</code>:
+
+{| class="wikitable"
+! Folder !! Contents
+|-
+| <code>char</code> || pictures. The fifth letter of a name is the language: x for all, y for all but Japanese, otherwise that of the language
+|-
+| <code>msg</code> || one message file per language, one more for America, two fonts
+|-
+| <code>move</code> || <code>child.srl</code>, the program for the other console, and its icon
+|-
+| <code>sound</code> || a sound archive
+|}
+
+== Screens ==
+There are 34 screens, <code>SetupScr</code>… in the names. Each is a chain of steps, and <code>g_wifiSetupStep</code> (<code>021DA13C</code>) points to the step that runs once per frame: Enter, LoadGraphics, FadeIn, ButtonsIn, Run, Leave, FadeOut.
+
+The settings being edited are in <code>g_setupConfig</code>, 0x6F8 bytes: four entries of 0x100 bytes as in the flash memory of the console, three for access points and one page for the Wi-Fi ID, then a copy of the entry in work.
+
+{| class="wikitable"
+! Offset in an entry !! Meaning
+|-
+| <code>+40</code> || name of the network
+|-
+| <code>+80</code> || WEP keys
+|-
+| <code>+C0</code>, <code>+C4</code>, <code>+C8</code>, <code>+CC</code> || address, gateway, two DNS servers
+|-
+| <code>+D0</code> || length of the network prefix
+|-
+| <code>+E6</code> || length class of the key
+|-
+| <code>+E7</code> || how it was made: 0 by hand, 1 AOSS, 2 Simple Start, 0xFF unused
+|-
+| <code>+FE</code> || CRC-16
+|}
+
+The main program checks the same entries when the console starts (<code>WifiConfig_LoadAndRepair</code>, <code>02151B38</code>) and clears those whose check sum is wrong.
+
+== Search ==
+<code>SetupScan_StoreFound</code> (<code>021CCEF0</code>) collects up to 20 access points, one per hardware address, 0x2A bytes each. The byte at <code>+28</code> is 0 for an open network, 1 for WEP and 2 if the beacon has an element of WPA or WPA2. <code>SetupScrSearch_CheckFound</code> (<code>021CA6B4</code>) looks at the result after 300 frames. <code>SetupScrApList_ReadButtons</code> (<code>021C5E84</code>) refuses entries of kind 2.
+
+== Setup by button ==
+* '''AOSS''' (<code>Aoss_Run</code>, <code>021BA01C</code>): the access point opens a set-up network for a short time. The console joins it, the two exchange encrypted UDP messages, and the console stores the best network it was told about. The whole exchange is one call, so a task in the vertical blank keeps the picture alive.
+* '''Simple Start''' (<code>SimpleStart_RunSteps</code>, <code>021BCEDC</code>): the console scans twice and takes the access point whose network has changed in between. The messages use AES and MD5. After 60 seconds it gives up. The code is in every version, but the cursor of the menu skips it unless the language is Japanese.
+* '''USB connector''' (<code>UsbConnector_Start</code>, <code>021CE8E0</code>): looks for access points with the fixed name of the connector and keeps up to 16. The beacon says if this console is allowed. The first report comes after 3 seconds.
+
+== Transfer to another console ==
+<code>MoveParent_Update</code> (<code>021D0EA0</code>) runs the phases:
+
+# Channel: <code>MoveLink_PickChannel</code> (<code>021CFE00</code>) takes the quietest channel.
+# Program: <code>MoveBoot_</code> sends <code>child.srl</code> by download play.
+# Settings: <code>MoveLink_</code> connects to the started program, and 0x400 bytes of settings follow in pieces of 0x40. Every piece is answered.
+# If all went well, the settings here are erased and the console turns off.
+
+== Unused ==
+* <code>MoveLink_</code> reports each change of its state, by name, through the function pointer <code>g_moveLinkPrint</code> (<code>021DA264</code>), which nothing sets.
+* A second copy of the archive, <code>data/dwc/utility.bin</code>, is on the card. No program names it.
+
+== Differences between versions ==
+* <code>us</code>, <code>eu</code>, <code>jp</code> and <code>demo_jp</code> have the same code.
+* <code>kr</code> has a later one: Korean fonts, a message list with other, mostly lower numbers, tasks that can be paused (0x40 instead of 0x3C bytes each), and a more careful clearing of the display registers. Its card also has a leftover <code>utility_backup.bin</code>.
+* <code>demo_us</code> and <code>demo_eu</code> have no overlays and nothing of this.
+
+[[Category:Mario Kart DS (technical)]]

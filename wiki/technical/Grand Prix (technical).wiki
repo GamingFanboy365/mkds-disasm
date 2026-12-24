@@ -1,0 +1,115 @@
+'''Grand Prix''' is game mode 0 of Mario Kart DS. This page has the structures behind the cup: start grid, points, rank, record and credits. The rules as a player sees them are on [[Grand Prix]].
+
+The current race is described by <code>g_raceSettings</code> (<code>021759A0</code>), the cup so far by <code>g_seriesResults</code> (<code>0217A9FC</code>). Cups are numbered 0 to 3 for the Nitro and 4 to 7 for the Retro Grand Prix, classes 0 to 2 for 50cc, 100cc and 150cc and 3 for Mirror.
+
+== Setting up a cup ==
+<code>MenuScene_FillGrandPrixDrivers</code> (<code>020CCBB8</code>) draws the seven computer drivers and their karts from what is open and marks two of them as the strongest rivals. <code>grand_prix_cup_courses</code> (<code>0216801C</code>) lists the course numbers, four per cup, for <code>GrandPrix_GetCourse</code> (<code>020AE3A4</code>). The numbers do not follow the order of the cups: Figure-8 Circuit (<code>cross_course</code>) is 20.
+
+<code>Series_GetStartPlace</code> (<code>0205D27C</code>) gives the place on the grid. In the first race it is the number of drivers minus the number of the driver, so driver 0, the player, comes last. Later it is the place of the race before.
+
+== Points ==
+<code>Race_GetRankPoints</code> (<code>0203C4D0</code>) reads <code>rankpoint.rpt</code> in <code>MainRace.carc</code>. Its first row, 10, 8, 6, 4, 3, 2, 1, 0, is used for the Grand Prix.
+
+<code>RaceFinish_RankSeries</code> (<code>020B3CD8</code>) sorts the drivers by a single number:
+
+: points × 16 + 8 for a human driver + (8 − place in the last race)
+
+<code>trophy_by_grand_prix_rank</code> (<code>02154064</code>) turns the final place into 0 gold, 1 silver, 2 bronze or 3 none.
+
+== Driving score ==
+When the player finishes, <code>Race_RecordFinish</code> (<code>0203E9A0</code>) calls <code>RaceGrade_Compute</code> (<code>020408F0</code>). In this mode the work is done by <code>RaceGrade_ComputeGrandPrix</code> (<code>02040A8C</code>); missions have a formula of their own in the calling function. The nine parts are added and limited to −9999 to 9999.
+
+During the race <code>g_raceTally</code> (<code>0217ACFC</code>) counts what the player does. The weights stand in the head of <code>ranktimeGP.rtt</code>:
+
+{| class="wikitable"
+! Tally !! Counts !! Weight in the file !! Value !! Used as
+|-
+| || time saved against the target || <code>+0A</code> || 1000 || × (target − frames) / target
+|-
+| || frames in the lead, driver state <code>+28</code> || <code>+0C</code> || 150 || × frames / target
+|-
+| <code>+00</code> || start boost, 0 or 1 || <code>+0E</code> || 25 || added once
+|-
+| <code>+04</code> || mini-turbos || <code>+10</code> || 2 || × count
+|-
+| <code>+08</code> || hits on others with own items || <code>+12</code> || 5 || × count
+|-
+| <code>+0C</code> || frames off the road or in water || <code>+14</code> || 3 || − count / 3
+|-
+| <code>+10</code> || hard bumps into walls || <code>+16</code> || 20 || − × count
+|-
+| <code>+14</code> || hits by enemies and other objects || <code>+18</code> || 30 || − × count
+|-
+| <code>+18</code> || falls || <code>+1A</code> || 70 || − × count
+|}
+
+The offsets of the weights are those from the start of the file. <code>RaceTally_CountHit</code> (<code>0207A70C</code>) and <code>Kart_CountOffRoad</code> (<code>0207A6C0</code>) are the counters with a routine of their own; the others are raised where the thing happens.
+
+=== ranktimeGP.rtt ===
+{| class="wikitable"
+! Offset !! Size !! Meaning
+|-
+| <code>+00</code> || 4 || <code>NKTT</code>
+|-
+| <code>+04</code> || 4 || size of the file, 284
+|-
+| <code>+08</code> || 2 || number of rows, 32
+|-
+| <code>+0A</code> || 9 × 2 || weights, see above
+|-
+| <code>+1C</code> || 32 × 8 || rows: course number, then the target for 50cc, 100cc and 150cc in frames, 2 bytes each
+|}
+
+<code>RaceState_FindTargetTime</code> (<code>0203D8FC</code>) looks for the row of the course at the start of a race. Mirror uses the column of 150cc. The targets lie between 88 and 247.5 seconds in 50cc and between 66 and 181.5 seconds in 150cc. In <code>g_raceState</code> (<code>021755FC</code>) the target is at <code>+0C</code>, the elapsed frames at <code>+00</code> and a pointer to the file at <code>+4C8</code>.
+
+== Rank ==
+<code>Series_GetGrandPrixGrade</code> (<code>0205D190</code>) takes the points and the sum of the four scores, which is at <code>+140</code> of the results.
+
+{| class="wikitable"
+! Step !! Points at least !! Score at least
+|-
+| 0 || 40 || 1000
+|-
+| 1 || 36 || 700
+|-
+| 2 || 30 || 400
+|-
+| 3 || 20 || 200
+|-
+| 4 || 0 || 0
+|-
+| 5 || || negative
+|}
+
+The rank is 7 minus both steps, but not below 0. It runs from 0 for E over 1 D, 2 C, 3 B and 4 A to 5, 6 and 7 for one, two and three stars.
+
+== Records ==
+A record has 28 bytes in the block <code>NKGP</code>, see [[Save data (technical)]]. <code>GrandPrixRecord_IsBetter</code> (<code>0203B3D8</code>) decides if a new result replaces it. A result without a trophy never does. Then trophy, rank, points and time are compared, in this order.
+
+<code>Save_GetStarRank</code> (<code>02056208</code>) returns the lowest rank of all 32 records for the stars beside the name.
+
+== Ceremony and credits ==
+Both run as a race (scene 2) on courses of their own:
+
+{| class="wikitable"
+! Course !! Use
+|-
+| <code>0x34</code> || award ceremony, for places 1 to 3; ends after 1380 frames
+|-
+| <code>0x35</code> || credits, route 1
+|-
+| <code>0x36</code> || credits, route 2
+|}
+
+<code>SceneRace_CanSkipCeremony</code> (<code>0203A9EC</code>) allows A if there is any Grand Prix record.
+
+<code>GrandPrix_PickCreditsRoute</code> (<code>020909CC</code>) returns 0 for no credits, 1 or 2. The cup just driven must be number 3 or 7.
+
+* Route 2: first place now, and gold in all 32 records.
+* Route 1 otherwise: a trophy now, and a trophy in the record of the other cup in the same class.
+
+<code>NextRace_SetupStaffRoll</code> (<code>02045A2C</code>) puts the eight drivers of the beginning with their standard karts into route 1 and leaves the drivers of the cup in place for route 2. The credits last 10842 frames, route 2 11010.
+
+<code>SceneRace_CanSkipStaffRoll</code> (<code>0203A908</code>) allows skipping after 180 frames with A, B, X, Y, START, SELECT or a touch if the bit for this kind is set: 24 for route 1, 25 for route 2, 26 for the missions. The bits lie with the ones of [[Unlocking (technical)]]. In <code>jp</code> and <code>kr</code> the function also refuses between frames 1621 and 1979.
+
+[[Category:Mario Kart DS (technical)]]

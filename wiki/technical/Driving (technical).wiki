@@ -1,0 +1,147 @@
+'''Driving''' is done by the functions between <code>01FF9D18</code> and <code>0207A68C</code> whose names begin with <code>Kart_</code>. This page has the rules for start, drift, boosts, slipstream and ground. What they mean at the wheel is on [[Driving]], the parameters of each kart are on [[Characters and karts (technical)]].
+
+<code>g_karts</code> (<code>0217ACF8</code>) has the karts, 0x5A8 bytes each. All times are in frames, 60 per second. Speeds are fixed point with 0x1000 as 1.
+
+== Fields of a kart ==
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+48</code> || bits: 0x20 boost, 0x100000 boost by a Mushroom, 0x20000000 boost by a Mushroom, panel or the start
+|-
+| <code>+4C</code> || bits: 0x40 Star, 0x80 small, 0x400000 blinking, 0x8000000 ink, 0x10000000 Bullet Bill
+|-
+| <code>+7C</code> || bits: 0x1 local driver, 0x2000 invisible
+|-
+| <code>+74</code> || number of the driver
+|-
+| <code>+80</code> || position
+|-
+| <code>+CC</code> || speed limit
+|-
+| <code>+DC</code> || part of the speed left by the ground
+|-
+| <code>+180</code> || damage state, 0 none
+|-
+| <code>+238</code> || frames of boost left
+|-
+| <code>+240</code> || grip
+|-
+| <code>+2A4</code> || speed
+|-
+| <code>+2CC</code>, <code>+2D0</code> || rows of the kart and the character
+|-
+| <code>+2FC</code> || step of the mini-turbo
+|}
+
+== Start ==
+<code>Kart_UpdateStartCharge</code> (<code>0206F914</code>) runs during the countdown. The beeps are at frames 0, 60 and 120, the start at 180, and the charge is judged at 175.
+
+* While the accelerator is held, the charge grows by 82 per frame, later by less, down to 8.
+* When it is not held, the charge is multiplied by 0.96 each frame.
+* Above 0xD9A it gives a boost, above 0xF34 the engine stalls. The kart then rocks three times (<code>Kart_UpdateStartBurnout</code>, <code>020713A0</code>) and drives off 144 frames after the start. The 120 stored at <code>+3BE</code> is not used.
+
+<code>start_boost_frames_by_level</code> (<code>02154A48</code>) has the lengths 8, 15, 30, 50 and 100. Worked out for one press without a break:
+
+{| class="wikitable"
+! Held for !! Boost level
+|-
+| less than 79 || none
+|-
+| 79 to 85 || 1
+|-
+| 86 to 91 || 2
+|-
+| 92 to 97 || 3
+|-
+| 98 to 101 || 4
+|-
+| 102 to 104 || 5
+|-
+| 105 or more || stall
+|}
+
+The emulator gives the same limits.
+
+== Drift and mini-turbo ==
+<code>Kart_HandleDrift</code> (<code>0206C5E4</code>) starts a drift when the kart lands from a hop with R and a direction held and its speed is above 55 percent of the top speed. It ends below 50 percent, at a wall, or when R or the accelerator is let go. <code>Kart_HandleSpinTurn</code> (<code>0206C494</code>) turns the kart on the spot.
+
+<code>Kart_ChargeMiniTurbo</code> (<code>020681F0</code>) counts presses at <code>+300</code> and <code>+302</code>. The first must be against the curve, each following one in the other direction and at least 10 frames later. <code>+2FC</code> is 1 at the beginning of the drift, 2 after the first pair, with the first sparks, and 4 after the second pair, when the mini-turbo is ready. Its length is <code>+0E</code> of the kart row.
+
+[[Computer drivers (technical)|Computer drivers]] do not use this input.
+
+== Boosts ==
+<code>Kart_StartBoost</code> (<code>0206D020</code>) takes a kind and a length:
+
+{| class="wikitable"
+! Kind !! Boost !! Frames
+|-
+| 0 || Mushroom || 90
+|-
+| 0 || dash panel || 60, set again as long as the kart is on it
+|-
+| 1 || mini-turbo || from the kart row
+|-
+| 2 || start || 8 to 100
+|-
+| 3 || return after a fall || 10
+|}
+
+It does nothing during damage or with a Bullet Bill. The new length is stored only if it is longer than what is left. During a boost the limit is 1.3 × the top speed, without the factor of the ground. A Star or a Bullet Bill has 1.2.
+
+<code>Kart_UpdateBoostTimers</code> (<code>01FF9D18</code>) gives the return boost when the accelerator is pressed within 2 frames of touching the ground after a rescue by Lakitu.
+
+== Slipstream ==
+<code>Kart_UpdateSlipstream</code> (<code>0206D578</code>) looks at the other karts every 8 frames. A check counts when
+
+* the own speed is above 4 and the other's at least 2,
+* and the other kart lies within a cone of about 25 degrees. The distance is not asked for here.
+
+After 16 good checks in a row, 128 frames, and when the other kart is then less than 60 units away, <code>Kart_StartSlipstream</code> (<code>02069068</code>) gives 180 frames with the factor 1.3. During the checks the factor already rises slowly, up to 1.2. A failed check sets the count back.
+
+== Ground ==
+<code>Kart_ApplySurface</code> (<code>01FF9E5C</code>) calls the function of the surface type in <code>kart_surface_table</code> (<code>02154D8C</code>), which has 22 rows. The result is the column in the two tables of the kart row.
+
+{| class="wikitable"
+! Type !! Column !! Ground !! Speed left !! Grip
+|-
+| 1 || 5 || slippery || 1 || 0.04 to 0.08
+|-
+| 2 || 2 || light off-road || 0.60 to 0.90 ||
+|-
+| 3 || 3 || medium off-road || 0.38 to 0.75 ||
+|-
+| 5 || 4 || deep off-road || 0.20 to 0.48 ||
+|-
+| 6 || 6 || like ice || 0.84 to 0.96 || 0.01 to 0.02
+|-
+| 17 || 10 || only on <code>bank_course</code> || 1 || 0.42 to 0.63
+|-
+| others || 0 || road || 1 || 0.85
+|}
+
+The ranges are without the factor of the character. The value at <code>+DC</code> rises to the new one at once and falls by 0.3 of the difference per frame. Types 7 and 18 are dash panels, 12 is a jump ramp and 15 the start of a cannon.
+
+Steering costs speed too: up to about 12 percent at full lock, above speed 3 and not while drifting.
+
+== Damage ==
+<code>Kart_TryBeginDamage</code> (<code>0206BE54</code>) decides whether a hit counts. <code>kart_damage_update_table</code> (<code>021655C4</code>) has a function per state at <code>+180</code>.
+
+{| class="wikitable"
+! Hit !! Function !! Frames, about
+|-
+| one spin || <code>Kart_StartSpin</code> (<code>0206BCB0</code>) || 35
+|-
+| two spins || the same || 70
+|-
+| tumble by a shell || <code>Kart_Damage3</code> (<code>0206B4D0</code>) || 77
+|-
+| thrown up by a blast || <code>Kart_Damage6</code> (<code>0206BAB8</code>) || the flight and 30 more
+|}
+
+== Falling ==
+After 85 frames of falling Lakitu is called (<code>Lakitu_StartRescue</code>, <code>020E7A40</code>). After 120 the kart is at its return point. See [[Lakitu and race flow (technical)]].
+
+== Unused: blur while boosting ==
+<code>Kart_StartBoost</code> calls <code>BoostBlur_Start</code> (<code>02055C80</code>), which would mix each new picture with the last one. It only works in mode 2 of <code>g_boostBlur</code> (<code>0217A9E4</code>), and no code sets that mode. In the emulator the blur appeared with the mode set by hand and video memory bank D taken back from the wireless driver. See [[Unused content (technical)]].
+
+[[Category:Mario Kart DS (technical)]]

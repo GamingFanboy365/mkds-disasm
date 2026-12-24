@@ -1,0 +1,156 @@
+'''Race flow''' is the code that starts the clock, counts laps and places, ends a race and sends Lakitu. The rules as a player sees them are on [[Lakitu and race flow]].
+
+Most of it works on <code>g_raceState</code> (<code>021755FC</code>), a pointer to 0x524 bytes, and is run once per frame by <code>RaceState_Update</code> (<code>0203CA38</code>). <code>g_raceSettings</code> (<code>021759A0</code>) points to what is being played.
+
+== Countdown ==
+<code>g_raceStart</code> (<code>0217B338</code>) points to the state of the start: <code>+00</code> running, <code>+04</code> started, <code>+08</code> frame. <code>RaceStart_Update</code> (<code>020B3584</code>) counts from -120 as soon as all consoles are ready.
+
+{| class="wikitable"
+! Frame !! What happens
+|-
+| -21 || the big digits appear
+|-
+| -1 || [[Time trials (technical)|ghosts]] begin
+|-
+| 0, 60, 120 || digits 3, 2, 1 with effect <code>0x27</code>
+|-
+| 175 || the charge is judged, effect <code>0x28</code>
+|-
+| 180 || START, <code>RaceState_StartClock</code> (<code>0203CA20</code>), karts may drive
+|-
+| 220 || the course tune begins, see [[Music and sound (technical)]]
+|}
+
+The start boost was measured in the emulator with the accelerator pressed in one frame and held, in a time trial. Up to frame 71 the engine stalls, and the kart drives off about 144 frames after START.
+
+{| class="wikitable"
+! Pressed in frame !! Boost in frames
+|-
+| 72 to 74 || 100
+|-
+| 75 to 78 || 50
+|-
+| 79 to 84 || 30
+|-
+| 85 to 90 || 15
+|-
+| 91 to 97 || 8
+|-
+| from 98 || 0
+|}
+
+== Drivers ==
+The status of driver n is at <code>g_raceState</code> <code>+14</code> + n × 0x8C:
+
+{| class="wikitable"
+! Offset !! Size !! Meaning
+|-
+| <code>+00</code> || 4 || 0 driving, 1 finished, 2 and 3 ended by the game, 4 left
+|-
+| <code>+0C</code> || 5 x 4 || lap times
+|-
+| <code>+20</code> || 4 || total time
+|-
+| <code>+24</code> || 4 || lap
+|-
+| <code>+28</code> || 4 || frames in the lead
+|-
+| <code>+30</code> || 2 || flags: 1 local driver, 4 wrong way, 8 just finished, <code>0x40</code> has crossed the last line
+|-
+| <code>+32</code> || 2 || checkpoint
+|-
+| <code>+34</code> || 2 || last key checkpoint passed
+|-
+| <code>+38</code> || 2 || section of the course
+|-
+| <code>+3A</code> || 2 || highest lap
+|-
+| <code>+3C</code> || 2 || bits 0 to 3 place, 4 to 7 driver
+|-
+| <code>+44</code>, <code>+48</code> || 4 || progress in the race and in the lap
+|}
+
+== Checkpoints and laps ==
+Checkpoints come from the lists CPOI and CPAT of the course map, see [[File formats (technical)]]. A few are key checkpoints with a number; 0 is the finish line.
+
+# <code>Race_UpdateDriverProgress</code> (<code>0203DF74</code>) tests in each frame whether the kart is still in its section, then up to five sections ahead and behind, then all. A kart being put back is left out.
+# A new checkpoint is only accepted if it does not lie beyond the next key checkpoint that is still missing. So a skipped key checkpoint has to be driven back to.
+# <code>Race_EnterCheckpoint</code> (<code>0203E370</code>) raises the key number by at most one at a time.
+# At checkpoint 0 with all keys passed, <code>Race_CountLap</code> (<code>0203E550</code>) adds a lap. Crossing the line backwards takes one off, down to -99.
+
+Lap time, music and lap board come only when the lap is above <code>+3A</code>. <code>Race_RecordLapTime</code> (<code>0203F334</code>) works out the moment of crossing between two frames, in steps of 0xF0/0x1000 of a frame.
+
+<code>RaceSettings_GetLapCount</code> (<code>02044618</code>) returns 1 in battles, otherwise byte <code>+64</code> of <code>g_raceSettings</code>, or the number in STAG if that byte is 0 or less. It is 5 for <code>old_baby_gc</code> and 3 elsewhere.
+
+=== Clock ===
+<code>RaceState_UpdateClock</code> (<code>0203FED4</code>) counts frames, down in shine battles and most missions. It stops at 0x57E40 frames, 100 minutes. The part of the display below one frame is filled with 12 bits of a [[Random numbers (technical)|random number]] while the clock runs.
+
+=== Places ===
+<code>Race_UpdateRanks</code> (<code>0203D9D4</code>) sorts by lap, then by progress. Drivers who have finished keep their places, those who left go to the end. The wrong way flag is set when the scalar product of the kart's direction and the checkpoint's is below -0.34, except on a sticky panel.
+
+== Lakitu ==
+<code>Lakitu_Update</code> (<code>020E9D10</code>) runs a state machine from <code>lakitu_state_table</code> (<code>0216C31C</code>) with an init and an update function for each state. <code>g_lakituSign</code> (<code>0217B870</code>) is what he holds: 0 lap number, 1 FINAL LAP, 2 wrong way, 3 chequered flag, 4 nothing. The models are the files <code>jg_...</code> in <code>Scene/Race.carc</code>; the files of the signs are listed in <code>lakitu_sign_files</code> (<code>0216C304</code>).
+
+{| class="wikitable"
+! State !! Functions !! Meaning
+|-
+| 0 || <code>LakituState_Idle...</code> || away
+|-
+| 1 || <code>LakituState_WrongWay...</code> || comes after more than 60 frames in the wrong direction, leaves after as many in the right one
+|-
+| 2 || <code>LakituState_LapBoard...</code> || 80 frames in 50cc, 60 in 100cc, 45 in 150cc and Mirror (<code>g_lakituLapBoardFrames</code>, <code>0217B860</code>)
+|-
+| 3 || <code>LakituState_Flag...</code> || waves the flag for a driver with status 1; not in missions
+|-
+| 4 || <code>LakituState_Rescue...</code> || holds the kart
+|-
+| 5 || <code>LakituState_FlyAway...</code> || leaves
+|-
+| 6 || <code>LakituState_FlyIn...</code> || comes, 30 frames
+|}
+
+Battles have only the rescue, the credits no Lakitu at all. <code>Lakitu_AvoidObstacles</code> (<code>020E8AC8</code>) steers him round walls and objects. With a lap board he is drawn in front of everything (<code>g_lakituIsDrawnInFront</code>, <code>0217B8E0</code>).
+
+The flag was only seen in the emulator after <code>Camera_StartGoal</code> (<code>02075EB8</code>) had been switched off, because the normal camera of the finish looks the other way. There is no model for start lights in the finished game. The [[Spring demos (technical)|spring demos]] have one, <code>jg_signal</code>, with a state of its own.
+
+=== A fall ===
+<code>Kart_UpdateFalling</code> (<code>02072D84</code>) counts frames at <code>+3C0</code> of the kart. These steps were followed in the emulator on Rainbow Road (<code>rainbow_course</code>):
+
+{| class="wikitable"
+! Frame !! What happens
+|-
+| 22 || pausing is no longer possible
+|-
+| 25 || the screen fades out, 60 frames
+|-
+| 85 || <code>Lakitu_StartRescue</code> (<code>020E7A40</code>)
+|-
+| 120 || <code>Kart_Respawn</code> (<code>02063AD0</code>), the screen fades in
+|-
+| 186 || <code>Lakitu_ReleaseSoon</code> (<code>020E7A18</code>), the kart is free
+|-
+| 205 || Lakitu flies away
+|}
+
+<code>Kart_PlaceAtRespawn</code> (<code>02072EB8</code>) takes the respawn point of the last counted checkpoint, 40 units above the ground, with a sideways offset for each driver except in time trials. Battles use the respawn points of the arena in a mixed order.
+
+== The end ==
+<code>Race_FinishDriver</code> (<code>0203E788</code>) sets status 1, <code>Race_RecordFinish</code> (<code>0203E9A0</code>) stores the result, and <code>Kart_OnFinish</code> (<code>02066FE0</code>) hands the kart to a [[Computer drivers (technical)|computer driver]]. <code>Race_IsOver</code> (<code>0203EF58</code>) decides in each frame:
+
+{| class="wikitable"
+! Mode !! Over when
+|-
+| 0 Grand Prix || every human driver has status 1, 2 or 3
+|-
+| 1 time trial || the driver has finished
+|-
+| 3 VS || all but one have finished, those who left not counted, or all humans have finished or left; with the rule for wins as soon as the leader has finished
+|-
+| 5 Wi-Fi || all others have finished, while the own driver is still racing; all have finished, once he is through; or after 18000 frames (<code>NetRace_SetTimeLimitReached</code>)
+|}
+
+<code>Race_FinishRemaining</code> (<code>0203EE28</code>) ends the rest in the places they hold. In a Grand Prix a computer driver gets the time so far divided by the share of the race he has done, at most 100 minutes. In VS the time is 0x5B8D80 ms, which stands for none. <code>Race_CountPoints</code> (<code>0203D21C</code>) then gives the points.
+
+Missions end through <code>RaceMission_UpdateEnd</code> (<code>0203CD14</code>), see [[Missions (technical)]], battles through <code>Battle_FinishByRank</code> (<code>020A12B8</code>), see [[Battle (technical)]].
+
+[[Category:Mario Kart DS (technical)]]

@@ -1,0 +1,131 @@
+'''Music and sound''' are played from one archive, <code>Sound/sound_data.sdat</code>. This page tells what is in it and which code picks a sequence or an effect; what a player hears is on [[Music and sound]]. The layout of the archive is on [[File formats (technical)]].
+
+<code>python3 tools/sound_survey.py ROM --code</code> prints the tables below.
+
+== The archive ==
+{| class="wikitable"
+! !! <code>us</code>, <code>eu</code>, <code>jp</code>, <code>kr</code>, <code>demo_jp</code> !! <code>demo_us</code>, <code>demo_eu</code>
+|-
+| Size || 3,321,568 bytes || 1,854,816 bytes
+|-
+| Names || no || yes
+|-
+| Sequences || 76 || 36
+|-
+| Sequence archives (entries) || 5 (596, 346, 182, 24, 8) || 4 (5, 1, 323, 72)
+|-
+| Banks || 99 || 35
+|-
+| Wave archives || 104 || 37
+|}
+
+Within each column the file is the same to the byte. Sequences 0 to 75 are music and jingles. Sequence archive 0 has the effects, archive 2 the voices: 13 characters with 14 entries each, so the number is character × 14 + event (<code>0210B1CC</code>).
+
+Archive 1 repeats the first 346 effects of archive 0. Together with wave archives of a lower sampling rate it makes up a smaller sound set, probably for consoles that got the game over download play. <code>Sound_LoadCommonWaves</code> (<code>0210ED20</code>) and <code>Sound_LoadChildArchive</code> (<code>0210E680</code>) load it and enter its address in place of the normal file.
+
+== Music by scene ==
+<code>SceneSound_ChooseMusic</code> (<code>0202511C</code>) gives a record of <code>course_music_table</code> (<code>0215316C</code>) for a scene. A record has four bytes: 2 for a tune that starts with the scene or 255 for one that waits for the start, the sequence, and two extra banks with the sounds of the course. 255 means none.
+
+{| class="wikitable"
+! Sequence !! Where
+|-
+| 75 || power-on
+|-
+| 0 || title
+|-
+| 1 || choices before a race
+|-
+| 2 || local wireless menu, ghost exchange
+|-
+| 3 || Wi-Fi menu
+|-
+| 4 || options, nickname, friend code
+|-
+| 6 || records
+|-
+| 7, 11, 12 || opening fanfare: Grand Prix; time trial, VS and Wi-Fi; battle and mission
+|-
+| 8 || flight over <code>cross_course</code>, <code>mario_course</code>, <code>old_luigi_gc</code>, <code>pinball_course</code>
+|-
+| 10 || flight over <code>stadium_course</code>
+|-
+| 9, 13, 14 || flight over other courses, a battle course, a boss arena
+|-
+| 62, 73 || last lap, Star
+|-
+| 63, 64, 65 || VS or battle series won, drawn, lost
+|-
+| 66 || award ceremony
+|-
+| 67, 68 || cup ended in the first three places, or lower
+|-
+| 69, 70 || credits (<code>StaffRoll</code>, <code>StaffRollTrue</code>)
+|-
+| 71, 72 || level page of the missions, <code>MissionLevelMusic_Load</code> (<code>02105A30</code>)
+|}
+
+For the result scene <code>AwardMusic_GetNumber</code> (<code>0211127C</code>) makes the choice.
+
+=== Courses ===
+<code>CourseMusic_GetSet</code> (<code>0202553C</code>) turns the course number into the record. Shared are 19 (<code>pinball_course</code>, <code>stadium_course</code>), 26 (<code>old_peach_agb</code>, <code>old_luigi_agb</code>), 33 (<code>old_yoshi_gc</code>, <code>old_luigi_gc</code>) and 74 (<code>cross_course</code>, <code>mario_course</code>). All battle courses use 43, <code>mr_stage1</code> to <code>mr_stage4</code> use 45. In [[Missions (technical)|missions]] the number is replaced by 42 for mission 4 and by 44 for type 1, coins. Missions 9, 10, 17, 21, 50 and 51 get a bank of their boss. A boss mission in an arena has flight music 14.
+
+== Music in a race ==
+<code>g_raceMusic</code> (<code>0217C7F4</code>) holds the state of the music.
+
+* '''Start.''' <code>RaceSound_Update</code> (<code>02106580</code>) starts the course tune when its own counter is at 40, 40 frames after START. In the emulator it began in frame 220 of the countdown clock, in which START is 180.
+* '''Last lap.''' <code>RaceMusic_OnLap</code> (<code>02106AB8</code>) is called for a new lap of the local driver. For the last one it stops the tune and plays sequence 62, except in battles and replays. When 62 has ended, after 195 frames in the emulator, the course tune starts again with a tempo ratio of 300/256 and a pitch of +64, one semitone.
+* '''Star.''' <code>RaceMusic_StartStar</code> (<code>02106E78</code>) plays 73 on a handle of its own and mutes the tracks of the course tune, which goes on. It waits while 62 is playing. In the emulator the tune came back after 451 frames.
+* '''Boo and Lightning.''' <code>RaceMusic_UpdateMix</code> (<code>0210FB88</code>) sets volume and pitch each frame. If the local driver is a Boo, the target volume is 0 and effect 255 is played; if one is near, effect 254 gets louder and the music quieter with the distance. While the kart is small the pitch goes up by 128 plus a sine of 48, in units of 1/64 semitone, and the volume is at most 60 of 127.
+
+== Finish ==
+<code>finish_music_sets</code> (<code>0216CBB8</code>) has six words for each mode: jingle for a good, middling and poor finish, results music for a good and a poor one, opening fanfare.
+
+{| class="wikitable"
+! Mode !! Good !! Middling !! Poor !! Results, good !! Results, poor !! Opening
+|-
+| 0 Grand Prix || 46 || 47 || 48 || 56 || 57 || 7
+|-
+| 1 time trial || 54 || 53 || 49 || 60 || 61 || 11
+|-
+| 2 battle || 50 || - || 49 || 58 || 61 || 12
+|-
+| 3 VS || 50 || 51 || 49 || 58 || 61 || 11
+|-
+| 4 mission || 52 || - || 49 || 59 || 61 || 12
+|-
+| 5 Wi-Fi || 50 || 51 || 49 || 58 || 61 || 11
+|}
+
+<code>finish_music_special_mission</code> (<code>0216CBA0</code>) is a seventh set for [[Bosses (technical)|boss missions]], with 55 for a good finish. <code>RaceMusic_LoadFinishSet</code> (<code>02111158</code>) takes it when byte <code>+55</code> of <code>g_raceSettings</code>, the place of the mission in its level, is 9.
+
+<code>Race_GetFinishGrade</code> (<code>02110E58</code>) gives the column. It uses the pose that <code>Kart_ChooseEndPose</code> (<code>0207B44C</code>) has chosen from <code>end_pose_by_driver_count_and_rank</code> (<code>021551DC</code>): a happy driver in first place is good, a happy one elsewhere middling, and a neutral or sad one poor. In a time trial a new first place in the list is good and any other record middling. <code>RaceMusic_UpdateResult</code> (<code>02111024</code>) starts the results music 130 frames after the jingle, 145 if it was the poor one.
+
+Effects of the crowd, for good and middling, then for poor: <code>0x105</code> and <code>0x106</code> on <code>cross_course</code>, <code>0x19D</code> and <code>0x19E</code> on <code>mario_course</code>, <code>0x1BD</code> and <code>0x1BE</code> on <code>stadium_course</code> (<code>RaceMusic_PlayFinish</code> (<code>02110CC8</code>)). <code>RaceSound_OnRankChange</code> (<code>0210689C</code>) plays those for a gained place.
+
+== Karts ==
+<code>Kart_GetEngineSoundKind</code> (<code>0202578C</code>) sorts the 37 karts into three kinds of engine. From <code>engine_sound_revving_by_kind</code> (<code>02161AE8</code>) on, each kind has seven effects, <code>0xAC</code> to <code>0xC0</code> in all: revving, accelerating, other karts, coasting fast, middle and slow, standing loop. <code>KartSound_UpdateEngineRevs</code> (<code>02024A88</code>) moves the revs in steps towards a target made from accelerator and speed. A Bullet Bill has effect <code>0xFC</code>.
+
+<code>SoundDelay_Add</code> (<code>0210DDF4</code>) holds back the sounds of other karts, longer the farther away they are.
+
+=== Surfaces ===
+<code>Surface_GetDriveSound</code> (<code>0210BB74</code>) takes a column by type and variant of the [[Courses (technical)|surface]] from <code>surface_sound_columns</code> (<code>0215A6FC</code>) and then one of four rows, driving, slipping, landing or braking, from <code>surface_drive_sound_rows</code> (<code>0216CA64</code>). <code>SceneSound_Prepare</code> (<code>021074AC</code>) puts in other effects on some courses.
+
+Two gaps were found with <code>--surfaces</code>:
+
+* Two triangles of <code>mansion_course</code> (type 20, variant 4) have no slipping sound, but turning on the spot asks for it: effect <code>0xFFFF</code>.
+* 33 triangles of <code>mini_dokan_gc</code> (type 15) use a column behind the end of the rows. Slipping there gives a landing sound, braking a number that does not exist.
+
+== Unused ==
+* Sequence 5 is in no table and no call. It is a complete piece that loops and lies between the menu tunes 4 and 6.
+* Wave archive 4 is a copy of 3, and 43 is empty. Waves 3 and 4 of archive 86 belong to no instrument.
+* Seven sequences have notes for a program that their bank lacks: 21, 25, 30, 35, 43, 44 and 62. Except in 21 it is a whole silent track.
+* Effects 280 and 284 of archive 0 jump to the end at once; the sound that was meant follows behind.
+* 344 bytes between the effects 72 and 6 are small sequences that no entry points to.
+* Eight abandoned courses have no record. For them <code>CourseMusic_GetSet</code> (<code>0202553C</code>) returns 54, past the end of the table.
+
+== Versions ==
+There is no regional difference in the data. In the [[Spring demos (technical)|spring demos]] 34 of the 36 sequences share melody with a later one, though the arrangements differ. Retail sequences 2 to 6, 10 to 14, 27, 28, 37 to 45, 49 to 56, 58 to 61, 63, 66 to 72 and 75 have no counterpart there.
+
+The names of the demo archive explain retail effects: 525 was called SETEST, a test sound, and 112 SET_CHAKUCHI_WATER_DEEP, a landing in deep water.
+
+[[Category:Mario Kart DS (technical)]]

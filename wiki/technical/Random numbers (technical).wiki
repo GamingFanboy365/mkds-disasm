@@ -1,0 +1,98 @@
+'''Random numbers''' in Mario Kart DS come from several generators. The most important one is started with the same number on all consoles of a race, so that each of them works out the same items without asking the others. This page belongs to [[Mario Kart DS (technical)]].
+
+== The game's generator ==
+The state has 64 bits:
+
+: state = state × 0x5D588B656C078965 + 0x269EC3
+
+The random number is the upper half of the new state. A number below n is that half times n, divided by 2<sup>32</sup>. In memory a generator takes 0x18 bytes: state, multiplier and addend. <code>Random_GetBelow</code> (<code>02091F6C</code>) is one of the routines for it, but most code has the steps built in.
+
+== In a race ==
+<code>RaceState_Init</code> (<code>020401AC</code>) sets up three generators in <code>g_raceState</code> (<code>021755FC</code>). Start values have 32 bits, the upper half of the state begins as 0.
+
+{| class="wikitable"
+! Offset !! Used for !! Start value
+|-
+| <code>+47C</code> || everything that must be equal on all consoles || see below
+|-
+| <code>+498</code> || things that only this console shows || clock ticks
+|-
+| <code>+4B0</code> || course objects in races over Wi-Fi || always <code>0xA094A2F</code>
+|}
+
+{| class="wikitable"
+|+ Start value of <code>+47C</code>
+! Race !! Value
+|-
+| Grand Prix, VS and battle on one console || clock ticks
+|-
+| local wireless || 0
+|-
+| Wi-Fi || <code>0x5B12F73</code>
+|-
+| time trial || <code>0x34A8F71</code>
+|-
+| mission || <code>0x158B76F</code>
+|-
+| replay || the value of the recorded race
+|-
+| award ceremony || <code>0xC240793</code>
+|-
+| credits || <code>0x71ABC95</code>
+|}
+
+In local wireless the value is read from <code>g_localNet</code> <code>+1EB0</code>, which <code>LocalSync_Init</code> (<code>02059878</code>) clears. <code>LocalNet_ReceiveMessage</code> (<code>0205081C</code>) would put a number there that comes with a message of type 8, but no code sends this type. This was read from the code and not tested with two consoles.
+
+A fixed start value does not make two races equal. Every item box and many objects take a step, and so does the clock on the screen, once per frame. What comes out therefore depends on the frame in which something happens.
+
+=== Who uses which ===
+'''+47C''':
+* what an item box gives (<code>ItemOdds_Roll</code> (<code>020F8A04</code>)) and whom a Boo robs, see [[Items (technical)]]
+* items that are thrown or lost
+* the places of shines and the order of the respawn points in battles
+* the last part of the running clock
+* [[Computer drivers (technical)|computer drivers]], except in time trials
+* most [[Course objects (technical)|course objects]], through <code>MapObj_GetRandom</code> (<code>020D22D0</code>)
+
+'''+498''':
+* the pictures of the item roulette, ink splats
+* poses of the drivers, cameras, particles of the stadium
+* ghosts in the two haunted houses, steam, pictures and other decoration
+* computer drivers in time trials
+
+'''+4B0''': in races over Wi-Fi <code>MapObj_InitRandom</code> (<code>020D22E0</code>) points <code>g_mapObjRandom</code> (<code>0217B49C</code>) here. Wooden boxes and items that hit an object use <code>MapObj_GetSyncedRandom</code> (<code>020D22C0</code>) instead, which always gives <code>+47C</code>.
+
+== Outside a race ==
+{| class="wikitable"
+! State !! Start value !! Used for
+|-
+| <code>g_system</code> <code>+60</code> || clock ticks at power-on || order of courses, computer drivers in the menus, colours of Shy Guys
+|-
+| <code>g_localNet</code> <code>+1EE8</code> || number of the group || the same in local wireless, so all consoles agree
+|-
+| <code>g_wifiCourseVote</code> <code>+94</code> || clock ticks || the choice Random of the Wi-Fi vote
+|}
+
+<code>Random_GetShared</code> (<code>0204AA60</code>) picks one of the first two. The race behind the title, <code>RaceSettings_SetupDemoRace</code> (<code>0203B6AC</code>), starts from the time of day. A tie in the Wi-Fi vote is broken by a number that starts from the sum of the clock values of all players, see [[Online play (technical)]].
+
+== Other generators ==
+{| class="wikitable"
+! Where !! Rule !! Start
+|-
+| particles, <code>g_particleRandomState</code> (<code>02173254</code>) || × 0x5EEDF715 + 0x1B0CB173, 32 bits || 0 at power-on, no other found
+|-
+| sound, <code>SND_Random</code> (ARM7 <code>037FBF70</code>) || × 0x19660D + 0x3C6EF35F, 32 bits, upper 16 used || always <code>0x12345678</code>
+|-
+| Wi-Fi library, <code>OnlineRandom_Get</code> (ov0 <code>021A3414</code>) and <code>TcpIp_GetRandom</code> (ov0 <code>021AE2E0</code>) || the game's rule || hardware address and ticks, or ticks
+|-
+| Wi-Fi library, <code>OnlineUtil_NextRandom</code> (ov0 <code>0218E2A8</code>) || × 16807 modulo 2<sup>31</sup> - 1 || set by the caller
+|-
+| [[Wi-Fi setup (technical)|Wi-Fi setup]], <code>Aoss_Random</code> (ov3 <code>021B7B74</code>) || × 0x5D588B65, 32 bits || time of day
+|-
+| encrypted connections, <code>Ssl_GetRandomBytes</code> (ov0 <code>021A9C74</code>) || a pool mixed with SHA-1 || fed by <code>Ssl_AddRandomSeed</code> (ov0 <code>021A9C28</code>)
+|}
+
+=== The jingle at power-on ===
+Sequence 75 draws two numbers from 0 to 100 with the generator of the sound program. Each picks between two versions of a part, and 20 or less gives the rarer one. The start value is fixed, but the generator also takes a step whenever the sound thread runs, so the result depends on the time between power-on and the jingle.
+
+[[Category:Mario Kart DS (technical)]]

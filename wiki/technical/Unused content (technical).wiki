@@ -1,0 +1,190 @@
+'''Unused content''' of Mario Kart DS is of three kinds: files that the program never opens, data that no table leads to, and code that nothing calls. This page tells where it is and, where it was tried, what happened in the emulator. The overview without addresses is [[Unused content]]. Addresses are those of <code>us</code>; the data of <code>eu</code> is the same.
+
+That a file is unused mostly rests on its name: the program contains the names or name patterns of all files it opens. Course names are all there, so the case for courses rests on their contents.
+
+== Courses ==
+{| class="wikitable"
+! Number !! Name !! Map version !! What it shows
+|-
+| <code>0x02</code> || <code>old_mario_gc</code> || <code>0x22</code> || a castle
+|-
+| <code>0x03</code> || <code>luigi_course</code> || <code>0x1E</code> || an early pinball table
+|-
+| <code>0x04</code> || <code>dokan_course</code> || <code>0x1E</code> || a track with a long red part on a chequered plane
+|-
+| <code>0x05</code> || <code>test1_course</code> || <code>0x1E</code> || a rainbow-coloured track, with a block <code>test_brock</code>
+|-
+| <code>0x06</code> || <code>donkey_course</code> || <code>0x22</code> || another pinball table; a hill track in <code>demo_us</code>
+|-
+| <code>0x07</code> || <code>wario_course</code> || <code>0x22</code> || an early <code>stadium_course</code>
+|-
+| <code>0x08</code> || <code>nokonoko_course</code> || <code>0x1E</code> || a small island
+|-
+| <code>0x15</code> || <code>test_circle</code> || <code>0x20</code> || an asphalt ring, one lap
+|-
+| <code>0x29</code> || <code>mini_block_course</code> || <code>0x20</code> || a battle arena with four blocks
+|}
+
+What the nine have in common, and no other course for races or battles has:
+
+* The version of the course map is below <code>0x25</code>.
+* The textures are inside the model, not in the <code>Tex</code> archive.
+* The map of the lower screen is a placeholder with the shape of <code>old_yoshi_gc</code>.
+* There is no course name, no staff ghost time and no target time.
+
+<code>CourseModel_Load</code> (<code>0206331C</code>) asks for <code>course_model.nsbtx</code>, does not get it, and the game crashes. When it is given the address of the model in place of the missing file, <code>mini_block_course</code> becomes playable. <code>old_mario_gc</code> and <code>test1_course</code> still crash for another reason; the rest was not tried this way.
+
+The eight race courses still stand in <code>grand_prix_cup_courses</code> (<code>0216801C</code>), as two more groups of four behind the real cups. See [[Courses (technical)#Order of the cups]].
+
+<code>MR_stage4</code>, number <code>0x33</code>, is a variant of <code>old_kinoko_gc</code> with maps of version <code>0x24</code>. It loads without help.
+
+=== Leftovers in used courses ===
+* 25 maps contain routes that no object or camera names. Among them are <code>mansion_course</code> (route 2), <code>pinball_course</code> (7) and <code>town_course</code> (1).
+* 26 maps have cameras with a speed but no route to move on.
+* In <code>mansion_course</code> cameras 0 and 1, and in <code>snow_course</code> cameras 22 and 23, are started by nothing. They are probably an earlier beginning of the flight over the course.
+* <code>old_yoshi_gc.carc</code> has a gull, <code>kamome</code>, with an animation, whose name the program does not have.
+
+== Missions ==
+None of these has a map in the final game. For the record and the rules see [[Missions (technical)]].
+
+{| class="wikitable sortable"
+! Mission !! Course !! Goal !! Limit
+|-
+| 1 || <code>old_yoshi_gc</code> || one gate or area || 25 s
+|-
+| 5 || <code>old_mario_sfc</code> || 50 coins || 60 s
+|-
+| 16 || <code>garden_course</code> || 30 coins without being hit || 55 s
+|-
+| 18 || <code>rainbow_course</code> || finish without a fall || 60 s
+|-
+| 19 || <code>cross_course</code> || 5 moving item boxes || 60 s
+|-
+| 22 || <code>old_noko_sfc</code> || 20 coins without a fall || 60 s
+|-
+| 23 || <code>mario_course</code> || 10 Goombas || 60 s
+|-
+| 24 || <code>MR_stage1</code> || a boss, with a camera further away || 300 s
+|-
+| 30 || <code>old_hyudoro_64</code> || finish without a fall || 70 s
+|-
+| 31 || <code>old_peach_agb</code> || 8 turbo boosts || 40 s
+|-
+| 32 || <code>town_course</code> || 15 coins without a fall || 15 s
+|-
+| 36 || <code>beach_course</code> || 5 crabs || 55 s
+|-
+| 42 || <code>old_luigi_agb</code> || 10 gates || 60 s
+|-
+| 45 || <code>cross_course</code> || finish || 90 s
+|-
+| 46 || <code>old_mario_sfc</code> || finish, mirrored || 60 s
+|-
+| 52 || <code>MR_stage4</code> || type 1, goal 1, no object number || 300 s
+|-
+| 56 || <code>old_choco_64</code> || 8 moving item boxes || 60 s
+|-
+| 57 || <code>bank_course</code> || 10 gates || 50 s
+|-
+| 58 || <code>koopa_course</code> || 15 item boxes || 60 s
+|-
+| 59 || <code>old_kinoko_gc</code> || 12 coins || 60 s
+|-
+| 63 || <code>stadium_course</code> || 10 item boxes || 70 s
+|-
+| 65 || <code>mario_course</code> || 10 turbo boosts || 65 s
+|-
+| 67 || <code>snow_course</code> || 4 falling rocks || 80 s
+|-
+| 68 || <code>mansion_course</code> || race against Luigi || 120 s
+|-
+| 71 || <code>airship_course</code> || 20 wooden crates || 70 s
+|-
+| 73 || <code>clock_course</code> || 10 moving item boxes || 60 s
+|-
+| 74 || <code>old_frappe_64</code> || 15 snowmen || 60 s
+|-
+| 87 || <code>town_course</code> || 10 item boxes || 120 s
+|}
+
+Two mission maps lie in archives where the mission file never looks: <code>mr10</code> in <code>mini_block_course</code> and <code>mr49</code> in <code>MR_stage4</code>. Both can be made to run, see [[Bosses (technical)#Left over]]. Bit <code>0x04</code> of the rules, "touching a wall ends the mission", is set in no record and works.
+
+== Characters and karts ==
+<code>KartModelMain.carc</code> is an old archive that the retail programs do not name; <code>KartModelMainA.carc</code> and <code>KartModelMainB.carc</code> replaced it. Only the spring demos use it.
+
+* <code>character/oyama</code> and <code>kart/oyama</code>: a driver with Toad's model, and two karts. The demos have the same folder and name it in the program.
+* <code>kart/heyho</code>: two karts for Shy Guy, <code>kart_HH_b</code> and <code>kart_HH_c</code>.
+* The folders <code>robo</code> and <code>waluigi</code> hold the models of Mario and Luigi. Dry Bones, <code>karon</code>, is missing.
+* <code>KartModelMenu.carc</code> is an older state of the folder with the same name. Its values for the bars of the selection screen differ in 86 of 300 places.
+
+'''Shy Guy''' is character 12 with kart 36. Only <code>CharacterPage_Update</code> sets these numbers, in a step that is entered when the program was started by download play. Written into the settings of a Grand Prix in the emulator, he drives a normal race.
+
+== Objects ==
+{| class="wikitable"
+! Number !! State
+|-
+| 321, 323, 327 || trees with working code, never placed
+|-
+| 324 || pin of a pinball table, placed 56 times on <code>donkey_course</code> and <code>luigi_course</code>, no code. In <code>demo_us</code> it works
+|-
+| 313 || one on <code>old_yoshi_gc</code>, no code. In <code>demo_us</code> a hedge
+|-
+| 109 || 103 times on mission maps, no code
+|-
+| 4, 7, 311, 330, 505, 506 || neither code nor place
+|}
+
+Settings that work and that no map uses: a coin (104) can follow a route or appear only when a kart is near, and a snowman (413) can stay away for good. See [[Course objects (technical)]].
+
+== Code that never runs ==
+=== Blur while boosting ===
+<code>Kart_StartBoost</code> (<code>0206D020</code>) calls <code>BoostBlur_Start</code> (<code>02055C80</code>), and the end of a boost calls <code>BoostBlur_Release</code> (<code>02055C5C</code>). Both do nothing unless the first word at <code>g_boostBlur</code> (<code>0217A9E4</code>) is 2. The program only ever writes 0 and 1.
+
+Setting 2 is not enough, because the start of the wireless driver has given video memory bank D to the second processor. With the mode set before the race is built and bank D taken back (<code>0x80</code> in the register <code>04000243</code>), a mushroom smears the picture until the boost ends.
+
+=== Holding the spiny shell ===
+The spiny shell has the same style in the item table as the green one, so it could be held behind the kart. <code>SpinyShell_Use</code> (<code>020FCB30</code>) sets the word at <code>+170</code> of the held item, and <code>HeldItem_UpdateSingle</code> (<code>020EF4A0</code>) lets it go at once. With that word cleared the shell stays until L is released.
+
+=== Zoom of the lower map ===
+The scale is read every frame from <code>g_raceHud</code> (<code>0217B330</code>) <code>+854</code>, but written only once per race, by <code>RaceHud_Init</code> (<code>020B03BC</code>). Values from <code>0x40</code> to <code>0x300</code>, written during a race, zoom the map at once, and the icons stay in place.
+
+=== Smaller things ===
+* '''Scenes 4 and 5''', an empty one and the font test: [[Menus and secrets (technical)#Unreachable scenes]].
+* '''Rumble:''' message 1 of <code>option.bmg</code> has no row on the page: [[Menus and secrets (technical)#Rumble]].
+* '''Empty functions''' that are still called: <code>KartSound_DoNothingForShrink</code> (<code>0210FA3C</code>), <code>Battle_OnStarNothing</code> (<code>020A1E3C</code>) and <code>SoundState_DoNothing</code> (<code>0210D58C</code>).
+* '''Slipping on stairs:''' two triangles of <code>mansion_course</code> have a ground without a sound for slipping. Turning on the spot there asks for effect <code>0xFFFF</code>, and the program reads from address 4. In the emulator the game goes on; on a console, which was not tried, it would probably crash.
+
+== Sound ==
+* Sequence 5 is in no table and no call. It is a complete piece that loops, stored between the menu tunes 4 and 6 and with the same bank.
+* Wave archive 4 is a copy of number 3, and number 43 is empty.
+* 344 bytes in sequence archive 0 hold a row of short effects that no entry points to.
+
+More is on [[Music and sound (technical)]].
+
+== Files and pictures ==
+{| class="wikitable"
+! File !! State
+|-
+| <code>Main/MapObj.carc</code> || a table of object sizes with 91 rows, older than that of the spring demos
+|-
+| <code>Scene/Edit.carc</code> || pictures of an older emblem editor
+|-
+| <code>Scene/Test.carc</code> || fonts and pictures of the font test
+|-
+| <code>data/dwc/utility.bin</code> || a second copy of the Wi-Fi setup
+|-
+| <code>Boot/dbgfont.NCGR</code> || a debug font
+|-
+| <code>title_s.nce.ncer</code> || cells 0 to 2 say "Press the A button", in every language. The layout <code>title_s.bncl</code> places only the other twelve
+|-
+| <code>title_m1_EU.NSCR</code>, <code>title_true_m1_EU.NSCR</code> || the logo with TM, also on cards that do not use it
+|}
+
+The program also names two files that do not exist: <code>/Net/net_course_map.nkm</code> and <code>wifi_vs_matching.bnbl</code>.
+
+== By version ==
+* <code>kr</code>: <code>common.bmg</code> has 15 more messages than the others, from a separate tool that writes save data. Also there are <code>Scene/Thankyou.carc</code> of <code>demo_jp</code> and a page of settings in Japanese.
+* <code>jp</code>, <code>kr</code>, <code>demo_jp</code>: <code>Scene/Logo_ja.carc</code> and <code>Scene/Nickname_ja.carc</code> contain a <code>mission.bmg</code> with eight texts that fit the first missions of the spring demos.
+* <code>demo_us</code>, <code>demo_eu</code>: <code>Scene/Menu.carc</code> holds a complete early menu in Japanese that the program does not name. Their hidden scenes are on [[Spring demos (technical)]].
+
+[[Category:Mario Kart DS (technical)]]

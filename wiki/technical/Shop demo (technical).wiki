@@ -1,0 +1,48 @@
+The '''shop demo''' is <code>demo_jp</code>, built on 15 November 2005 from the finished <code>jp</code>. What a player sees is on [[Shop demo]]. Addresses are those of <code>demo_jp</code>.
+
+Of its 11526 functions 11496 have a counterpart in <code>jp</code>. Of these 52 are changed. The ARM7 program is the same in every function. The repairs of <code>jp</code> against <code>us</code> are all in it, see [[Versions (technical)]].
+
+== Locks in the menus ==
+{| class="wikitable"
+! Function !! Address !! Change
+|-
+| <code>TitleState02_Update</code> || <code>020ADC8C</code> || only the first entry of the title works
+|-
+| <code>TitleControls_</code> || <code>020AD8B8</code> || new page about the buttons, ends with A or a touch
+|-
+| <code>MenuPage_TopSelect_Update</code> || <code>020CBEC8</code> || only Grand Prix and missions
+|-
+| <code>EngineClassPage_</code> || ov1 <code>021A1F8C</code> || Mirror is never shown
+|-
+| <code>CupPage_StateChoose</code> || <code>02118A84</code> || only the first and the fifth cup
+|-
+| <code>MissionLevelPage_CountOpenLevels</code> || ov1 <code>021A01D8</code> || one level; clears its nine results if the previous page was that of the modes
+|-
+| <code>DemoRace_ChooseOpenCup</code> || <code>0203BA88</code> || races behind the title use the two cups
+|-
+| <code>CourseOrder_Build</code> || <code>020461D4</code> || the two cups and three battle courses that <code>us</code> has for groups with download play
+|}
+
+<code>CupPage_IsCupOpen</code> still calls four cups open. Two of the three entries of the time trial menu are refused, though no way leads there.
+
+== Saving ==
+<code>SaveIo_Init</code> (<code>0204BDAC</code>) notes that there is no memory for saving, without looking. The functions that store the result of a Grand Prix, a time, a kart level and an unlocked item are empty. Mission results of the first level stay in RAM.
+
+== End and restart ==
+* '''Playing time.''' <code>TrialTime_CountFrame</code> (<code>0203A4D4</code>) is called by <code>SceneRace_Update</code> for races outside the Grand Prix and counts in <code>g_raceSettings</code> <code>+400</code>. Above 36000 frames the closing screen comes. <code>TrialTime_Reset</code> (<code>020CC20C</code>) sets the counter back when the menu of the modes opens.
+* '''Closing screen.''' <code>Scene_RunThankYou</code> (<code>02062170</code>) is a new scene, number 16. It stays for six seconds and is also shown after the results of a Grand Prix and wherever <code>us</code> would go back to the title.
+* '''No input.''' <code>Scene_Run</code> (<code>0204888C</code>) restarts the console from every scene after two minutes.
+* '''Restart.''' <code>OS_ResetSystem</code> (<code>0200FD84</code>) loads the program from the card again. This part of the library is not in the retail versions.
+
+=== Consoles made for shops ===
+Before the restart <code>TrialReset_Run</code> (<code>02061A10</code>) reads the header of the owner's settings. If its type byte is 1 and another byte is not 0x18, the console is one made for shops. The program then tells the ARM7 that a restart comes and sends a request over the lines on which cards have their memory for saving, again and again, until the console is restarted from outside. On any other console the function does nothing.
+
+== Files ==
+Courses, karts, characters, staff ghosts, missions and sound are the same as in <code>jp</code>. Of its 3177 files 3146 are identical, 14 changed and 17 new; five are missing.
+
+* New: <code>Scene/Thankyou.carc</code> for the closing screen, <code>title_demo_*</code> with the sign for a trial version, <code>title_controls_*</code> for the page about the buttons.
+* Missing: <code>title_true_*</code>, one of the two title pictures.
+* The colours and layouts for the choice of a mode, a cup and a battle stage are different, probably to show what cannot be chosen.
+* <code>kr</code> still has the new title files, so it was probably built from the files of this demo and not from those of <code>jp</code>.
+
+[[Category:Mario Kart DS (technical)]]

@@ -1,0 +1,40 @@
+The '''shop demo''' is a Japanese trial version of Mario Kart DS for consoles in shops, built on 15 November 2005. It was made from the finished Japanese game, so everything in it looks and drives like the real thing. Most of the menus are locked, nothing is saved, and it always returns to the start.
+
+The program side is on [[Shop demo (technical)]]. The older trial versions are the [[spring demos]].
+
+== What can be played ==
+On the title screen only the first entry works, the one for a single player. After it comes a page that explains the buttons. The game does not ask for a name.
+
+{| class="wikitable"
+! Mode !! What is open
+|-
+| [[Grand Prix]] || Mushroom Cup and Shell Cup. The Mirror class is never shown.
+|-
+| [[Missions]] || the first level
+|-
+| Time trials, VS, battles || closed
+|}
+
+The two cups have eight courses, the same eight as in the spring demos:
+
+* '''Mushroom Cup:''' Figure-8 Circuit, Yoshi Falls, Cheep Cheep Beach, Luigi's Mansion
+* '''Shell Cup:''' SNES Mario Circuit 1, N64 Moo Moo Farm, GBA Peach Circuit, GCN Luigi Circuit
+
+The race that runs behind the title takes place on one of these eight too.
+
+== How it ends ==
+* After a Grand Prix, or when a race is left, a closing screen thanks the player for six seconds. Then the console starts again from the beginning.
+* Missions can be played for ten minutes in all. Only time in races counts, and going back to the choice of modes gives the full ten minutes again. A Grand Prix has no limit.
+* Two minutes without a button or a touch restart the console from anywhere, without the closing screen.
+
+== What is not kept ==
+Results, times, unlocked things and settings are not saved. The menus show no trophies, times or ranks. Results of missions are remembered only until you go back to the choice of modes.
+
+== Hidden ==
+The card holds the whole finished game: all courses, drivers, karts, missions and music, and the program for [[Wi-Fi setup]]. The menus do not lead there.
+
+The closed modes have limits of their own that nobody could notice. A VS series would offer only the two open cups, and a battle only three of the six stages. These are the same limits as for players without a card in [[Local multiplayer]].
+
+Some files of this demo are also on the card of the Korean version, where nothing uses them.
+
+[[Category:Mario Kart DS]]

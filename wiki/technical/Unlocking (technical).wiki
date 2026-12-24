@@ -1,0 +1,100 @@
+'''Unlocking''' rests on one word of flags in the save data and one table of karts. The conditions in the order in which a player meets them are on [[Unlocking]].
+
+== The flags ==
+The word is at <code>+20</code> of the system block <code>NKSY</code>, see [[Save data (technical)]].
+
+{| class="wikitable"
+! Bit !! Opens !! Condition: gold in
+|-
+| 0 to 3 || Star Cup in 50cc, 100cc, 150cc, Mirror || cups 0 and 1 of the class
+|-
+| 4 to 7 || Special Cup || cup 2 of the class
+|-
+| 8 to 11 || Leaf Cup || cups 4 and 5 of the class
+|-
+| 12 to 15 || Lightning Cup || cup 6 of the class
+|-
+| 16 || Mirror class || cups 3 and 7 in 150cc
+|-
+| 17 || karts of level 2 || cup 3 in 100cc
+|-
+| 18 || karts of level 3 || cup 3 or 7 in 150cc
+|-
+| 19 || karts of level 4 || cups 3 and 7 in Mirror
+|-
+| 20 || Dry Bones || cup 3 in 50cc
+|-
+| 21 || Daisy || cup 7 in 50cc
+|-
+| 22 || Waluigi || cup 7 in 100cc
+|-
+| 23 || R.O.B. || cup 3 or 7 in Mirror
+|-
+| 24 to 26 || skipping the credits of route 1, route 2 and the missions || seen once
+|}
+
+Cups 0 to 3 are Mushroom, Flower, Star and Special, 4 to 7 Shell, Banana, Leaf and Lightning.
+
+== Checking ==
+<code>Unlocks_CheckAll</code> (<code>02090FF4</code>) runs after a cup, when the record has been stored, and when the save data is reset. It reads only the Grand Prix records, never the result of the cup itself. So it finds everything that the records allow, not just what the last cup added.
+
+{| class="wikitable"
+! Routine !! Address !! What it does
+|-
+| <code>Unlocks_CheckCupsAndMirror</code> || <code>02090CF8</code> || bits 0 to 16
+|-
+| <code>Unlocks_CheckCharacters</code> || <code>02090B24</code> || bits 20 to 23
+|-
+| <code>Unlocks_GetKartLevel</code> || <code>02056D98</code> || kart level 1 to 4 from bits 17 to 19
+|-
+| <code>Unlocks_RaiseKartLevel</code> || <code>02056D54</code> || sets the bit of a level and all below it
+|-
+| <code>Unlocks_Test</code> || <code>02056DEC</code> || reads a bit
+|-
+| <code>Unlocks_Set</code> || <code>02056E24</code> || sets a bit
+|-
+| <code>Unlocks_HasAllGold</code> || <code>02090940</code> || gold in all 32 records
+|}
+
+The return value tells the result screen what is new. Bit n belongs to message n of <code>secret.bmg</code>: 0 to 3 the Star, Special, Leaf and Lightning Cup, 4 Mirror, 5 to 8 Dry Bones, Daisy, Waluigi and R.O.B., 9 to 11 the kart levels.
+
+To open everything by changing memory, set bits 0 to 23 of the word. They are stored when the system block is saved the next time. This follows from the code and was not tried out.
+
+== Karts ==
+<code>kart_appear.ktbl</code> decides which driver may use which kart at which level.
+
+{| class="wikitable"
+! Offset !! Size !! Meaning
+|-
+| <code>+0</code> || 4 || <code>NKKT</code>
+|-
+| <code>+4</code> || 1 || number of karts, 37
+|-
+| <code>+5</code> || 1 || number of drivers, 13
+|-
+| <code>+6</code> || 37 × 13 || one byte per kart and driver: the level needed, 0 for never
+|}
+
+Each of the twelve drivers has two karts with a 1, one with a 2, four with a 3, and a 4 for the rest. The last row and the last column belong to the kart of Shy Guy and to Shy Guy, who is only used on consoles that play by download.
+
+<code>KartAppear_IsKartOpen</code> (<code>0205FD2C</code>) compares the byte with the level.
+
+== Several players ==
+{| class="wikitable"
+! Question !! Routine !! Rule
+|-
+| Is a cup or Mirror open? || <code>Unlocks_TestAny</code> (<code>0205FBB8</code>) || one player has it
+|-
+| May a computer use a driver? || <code>Unlocks_TestAll</code> (<code>0205FC28</code>) || every player has him
+|-
+| May a computer use a kart? || <code>KartAppear_IsKartOpenForAll</code> (<code>0205FC98</code>) || every player has it
+|}
+
+<code>Unlocks_MergeFromPlayers</code> (<code>020562E8</code>) builds the shared flags from what the consoles sent each other.
+
+<code>Unlocks_IsCupOpen</code> (<code>0203B96C</code>) asks if a cup is open in any class. It is used for the records of the time trials and for the demonstration race behind the title; the menu has <code>CupPage_IsCupOpen</code> (<code>021189F4</code>), which follows the same rule in time trials.
+
+== Shop demo ==
+In <code>demo_jp</code> the routines that store records and flags are empty, and only the Mushroom and the Shell Cup can be chosen. The checks are still there. See [[Shop demo (technical)]].
+
+[[Category:Mario Kart DS (technical)]]

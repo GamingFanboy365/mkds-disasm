@@ -1,0 +1,67 @@
+'''Unlocking''' new cups, drivers and karts in Mario Kart DS works in one way only: by winning gold trophies in the [[Grand Prix]]. Versus races, battles, [[Missions|missions]] and [[Time trials|time trials]] open no driver, kart or cup, and no number of races played does either.
+
+The conditions as the program checks them are on [[Unlocking (technical)]].
+
+== From the start ==
+* The Mushroom, Flower, Shell and Banana Cups in 50cc, 100cc and 150cc
+* Mario, Luigi, Peach, Yoshi, Toad, DK, Wario and Bowser
+* Two karts for each driver
+
+== Cups ==
+These conditions are the same in every class, and each class counts by itself. Gold in the 50cc Star Cup opens the 50cc Special Cup, not the one in 100cc.
+
+{| class="wikitable"
+! Cup !! Condition in the same class
+|-
+| Star Cup || gold in the Mushroom Cup and the Flower Cup
+|-
+| Special Cup || gold in the Star Cup
+|-
+| Leaf Cup || gold in the Shell Cup and the Banana Cup
+|-
+| Lightning Cup || gold in the Leaf Cup
+|}
+
+You can begin with any class: 50cc, 100cc and 150cc are open from the start.
+
+== Drivers, karts and Mirror ==
+{| class="wikitable"
+! Class !! Gold in !! What you get
+|-
+| 50cc || Special Cup || Dry Bones
+|-
+| 50cc || Lightning Cup || Daisy
+|-
+| 100cc || Special Cup || one more kart for each driver, so everybody has three
+|-
+| 100cc || Lightning Cup || Waluigi
+|-
+| 150cc || Special Cup or Lightning Cup || seven karts for each driver
+|-
+| 150cc || Special Cup and Lightning Cup || the Mirror class
+|-
+| Mirror || Special Cup or Lightning Cup || R.O.B.
+|-
+| Mirror || Special Cup and Lightning Cup || all 36 karts for each driver
+|}
+
+The first three karts of a driver are his own. The next four belong to other drivers. The last step opens every kart to every driver.
+
+The steps for karts do not have to come in this order. Gold in the 150cc Special Cup gives seven karts even if you never drove in 100cc.
+
+The rank does not matter for any of this, only the gold trophy. The game tells you about each new thing after the award ceremony.
+
+== Other things that appear ==
+* '''Staff ghosts:''' each course has one. It shows up in the time trials when your best time is within 8 percent of it, see [[Time trials]].
+* '''Stars next to your name:''' they need at least a one-star rank in all 32 cups, see [[Grand Prix]].
+* '''Credits:''' see [[Grand Prix]] and [[Missions]].
+
+== In the other modes ==
+* '''Time trials:''' a cup can be chosen as soon as you have opened it in any one class.
+* '''With several players:''' a cup or the Mirror class is open to the group as soon as one of the players has it. Drivers and karts stay with their owners: you choose among what is open on your own card. Computer drivers get only what every player in the group has.
+* '''Playing with one card:''' as soon as somebody joins without a card, the whole group can only choose the Mushroom Cup and the Shell Cup, see [[Local multiplayer]].
+
+== What there is no way to unlock ==
+Shy Guy cannot be chosen from your own card. He drives for those who join a race without a card of their own. See also [[Unused content]].
+
+[[Category:Mario Kart DS]]

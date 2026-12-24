@@ -1,0 +1,78 @@
+The '''spring demos''' are two trial versions of Mario Kart DS that are half a year older than the finished game. The European one was built on 28 April 2005 and the American one on 30 May 2005. They show a game that already drives like Mario Kart DS, but with fewer items and a very short menu. Both hold several things that no player could reach.
+
+The program side is on [[Spring demos (technical)]]. A later trial version, made from the finished game, is the [[shop demo]].
+
+== What can be played ==
+Both have the same eight drivers, Mario, Luigi, Peach, Yoshi, Toad, DK, Wario and Bowser, each with one kart. Both have the same eight courses, at 100cc and three laps each:
+
+{| class="wikitable"
+! Nitro !! Retro
+|-
+| Figure-8 Circuit || SNES Mario Circuit 1
+|-
+| Yoshi Falls || N64 Moo Moo Farm
+|-
+| Cheep Cheep Beach || GBA Peach Circuit
+|-
+| Luigi's Mansion || GCN Luigi Circuit
+|}
+
+These are the courses of the Mushroom Cup and the Shell Cup in the finished game.
+
+=== American demo ===
+This one is for a single player. You choose a driver and one of the two cups and race its four courses against seven computer drivers. At the end there is a trophy for the first three places and, for everybody, a rank from E to three stars. The rank is worked out from points and driving style as in the finished game: three stars need 40 points, which means winning all four races, and a driving score of 1000. [[Grand Prix]] explains the ranks.
+
+* The title is followed by a health warning and a notice that the age rating is pending.
+* After 12 seconds without a button on the title screen a race between computer drivers begins. It runs for 52 seconds or until you press something.
+* Two minutes without a button or a touch lead back to the title from anywhere else.
+
+=== European demo ===
+This one is for two to eight consoles with a card each. There is no menu and no host to choose:
+
+# The consoles look for each other as soon as they are switched on. A console on its own stays at the logo.
+# If fewer than eight are found, the game goes on about a minute after the last one was found.
+# On the title screen everybody presses A or START, or touches the screen. When two players are ready, the others have 30 seconds. Whoever does not press is driven by the computer.
+# The game draws a driver for each player and fills the grid with computer drivers.
+# After the race all return to the title, and the next course follows. Nitro and retro courses take turns.
+
+The place on the grid moves on by one with each course, so nobody starts in front every time. If a console drops out, its driver leaves the race and the others go on.
+
+== Different from the finished game ==
+=== Items ===
+* Fake item box, Blooper, Boo and Bullet Bill are missing.
+* Computer drivers do not think about their items. They simply use them after half a second to three seconds.
+* Only the Spiny Shell and Lightning have a waiting time of 30 seconds before the next one can come out of a box.
+
+=== Karts ===
+* A kart that lands on its roof stays overturned for two seconds, slides on turning, and then rolls back onto its wheels. In the finished game this does not exist.
+* Karts passing by do not change their pitch.
+
+=== Courses ===
+* Monty Moles throw stones. You can see this on N64 Moo Moo Farm.
+* Waluigi Pinball, which a player cannot reach, has 35 fixed pins that bounce karts away. The finished game does not show them.
+* There are no bosses. The model of Big Bully is on the card already.
+
+=== Around the race ===
+* Lakitu comes with the start lights and holds them himself.
+* A table with the points of all drivers appears after each race.
+* Dry Bones is not there. Instead there is an empty place for a driver that the files call Oyama.
+
+== Hidden ==
+None of this can be reached with the buttons alone. Some of it was made visible by changing the memory in an emulator.
+
+* '''All 32 courses.''' They are on the card, in eight cups. The nitro cups are those of the finished game. The retro cups were still sorted by console, one each for SNES, N64, GBA and GCN courses. Twelve of the courses have no map of their own yet and show that of GCN Yoshi Circuit.
+* '''Time trials.''' They keep your fastest run as a ghost until the console is switched off. The map can show the way you took (Y button), and the replay can be slowed down with L and sped up with R, which the finished game cannot do.
+* '''Balloon Battle''' against seven computer drivers.
+* '''Ten missions''', with goals such as driving between two pipes, hitting six Goombas, collecting 40 or 50 coins, or finishing two laps in time.
+* '''A setup menu''' for all of these. It works, but it was never drawn: both screens are black. A six times starts a race of eight, Right and four times A a time trial, and twice Right and five times A a balloon battle.
+* '''An emblem editor''', a different program from the [[Emblems|later one]]. It draws 32 by 32 points in 16 colours, with a menu in Japanese.
+* '''A test screen''' on which three or four Marios walk about on a background of stars.
+* '''Three pictures''' of an even older state, with Japanese text and a round speedometer.
+* '''Pictures for a menu''' in Japanese with mini games, a "Mission Run", a "Nitro Grand Prix" and an "Oldies Grand Prix".
+
+== The two demos compared ==
+The American demo is a month younger, but its items look older. In the European one a Bob-omb that a kart loses is harmless for four and a half seconds, and a Red Shell that finds nobody leaves its route after 30 seconds, as in the finished game. In the American one the shell follows the route for ever.
+
+Neither demo saves anything you can see.
+
+[[Category:Mario Kart DS]]

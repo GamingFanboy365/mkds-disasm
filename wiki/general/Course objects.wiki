@@ -1,0 +1,106 @@
+'''Course objects''' are the things that stand and move on the [[Courses|courses]]: enemies, traffic, moving parts, item boxes and trees. This page says what each does to a kart and what gets rid of it.
+
+The program side is on [[Course objects (technical)]].
+
+== Enemies ==
+"Shells" means Green and Red Shells.
+
+{| class="wikitable sortable"
+! Enemy !! Where !! What it does to a kart !! Beaten by
+|-
+| Goomba || Mario Circuit || Spins it round || Shells, Bob-omb, Spiny Shell, Lightning
+|-
+| Cheep Cheep || Cheep Cheep Beach, SNES Koopa Beach 2 || Spins it round || Shells, Bob-omb, Spiny Shell
+|-
+| Crab || Cheep Cheep Beach || Spins it round || Shells, Bob-omb, Spiny Shell, Lightning
+|-
+| Plant in a pipe || SNES Choco Island 2, GCN Yoshi Circuit, Mario Circuit || Spins it round || No item
+|-
+| Monty Mole || N64 Moo Moo Farm, Peach Gardens || Sends it tumbling, like a shell || Shells, Bob-omb, Spiny Shell, Lightning
+|-
+| Rocky Wrench || Airship Fortress || Sends it tumbling, like a shell || Shells, Bob-omb, Spiny Shell, Lightning
+|-
+| Pokey || Desert Hills || Knocks it aside, tumbling || Bob-omb, Spiny Shell, Lightning
+|-
+| Snowman || N64 Frappe Snowland, DK Pass || Sends it tumbling || Bob-omb, Spiny Shell, Lightning, or the crash itself
+|-
+| Chain Chomp || GCN Luigi Circuit, Peach Gardens || Sends it tumbling || Bob-omb, Spiny Shell
+|-
+| Thwomp || Bowser Castle, GBA Bowser Castle 2 || Flattens it from above, is a wall from the side || Bob-omb, Spiny Shell
+|-
+| Bats || N64 Banshee Boardwalk || Get in the way, but do not spin it || No item
+|-
+| Walking tree || Luigi's Mansion || Is a wall || No item
+|-
+| Ghosts || Luigi's Mansion, N64 Banshee Boardwalk || Nothing, they only look frightening || -
+|}
+
+* '''Speed matters.''' A Goomba, a Cheep Cheep, a crab or a plant spins only a kart that is moving fast. A slow kart just bumps into it.
+* '''A Goomba leaves a mushroom''' when it is hit by an item or by a driver with a star. It comes back after 5 seconds, and so do Cheep Cheeps and snowmen.
+* '''The Chain Chomp on GCN Luigi Circuit''' is tied to its post. It turns on drivers who come within twice the length of its chain.
+* Several [[Missions|missions]] ask you to beat a number of one kind.
+
+== The first six seconds ==
+Most enemies and fires, and more than half of the item boxes, sleep around the start. They are there to see, but they stand still and nothing can touch them until 6 seconds after the signal. Cars, buses and trucks are awake all the time.
+
+== Fire ==
+{| class="wikitable"
+! Fire !! Where !! When
+|-
+| Flame jets || Airship Fortress || Always burning, and moving
+|-
+| Flame jets || Bowser Castle || 2 seconds on, a little over 2 seconds off
+|-
+| Lava bubbles || GBA Bowser Castle 2 || Wait 1 second between two jumps
+|-
+| Fire bars || Wario Stadium || Four of them
+|-
+| Fireballs || Mario Circuit || Spat along four paths by each of the two large plants
+|-
+| The sun || Desert Hills || Drops small fires, the only ones that items or Lightning can put out
+|}
+
+All of them burn a kart and spin it round, at any speed.
+
+== Traffic and falling things ==
+{| class="wikitable"
+! Object !! Where !! What it does to a kart
+|-
+| Cars, buses, trucks || Shroom Ridge, GCN Mushroom Bridge || Knock it aside, tumbling
+|-
+| Falling rocks || DK Pass, N64 Choco Mountain || Send it tumbling
+|-
+| Iron balls || Waluigi Pinball || Send it tumbling
+|-
+| Bullets from the cannon || Airship Fortress || Send it tumbling
+|}
+
+A Bob-omb or a Spiny Shell knocks away traffic, rocks and bullets. Green Shells bounce off and Red Shells break. Nothing thrown can stop an iron ball.
+
+== Star, Bullet Bill and Boo ==
+* With a '''star''' or as a '''Bullet Bill''' you knock away nearly every enemy, and traffic, rocks, Thwomps and iron balls too. Fire does nothing.
+* A star does not help against walls, bumpers, moving parts and walking trees. The pendulum of Tick-Tock Clock only stops being dangerous.
+* As '''Boo''' you pass through enemies, traffic, rocks and fire. Pokeys, walls and bumpers still stop you.
+
+== Moving parts ==
+* '''Drawbridges''' on Delfino Square swing for 7.5 seconds and then rest for 7.5 seconds. In races over the internet they stand still.
+* '''Cog wheels''' on Tick-Tock Clock turn for about 45 seconds, rest for a moment and go the other way.
+* '''Pendulum and clock hands''' on Tick-Tock Clock: the pendulum sends a kart tumbling, a hand spins one that is moving fast.
+* '''Bumpers''' on Waluigi Pinball and Tart Top throw a kart back, with a star as well. Those on Tart Top also splash cream or berries on the screen.
+* '''Flippers and drums''' on Waluigi Pinball are walls that move.
+* '''Bowser Castle''' has blocks that slide, a room that turns without end, and a bridge that turns for 4 seconds and changes direction after each rest.
+
+== Boxes ==
+* '''Item boxes''' can be taken again about 1.6 seconds after somebody took them.
+* '''Moving item boxes''' follow a path. They are on Yoshi Falls, Tick-Tock Clock, Peach Gardens, Luigi's Mansion, Shroom Ridge and GCN Mushroom Bridge.
+* '''Wooden crates''' break when a kart, a shell, a Spiny Shell or a Bob-omb hits them. Those on Delfino Square always leave an item. On Airship Fortress it is about one in three. They are back after 15 seconds. In races over the internet they leave nothing, and in [[Time trials|time trials]] they do not break.
+
+In [[Time trials]] there are no item boxes of either kind.
+
+== Scenery ==
+Most trees and the pipes on the two SNES courses are solid. A driver with a star knocks the pipes away. Cows, the airship and the spectators cannot be touched. The paintings in Luigi's Mansion change.
+
+== Not used ==
+Some objects were never placed on a course or have lost their program, such as the pins of a pinball table. They are on [[Unused content]].
+
+[[Category:Mario Kart DS]]

@@ -1,0 +1,233 @@
+'''Missions''' are short tasks for one player, each with a time limit and a rank. There are 63 of them: seven levels of eight missions and a boss.
+
+How the program stores and judges them is on [[Missions (technical)]].
+
+== How a mission goes ==
+* The driver, the kart, the engine class and the course are given. Only the eight characters that are there from the start appear, always in the same kart.
+* The clock runs down from the start signal. The limits go from 11 seconds to 5 minutes.
+* The course often has gates, coins, enemies or walls that are not there in a race.
+* Chance starts from the same point in every attempt, so the same drive brings the same items.
+
+== Kinds of task ==
+{| class="wikitable"
+! Task !! What decides
+|-
+| Drive through numbered gates || Only the next gate in order counts
+|-
+| Collect coins || A hit costs up to five coins. They lie on the road for a while
+|-
+| Hit or destroy things || Enemies, crates or item boxes. Everything else you hit does not count
+|-
+| Power-slide turbo boosts || Counted when you cross the finish line. Crossing it with too few is a failure
+|-
+| Finish the laps || Done at the finish line
+|-
+| Race against somebody || You must be first. A rival on a kart always drives at the highest strength
+|-
+| Defeat the boss || See [[Bosses]]
+|}
+
+Some missions add a rule. In five of them the kart can only drive backwards, with the camera in front of it. In three, touching an enemy or another danger ends the attempt, and in one it is a fall.
+
+== The rank ==
+The rank is counted in points. Each mission has a target time. For most missions:
+
+* 6 points for each second you are faster than the target
+* 5 points off each time an item hits you
+* 5 points off for each hard bump into a wall
+* 10 points off each time an enemy or another object hits you
+* 20 points off for each fall
+
+{| class="wikitable"
+! Points !! Rank
+|-
+| 100 or more || three stars
+|-
+| 90 || two stars
+|-
+| 70 || one star
+|-
+| 50 || A
+|-
+| 0 || B
+|-
+| less || C
+|}
+
+So three stars usually need a clean drive about 17 seconds faster than the target. The target is a little below the limit in most missions, and in a few even above it. Most bosses and some long missions give fewer points for a second. Two very short ones, 6-1 and 7-6, give 30.
+
+A worse result never replaces a better one.
+
+== Opening the levels ==
+* '''Bosses.''' The boss of a level can be chosen when its eight missions are done.
+* '''Next level.''' It opens when all nine are done.
+* '''Level 7.''' It opens only when all 54 missions before it have at least one star.
+
+Beating the last boss of level 6 or level 7 leads to the credits.
+
+== All missions ==
+=== Level 1 ===
+{| class="wikitable"
+! !! Course !! Task
+|-
+| 1 || Figure-8 Circuit || 5 gates
+|-
+| 2 || GBA Peach Circuit || 15 coins
+|-
+| 3 || Yoshi Falls || 10 item boxes
+|-
+| 4 || Cheep Cheep Beach || Hit 5 Cheep Cheeps with a star
+|-
+| 5 || Nintendo DS || 6 gates
+|-
+| 6 || Luigi's Mansion || Find the way out, driving backwards
+|-
+| 7 || N64 Moo Moo Farm || 20 coins
+|-
+| 8 || SNES Mario Circuit 1 || 4 turbo boosts
+|-
+| Boss || arena || Big Bully
+|}
+
+=== Level 2 ===
+{| class="wikitable"
+! !! Course !! Task
+|-
+| 1 || Delfino Square || Break 10 wooden crates
+|-
+| 2 || Figure-8 Circuit || 10 coins
+|-
+| 3 || SNES Donut Plains 1 || 5 gates
+|-
+| 4 || Luigi's Mansion || 5 moving item boxes
+|-
+| 5 || Cheep Cheep Beach || 20 coins
+|-
+| 6 || Desert Hills || 5 Pokeys
+|-
+| 7 || GCN Luigi Circuit || 10 gates
+|-
+| 8 || GCN Baby Park || 6 turbo boosts
+|-
+| Boss || arena || Eyerok
+|}
+
+=== Level 3 ===
+{| class="wikitable"
+! !! Course !! Task
+|-
+| 1 || Waluigi Pinball || 5 moving item boxes
+|-
+| 2 || Delfino Square || 5 gates, driving backwards
+|-
+| 3 || GCN Luigi Circuit || 15 coins
+|-
+| 4 || Yoshi Falls || Beat Yoshi
+|-
+| 5 || Pipe Plaza || 8 gates
+|-
+| 6 || N64 Moo Moo Farm || 5 Monty Moles
+|-
+| 7 || Shroom Ridge || 10 turbo boosts
+|-
+| 8 || Twilight House || 20 coins
+|-
+| Boss || GCN Baby Park || Goomboss
+|}
+
+=== Level 4 ===
+{| class="wikitable"
+! !! Course !! Task
+|-
+| 1 || DK Pass || Beat Donkey Kong
+|-
+| 2 || Palm Shore || 20 crabs
+|-
+| 3 || Shroom Ridge || Beat the red car
+|-
+| 4 || Desert Hills || 7 gates
+|-
+| 5 || GBA Bowser Castle 2 || 15 coins without being hit
+|-
+| 6 || N64 Choco Mountain || 10 item boxes among fake ones
+|-
+| 7 || Waluigi Pinball || 10 gates
+|-
+| 8 || GBA Luigi Circuit || 9 turbo boosts
+|-
+| Boss || arena || King Boo
+|}
+
+=== Level 5 ===
+{| class="wikitable"
+! !! Course !! Task
+|-
+| 1 || Peach Gardens || Beat the Chain Chomp
+|-
+| 2 || N64 Frappe Snowland || 15 coins, backwards and without being hit
+|-
+| 3 || SNES Koopa Beach 2 || 5 moving item boxes
+|-
+| 4 || GBA Bowser Castle 2 || 10 gates
+|-
+| 5 || GCN Mushroom Bridge || A lap the wrong way round
+|-
+| 6 || Tart Top || 18 coins
+|-
+| 7 || DK Pass || 8 gates
+|-
+| 8 || Mario Circuit || Beat Mario
+|-
+| Boss || arena || Big Bob-omb
+|}
+
+=== Level 6 ===
+{| class="wikitable"
+! !! Course !! Task
+|-
+| 1 || Bowser Castle || Over the turning bridge backwards, without a fall
+|-
+| 2 || Airship Fortress || 15 Rocky Wrenches
+|-
+| 3 || SNES Choco Island 2 || 30 coins
+|-
+| 4 || Block Fort || 10 moving item boxes
+|-
+| 5 || GBA Sky Garden || 8 gates
+|-
+| 6 || GCN Yoshi Circuit || 14 turbo boosts
+|-
+| 7 || Tick-Tock Clock || 40 coins
+|-
+| 8 || Peach Gardens || Beat Peach
+|-
+| Boss || arena || Chief Chilly
+|}
+
+=== Level 7 ===
+{| class="wikitable"
+! !! Course !! Task
+|-
+| 1 || Rainbow Road || 6 turbo boosts
+|-
+| 2 || Bowser Castle || Beat Bowser
+|-
+| 3 || Tick-Tock Clock || Two laps
+|-
+| 4 || Mario Circuit || 30 Goombas
+|-
+| 5 || Wario Stadium || 20 coins
+|-
+| 6 || Nintendo DS || 8 gates in 11 seconds, the shortest limit of all
+|-
+| 7 || Airship Fortress || 12 coins, backwards and without being hit
+|-
+| 8 || N64 Banshee Boardwalk || 10 item boxes among fake ones
+|-
+| Boss || GCN Mushroom Bridge || Wiggler
+|}
+
+== Missions that were cut ==
+The card holds data for 28 more missions, among them 50 coins on SNES Mario Circuit 1, a race on Luigi's Mansion and a mirrored SNES Mario Circuit 1. They cannot be chosen. See [[Unused content]].
+
+[[Category:Mario Kart DS]]

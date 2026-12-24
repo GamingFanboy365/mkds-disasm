@@ -1,0 +1,50 @@
+'''Mario Kart DS''' is a Nintendo DS program of about 11,500 functions for the main processor and 1,100 for the second one. For players there is [[Mario Kart DS]]; this page leads to the articles about the program.
+
+{| class="wikitable"
+|+ The <code>us</code> release
+! Part !! Size or number
+|-
+| Card || 32 MB, of which 25.6 MB are used
+|-
+| ARM9 program || 947,508 bytes, packed; 1.5 MB in memory
+|-
+| ARM9 overlays || 4, see [[Program structure (technical)#Overlays]]
+|-
+| ARM7 program || 166,308 bytes
+|-
+| Files || 606 on the card, 4594 with the archives opened
+|-
+| Save memory || 256 KB of flash memory
+|}
+
+== The game ==
+* [[Characters and karts (technical)]], [[Driving (technical)]], [[Items (technical)]]
+* [[Computer drivers (technical)]], [[Lakitu and race flow (technical)]], [[Battle (technical)]]
+* [[Courses (technical)]], [[Course objects (technical)]]
+* [[Missions (technical)]], [[Bosses (technical)]]
+* [[Music and sound (technical)]]
+
+== Around the race ==
+* [[Menus and secrets (technical)]]: scenes, menu pages, key combinations
+* [[Grand Prix (technical)]], [[Time trials (technical)]], [[Unlocking (technical)]]
+* [[Save data (technical)]], [[Emblems (technical)]]
+
+== The network ==
+* [[Local multiplayer (technical)]], [[Online play (technical)]], [[Wi-Fi setup (technical)]]
+
+== The program ==
+* [[Program structure (technical)]]: modules, memory, threads, start-up
+* [[File formats (technical)]]
+* [[Random numbers (technical)]]
+* [[Versions (technical)]]: the four releases compared
+* [[Spring demos (technical)]], [[Shop demo (technical)]]
+* [[Unused content (technical)]]
+
+== Conventions ==
+* Addresses are those of the <code>us</code> release unless another is named, and are where the code or variable is while the game runs.
+* Names of functions and variables are descriptions given after reading the code. They are not the names the developers used. A name before an underscore, as in <code>Kart_StartBoost</code>, is the group a function belongs to; <code>g_</code> marks a variable.
+* Hexadecimal numbers start with <code>0x</code>. Offsets in a structure are written <code>+1C</code>, also hexadecimal.
+* The game draws 60 frames per second, and most times are counted in frames. Most fractions have 12 bits after the point, so <code>0x1000</code> is 1.
+* Files of the game are given without the folder <code>data/</code> in front, and files in an archive as <code>Archive.carc: file</code>.
+
+[[Category:Mario Kart DS (technical)]]

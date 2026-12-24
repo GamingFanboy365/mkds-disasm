@@ -1,0 +1,46 @@
+'''Wi-Fi setup''' is the settings program on the card that connects the console to a wireless network for [[Online play|online play]]. It is a small program of its own, with its own look, texts and sounds. The settings are kept in the console, not on the card.
+
+The program side is on [[Wi-Fi setup (technical)]].
+
+== Connections ==
+You can store up to three wireless connections, or use the Nintendo Wi-Fi USB Connector, which plugs into a computer. For each of the three there are several ways to fill it in:
+
+{| class="wikitable"
+! Way !! What happens
+|-
+| Search || The console listens for 5 seconds and lists up to 20 access points. Tap yours and enter its WEP key if it has one.
+|-
+| AOSS || Press the AOSS button on the access point. The two agree on everything by themselves, which can take a minute.
+|-
+| Simple Start || The same idea for access points of another maker, with a limit of 60 seconds. It is only offered when the program runs in Japanese.
+|-
+| By hand || Type name, key and all addresses, or let the access point give the addresses.
+|}
+
+At the end the program saves the connection and tests it.
+
+=== Which access points work ===
+Only open networks and those with WEP work. The list also shows access points with the newer WPA protection, but they cannot be chosen.
+
+A WEP key has 5, 13 or 16 characters. It can also be typed as 10, 26 or 32 digits from 0 to 9 and A to F.
+
+=== USB connector ===
+The connector must first be set up on the computer, and there you also allow the console to use it. The program finds out by itself when that has been done. If it sees a connector that has allowed this console and others that have not, it asks if you want to look for a different one.
+
+== Options ==
+* '''System information''' shows the MAC address of the console and its Wi-Fi ID.
+* '''Erase''' deletes the ID and all connections, and then turns the console off. The console gets a new Wi-Fi ID. '''Friend codes made with the old one stop working.'''
+* '''Transfer''' moves the ID and all connections to another Nintendo DS.
+
+=== Moving to another console ===
+The other console needs no card. It opens DS Download Play and receives a small program, which takes over the settings. Do not switch either console off before the end.
+
+When everything has arrived, the settings are erased on the old console and it turns off. So they are moved and not copied, and the same Wi-Fi ID never exists twice.
+
+== Differences between versions ==
+* The American version has its own English texts, with a telephone number for help.
+* In the Japanese version the menu with the ways to connect is arranged differently.
+* The Korean version has a later program with Korean texts and Korean keyboards.
+* The [[spring demos]] have no such program. It is on the card of the [[shop demo]], where online play cannot be chosen.
+
+[[Category:Mario Kart DS]]

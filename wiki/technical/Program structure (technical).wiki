@@ -1,0 +1,132 @@
+'''The program''' of Mario Kart DS consists of a main module, four overlays of which at most two are loaded, two small parts in fast memory, and a second program for the ARM7. This page shows how they fit together; the page it belongs to is [[Mario Kart DS (technical)]].
+
+Addresses are those of <code>us</code>. <code>python3 tools/look.py us NAME</code> shows any routine named here.
+
+== Modules ==
+{| class="wikitable"
+! Module !! Address !! Bytes !! Content
+|-
+| arm9 || <code>02000000</code> || 1,504,032 || start, game, library, tables; stored packed
+|-
+| itcm || <code>01FF8000</code> || 32,672 || fast code: interrupts, matrices, karts, inner loops
+|-
+| dtcm || <code>027E0000</code> || 224 || fast data
+|-
+| ov0 || <code>021804C0</code> || 214,880 || Wi-Fi library and menu
+|-
+| ov1 || <code>021804C0</code> || 169,216 || menu pages, records, options, emblem editor, missions and bosses, ending
+|-
+| ov2 || <code>021804C0</code> || 32 || no code, see below
+|-
+| ov3 || <code>021B7B60</code> || 131,232 || [[Wi-Fi setup (technical)|Wi-Fi setup]]
+|-
+| ARM7 || <code>02380000</code>, <code>027E0000</code>, <code>037F8000</code>, <code>06000000</code> || 166,272 || drivers, sound, wireless; no game code
+|}
+
+== Memory map ==
+{| class="wikitable"
+! From !! To !! Use
+|-
+| <code>01FF8000</code> || <code>02000000</code> || fast instruction memory
+|-
+| <code>02000000</code> || <code>0216F320</code> || main module
+|-
+| <code>0216F320</code> || <code>021804C0</code> || its variables
+|-
+| <code>021804C0</code> || <code>021DA300</code> || overlays
+|-
+| <code>021DA300</code> || <code>023E0000</code> || main heap
+|-
+| <code>023E00DC</code> || <code>023FA6E0</code> || copy of the ARM7's wireless code
+|-
+| <code>027E0000</code> || <code>027E4000</code> || fast data memory: interrupt table, a small heap, stacks
+|-
+| <code>027FF000</code> || <code>02800000</code> || shared by both processors
+|-
+| <code>037F8000</code> || <code>03810000</code> || ARM7 program and stacks
+|-
+| <code>06000000</code> || <code>0601A604</code> || ARM7 wireless code while it runs, in video memory
+|}
+
+== Overlays ==
+ov0, ov1 and ov2 have the same address, so only one of them can be loaded. <code>SceneGroup_Enter</code> (<code>0205E0B0</code>) loads ov1 for the offline game and ov0 for the Wi-Fi menu and races over Wi-Fi. <code>Overlay_SwitchTo</code> (<code>02059EA4</code>) reads the new one in the background, and <code>Overlay_WaitLoaded</code> (<code>02059E1C</code>) unpacks it and runs its set-up functions. ov3 begins where ov0 ends and is loaded only for the setup program.
+
+Two overlays are also a source of memory:
+
+* ov2 is 32 bytes of zeros with 0x50000 bytes for variables. A console that plays by download uses them for the files from the host.
+* Most of the variables of ov1 are one block of 133,120 bytes. When a race starts with ov1 loaded, a heap is made there.
+
+== Start ==
+# <code>Boot_Start</code> (<code>02000800</code>) sets up memory protection, caches and stacks and clears palettes and sprites.
+# <code>Boot_UnpackModule</code> (<code>02000934</code>) unpacks the main module in place, <code>Boot_LoadAutoloads</code> (<code>020009E0</code>) copies itcm and dtcm from behind it.
+# <code>Main</code> (<code>02003000</code>) starts as a thread. <code>Main_InitHardware</code> (<code>020366BC</code>) sets up interrupts, clock, graphics, the file system and the wireless code of the ARM7.
+# The rest of memory becomes the main heap, with a part of 100 KB for things that stay as long as the game.
+# <code>Main_InitSystems</code> (<code>02039CBC</code>) creates them: scenes, archives, network, race settings, save data, sound, clock, buttons.
+# <code>SceneGroup_RunForever</code> (<code>0205DC84</code>) runs one scene after another and never returns.
+
+== Scenes and the main loop ==
+The program is always in one of 16 scenes, listed in [[Menus and secrets (technical)]]. <code>g_sceneRequest</code> (<code>021653B8</code>) holds the previous, the current and the wanted one. Each scene is a task with a heap of its own that is destroyed as a whole at the end.
+
+A scene gives <code>Scene_Run</code> (<code>020487FC</code>) a table of callbacks, and this function has the main loop. One frame:
+
+# <code>Frame_Begin</code> (<code>02037A40</code>)
+# checks for a pulled card and a closed lid
+# <code>Pads_Update</code> (<code>02043648</code>): buttons and touch screen, in a race with other consoles those of all players
+# the update callback of the scene
+# <code>Sound_UpdateFrame</code> (<code>0210823C</code>)
+# <code>Frame_EndWithSwap</code> (<code>02037498</code>) in menus or <code>Frame_EndMaySkip</code> (<code>02037658</code>) elsewhere: wait for the vertical blank
+# the late update callback for registers and sprites, then <code>Wifi_Update</code> (<code>0212034C</code>)
+
+The loop exists three times, for fading in, running and fading out. When a frame of a race takes too long, <code>Frame_EndMaySkip</code> (<code>02037658</code>) does not wait and the picture is not drawn, so the game keeps its speed.
+
+=== A frame of a race ===
+<code>SceneRace_Update</code> (<code>0203A0DC</code>) calls <code>RaceMain_Update</code> (<code>02062464</code>). Its order is: list of things to hit, karts before they move, computer drivers, battle or mission, cameras, items, Lakitu, course objects, particles, <code>RaceState_Update</code> (<code>0203CA38</code>) for the clock and the places, and last <code>Kart_UpdateAll</code> (<code>0207AA7C</code>). Then follow <code>RaceHud_Update</code> (<code>020AF66C</code>) and, if there is time, <code>RaceMain_Draw</code> (<code>02062284</code>).
+
+== Threads ==
+A lower number is served first.
+
+{| class="wikitable"
+! Priority !! Thread
+|-
+| 4 || reads the cartridge
+|-
+| 15 || loading notice (<code>SceneRunner_Init</code> (<code>02049C3C</code>)), files from the host in download play
+|-
+| 16 || main thread
+|-
+| 17 || writes [[Save data (technical)|save data]] while the main thread waits
+|-
+| 31 || idle, stops the processor
+|}
+
+Wi-Fi adds threads for the network protocol and downloads.
+
+== Heaps ==
+An expandable heap (<code>ExpHeap_...</code>) can free single blocks. A frame heap (<code>FrameHeap_...</code>) grows from both ends and is freed as a whole. Scenes and tasks take child heaps from the main heap.
+
+== The ARM7 ==
+Its <code>Main</code> (ARM7 <code>037F846C</code>) starts the drivers and then sleeps. The work is done in threads: sound (priority 6), touch screen, microphone and power (2), clock (12), save memory (15), and wireless.
+
+The two processors talk through words of 32 bits with a tag of 5 bits for the receiver, sent by <code>PXI_Send</code> (<code>0214D6E8</code>). The ARM9 never touches the sound hardware: it collects 34 kinds of commands, and <code>SND_ProcessCommands</code> on the ARM7 carries them out.
+
+== Versions ==
+{| class="wikitable"
+! Version !! ov0 to ov2 !! ov3
+|-
+| <code>us</code> || <code>021804C0</code> || <code>021B7B60</code>
+|-
+| <code>eu</code> || <code>021804E0</code> || <code>021B7BA0</code>
+|-
+| <code>jp</code> || <code>02180580</code> || <code>021B7E80</code>
+|-
+| <code>kr</code> || <code>0217A8A0</code> || <code>021AF6E0</code>
+|-
+| <code>demo_jp</code> || <code>02181340</code> || <code>021B8C40</code>
+|}
+
+<code>demo_us</code> and <code>demo_eu</code> have no overlays. Their main module starts at <code>02004000</code> and has 955,104 and 950,208 bytes.
+
+== Unused ==
+Scene 4 does nothing, and scene 5 is a test of the menu fonts. No scene asks for them, see [[Unused content (technical)]].
+
+[[Category:Mario Kart DS (technical)]]

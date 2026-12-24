@@ -1,0 +1,97 @@
+'''Versions''' of the program are known by the short names below in all technical articles. What a player sees of the differences is on [[Versions]].
+
+{| class="wikitable"
+! Name !! Code !! What !! Build file !! Files !! With archives open
+|-
+| <code>us</code> || AMCE || America || 8 October 2005, 23:09:34 || 606 || 4594
+|-
+| <code>eu</code> || AMCP || Europe || 8 October 2005, 23:05:54 || 606 || 4594
+|-
+| <code>jp</code> || AMCJ || Japan || 17 October 2005, 20:12:19 || 502 || 3165
+|-
+| <code>kr</code> || AMCK || Korea || 21 February 2007, 19:59:37 || 532 || 3568
+|-
+| <code>demo_jp</code> || A39J || [[Shop demo (technical)|shop demo]], Japan || 15 November 2005, 11:11:10 || 504 || 3177
+|-
+| <code>demo_us</code> || A39E || [[Spring demos (technical)|spring demo]], America || 30 May 2005, 18:20:47 || 84 || 1520
+|-
+| <code>demo_eu</code> || AM3P || spring demo, Europe || 28 April 2005, 9:57:13 || 86 || 1522
+|}
+
+The build file is <code>Boot/builddate.bin</code>. No program reads it. The retail versions and <code>demo_jp</code> are on 32 MB cards, the spring demos on 16 MB cards.
+
+Each program was split into functions, and the functions were paired by their instructions, calls, tables and pointers. Compared with <code>us</code>:
+
+{| class="wikitable"
+! !! <code>eu</code> !! <code>jp</code> !! <code>kr</code>
+|-
+| Functions that differ or have no counterpart || 3 || 39 || 395
+|-
+| Region number || 2 || 0 || 4
+|-
+| Language || by console || Japanese || Korean, number 6
+|-
+| Library for the online service || same || 5 days newer || January 2007
+|}
+
+<code>us</code> has the region number 1. For <code>kr</code> the count says little: it was compiled differently, so many functions only have their instructions in another order.
+
+== us and eu ==
+* <code>System_ReadOwnerInfo</code> (<code>0204AD44</code>) sets the region number in <code>g_system</code>.
+* <code>SceneGroup_RunWifiSetup</code> (<code>0205DEE0</code>) starts the [[Wi-Fi setup (technical)|connection setup]] with the option 0x20 in <code>us</code> and 0 in <code>eu</code>.
+* <code>WifiMenu_GetOpponentKindMessage</code> (<code>02180648</code>, overlay 0) returns message 6 instead of 4 for the third kind of opponents if the language is English or Japanese.
+
+The names of some files differ too: the notice at the start, the title screen (<code>title_m1</code> or <code>title_m1_EU</code>) and the logo after the credits. Both cards contain all of these files; of 4594 files only the build file differs.
+
+The region number also decides how <code>RecordText_FormatResults</code> (<code>02116A4C</code>) writes a date, which characters the keyboard shows first, and what is stored in a ghost.
+
+== us and jp ==
+{| class="wikitable"
+! Place in <code>us</code> !! Change in <code>jp</code>
+|-
+| <code>GhostRecorder_AddFrame</code> || <code>us</code> writes one more pair, two bytes past the end of the block, when the ghost is full
+|-
+| <code>TimeTrialRecord_IsCourseEmpty</code> (<code>02060268</code>) || <code>us</code> calls a course empty if it has no ghost, even if times are stored; <code>jp</code> looks at the times then
+|-
+| <code>SceneRace_CanSkipStaffRoll</code> (<code>0203A908</code>) || not between frames 1621 and 1979 of the credits
+|-
+| Sleep, notices, deleting a friend || <code>us</code> asks only if Wi-Fi was ever started, <code>jp</code> also if the connection stands
+|-
+| <code>NetRace_CheckTimeouts</code> (<code>0205B0F4</code>) || the part that removes silent players is a function of its own, and changes the rating only while the connection exists
+|-
+| <code>LocalNet_InitTransfer</code> (<code>0204F240</code>) || clears the whole state of the connection first
+|-
+| Loading and freeing sound data || protected by a lock on consoles that got the game by download
+|}
+
+The online library in overlay 0 is that of 12 October instead of 7 October 2005. An encrypted record that claims more than 0x4805 bytes now ends the connection, where <code>us</code> does not check the length, and asking how much data has arrived no longer waits for a whole record.
+
+== us and kr ==
+All repairs of <code>jp</code> are included. Beyond the language:
+
+* '''Online races.''' <code>g_netRace</code> is 16 bytes longer, for two measurements per player: how far the last message is behind, and the longest silence. In every frame a line of text is made from them and thrown away, the rest of a display for the developers.
+* '''Online library.''' Version 1.0.10250 of January 2007. The client for a statistics server lost the functions that connect, sign in and store.
+* '''Ghosts''' have two bits for the region, so Korean ghosts are stored as region 0.
+* '''Owner's settings''' are read again from their chip at the start (<code>OwnerSettings_</code>), and a second language field is used on consoles that have one, if the card is for China or Korea. As the language is fixed, this has no effect.
+* '''Wi-Fi setup.''' Most functions differ only by the numbers of the messages, as the Korean list is shorter.
+
+== Data ==
+Courses, karts, characters, staff ghosts, missions and sound are the same to the byte in the four retail versions and <code>demo_jp</code>.
+
+{| class="wikitable"
+! Pair !! Same !! Changed !! Only first !! Only second
+|-
+| <code>eu</code>, <code>us</code> || 4593 || 1 || 0 || 0
+|-
+| <code>eu</code>, <code>jp</code> || 2811 || 4 || 1779 || 350
+|-
+| <code>jp</code>, <code>kr</code> || 3133 || 29 || 3 || 406
+|-
+| <code>jp</code>, <code>demo_jp</code> || 3146 || 14 || 5 || 17
+|-
+| <code>demo_eu</code>, <code>demo_us</code> || 1405 || 5 || 112 || 110
+|-
+| <code>demo_us</code>, <code>us</code> || 246 || 391 || 883 || 3957
+|}
+
+[[Category:Mario Kart DS (technical)]]

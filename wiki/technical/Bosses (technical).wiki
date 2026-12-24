@@ -1,0 +1,111 @@
+A '''boss''' of the missions is a [[Course objects (technical)|course object]] with a number from 501 to 512, built on a shared library in overlay 1. How the fights go for a player is on [[Bosses]].
+
+== Numbers and files ==
+Parameter files are in <code>MissionRun/</code>. All addresses from <code>02180000</code> on are in overlay 1.
+
+{| class="wikitable"
+! Mission !! Course !! Object !! Boss !! Names !! Parameters
+|-
+| 9 || <code>MR_stage1</code> || 501 || Big Bully || <code>BossDonketu_</code> || <code>boss_donketu.prm</code>
+|-
+| 10 || <code>MR_stage1</code> || 502 || Chief Chilly || <code>BossDonketu_</code> || <code>king_ice_donketu.prm</code>
+|-
+| 17 || <code>MR_stage2</code> || 504 || Big Bob-omb || <code>BossBombKing_</code> || <code>bomb_king.prm</code>
+|-
+| 21 || <code>old_baby_gc</code> || 503 || Goomboss || <code>BossKuriking_</code> || <code>kuriking.prm</code>
+|-
+| 49 || <code>old_kinoko_gc</code> || 508, 510 || Wiggler || <code>BossHanachan_</code> || <code>hanachan.prm</code>
+|-
+| 50 || <code>MR_stage2</code> || 507, 512 || Eyerok || <code>BossIwante_</code>, <code>IwantePair_</code> || <code>iwante_l.prm</code>
+|-
+| 51 || <code>MR_stage3</code> || 509 || King Boo || <code>BossTeresa_</code> || <code>king_teresa.prm</code>
+|}
+
+Number 511 is an invisible place where the boss is put when the player has won.
+
+== The shared library ==
+<code>Boss_SetState</code> (<code>021871F8</code>) starts a state. A state is a function that enters it, mostly one that runs each frame, and callbacks for events: end of the animation, a certain frame, a time, landing, coming near a point. Each state has a priority, and <code>Boss_CanEnter</code> (<code>021871D8</code>) allows another state only if the running one has a priority below a limit.
+
+Part of the instance, after the fields that all course objects have:
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+A0</code> || pointer to the numbers of the <code>.prm</code> file
+|-
+| <code>+A8</code> || free for the boss
+|-
+| <code>+AC</code> || hits taken, or levels, which count down from 0
+|-
+| <code>+B0</code> || frames in this state
+|-
+| <code>+148</code>, <code>+14C</code> || route, point of the route
+|-
+| <code>+150</code> || priority of the state
+|-
+| <code>+154</code> || function that runs each frame
+|-
+| <code>+15C</code> || next state
+|-
+| <code>+174</code> || speed now, wanted, step
+|-
+| <code>+1C8</code> || velocity
+|-
+| <code>+2D4</code>, <code>+2DC</code> || functions for a hit by a kart and by an item
+|-
+| <code>+300</code> || item it holds
+|}
+
+=== Parameter files ===
+Words, some whole numbers and some with 12 bits of fraction. <code>Boss_LoadParamFile</code> (<code>021870C4</code>) loads them. The start is the same for every boss:
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+00</code> || hits to beat it: 1 for Big Bully, 3 in all other files
+|-
+| <code>+04</code> || scale
+|-
+| <code>+08</code>, <code>+0C</code> || height of the centre and radius for hits
+|-
+| <code>+10</code>, <code>+14</code> || friction on the ground, in the air
+|-
+| <code>+18</code> || smallest speed
+|-
+| <code>+1C</code> || gravity
+|-
+| <code>+20</code> || bounce
+|-
+| <code>+24</code>, <code>+28</code> || push for the kart, push for the boss
+|-
+| <code>+2C</code> || push by an item
+|-
+| <code>+30</code> || push off a wall
+|}
+
+From <code>+34</code> on follow animations, speeds and times of the states, in an order of their own for each boss.
+
+== One by one ==
+* '''Big Bully and Chief Chilly''' share all their code. The words from <code>+138</code> on control the spin: a range, an angle and, at <code>+148</code>, the number of falls after which it is used. For Chief Chilly that is 2. For Big Bully all of them are 0, and with a range of 0 the spin never starts. The kart must be under a mushroom, bit <code>0x100000</code> at <code>+48</code> of its structure.
+* '''Big Bob-omb''' chooses in <code>BossBombKing_ChooseAttack</code> (<code>0218A690</code>) between spitting and walking up to the player, by a chance at <code>+208</code> of the file. Ten moving item boxes (201) are made while loading, as a store for the ones he drops.
+* '''Eyerok''' is two hands and object 512, an invisible leader that places both, picks the one that attacks and swaps them. <code>BossIwante_HitItemOpen</code> (<code>0218FD00</code>) compares the direction of the item with that of the hand and ignores all that do not come from the front.
+* '''King Boo''' takes coins in <code>BossTeresa_HitKartGrab</code> (<code>0218E278</code>) and gives them back in <code>BossTeresa_HitKartSolid</code> (<code>0218E36C</code>). <code>+A8</code> is above 0 while he has them; its values 1 to 3 pick the speed. The mission has goal type 1, coins, and not the type for bosses.
+* '''Goomboss''' reads the first setting of the route points: 200 and more grows by a level, 100 and more jumps, a smaller number is how many Goombas to throw. <code>Boss_AddLevel</code> (<code>02188210</code>) counts the levels.
+* '''Wiggler''' is a head, 508, and four parts, 510, that follow each other. A first setting of 1 or more at a route point changes the mood in <code>BossHanachan_ChangeMood</code> (<code>0218D9AC</code>), one part after the other with 15 frames between them. The speed comes from the second setting.
+
+=== Balloons ===
+The maps of all seven missions have object 105, the balloon manager of the [[Battle (technical)|battles]], with the settings 3 and 0: three balloons and no spare ones. Each hit and each fall takes one. At zero <code>Battle_KnockOut</code> (<code>020A16D0</code>) ends the mission with reason 4, a failure.
+
+Wiggler looks at them when he goes on walking (<code>BossHanachan_EnterWalk</code>). With two balloons left he is 4 percent slower (<code>+A8</code> of his file), with one 10 percent (<code>+AC</code>).
+
+== Items ==
+Item boxes on the arenas have sets of their own, a column of a mission table in <code>ItemSlotList.dat</code>. The second setting of the box is the number of the column, counted from 1: 3 is always three mushrooms (Big Bully, Chief Chilly), 11 a green shell (Eyerok), 2 a mushroom and 4 a star (Wiggler). See [[Items (technical)]].
+
+== Left over ==
+* <code>mini_block_course</code> holds a map for mission 10 with one Big Bully, though that mission runs on <code>MR_stage1</code>. In the emulator it works once the loader is given the textures of the course: one Big Bully, a counter up to 3, 5 minutes.
+* <code>MR_stage4</code> holds a map for mission 49 with the Wiggler. With the course changed in the record it works as it is: three laps, above a map of another stage.
+* Record 24 is a boss on <code>MR_stage1</code> with a camera that stands further away. It has no map.
+
+More is on [[Unused content (technical)#Missions]].
+
+[[Category:Mario Kart DS (technical)]]

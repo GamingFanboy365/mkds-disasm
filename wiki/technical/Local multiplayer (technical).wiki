@@ -1,0 +1,107 @@
+'''Local multiplayer''' connects one console as parent with up to seven children over the wireless hardware. All of them compute the race for themselves and exchange only their buttons. What a player sees of it is on [[Local multiplayer]].
+
+== Parts of the program ==
+{| class="wikitable"
+! From !! Names !! What
+|-
+| <code>0200589C</code> || <code>BlockTransfer_</code> || files sent in numbered blocks to several consoles
+|-
+| <code>02007120</code> || <code>DownloadParent_</code>, <code>DownloadBeacon_</code>, <code>DownloadChild_</code>, <code>DownloadFile_</code> || library for download play
+|-
+| <code>0204BA8C</code> || <code>RemoteFs_</code> || files read from the parent's card
+|-
+| <code>0204DB6C</code> || <code>LocalNet_</code> || the connection and the exchange in every frame
+|-
+| <code>02142540</code> || <code>Wireless_</code>, <code>DataShare_</code> || calls to the wireless driver on the ARM7
+|}
+
+The state is in <code>g_localNet</code>, 0x1F00 bytes:
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+0</code> || role: 1 parent, 2 child
+|-
+| <code>+4</code>, <code>+C</code> || phase and step
+|-
+| <code>+8</code> || error; 9 is none
+|-
+| <code>+44</code> || seven places for children
+|-
+| <code>+AC</code> || up to four parents found, 0xE0 bytes each
+|-
+| <code>+432</code> || own number
+|-
+| <code>+454</code> || flags; 0x40: this program came by download play
+|-
+| <code>+45C</code> || information about each player, 0x22C bytes each
+|-
+| <code>+15C8</code> || the shared 8 bytes of each console
+|-
+| <code>+16A0</code> || twelve files to transfer, 0x88 bytes each
+|}
+
+== Lobby ==
+# Channel: <code>LocalNet_PickChannel</code> (<code>0204F814</code>) measures seven times how busy each permitted channel is and takes the quietest.
+# Beacon: <code>LocalNet_MakeRaceBeacon</code> (<code>0204FB40</code>) fills the beacon with the name of the player and the number of players.
+# The pages <code>GroupListPage_Update</code> (<code>0202F764</code>), <code>GroupMemberPage_Update</code> (<code>020303E8</code>), <code>HostLobbyPage_Update</code> (<code>02030EA4</code>) and <code>ChildLobbyPage_Update</code> (<code>02030B18</code>) let the players find each other.
+# Exchange: <code>LocalSync_UpdateLobby</code> (<code>02058CAC</code>) shares names, emblems, roster entries and unlocked things.
+
+<code>GroupMemberPage_Update</code> decides about download play and calls <code>System_SetDownloadGroup</code> (<code>0204AA28</code>), which sets bit 2 of <code>g_system</code> <code>+1C</code>. <code>System_IsDownloadGroup</code> (<code>020CAE38</code>) reads it.
+
+== Rules and what is open ==
+<code>RulePage_Init</code> (<code>0211B2CC</code>) gets a mode: 0 and 1 for VS and battle alone, 2 and 3 with download players, 4 and 5 with cards. <code>RulePage_IsValueAllowed</code> (<code>0211CEA8</code>) says which values a row can take, and <code>RulePage_StoreChoices</code> (<code>0211C474</code>) fills empty places with computer drivers.
+
+{| class="wikitable"
+! What !! Download group !! Cards only
+|-
+| Class || <code>MenuScene_FillRaceSettings</code> (<code>020CC744</code>) sets 100cc || chosen; Mirror if <code>Unlocks_TestAny</code> (<code>0205FBB8</code>) finds bit 16 with one player
+|-
+| Cups || <code>course_order_cups_guest</code> (<code>021540C0</code>): 0 and 4 || <code>CourseOrder_IsCupOpen</code> (<code>02046648</code>): open if one player has it
+|-
+| Battle courses || <code>course_order_battle_courses_guest</code> (<code>021540C8</code>): Nintendo DS (<code>mini_stage1</code>), Tart Top (<code>mini_stage4</code>), Pipe Plaza (<code>mini_dokan_gc</code>) || all six
+|}
+
+<code>Unlocks_MergeFromPlayers</code> (<code>020562E8</code>) joins what the players have: the bits that all have at <code>+30</code>, those that anyone has at <code>+34</code>, the highest and lowest kart level at <code>+38</code> and <code>+39</code>. The own kart is tested with <code>KartAppear_IsKartOpen</code> (<code>0205FD2C</code>) against the own save, those of computer drivers with <code>KartAppear_IsKartOpenForAll</code> (<code>0205FC98</code>) against the lowest level.
+
+<code>CourseOrder_Build</code> (<code>02046024</code>) makes the order of the courses. <code>MultiSelect_InitPage</code> (<code>0202C0D4</code>) gives 1800 frames for the choice of driver and kart together.
+
+== A race ==
+In every frame each console shares 8 bytes (<code>LocalNet_SendFrame</code>, <code>02050650</code>): the buttons, a check value, a mask of the players who have left, and flags. The parent collects them and sends all to all. Positions are never sent. This works because
+
+* all consoles take the same steps in the same order, and the frame waits until the data of all is there;
+* the [[Random numbers (technical)|random numbers]] start from the same value everywhere, so item boxes give the same results.
+
+<code>LocalNet_ReadRaceFrame</code> (<code>0205373C</code>) takes in what the others sent. If a child is gone, it calls <code>Race_RetireDriver</code> (<code>0203C2E4</code>) in the same frame on all consoles. <code>LocalNet_RemoveChild</code> (<code>02050B88</code>) ends the connection when nobody is left. The main loop sees the error in <code>g_localNet</code> <code>+8</code>, and <code>SceneRunner_ShowNotice</code> (<code>02049E38</code>) shows the notice.
+
+=== Drawing at the same time ===
+The driver on the ARM7 also brings the screens of all consoles into step. The parent puts the start time of its picture into the beacon. <code>WM_MeasureVcountError</code> compares it with the own one, and <code>WM_AdjustVcount</code> sets the line counter back by up to 6 lines per picture until both agree. Data is sent at line 260 on the parent and at line 240 on a child.
+
+== Files between consoles ==
+Emblems and ghosts go through <code>BlockTransfer_</code>. The parent keeps a bitmap per console of the blocks it still needs, and sends each wanted block once for all. The messages, by number: 1 idle, 2 and 3 synchronise, 4 and 5 ask for and send a block, 6 and 7 the same for the description of a file, 8 and 9 finish, 10 and 11 nine bytes of other data and the receipt for them.
+
+== Download play ==
+# The parent describes the program: icon, name, title and text, 0x358 bytes. <code>DownloadBeacon_SendPiece</code> cuts this into pieces of 0x62 bytes, one per beacon.
+# The child asks to join, and the program follows in numbered blocks. The library allows 16 programs and 15 children, the game uses one and seven.
+# The program is that of the card itself, read back by <code>DownloadFile_ReadProgram</code> (<code>02008570</code>). There is no smaller version for children.
+# The child starts it. <code>LocalNet_IsDownloadedGame</code> (<code>020510AC</code>) sees that it came over the air, by the value 2 at <code>027FFC40</code>, and joins the same parent again.
+# From then on <code>RemoteFs_ArchiveProc</code> (<code>0204DAB8</code>) turns every read from the card into requests to the parent, up to 8 at a time.
+
+Children load archives made for them: <code>MenuDL.carc</code>, <code>ResultDL.carc</code> with their language versions, and <code>KartModelMainA.carc</code> and <code>KartModelMainB.carc</code>. <code>DownloadPlay_QueueFirstFiles</code> (<code>020473E4</code>) and the three functions before it have the lists. The 0x50000 bytes of overlay 2 are used as additional heap.
+
+A download player is character 12 with kart 36, Shy Guy. The parent mixes the order of his colours, and <code>KartModels_ApplyShyGuyColours</code> (<code>0207800C</code>) sets them.
+
+== Friend roster ==
+<code>Roster_SaveEmblemsLocal</code> (<code>0205E900</code>) enters the others with <code>Roster_AddMetPlayer</code> (<code>02060C68</code>); children from download play are left out. The roster has 60 entries of 0x24 bytes, a second array with the keys for online play, and emblems in 12 pages of five. <code>Roster_AddOrUpdate</code> (<code>02060D1C</code>) replaces the oldest entry that is not locked.
+
+<code>Roster_RecordLocalRace</code> (<code>0205F700</code>) adds one win or loss per opponent and race. It counts nothing if the own driver was taken out.
+
+== Points ==
+<code>Race_GetRankPoints</code> (<code>0203C4D0</code>) picks a row of the points table by the number of drivers. Without teams these are the rows from 1 on, with first place at 10. Team races use rows from 8 on if a team has only one member or if there are three drivers or fewer, and rows from 15 on otherwise; in both groups the first place brings 15.
+
+== Differences between versions ==
+* <code>jp</code>, <code>kr</code>: if a downloaded program cannot join, it only tries again. <code>us</code> and <code>eu</code> first look up the parent in the data that the download left (<code>LocalNet_UseBootParent</code>).
+* <code>jp</code>, <code>kr</code>: <code>LocalNet_InitTransfer</code> (<code>0204F240</code> in <code>us</code>) clears the whole state first.
+* <code>demo_eu</code> links its consoles without a lobby, see [[Spring demos (technical)#The link of demo_eu]].
+
+[[Category:Mario Kart DS (technical)]]

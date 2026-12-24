@@ -1,0 +1,71 @@
+'''Time trials''' in Mario Kart DS are races alone against the clock, on any course whose cup you have opened. The game keeps your best times and your best run as a ghost, and you can race against ghosts of your own, of friends and of the staff.
+
+The formats and limits are on [[Time trials (technical)]].
+
+== The race ==
+The class is always 150cc. There are no item boxes. You start with mushrooms instead: one, two or three, depending on the [[Characters and karts|items value]] of the kart.
+
+You can choose a cup as soon as you have opened it in any class of the [[Grand Prix]].
+
+The pause menu has Continue, Restart, Change Course, Change Characters and Quit.
+
+== Records ==
+For each of the 32 courses the game keeps
+
+* the five best times,
+* the best lap,
+* one ghost of your own.
+
+You find them under Records, Time Trials, on the title screen. Left and Right change the course. X erases the records of the course shown.
+
+In the US and European versions the game treats a course without a ghost of yours as empty, even if there are times. Such times cannot be erased one course at a time. The Japanese and Korean versions repaired this.
+
+== Your own ghost ==
+The ghost is saved by itself when you have none for the course yet, or when your new time beats the one of the saved ghost. You do not have to do anything.
+
+A ghost is not a film but a list of what you pressed and for how long. The list has room for 1764 changes of the buttons. This is far more than a normal run needs, but a very long one with much steering can fill it. The game then shows a sign and cannot save the ghost.
+
+== Ghosts to race against ==
+Before the race you choose one of four:
+
+* None
+* My Ghost Data: your own ghost
+* Downloaded Ghost Data: one that you got from another player
+* Staff Ghost Data: the ghost of the staff, if it has appeared
+
+== Staff ghosts ==
+Every course has one staff ghost, 32 in all. It appears when your best time is within 8 percent of the time of the staff. The rule is the same for all courses. Some examples:
+
+{| class="wikitable"
+! Course !! Staff ghost !! Appears below
+|-
+| Figure-8 Circuit || 1:36.481 || 1:44.199
+|-
+| SNES Mario Circuit 1 || 0:50.688 || 0:54.743
+|-
+| Waluigi Pinball || 2:23.288 || 2:34.751
+|}
+
+SNES Mario Circuit 1 has the shortest of all staff times and Waluigi Pinball the longest. All twelve drivers take part, R.O.B. too, so you may meet a driver whom you have not opened yet. The staff ghosts are the same in all four versions.
+
+== Sending ghosts to others ==
+The menu of the time trials has three entries: Time Trials, Send Ghost and Receive Ghost. The last two work over local wireless between two consoles that both have the game.
+
+* The one who sends picks a ghost from the list. It holds your own ghosts and those you received, so you can pass on the ghost of a friend.
+* The one who receives sees up to four senders and picks one of them.
+* There is room for ten ghosts from others, and only one for each course. If you already have one for the course, the game asks before it replaces it. When all ten places are taken, you choose one to give up.
+
+A ghost carries the name of its driver, the stars next to the name and the [[Emblems|emblem]].
+
+== The contest code ==
+The records have a hidden function. Under Records, Time Trials, choose a course with a best time below four minutes and press
+
+: '''Up, Down, L, R, Y, A'''
+
+one after the other. A window opens with a code of four groups with four characters each. If there is a time but it is four minutes or more, you hear an error sound.
+
+The code holds your best time, the course, the driver, the kart and the first two letters of your nickname, and it can be checked for mistakes. It was probably made for contests in which players send in their times. The game only writes such codes and has no place to enter one.
+
+The function was tried out in the US version. It is also in the European, Japanese and Korean versions and in the [[Shop demo]].
+
+[[Category:Mario Kart DS]]

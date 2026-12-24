@@ -1,0 +1,119 @@
+'''Grand Prix''' is the main mode of Mario Kart DS for one player: four races in a row against seven computer drivers, with points for every place and a trophy at the end. New cups, drivers and karts are earned only here, see [[Unlocking]].
+
+How the game stores and works out all this is on [[Grand Prix (technical)]].
+
+== Classes and cups ==
+There are four classes: 50cc, 100cc, 150cc and Mirror, which has the speed of 150cc and all courses turned left to right. Every class has the same eight cups. Four belong to the Nitro Grand Prix with new courses, four to the Retro Grand Prix with courses from older games.
+
+{| class="wikitable"
+! Cup !! First race !! Second !! Third !! Fourth
+|-
+| Mushroom Cup || Figure-8 Circuit || Yoshi Falls || Cheep Cheep Beach || Luigi's Mansion
+|-
+| Flower Cup || Desert Hills || Delfino Square || Waluigi Pinball || Shroom Ridge
+|-
+| Star Cup || DK Pass || Tick-Tock Clock || Mario Circuit || Airship Fortress
+|-
+| Special Cup || Wario Stadium || Peach Gardens || Bowser Castle || Rainbow Road
+|-
+| Shell Cup || SNES Mario Circuit 1 || N64 Moo Moo Farm || GBA Peach Circuit || GCN Luigi Circuit
+|-
+| Banana Cup || SNES Donut Plains 1 || N64 Frappe Snowland || GBA Bowser Castle 2 || GCN Baby Park
+|-
+| Leaf Cup || SNES Koopa Beach 2 || N64 Choco Mountain || GBA Luigi Circuit || GCN Mushroom Bridge
+|-
+| Lightning Cup || SNES Choco Island 2 || N64 Banshee Boardwalk || GBA Sky Garden || GCN Yoshi Circuit
+|}
+
+More about each course is on [[Courses]].
+
+== The start ==
+In the first race you start from the last place. In the other three everybody starts in the order in which the race before ended, so a win puts you in front.
+
+The computer drivers and their karts are drawn at random from what you have unlocked. Two of the seven are picked at random as your strongest rivals for the whole cup, see [[Computer drivers]].
+
+== Points and trophies ==
+{| class="wikitable"
+! Place !! 1st !! 2nd !! 3rd !! 4th !! 5th !! 6th !! 7th !! 8th
+|-
+! Points
+| 10 || 8 || 6 || 4 || 3 || 2 || 1 || 0
+|}
+
+The best possible total is 40. First place in the total gets the gold trophy, second silver and third bronze. When two drivers have the same number of points, you are placed before a computer driver. Between two computer drivers the better place in the last race decides.
+
+The three best see the award ceremony. It lasts up to 23 seconds. Once you have a trophy in any cup, A skips it.
+
+== Rank ==
+After the cup the game shows a rank. From best to worst: three stars, two stars, one star, A, B, C, D, E. The rank does not depend on the trophy but on two things: your points and how well you drove. Each of the two can cost you steps, counted down from three stars.
+
+{| class="wikitable"
+|+ Steps lost
+! Steps !! Points of the cup !! Driving score of the cup
+|-
+| 0 || 40 || 1000 or more
+|-
+| 1 || 36 to 39 || 700 to 999
+|-
+| 2 || 30 to 35 || 400 to 699
+|-
+| 3 || 20 to 29 || 200 to 399
+|-
+| 4 || below 20 || 0 to 199
+|-
+| 5 || || below 0
+|}
+
+So three stars need four wins and a driving score of 1000, which is 250 per race. With 38 points and a score of 800 you lose two steps and get one star.
+
+=== Driving score ===
+The driving score is the sum over the four races. Each race is rated like this:
+
+{| class="wikitable"
+! What !! Score
+|-
+| Each percent of the target time that you were faster || +10
+|-
+| Each percent that you were slower || −10
+|-
+| Time in the lead || up to about +150, for a whole race in front
+|-
+| A start boost || +25
+|-
+| Each mini-turbo || +2
+|-
+| Each hit on another driver with your item || +5
+|-
+| Each second off the road or in water || −20
+|-
+| Each hard bump into a wall || −20
+|-
+| Each time an enemy or another thing on the course hits you || −30
+|-
+| Each fall || −70
+|}
+
+Every course has a target time for each class. For Figure-8 Circuit it is 2:45 in 50cc, 2:12 in 100cc and 1:55.5 in 150cc. Mirror uses the times of 150cc.
+
+What this means for a star:
+
+* The lead and the time count most. A race led from start to finish, 8 percent faster than the target and with a start boost brings about 240.
+* One fall costs as much as 35 mini-turbos bring.
+* Being hit by the item of another driver takes nothing away by itself. You only lose the time, and perhaps the lead.
+
+== Records and stars ==
+For every cup of every class the game keeps the best result, but only if you won a trophy. A better trophy replaces the old result. With the same trophy the higher rank counts, then the points, then the shorter total time.
+
+Up to three stars can stand next to your name. They show the worst rank of all 32 cups, eight in each of four classes. One star needs at least one star in every cup, three stars need three stars in every cup. A single cup without a star, or not yet won, means no star at all.
+
+== Credits ==
+The credits can follow the Special Cup and the Lightning Cup. There are two kinds:
+
+* The first kind comes when you finish one of the two with a trophy of any colour and have a trophy in the other one too, in the same class. The eight drivers of the beginning drive in it.
+* The second kind comes when you win one of the two and have gold in all 32 cups. The drivers and karts of the cup you have just finished appear in it.
+
+The credits run for about three minutes. The first time you have to watch them to the end. After that you can skip that kind with a button or a touch once three seconds have passed. The [[Missions]] have credits of their own.
+
+In the Japanese and Korean versions one part of the credits, about six seconds long, can never be skipped.
+
+[[Category:Mario Kart DS]]

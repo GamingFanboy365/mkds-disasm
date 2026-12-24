@@ -1,0 +1,105 @@
+'''Driving''' in Mario Kart DS is more than steering. The start, drifts, the slipstream of others and the ground all change how fast you are.
+
+The numbers behind this and where they are kept are on [[Driving (technical)]]. What the karts have in common and what not is on [[Characters and karts]].
+
+== Engine classes ==
+All karts are fastest in 150cc and Mirror. In 100cc the top speed is 85 percent of that, in 50cc 70 percent. In the slower classes karts also turn less sharply while drifting.
+
+== The start ==
+The countdown beeps three times, one second apart, and the race starts one second after the third beep. Holding the accelerator during this time builds up a charge, and the charge at the end decides how you start.
+
+{| class="wikitable"
+! Accelerator held since !! Result
+|-
+| before 0.2 seconds after the second beep || The engine stalls, and the kart starts about 2.4 seconds late.
+|-
+| about 0.2 seconds after the second beep || The best boost, 1.7 seconds
+|-
+| up to 0.6 seconds after it || Weaker boosts, from 0.8 down to 0.1 seconds, the later the shorter
+|-
+| later || no boost
+|}
+
+The window for the best boost is only 3 frames, a twentieth of a second. These times are for one press that is held until the start. Letting go lets the charge sink again, so a charge that is too high can still be saved.
+
+== Hop and drift ==
+R makes the kart hop. If you still hold R and a direction when it lands, it starts to drift. You need more than about 55 percent of your top speed for that. The drift ends when you let go of R or the accelerator, when you fall below half of the top speed, or when you hit a wall.
+
+Hard steering without a drift costs up to 12 percent of the speed. A drift does not have this loss.
+
+At very low speed, holding the accelerator and the brake together with a direction turns the kart on the spot.
+
+=== Mini-turbo ===
+The game calls it a power-slide turbo boost. While drifting:
+
+* Press the direction away from the curve, then into the curve again. The first sparks appear.
+* Do the same once more. The sparks change, and the mini-turbo is ready.
+* Let go of R to get the boost.
+
+The presses must be at least a sixth of a second apart, faster ones do not count. So the shortest possible time is a little over half a second. It works on a straight road as well as in a curve.
+
+How long the boost lasts depends only on the kart, from 0.3 to 1.2 seconds.
+
+== Boosts ==
+While a boost lasts, the kart can go 30 percent faster than its top speed, and rough ground does not slow it down.
+
+{| class="wikitable"
+! Boost !! Length
+|-
+| Mushroom || 1.5 seconds
+|-
+| Dash panel || 1 second, counted from leaving it
+|-
+| Mini-turbo || 0.3 to 1.2 seconds
+|-
+| Start || up to 1.7 seconds
+|-
+| Return after a fall || 0.2 seconds
+|}
+
+Boosts do not add up. When a second one begins, the longer of the two times counts, so two Mushrooms are best used one after the other.
+
+A Star and a Bullet Bill make you 20 percent faster, also on any ground.
+
+== Slipstream ==
+Stay close behind another kart and drive straight towards it. After about 2 seconds you get 3 seconds with 30 percent more speed. You need some speed yourself, and the other kart must be moving. Already while you follow, you get slowly faster than normal.
+
+The game looks about 7 times a second whether you are still behind the other kart. One miss starts the count again. A hit ends the boost.
+
+== Ground ==
+{| class="wikitable"
+! Ground !! Effect
+|-
+| Road || normal
+|-
+| Grass, sand and the like || slower, in three depths. The kart keeps between 90 and 20 percent of its speed, depending on the kart and the depth.
+|-
+| Ice and other slippery ground || hardly slower, but the kart goes on in the old direction when you turn
+|-
+| Dash panels || a boost
+|}
+
+Speed is not lost at once on bad ground, but within a few frames. A short corner over the grass costs less than a long one, and with a boost nothing.
+
+== Bumps ==
+In a bump the lighter kart is pushed away more. A kart that is using a Mushroom pushes much harder and is hardly pushed itself. A kart made small by Lightning counts only an eighth of its weight.
+
+== Falling ==
+After about one and a half seconds of falling Lakitu comes, and half a second later the kart is back over the road. Press the accelerator exactly when the kart touches the ground, and you get a very short boost. More on this is in [[Lakitu and race flow]].
+
+== When you are hit ==
+{| class="wikitable"
+! What happened !! Time lost
+|-
+| One spin, from a Banana || about 0.6 seconds
+|-
+| Two spins, from the edge of a blast or Lightning || about 1.2 seconds
+|-
+| One tumble, from a shell or a fake item box || about 1.3 seconds
+|-
+| Being flattened || 2.5 seconds, then 7.5 seconds at 70 percent of the speed
+|}
+
+While you spin or tumble, another shell or Banana cannot begin a new hit of the same kind. What the items do is on [[Items]].
+
+[[Category:Mario Kart DS]]

@@ -1,0 +1,185 @@
+A '''mission''' is a record of 44 bytes that turns a race into a task: it names course, driver, goal, limit and rules. There are 91 records; 63 are in the menu. The list of tasks for players is on [[Missions]].
+
+== Files ==
+{| class="wikitable"
+! File !! Content
+|-
+| <code>Scene/Menu.carc: mission.mr</code> || the 91 records
+|-
+| <code>Main2D.carc: missionTable.mtbl</code> || order in the menu, 7 levels of 9
+|-
+| <code>MissionRun/mrNN_tool.nkm</code> || course map of mission NN, in the archive of its course. It replaces <code>course_map.nkm</code> and has checkpoints, objects and laps of its own
+|-
+| <code>MissionRun/*.prm</code> || numbers of the [[Bosses (technical)|bosses]]
+|}
+
+The code that only missions need is in overlay 1: coins, gates, bosses and the counter.
+
+== Record ==
+<code>NextRace_SetMission</code> (<code>02044380</code>) copies the record into the settings of the next race. During the race it is at <code>g_raceSettings</code> <code>+28</code>, and the word at <code>+08</code> there, the mode, is 4.
+
+{| class="wikitable"
+! Offset !! Size !! Meaning
+|-
+| <code>+00</code> || 2 || time limit in frames
+|-
+| <code>+02</code> || 2 || par time in frames
+|-
+| <code>+04</code> || 2 || points for 1000 frames under par
+|-
+| <code>+06</code> || 1 || number of the mission
+|-
+| <code>+07</code> || 1 || type of goal
+|-
+| <code>+08</code> || 1 || [[Courses (technical)|course]]
+|-
+| <code>+09</code> || 1 || engine class
+|-
+| <code>+0A</code> || 1 + 1 || character and kart of the player
+|-
+| <code>+0C</code> || 1 || text in <code>mission.bmg</code>
+|-
+| <code>+0E</code> || 1 || row of the camera table; 1 stands further away
+|-
+| <code>+0F</code> || 1 || goal, how many
+|-
+| <code>+10</code> || 2 || frames between success and result
+|-
+| <code>+14</code> || 4 x 2 || numbers of the [[Course objects (technical)|objects]] that count
+|-
+| <code>+1C</code> || 2 || rules, see below
+|-
+| <code>+1E</code> || 1 + 1 || character and kart of the opponent, 255 for none
+|-
+| <code>+20</code> || text || name, <code>mrNN</code>
+|}
+
+=== Types of goal ===
+{| class="wikitable"
+! Type !! Counts !! Decided
+|-
+| 0 || gates in order, or an end area || at once
+|-
+| 1, 5 || coins; no mission uses 5 || at once
+|-
+| 2 || nothing || at the finish line
+|-
+| 3 || objects hit or destroyed || at once
+|-
+| 4 || turbo boosts of power slides || at the finish line
+|-
+| 6 || nothing, be first || at the finish line
+|-
+| 7 || hits on the boss || at once
+|}
+
+For type 3 an object counts if its number is one of the four in the record. If all four are 0, every number from 401 to 499 counts.
+
+=== Rules ===
+{| class="wikitable"
+! Bit !! Rule !! Used by missions
+|-
+| <code>0x01</code> || the kart only goes backwards || 14, 28, 47, 64, 69
+|-
+| <code>0x02</code> || a hit ends the mission || 16, 27, 28, 69
+|-
+| <code>0x04</code> || touching a wall ends the mission || none
+|-
+| <code>0x08</code> || a fall ends the mission || 18, 22, 30, 32, 64
+|-
+| <code>0x10</code> || mirrored course || 46
+|-
+| <code>0x20</code> || camera in front of the kart || 14, 28, 47, 64, 69
+|}
+
+Bit <code>0x04</code> works. Set in memory for mission 46 in the emulator, it ended the attempt at the first touch of a wall.
+
+== Order in the menu ==
+{| class="wikitable"
+! Level !! Mission numbers 1 to 8 !! Boss
+|-
+| 1 || 54, 55, 12, 82, 81, 14, 6, 29 || 9
+|-
+| 2 || 26, 13, 43, 20, 11, 41, 34, 38 || 50
+|-
+| 3 || 75, 47, 25, 85, 76, 2, 62, 80 || 21
+|-
+| 4 || 88, 39, 3, 61, 27, 83, 70, 66 || 51
+|-
+| 5 || 4, 28, 48, 37, 53, 78, 35, 91 || 17
+|-
+| 6 || 64, 8, 15, 79, 44, 40, 33, 90 || 10
+|-
+| 7 || 60, 89, 7, 72, 84, 77, 69, 86 || 49
+|}
+
+<code>MissionStagePage_CheckAllCleared</code> looks whether missions 1 to 8 of the level are done, which opens the boss. <code>MissionLevelPage_CountOpenLevels</code> opens the level after each one that is complete. After level 6 it also wants a rank of at least one star in all 54 missions so far.
+
+== While it runs ==
+<code>g_missionState</code>, at <code>021A9B70</code> in overlay 1, holds the count:
+
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+04</code> || count reached
+|-
+| <code>+06</code> || coins lost by the driver that lie about
+|-
+| <code>+08</code> || coins still to be added
+|-
+| <code>+0A</code> || coins still to be lost after a hit
+|-
+| <code>+0C</code> || coins still to be stolen by a boss
+|}
+
+<code>Mission_Update</code> (<code>02181840</code>) adds one waiting coin every eighth frame. A hit takes up to five. <code>Mission_AddCount</code> (<code>02181A80</code>) compares the count with the goal; a goal of 0 is taken as 1.
+
+<code>RaceMission_UpdateEnd</code> (<code>0203CD14</code>) looks for a reason to stop in each frame: 0 success, 1 time is up, 2 hit or fallen, 3 wall, 4 goal not reached at the finish line, too many objects in a counted area, or the last balloon lost against a [[Bosses (technical)#Balloons|boss]], 6 wrong end area. A failure is shown after 60 frames.
+
+Missions always begin with the same random start value, <code>0x158B76F</code>, see [[Random numbers (technical)]].
+
+== Rank ==
+<code>RaceGrade_Compute</code> (<code>020408F0</code>) works out points from the time and the mishaps:
+
+{| class="wikitable"
+! Part !! Points
+|-
+| time || (par - time) x rate / 1000, both times in frames
+|-
+| each hit by an item || -5
+|-
+| each hard bump into a wall || -5
+|-
+| each hit by an object || -10
+|-
+| each fall || -20
+|}
+
+The counters are those of <code>g_raceTally</code>, as in the [[Grand Prix (technical)#Driving score|Grand Prix]]. Only <code>+08</code> changes its meaning: <code>Kart_CheckItemHits</code> calls <code>RaceTally_CountHit</code> with the driver who was hit in a mission, and with the one who owns the item in all other modes.
+
+The rate is 100 in most missions, so 1000 frames, 16.7 seconds, are worth 100 points. Exceptions in the menu are 500 (64, 77), 90 (7), 50 (33, 39, 49, 69, 72, 79, 80), 30 (9), 16 (10, 50, 51) and 12 (17).
+
+{| class="wikitable"
+! Points from !! Rank !! Stored as
+|-
+| 100 || three stars || 7
+|-
+| 90 || two stars || 6
+|-
+| 70 || one star || 5
+|-
+| 50 || A || 4
+|-
+| 0 || B || 3
+|-
+| below || C || 2
+|}
+
+<code>MissionRecord_StoreIfBetter</code> (<code>0203B230</code>) keeps the better result and only stores a success. In the [[Save data (technical)|save data]] a mission is one byte: bit 0 for "done" and the rank above it.
+
+== Records without a place in the menu ==
+Missing from the table are 1, 5, 16, 18, 19, 22, 23, 24, 30, 31, 32, 36, 42, 45, 46, 52, 56, 57, 58, 59, 63, 65, 67, 68, 71, 73, 74 and 87. None has a map in the final game, and all point to text 0. Missions 5 and 18 were put in the place of another one in memory: the game crashes while loading, since <code>CourseMap_Load</code> does not notice that the file is missing. With the race map in its place, missions 5 and 46 start. Goals and details are on [[Unused content (technical)#Missions]].
+
+The [[Spring demos (technical)|spring demos]] have ten mission maps, 1 and 5 among them.
+
+[[Category:Mario Kart DS (technical)]]

@@ -1,0 +1,67 @@
+'''Lakitu and race flow''' covers what happens between the countdown and the results of a race in Mario Kart DS: how laps and places are counted, when Lakitu comes, and what becomes of those who are still driving at the end.
+
+The program side is on [[Lakitu and race flow (technical)]].
+
+== Countdown ==
+A big 3, 2 and 1 appear one second apart, each with a beep, and START follows one second after the 1. The clock starts together with START. Nobody can drive off before that. When to press the accelerator for a boost is on [[Driving]].
+
+Lakitu is not there at the start. Only in the two [[Spring demos|spring demos]] he holds the start lights.
+
+== Laps ==
+Races have three laps, GCN Baby Park has five.
+
+Each course is crossed by a row of invisible lines, and a few of them must not be left out. If you miss one of those, for example with a big shortcut, the game stops counting your way at that point. Your place no longer improves, and the next crossing of the finish line does not count. You have to go back and drive through the part you left out.
+
+Driving backwards over the finish line takes a lap away. You get it back when you cross it in the right direction, but lap time and lap board come only for a lap you have not had before.
+
+Lap times are exact to about a thousandth of a second, finer than the 60 pictures a second of the game. The thousandths on the running clock are only for show and are random. The clock stops at 100 minutes.
+
+== Places ==
+Places go by laps and by the way driven in the current lap, and change at once when somebody passes. A driver who has finished keeps the place. [[Battle|Battles]] count balloons or shines instead.
+
+== When Lakitu comes ==
+{| class="wikitable"
+! Reason !! What he does
+|-
+| A new lap || He shows a board with the number of the lap, or FINAL LAP. It stays longest in 50cc, about 1.3 seconds, and shortest in 150cc and Mirror, three quarters of a second.
+|-
+| Wrong way || When you have faced the wrong way for a second, he comes with a sign. He leaves a second after you turn round.
+|-
+| A fall || He puts you back on the course.
+|-
+| The finish || He waves a chequered flag. You do not see it in a normal race, because the camera has turned to look at the front of your kart.
+|}
+
+Wrong way means turned away by more than about 110 degrees, so driving across the road is allowed. In battles he only helps after a fall.
+
+=== Falling off ===
+The screen begins to get dark a little less than half a second after the kart has started to fall. After two seconds in all, the kart is back above the course and the picture returns. Lakitu lets go of it about a second later. So a fall costs a little over three seconds.
+
+You come back at a fixed place that belongs to the last of the invisible lines you have passed in the right order. Drivers are put down beside each other, so two who fall together do not land on one spot. In a battle there are separate places for the return, and the fall also costs a balloon.
+
+The game can be paused only in the first third of a second of a fall, then not until you are back.
+
+== The finish ==
+Once you are through, a computer driver takes the wheel and your kart goes on driving. The driver shows how it went: with eight drivers, the first three are happy, 7th and 8th are sad and the others in between stay calm. In a time trial only a record makes the driver happy, for the whole run or for a single lap.
+
+What happens to the others depends on the mode:
+
+{| class="wikitable"
+! Mode !! When the race is over
+|-
+| Grand Prix || As soon as all players have finished. The computer drivers still on the way keep their places and get points for them at once.
+|-
+| VS || When only one driver is left, or when all players have finished. The rest keep their places, but have no time.
+|-
+| VS by wins || As soon as somebody has won
+|-
+| Online || When only one driver is left, or 5 minutes after the start
+|-
+| Time trial || When you finish
+|}
+
+The times of the computer drivers that did not finish are estimated from how much of the race they had done.
+
+What happens when a console drops out is on [[Local multiplayer]] and [[Online play]].
+
+[[Category:Mario Kart DS]]

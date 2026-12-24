@@ -1,0 +1,58 @@
+'''Emblems''' in Mario Kart DS are small pictures on the karts. Each driver has one of his own, and you can draw your own and use it instead.
+
+The format of the picture and the parts of the editor are on [[Emblems (technical)]].
+
+== Getting to the editor ==
+The game offers the editor when you start it for the first time, after you have entered your nickname. Later you find it under Options, Edit, Emblem. As soon as you have saved a picture, this page also has the entry Your Emblem. There you choose between your emblem and the original one of the driver, without losing your picture.
+
+== Drawing ==
+The picture has 32 × 32 points and up to 15 colours: black, white, grey, brown, red, orange, a skin tone, yellow, two greens, light blue, blue, purple and two pinks. Points that you leave empty are transparent and let the kart show through.
+
+You can draw with the stylus or with the buttons.
+
+{| class="wikitable"
+! Tool !! What it does
+|-
+| Pen || draws with a tip of one, two or three points
+|-
+| Eraser || makes points transparent, in the same three sizes
+|-
+| Bucket || fills an area with the colour
+|-
+| Colour picker || takes the colour of a point in the picture
+|-
+| Templates || opens a table of ready-made shapes
+|-
+| Undo (B) || takes back the last stroke, and brings it back when used again
+|-
+| Grid (Y) || shows or hides the lines between the points
+|-
+| Camera (SELECT) || shows the emblem on a kart
+|-
+| Quit (START) || Continue, Save & Quit, or Quit Without Saving
+|}
+
+L and R move between the tools, the picture and the colours.
+
+In the camera view the +Control Pad turns the kart, X and B move the view closer and farther away, and L and R change to another kart. Only karts that you have opened are shown, so it starts with 16.
+
+=== Templates ===
+There are 29 shapes, among them a circle, a star, a heart, card suits, a crown, a lightning bolt and a cube. A shape is drawn in the colour you have chosen, together with black. If black is chosen, the second colour is white. A template replaces the whole picture, so begin with it and add your own strokes afterwards. Undo brings the old picture back.
+
+== Where emblems are shown ==
+* on your kart, in every mode and in the menu where you choose the kart
+* next to your name above your kart in races with several players
+* in the friend roster under Records, for the people you met
+* while the game looks for opponents on Nintendo WFC
+* on your ghost, also when you send it to somebody else
+
+The other players get your emblem when you race with them, over local wireless and online. It is kept with your entry in their friend roster.
+
+If you have not drawn an emblem, or do not use it, your kart shows the one of the driver. In team races everybody has the emblem of the team instead, red or blue.
+
+== Unused and different versions ==
+* The [[Spring demos]] have an earlier editor that no menu leads to. It works: 32 × 32 points, 16 colours, a cursor for the stylus or the buttons.
+* The finished game still has a file with pictures for another early editor. Nothing uses it.
+* In the Korean version the picture of the console in the camera view was drawn anew. It probably shows a DS Lite.
+
+[[Category:Mario Kart DS]]

@@ -1,0 +1,160 @@
+The '''spring demos''' are <code>demo_us</code> (30 May 2005) and <code>demo_eu</code> (28 April 2005), two builds of the program from half a year before the finished game. What a player sees is on [[Spring demos]]. Addresses are those of <code>demo_us</code> unless another version is named.
+
+== Size ==
+{| class="wikitable"
+! !! <code>demo_us</code> !! <code>us</code>
+|-
+| Functions of the ARM9 || 4389 || 11520
+|-
+| of these Thumb || 15 || 5698
+|-
+| Overlays || none || 0, 1, 3, and 2 with data
+|-
+| Functions of the ARM7 || 1100 || 1110
+|-
+| Wireless driver || 2.39.00 || 2.64.00
+|-
+| Rows in the object table || 102 || 124
+|-
+| Rows in the table of object sizes, <code>grpconf.tbl</code> || 107 || 133
+|-
+| Course maps || 57 || 124
+|}
+
+Of the ARM9 functions 2258 have a certain counterpart in the finished game, and 1251 of these have the same instructions. Between the two demos, 99 functions differ, 61 are only in <code>demo_us</code> and 55 only in <code>demo_eu</code>.
+
+The online part, the ARM9 side of the microphone, the bosses and the menus for records, options and ghosts are missing.
+
+== Scenes ==
+The table is <code>scene_run_table</code> (<code>020D83F0</code>; in <code>demo_eu</code> <code>020D7158</code>).
+
+{| class="wikitable"
+! Number !! What !! Asked for by
+|-
+| 0 || title || logo, end of a race
+|-
+| 1 || menu || title
+|-
+| 2 || race || menu; title after 750 frames in <code>demo_us</code>
+|-
+| 3 || emblem editor || nobody
+|-
+| 4 || setup menu || the end of a time trial, which only this menu can start
+|-
+| 5 || script test || nobody
+|-
+| 6 || wireless connection || start after download play; end of a wireless race
+|-
+| 7 || black screens, A leads to the title || nobody
+|-
+| 8 || loads <code>snap01.nbfs</code> to <code>snap03.nbfs</code>, shows nothing || nobody
+|-
+| 9 || logo || start
+|-
+| 10 || result || race
+|}
+
+To see an unused scene, write its number to <code>g_sceneRequest</code> <code>+4</code>, which is <code>020E77D8</code>.
+
+== Flow of demo_us ==
+* <code>SceneE3Title_Update</code> (<code>02023980</code>) starts a race of computers after 750 frames, on one of the eight courses. That race ends after 3120 frames.
+* <code>E3Menu_StoreChoices</code> (<code>02081090</code>) mixes the other seven drivers. A driver's kart is the character number times three, the first of each.
+* <code>NextRace_StartCup</code> (<code>0202A8C8</code>) takes four courses from <code>next_race_cup_courses</code> (<code>020D846C</code>).
+* <code>Scene_IsLeftIdle</code> (<code>0202D078</code>) ends the menu, a race or the result after 7200 frames without a button or a touch.
+* <code>E3Result_ComputeGrade</code> (<code>02029680</code>) has the same limits as <code>Series_GetGrandPrixGrade</code> (<code>0205D190</code> in <code>us</code>): points from 40, 36, 30 and 20, and a score for driving from 1000, 700, 400, 200 and 0.
+
+=== Cups ===
+The table of cups has ten rows. Rows 8 and 9 are the two cups of the demo. Rows 0 to 7 are eight cups that no menu offers: four nitro cups as in the finished game, and four retro cups, one per console.
+
+{| class="wikitable"
+! Row !! Courses
+|-
+| 4 || SNES Mario Circuit 1 (<code>old_mario_sfc</code>), SNES Donut Plains 1 (<code>old_donut_sfc</code>), SNES Choco Island 2 (<code>old_choco_sfc</code>), SNES Koopa Beach 2 (<code>old_noko_sfc</code>)
+|-
+| 5 || N64 Moo Moo Farm (<code>old_momo_64</code>), N64 Frappe Snowland (<code>old_frappe_64</code>), N64 Choco Mountain (<code>old_choco_64</code>), N64 Banshee Boardwalk (<code>old_hyudoro_64</code>)
+|-
+| 6 || GBA Peach Circuit (<code>old_peach_agb</code>), GBA Bowser Castle 2 (<code>old_koopa_agb</code>), GBA Luigi Circuit (<code>old_luigi_agb</code>), GBA Sky Garden (<code>old_sky_agb</code>)
+|-
+| 7 || GCN Luigi Circuit (<code>old_luigi_gc</code>), GCN Baby Park (<code>old_baby_gc</code>), GCN Mushroom Bridge (<code>old_kinoko_gc</code>), GCN Yoshi Circuit (<code>old_yoshi_gc</code>)
+|}
+
+== The link of demo_eu ==
+A mark at <code>g_system</code> <code>+28</code> decides which kind of demo runs. <code>demo_eu</code> sets it behind the logo, and scene 1 is then skipped. Addresses in this section are those of <code>demo_eu</code>.
+
+# Search: <code>SceneLogo_LinkConsoles</code> (<code>02005000</code>) lets each console search (<code>AutoLink_StateSearch</code>, <code>02036664</code>) and offer itself (<code>AutoLink_StateOffer</code>, <code>02036DA4</code>) in turns of random length.
+# When two meet, the one with the higher wireless address takes over those the other has collected (<code>AutoLink_HasHigherAddress</code>, <code>02037340</code>).
+# Whoever has seven others becomes the host. One is enough after 3600 frames without a new one.
+# The host waits for all, at most 600 frames (<code>AutoLink_StateBecomeParent</code>, <code>020360A0</code>). <code>LocalSync_Update</code> (<code>02035690</code>) then exchanges names and emblems.
+
+<code>E3Title_UpdateReady</code> (<code>02070848</code>) starts the race when all have pressed, or 1800 frames after the last of at least two. <code>E3Menu_ChooseDemoRace</code> (<code>020800EC</code>) takes the eight courses in turn, nitro and retro alternating, and <code>Series_GetStartPlace</code> (<code>02029468</code>) moves the grid on by one place.
+
+<code>demo_us</code> has an older copy of this, which needs all eight consoles and can only be reached after download play.
+
+== Items ==
+<code>Item_InitKinds</code> (<code>020B32AC</code>) fills 17 numbers, in another order than the later one. 11, 13, 14 and 16 are empty. <code>Item_CopyClasses</code> (<code>020B0D3C</code>) already has the 14 classes of the finished game, with the same empty entry for fake item box, dropped box, Blooper, Boo and Bullet Bill.
+
+* <code>ItemOdds_Roll</code> (<code>020B5700</code>): only the spiny shell and lightning have to wait, 1800 frames each.
+* <code>ItemRoulette_Update</code> (<code>020B555C</code>): the roulette runs 210 frames and can be stopped after 60.
+* <code>KartAi_UseItemAtRandom</code> (<code>02049E20</code>): a computer driver presses the item button, then waits 30 to 179 frames.
+* <code>demo_eu</code> only: a Bob-omb that falls off a kart is safe for 270 frames (<code>Bobomb_DropFromKart</code>, <code>020B8108</code>), a red shell leaves the route after 1800 frames, and shells give up a driver who is out. The finished game does the same with the first two. <code>demo_us</code> therefore probably comes from an older state of the items or from a branch.
+
+== Karts ==
+<code>kart_damage_update_table</code> (<code>020E8608</code>) has nine kinds of hit, the finished game six:
+
+{| class="wikitable"
+! Kind !! What !! Finished game
+|-
+| 1, 2 || spin || same
+|-
+| 3 || overturned, 120 frames (<code>Kart_UpdateOverturned</code>, <code>0203E4D8</code>) || gone
+|-
+| 5 || turning back onto the wheels (<code>Kart_UpdateRighting</code>, <code>0203D0A8</code>); follows 3 || gone
+|-
+| 4, 6, 7, 9 || thrown up and tumbling || same
+|-
+| 8 || like 7 with other limits || gone; nothing starts it here either
+|}
+
+<code>Kart_CheckOverturned</code> (<code>0203E9A4</code>) starts kind 3 when a kart touches the ground with its roof turned towards it.
+
+== Objects ==
+{| class="wikitable"
+! Object !! What !! Where
+|-
+| 4 || water || Mario Circuit (<code>mario_course</code>)
+|-
+| 7 || lava with a moving picture || Bowser Castle (<code>koopa_course</code>)
+|-
+| 8 || source of sound || Yoshi Falls (<code>bank_course</code>), 3
+|-
+| 313 || hedge || Peach Gardens (<code>garden_course</code>)
+|-
+| 324 || fixed pinball pin that bounces karts (<code>ObjPin_</code>, <code>0205A69C</code>) || Waluigi Pinball (<code>pinball_course</code>), 35; <code>luigi_course</code>, 21
+|-
+| 432 || puddle || GBA Luigi Circuit (<code>old_luigi_agb</code>), 14
+|}
+
+* In the finished game 8 switches on the fixed sounds of a course and 432 is an iron ball; the puddles have number 13 there. It still places 324 and 313 on unused courses and on GCN Yoshi Circuit, but has no code for them.
+* Monty Moles throw stones (<code>ThrownStones_</code>, <code>020A3D8C</code>).
+* Numbers 12 to 16, 110 to 112, 310, 329, 345, 434 to 438 and all from 501 on do not exist yet. The model <code>boss_donketu</code> is in <code>mini_block_course</code> all the same.
+* Item boxes and wooden boxes break into shards of a system of their own (<code>BoxShards_</code>, <code>02037AF4</code>) with room for 100.
+
+== Unreachable parts ==
+* '''Setup menu''' (<code>SetupMenu_Update</code>, <code>02073F9C</code>): seven pages for kind, class, character, kart, drivers, course and mission. Everything works, over a link too, but nothing is drawn.
+* '''Ten missions''' in <code>mission.mr</code>. A mission is won by laps, by reaching an area, or by hits on up to three object numbers (<code>RaceMission_CountObjectHit</code>, <code>020583C0</code>). <code>RaceState_UpdateClock</code> (<code>02025F94</code>) ends it when the time is up.
+* '''Time trial''': one ghost in RAM. <code>MapKartTrails_Update</code> (<code>0208B0F8</code>) draws the last 40 places on the map, switched by Y, and <code>SceneRace_ChangeWatchSpeed</code> (<code>020232B8</code>) sets the replay to every frame, every second or every fourth one.
+* '''Emblem editor''' (<code>EmblemEdit_Update</code>): pens in three sizes, three ways to fill, one step back, and finished pictures to start from.
+* '''Script test''' (<code>Script_Run</code>, <code>020789B4</code>): a small language that is read as text while it runs, with labels, jumps, variables, and expressions with functions (<code>Script_Evaluate</code>, <code>0207ACDC</code>).
+* '''Debug menu''' (<code>DebugMenu_Update</code>, <code>02021F24</code>): two pages, one to run a chosen function and one to change numbers. The end of every frame looks for it at <code>g_debugMenu</code> (<code>020F433C</code>), but nothing creates it, and its drawing is empty.
+
+=== Saving ===
+In <code>demo_us</code>, <code>SaveIo_Init</code> notes that there is no memory without looking. In <code>demo_eu</code> (<code>0202D808</code>) it is active, but only the emblem editor and the best times would write.
+
+== Data ==
+* A course is one archive; the finished game has a second one with the textures.
+* 13 of the 32 courses of the cups have the same overview map, that of <code>old_yoshi_gc</code>. The eight courses of the demo have their own.
+* The table of character folders has <code>oyama</code> where Dry Bones comes later.
+* <code>Scene/Menu.carc</code> has pictures of an early Japanese menu that no program names.
+* The sound archive has 1,854,816 bytes, later 3,321,568. 34 of its 36 sequences share their melody with a later one.
+
+[[Category:Mario Kart DS (technical)]]

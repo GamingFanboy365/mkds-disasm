@@ -1,0 +1,85 @@
+'''Unused content''' is what the makers of Mario Kart DS left on the card although no player gets to see it: whole courses, missions, karts, a tune and features that are switched off.
+
+Files, addresses and the changes needed to see some of these things are on [[Unused content (technical)]]. Where this page says that something was tried, it was done in an emulator.
+
+== Courses ==
+Nine courses were given up, eight for races and one for battles. They have no name in the game.
+
+{| class="wikitable"
+! What it looks like !! Remarks
+|-
+| A castle || Its file name points to a GCN Mario course
+|-
+| Two early pinball tables || One was still being changed after the spring demos were made. In these [[Spring demos|demos]] the same file held a grassy track over hills
+|-
+| A track with a long red part on a flat chequered plane || Its file name means "pipe"
+|-
+| A rainbow-coloured track in a starry sky || Contains a chequered block named as a test
+|-
+| An early Wario Stadium || A lap is as long as on the finished course
+|-
+| A small island with a beach || Its file name points to Koopa Troopa
+|-
+| An asphalt ring with a start line || Clearly a test. Its race has a single lap
+|-
+| A small arena with four blocks || For battles
+|}
+
+None of them can be driven. The game crashes while loading each one, because the courses are stored in an older way. With a small trick the battle arena can be played. The same trick was not enough for the castle and the rainbow-coloured track; the others were not tried that way.
+
+There is also a variant of GCN Mushroom Bridge, made for a boss. It does work: Wiggler can be raced there over three laps.
+
+The finished [[Courses|courses]] have leftovers too. Eight of them and the battle stage Tart Top contain a path that nothing follows, and GCN Yoshi Circuit has the model of a gull that is never shown.
+
+== Missions ==
+Beside the 63 [[Missions|missions]] in the menu, 28 more are described on the card, with course, driver, goal and time limit. They have no text, and their coins and gates are missing. Only the first and the fifth were still complete in the spring demos. Some of them:
+
+* 50 coins on SNES Mario Circuit 1
+* 30 coins in Peach Gardens without being hit
+* Rainbow Road in 60 seconds without a fall
+* 10 Goombas on Mario Circuit
+* 5 crabs on Cheep Cheep Beach
+* Hitting 4 falling rocks on DK Pass
+* 15 snowmen on N64 Frappe Snowland
+* 20 wooden crates on Airship Fortress
+* A race against Luigi on Luigi's Mansion
+* SNES Mario Circuit 1 mirrored, the only mirrored mission
+* Two more fights with a boss
+
+Tried in the emulator, the mirrored mission can be driven, and the one with 50 coins starts its clock on a course without a single coin.
+
+A rule that no mission has also works: the attempt ends as soon as the kart touches a wall.
+
+== Characters and karts ==
+* '''Shy Guy''' cannot be chosen. He belongs to players who join by download play, see [[Local multiplayer]]. When he was put into a Grand Prix by hand, he drove a normal race, with his kart and his own icon.
+* '''Two karts for Shy Guy''' lie in an old file and nowhere else.
+* '''An unknown thirteenth driver''' has a place in the same file, under the name Oyama. His model is a copy of Toad's, so nobody can say who he was to be. Dry Bones is missing there.
+* '''Placeholders.''' In that file R.O.B. looks like Mario, Waluigi looks like Luigi, and many karts are the same kart with a number on it.
+
+== Things on the courses ==
+* '''Pinball pins.''' 56 of them still stand on the two abandoned pinball tables, but the finished game does not show them. In the American spring demo they work: a kart that drives into one is pushed back.
+* '''Three trees''' have a program and a model and stand nowhere.
+* '''Coins could move.''' The coins of the missions can follow a path or stay hidden until a kart comes near. All of them simply lie there.
+* '''Snowmen could stay away''' after they were hit. All of them grow back.
+
+[[Course objects]] lists what is really used.
+
+== Features that are switched off ==
+* '''Blur while boosting.''' The program can smear the picture during a boost. The effect is never turned on. Brought back in the emulator, it works.
+* '''Pulling the Spiny Shell.''' It could be held behind the kart like the other shells, but lets itself go at once. With one value changed it stays there until you let go of the button.
+* '''Zoom of the lower map.''' The map can change its scale while you drive, and nothing ever does so. In the emulator it zooms without a fault.
+* '''Rumble.''' The texts of the settings have a line for it, but the page never shows it. See [[Menus and secrets#A rumble setting]].
+
+== Music and sound ==
+One tune is never played. It is complete, repeats without end and is stored between the tunes of the menus, so it was probably meant for one of them. Several short effects have been cut from the list as well. See [[Music and sound]].
+
+== Screens and pictures ==
+* A '''test page for the letters''' of the menus is still in the game, see [[Menus and secrets#Font test]].
+* '''"Press the A button"''' exists as a picture for the title screen in every language and is not used.
+* '''An older emblem editor''' has left its pictures, see [[Emblems]].
+* '''A complete early menu''' in Japanese lies on the cards of the spring demos. It names mini games, a "Mission Run", a "Nitro Grand Prix" and an "Oldies Grand Prix".
+* '''A tool for save data''' left its texts in the Korean version. It asked for a game card and could unlock everything on it or store a ghost. The tool itself is not there.
+
+Some versions also carry files of another one. The Korean card has the closing screen of the [[Shop demo|shop demo]] and a settings page in Japanese.
+
+[[Category:Mario Kart DS]]

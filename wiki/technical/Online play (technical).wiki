@@ -1,0 +1,149 @@
+'''Online play''' uses a library for Nintendo Wi-Fi Connection, most of it in overlay 0, and a layer of the game's own above it. During a race the consoles talk to each other directly. The player's side is on [[Online play]].
+
+== Parts of the program ==
+{| class="wikitable"
+! Module !! From !! Names !! What
+|-
+| arm9 || <code>0205A2AC</code> || <code>NetRace_</code> || data of a race
+|-
+| arm9 || <code>0205E548</code> || <code>Roster_</code> || friend roster and results
+|-
+| arm9 || <code>0211F6B0</code> || <code>Wifi_</code> || the game's side: connect, search, set up
+|-
+| arm9 || <code>0215109C</code> || <code>WifiConfig_</code>, <code>WifiUser_</code>, <code>FriendKey_</code> || saved settings, Wi-Fi ID, friend codes
+|-
+| ov0 || <code>02185920</code> || <code>NasAuth_</code>, <code>Http_</code>, <code>NetCheck_</code> || account server, HTTP, connection test
+|-
+| ov0 || <code>021883D4</code> || <code>ApConnect_</code> || finds and joins an access point
+|-
+| ov0 || <code>0218A8E4</code> || <code>QueryEngine_</code>, <code>ServerBrowser_</code> || list of open games
+|-
+| ov0 || <code>0218D540</code> || <code>Available_</code> || asks if online play is still offered
+|-
+| ov0 || <code>0218E8D4</code> || <code>Presence</code>… || friends, their status, short messages
+|-
+| ov0 || <code>0219692C</code> || <code>StatsServer_</code> || stores a small text per player
+|-
+| ov0 || <code>02197AD4</code> || <code>Transport_</code> || reliable messages over UDP
+|-
+| ov0 || <code>0219A7B0</code> || <code>NatPunch_</code> || opens a way between two home routers
+|-
+| ov0 || <code>0219B20C</code> || <code>Online_</code>, <code>OnlineLogin_</code>, <code>OnlineFriends_</code>, <code>OnlineMatch_</code> || the calls the game uses
+|-
+| ov0 || <code>021A39E4</code> || <code>ServerReport_</code> || announces an own open game
+|-
+| ov0 || <code>021A4B64</code> || <code>WifiStation_</code>, <code>Socket_</code>, <code>Ssl_</code>, <code>TcpIp_</code> || radio, sockets, secure connections, TCP/IP
+|}
+
+<code>Online_Process</code> runs the library. Its states are 0 off, 1 asking if online play is offered, 2 signing in, 3 signed in, 4 updating friends, 5 matching, 6 connected. The game's own state is in <code>g_wifi</code>.
+
+== Getting online ==
+# Access point: <code>ApConnect_Update</code> (<code>02188798</code>) listens on all 13 channels and then asks by name for the saved access points, Nintendo's USB connector and the public hotspots.
+# A test page is loaded. If a hotspot answers with its login page, the page goes to the account server, which says what to send.
+# The service is asked if online play is still offered for this game. Two tries of two seconds without an answer count as yes.
+# The account server gets a form over a secure connection, with the game code, the address of the console, language and birthday among others, and gives a ticket.
+# The ticket opens the connection to the presence server. At the first sign-in the temporary name of the console is replaced by a permanent one.
+
+The secure connection is SSL 3.0 with RC4. The library checks the certificate of the server against eleven issuers and compares the host name. It also has the server side of the protocol, which nothing uses.
+
+== Finding opponents ==
+<code>MenuChoices_FillWifiRace</code> (<code>020297BC</code>) sets game mode 5, 100cc, no mirror, no teams. <code>Wifi_RequestMatching</code> (<code>02121190</code>) asks for four players and accepts two after 60000 ms. <code>WifiMenu_SetQuickMatch</code> (ov0 <code>02180618</code>) is the way past the wait, for whoever holds R.
+
+Each console announces an open game and asks others to join it at the same time (<code>OnlineMatch_HandleCommand</code>, ov0 <code>021A01A8</code>); there is no referee. A group that is too small can move to another host as a whole. <code>Wifi_StartMatching</code> (<code>02120D50</code>) gives the library a function that rates the open games found:
+
+{| class="wikitable"
+! Kind !! Function !! Rule
+|-
+| Rivals || <code>Wifi_ScoreRivals</code> (<code>02120C30</code>) || ratings must be less than 1000 apart. 2000 minus the difference for one who looks for rivals too, 1000 minus the difference for one who searches worldwide
+|-
+| Regional || <code>Wifi_ScoreRegional</code> (<code>02120B80</code>) || only games with the same region number that search regionally too
+|-
+| Worldwide || <code>Wifi_ScoreWorldwide</code> (<code>02120A64</code>) || 4000 for another region, 2000 for the own one; those who look for rivals only if their rating is less than 1000 away
+|}
+
+A result of 0 or less drops a game from the list. <code>OnlineMatch_RateServers</code> (ov0 <code>0219DFB0</code>) adds a random part. The region number is that of [[Versions (technical)|the version]].
+
+=== Rating ===
+The rating is stored in the save data, at <code>+24</code> of the system block, and begins at 5000. <code>NetRace_UpdateRatings</code> (<code>0205B32C</code>) changes it after each race, once per opponent, by <code>net_race_rating_table</code> (<code>021548E0</code>). What counts is the rating of the other minus the own one:
+
+* above 1000: 8 for a win, 0 for a loss
+* below −1000: 0 for a win, −8 for a loss
+* between them steps of one point at 500, 250, 100, −100, −250 and −500, with 4 and −4 in the middle
+
+The result stays within 0 and 10000.
+
+== Set-up of a series ==
+<code>Wifi_RunSetup</code> (<code>021236F8</code>) goes through the steps with all players. A message is repeated until it is answered.
+
+{| class="wikitable"
+! Type !! Message
+|-
+| 0 || greeting
+|-
+| 1, 2 || player information and its receipt
+|-
+| 3, 4 || choice of character and kart; choice complete
+|-
+| 5, 6 || vote for a course; votes complete
+|-
+| 7 || final values
+|-
+| 8, 9 || go on?; answers complete
+|}
+
+* A step without any word from another console ends after 300 frames; the vote may last 7200 frames in all (<code>Wifi_StepCourseVotes</code>, <code>02122D74</code>; <code>Wifi_CheckStepTimeout</code>, <code>021225AC</code>).
+* <code>WifiCourseVote_Init</code> (<code>0202AB2C</code>) gives a player 1200 frames. The 20 courses are in <code>wifi_course_vote_courses</code> (<code>02153A4C</code>). <code>WifiCourseVote_PickRandomCourse</code> (<code>0202AF60</code>) skips those already raced.
+* <code>Wifi_TallyCourseVotes</code> (<code>02121AF4</code>) breaks a tie with a random number that starts from the sum of the clock values of all players, so every console finds the same course.
+* <code>NextRace_SetupWifi</code> (<code>02045874</code>) makes a series of four races.
+
+== During the race ==
+A local race exchanges buttons, an online race positions. The state is in <code>g_netRace</code>, 0x760 bytes.
+
+Every packet has a header of four bytes: sender, receiver and type; the phase of the sender; a mask of the consoles it has lost; the size. The types are 0 clock measurement, 1 ready, 2 countdown, 3 state of the race.
+
+* Before the start each console measures 12 round trips to every other one, so that all count down together.
+* <code>NetRace_SendStateToNextPeer</code> (<code>0205C234</code>) sends the state every second frame, to one of the others in turn. With four players each hears from this console every six frames.
+* The state has at most 0x68 bytes: a frame counter, the progress along the course, the items, events such as the use of an item, and the state of the kart. Events are repeated for a while, because packets can be lost.
+* A packet that is older than the last one is dropped.
+
+=== Lost consoles ===
+<code>NetRace_CheckTimeouts</code> (<code>0205B0F4</code>) reports a console as lost after 300 frames of silence, or 600 if it was never heard. It is removed only when all other consoles say the same. <code>NetRace_UpdateRacing</code> (<code>0205BC08</code>) takes out the own player after 1800 frames without a button. <code>Wifi_CheckEnded</code> (<code>02120644</code>) then tells the main loop the reason: 1 no buttons, 2 all others gone, 3 an error.
+
+== Results ==
+<code>Roster_CountLossesInAdvance</code> (<code>020612B0</code>) writes a loss against every opponent into the save before the first race. <code>Roster_RecordWifiRace</code> (<code>0205EF70</code>) puts the true result in its place after the fourth: a win for each opponent with fewer points or who has left, a loss for each with more.
+
+After 900 frames without an answer, <code>Wifi_SetContinueAnswer</code> (<code>02121DEC</code>) goes on with the same players.
+
+== Friend codes ==
+A code is a number of twelve digits. Its low 32 bits are the profile number, and the 7 bits above are a check sum (CRC-8 with polynomial 7) over the profile number and a game code. <code>FriendCode_IsChecksumValid</code> (<code>02152950</code>) tests it without a server. The game code used here is the same in <code>us</code>, <code>eu</code>, <code>jp</code> and <code>kr</code>. <code>Roster_CheckFriendCode</code> (<code>02061104</code>) also refuses the own code and one that is in the roster already.
+
+== Error codes ==
+The number comes from the step that failed:
+
+{| class="wikitable"
+! Code !! From
+|-
+| 20000 + n || return code of the account server; n of 100 and more is an error
+|-
+| 23000 + n || HTTP status of the account server
+|-
+| 50000 to 53299 || <code>ApConnect_GetErrorCode</code>; the last two digits are the access point: 0 to 2 saved, 3 USB connector, 4 hotspot, 99 none
+|-
+| 60000, 70000, 80000, 90000 || signing in, friend list, matching, connected play. The second digit is the part of the library: 1 presence server, 2 statistics server, 4 announcing a game, 5 list of games, 6 opening a way, 7 direct connection
+|}
+
+== Differences between versions ==
+{| class="wikitable"
+! Version !! Online library !! Socket library
+|-
+| <code>us</code>, <code>eu</code> || 7 October 2005 || 1.0.10200, 6 October 2005
+|-
+| <code>jp</code> || 12 October 2005 || 1.0.10300, 17 October 2005
+|-
+| <code>kr</code> || 1.0.10250, 12 January 2007 || 1.0.10300, 17 October 2005
+|}
+
+* <code>jp</code>, <code>kr</code>: losses are taken back after all others have vanished only if the own connection to the service is good.
+* <code>kr</code>: the parts of <code>StatsServer_</code> that connect and store are gone. The race code makes a line of text about delays in every frame and throws it away.
+
+[[Category:Mario Kart DS (technical)]]

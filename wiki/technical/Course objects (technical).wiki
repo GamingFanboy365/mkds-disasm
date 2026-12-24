@@ -1,0 +1,162 @@
+A '''course object''' (in the program: map object) is anything that a course map places besides the course itself. A number in the map leads to a definition, and the definition leads to the code. What the objects do to a player is on [[Course objects]].
+
+== From the map to the code ==
+The section <code>OBJI</code> of <code>course_map.nkm</code> has a record of 60 bytes per object: position, angle, size, number, route, eight settings and a word whose bit 0 lets the object exist in time trials.
+
+<code>MapObj_InitAll</code> (<code>020D2E6C</code>) goes through the records and calls <code>MapObj_Create</code> (<code>020D34E4</code>) for each. The number is looked up in <code>mapobj_object_table</code> (<code>0216B268</code>), 124 rows of three words: number, definition, argument for the init function. An object without a row is skipped without an error. So is one whose definition lies in an overlay that is not loaded, which is why coins and bosses do nothing outside a [[Missions (technical)|mission]].
+
+=== Definition ===
+{| class="wikitable"
+! Offset !! Size !! Meaning
+|-
+| <code>+00</code> || 2 || number of instances, counted while loading
+|-
+| <code>+04</code> || 4 || size of an instance
+|-
+| <code>+08</code> || 4 || init function: object, map record, argument
+|-
+| <code>+0C</code> || 4 || getter of the hit rules
+|-
+| <code>+10</code> || 3 x 4 || getters of up to three render classes
+|-
+| <code>+1C</code> || 4 || getter of the logic class
+|-
+| <code>+20</code> || 5 x 4 || what the getters returned, 0 before the first call
+|}
+
+A getter fills its class when the first object of a type is made; all others share it. The names in this project follow the use: <code>_Init</code> once per object, <code>_InitLogic</code> and <code>_Load</code> once per type, <code>_Update</code> and <code>_Draw</code> each frame, <code>_HitKart</code> and <code>_HitItem</code> on contact.
+
+=== Instance ===
+{| class="wikitable"
+! Offset !! Meaning
+|-
+| <code>+00</code> || number
+|-
+| <code>+02</code> || bits: 1 cannot be hit, 2 not drawn, 4 not updated, <code>0x40</code> does not push, <code>0x80</code> asleep around the start, <code>0x100</code> removed
+|-
+| <code>+04</code>, <code>+10</code>, <code>+1C</code> || position, velocity, scale
+|-
+| <code>+28</code> || matrix
+|-
+| <code>+58</code> || size, three words
+|-
+| <code>+74</code> || groups that hide it
+|-
+| <code>+98</code> || hit rules
+|-
+| <code>+9C</code> || record in the map
+|-
+| <code>+A0</code> on || belongs to the type
+|}
+
+Sizes and distances per number come from <code>MainRace.carc: MapObj/grpconf.tbl</code>. All instances hang on <code>g_mapObjects</code>.
+
+== Contact ==
+What a hit does is mostly data. Four tables are indexed by number / 100 and the kind of the other side. Each entry points to one byte per number % 100.
+
+{| class="wikitable"
+! Table !! Address !! Answers
+|-
+| <code>mapobj_kart_reaction_table</code> || <code>0216B94C</code> || what the kart does
+|-
+| <code>mapobj_object_reaction_to_kart_table</code> || <code>0216B9AC</code> || what the object does when a kart hits it
+|-
+| <code>mapobj_item_reaction_table</code> || <code>0216BA0C</code> || what the item does
+|-
+| <code>mapobj_object_reaction_to_item_table</code> || <code>0216BB5C</code> || what the object does when an item hits it
+|}
+
+The first two have 4 columns: normal kart, star, Boo, Bullet Bill. The others have 14, one per item class. <code>MapObj_HitByKart</code> and <code>MapObj_HitByItem</code> read both answers and pass them to the hit function of the type, which may change them.
+
+An object answers 0 for nothing and mostly 1 for "beaten"; other numbers have a meaning of their own in a type. The answer for the kart picks a function set by <code>KartHit_InitTables</code>:
+
+{| class="wikitable"
+! Code !! Effect on the kart !! Examples
+|-
+| 0 || none || ghosts, spectators
+|-
+| 1 || ignored, the object flies off || star against traffic
+|-
+| 2 || solid || drums, trees, crates
+|-
+| 4 || spin, only above speed <code>0x3000</code>, else solid || Goomba, Cheep Cheep, crab, clock hand
+|-
+| 5 || spin with fire || flame jet, lava bubble, fire bar
+|-
+| 6 || spin if fast || puddle
+|-
+| 7 || one tumble, as by a shell || Monty Mole, Rocky Wrench
+|-
+| 8 || tumble || pendulum
+|-
+| 9 || tumble to the side || cars, Pokey
+|-
+| 10 || long tumble || rocks, Chain Chomps, iron balls, snowmen
+|-
+| 11 || squashed || Thwomp from above
+|-
+| 12 || pushed without damage || bumpers, bats
+|-
+| 13 || pushed, a boost ends || Big Bully, Chief Chilly, Big Bob-omb
+|}
+
+The Thwomp shows the tables at work. Its own number, 403, gives 2, a wall. When it comes down on a kart, <code>ObjThwomp_HitKart</code> asks for number 404 instead and gets 11. The number 404 is placed nowhere and has no definition; it lives on only for these rows.
+
+== Settings ==
+The settings are signed 16-bit numbers. Those of the objects that people ask about most:
+
+{| class="wikitable"
+! Number !! Object !! Settings in their order
+|-
+| 101 || item box || -, item set for players, item set for computers, shadow, -, 1: gone for good once taken
+|-
+| 103 || wooden crate || item set, chance of an item in percent, 1: does not come back
+|-
+| 201 || moving item box || speed in percent, then as 101
+|-
+| 203, 206, 208, 209 || cog wheel, drum, turning room, turning bridge || speed in percent, frames at full speed (0 without end), frames of speeding up, frames of rest, 1: other way round
+|-
+| 204 || drawbridge || highest angle, frames of a swing, two waits, angle in online play
+|-
+| 401 || Goomba || speed, 1: does not come back, 1: leaves no mushroom, start point
+|-
+| 402, 433 || falling rock || frames between two falls, speed, bounce, growth, greatest growth, first delay
+|-
+| 403 || Thwomp || 1: slow kind, start point
+|-
+| 405, 410, 412 || bus, car, truck || speed in percent, start point, colour
+|-
+| 406 || Chain Chomp on a post || length of the chain, distance of attack
+|-
+| 409 || Monty Mole || period, first delay
+|-
+| 413 || snowman || above 0: does not come back
+|-
+| 420 || flame jet || frames on, frames off, delay, speed on a route
+|-
+| 431 || fire bar || balls, radius, speed, arms less one
+|-
+| 434 || Pokey || speed in percent, 1: stands still
+|}
+
+The full list, with every number, is in <code>docs/map-objects.md</code> of the project.
+
+=== The eighth setting ===
+It means the same for all objects. The last four decimal digits name up to four groups from 1 to 7. While the kart of this console is in an area of type 3, objects of the group that the area names are not drawn.
+
+A value of 10000 or more sets bit <code>0x80</code>. <code>MapObj_DisableTimed</code> puts these objects to sleep 115 frames before the start signal: they are drawn, but neither move nor can be hit. <code>MapObj_EnableTimed</code> wakes them 360 frames after the signal. In the emulator the snowmen of <code>old_frappe_64</code> did exactly this. Nothing of this happens in one of the scenes without a player (the word at <code>g_raceSettings</code> <code>+0C</code> is 3).
+
+== Routes and moving ground ==
+Objects follow the sections <code>PATH</code> and <code>POIT</code> with a cursor (<code>PathCursor_Init</code>, <code>PathCursor_Advance</code>), along straight lines or smooth curves; the control points of the curves are worked out while loading. At the end of an open route the cursor turns back or stops.
+
+Blocks, bridges, drums and wheels are not in the collision file. <code>MovingPart_TestSphere</code> tests a sphere against each, and <code>MovingPart_KeepContact</code> carries along a kart or item that rests on one.
+
+The three drums of Waluigi Pinball (<code>pinball_course</code>) start together. Before each start <code>ObjDrum_BeginUpdate</code> gives them the highest, the lowest and the mean speed in one of six orders, picked at random.
+
+== Objects made by the program ==
+Bats, bullets, fireballs, ghosts, balloons and shines are in no map. Their owner makes them while the race loads, with <code>MapObj_CreateMany</code> (<code>020AC588</code>) or <code>MapObj_CreateCopy</code> (<code>020D34D4</code>), and brings them back when needed. The cannon of Airship Fortress has 20 bullets, the coffin of Banshee Boardwalk ten bats and the other place there eight.
+
+== Without a use ==
+321, 323 and 327 are trees with working code that no map places. 109, 313 and 324 are placed and have no code. See [[Unused content (technical)#Objects]].
+
+[[Category:Mario Kart DS (technical)]]

@@ -1,0 +1,101 @@
+'''Time trials''' are game mode 1 of Mario Kart DS, always in class 2 (150cc). This page has the records, the ghosts with their limits, the exchange of ghosts and the contest code. How they work for a player is on [[Time trials]].
+
+Records and ghosts are stored by save index, not by course number: 0 to 31 in the order of the cups, from Figure-8 Circuit (<code>cross_course</code>) to GCN Yoshi Circuit (<code>old_yoshi_gc</code>). <code>Course_GetSaveIndex</code> (<code>0204684C</code>) converts.
+
+== Records ==
+The block <code>NKTA</code> has six tables of 32 records with 28 bytes each: the five best times and the best lap. <code>Save_GetTimeTrialRecord</code> (<code>02056BC0</code>) and <code>Save_SetTimeTrialRecord</code> (<code>02056C6C</code>) unpack and pack one. The layout is on [[Save data (technical)]].
+
+The page of the records is <code>RecordTimeTrialPage_Init</code> (ov1 <code>02196940</code>). X asks before <code>TimeTrialRecord_EraseCourse</code> (<code>02060004</code>) runs, but only if <code>TimeTrialRecord_IsCourseEmpty</code> (<code>02060268</code>) says no. In <code>us</code> and <code>eu</code> that function calls a course empty as soon as it has no own ghost; <code>jp</code> and <code>kr</code> look at the times then.
+
+== Recording a run ==
+A ghost is a list of pairs: one byte with the buttons, one with the number of frames they were held. <code>GhostRecorder_AddFrame</code> (<code>0204A798</code>) raises the counter of the last pair or begins a new one when the buttons change or 255 frames are full.
+
+{| class="wikitable"
+! Bit !! Buttons
+|-
+| 0 || A
+|-
+| 1 || B
+|-
+| 2 || R
+|-
+| 3 || X or L
+|-
+| 4, 5 || Right, Left
+|-
+| 6, 7 || Down, Up
+|}
+
+The buffer has 0xDCC bytes: four bytes with the length of the pairs in use, in bytes, and room for 1764 pairs. When it is full the state changes to 3 and <code>HudRank_Draw</code> (<code>020B9DFC</code>) shows a sign. <code>us</code> and <code>eu</code> check too late and write one pair after the end first; <code>jp</code> and <code>kr</code> do not.
+
+After the finish <code>TimeTrialResults_StateWaitSave</code> (<code>020C5F7C</code>) calls <code>Save_StoreOwnGhost</code> (<code>02056750</code>) if the recording fitted and there is no own ghost yet, or the new time is faster than its time. The time to beat was put into <code>g_raceSettings</code> <code>+3E2</code> at the start of the race.
+
+== Choosing a ghost ==
+<code>GhostList_CheckCourse</code> (<code>0211E160</code>) decides which kinds are offered:
+
+{| class="wikitable"
+! Kind !! Ghost !! Offered if
+|-
+| 0 || own || the block of the course is valid
+|-
+| 1 || received || one of the ten places has the course
+|-
+| 2 || staff || the best time is below the limit
+|-
+| 4 || none || always
+|}
+
+== Staff ghosts ==
+{| class="wikitable"
+! File in <code>data/Ghost</code> !! Content
+|-
+| <code>ghost_000.bin</code> to <code>ghost_031.bin</code> || one ghost each, by save index, in the form of a plain <code>NKDG</code> block
+|-
+| <code>staff_ghost_time.bin</code> || 40 numbers of 4 bytes: the limits in milliseconds for course numbers 1 to 40, 0 where there is no ghost
+|}
+
+<code>GhostTime_BeatsStaff</code> (<code>020908D0</code>) compares the best time with <code>g_staffGhostTimes</code> (<code>0217B090</code>) and wants it to be smaller. Every one of the 32 limits is the time of the ghost times 1.08.
+
+The table is in the order of the course numbers, the ghosts in that of the cups. So <code>ghost_000.bin</code> (Figure-8 Circuit) belongs to entry 20 and <code>ghost_016.bin</code> (SNES Mario Circuit 1, <code>old_mario_sfc</code>) to entry 10. The date in <code>ghost_029.bin</code> is in the year 2000, in all others 2005. A second <code>staff_ghost_time.bin</code> with other times lies in <code>KartModelMainA.carc</code>. The program names only the one in <code>data/Ghost</code>.
+
+== Exchanging ghosts ==
+Scene 13 (<code>Scene_RunGhost</code>, <code>0205E4E4</code>) has three pages, listed in <code>ghost_page_table</code> (<code>02162F4C</code>):
+
+{| class="wikitable"
+! Page !! Update !! What it does
+|-
+| 0 || <code>GhostSendPage_Update</code> (<code>0202CDF4</code>) || list of own and received ghosts, sending
+|-
+| 1 || <code>GhostReceivePage_Update</code> (<code>02034370</code>) || up to four senders
+|-
+| 2 || <code>GhostGetPage_Update</code> (<code>0203551C</code>) || choice of a place, question before overwriting, storing
+|}
+
+<code>Ghost_PackForSending</code> (<code>0203BF04</code>) makes the block for the way. A received ghost is an <code>NKDG</code> block: the head of an own ghost, then the emblem (0x200 bytes), then the buttons.
+
+The region of the maker has only two bits. Korea is region 4 in the program, so ghosts made with <code>kr</code> are stored as region 0, Japan.
+
+== Contest code ==
+<code>RecordTimeTrial_CheckCodeButtons</code> (ov1 <code>02196C2C</code>) compares the buttons with <code>record_code_button_sequence</code> (ov1 <code>021A67FC</code>): Up, Down, L, R, Y, A. <code>RecordTimeTrial_HasContestCode</code> (ov1 <code>021971F0</code>) then has the code made and plays an error sound if that fails.
+
+<code>ContestCode_Encode</code> (<code>0205FE1C</code>) fills ten bytes:
+
+{| class="wikitable"
+! Offset !! Bits !! Meaning
+|-
+| rowspan="3" | <code>+0</code>, 4 bytes, lowest byte first || 14 to 31 || time in milliseconds; 240000 or more gives no code
+|-
+| 9 to 13 || save index of the course
+|-
+| 0 to 8 || driver × 37 + kart
+|-
+| <code>+4</code> || 4 bytes || first two characters of the name in the record
+|-
+| <code>+8</code> || 2 bytes || CRC-16 of the bytes before, high byte first, polynomial 0x1021, start value 0
+|}
+
+Then the bytes are chained from the last to the first: each is combined by exclusive or with the result of the one after it, the last with C3. The 80 bits are read from the first byte on, highest bit first, in groups of five, and each group picks a character from <code>contest_code_alphabet</code> (<code>0215494C</code>). That is <code>S7LCX3JZE8FG4HBKWN52YPA6RTU9VMDQ</code>, the digits and capital letters without 0, 1, I and O. This gives 16 characters.
+
+In the emulator a best time of 1:23.456, written into memory, gave a code that held this time, the course, driver, kart, letters and the right check sum. 4:00.000, no time, or L and R swapped gave nothing. No code that reads such a string was found. <code>eu</code>, <code>jp</code>, <code>kr</code> and <code>demo_jp</code> have the same routines.
+
+[[Category:Mario Kart DS (technical)]]

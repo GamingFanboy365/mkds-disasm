@@ -32,7 +32,7 @@ arm9 02015d0c CTRDG_LockBus
 arm9 02015d8c CTRDG_RestoreBusTiming
 arm9 02015dc0 CTRDG_SetSlowBusTiming
 arm9 02015e08 CTRDG_InitState
-arm9 02015e48 CTRDG_TurnOffAfterPullOut
+arm9 02015e48 CTRDG_HaltAfterPullOut
 arm9 02015e68 CTRDG_PxiCallback
 arm9 02015ec8 CTRDG_StartupPxiCallback
 arm9 02015f04 CTRDG_ReadHeader
@@ -2492,8 +2492,6 @@ arm9 020dff74 mapobj_pull_point_def
 arm9 020dffd0 mapobj_pull_point_params_template
 arm9 020e001c lakitu_start_signal_offset
 arm9 020e004c lakitu_wrong_way_offset
-arm9 020e0064 lakitu_flag_offset
-arm9 020e007c lakitu_lap_board_offset
 arm9 020e0088 lakitu_hanger_text
 arm9 020e0098 lakitu_jg_main_text
 arm9 020e00fc lakitu_frame_up
@@ -5928,7 +5926,7 @@ arm9 020d7cdc kart_squash_kind1_height
 arm9 020d7d18 kart_squash_kind1_offset
 arm9 020d7d54 kart_squash_kind2_width
 arm9 020d7d90 kart_squash_kind2_length
-arm9 020d7e0c kart_respawn_back_by_driver
+arm9 020d7e0c kart_respawn_ahead_by_driver
 arm9 020d7e48 kart_surface_table
 arm9 020d7ea0 kart_regrow_scale_x
 arm9 020d7f04 kart_regrow_scale_y
@@ -6699,9 +6697,7 @@ arm9 020f998c g_lakituSmoothPos
 arm9 020f99d4 g_lakituKartPos
 arm9 020f99b0 g_lakituRescueOffset
 arm9 020f9a04 g_lakituFlyInPos
-arm9 020f99e0 g_lakituLapBoardOffset
 arm9 020f9a1c g_lakituFlyAwayPos
-arm9 020f99bc g_lakituFlagOffset
 arm9 020f99f8 g_lakituOldPos
 arm9 020f9a10 g_lakituWrongWayOffset
 arm9 020f9a28 g_lakituKartMove
@@ -8041,7 +8037,7 @@ arm7_b 0601355c WL_FlushQueue
 arm7_b 060135f4 WL_FlushAllQueues
 arm7_b 06013740 WL_DropStationFrames
 arm7_b 0601381c WL_StopQueue
-arm7_b 060138ac WL_FinishQueue
+arm7_b 060138ac WL_FinishQueueHead
 arm7_b 0601391c WL_ClearDataQueues
 arm7_b 060139cc WL_ClearMpFrame
 arm7_b 06013a24 WL_ClearReplies

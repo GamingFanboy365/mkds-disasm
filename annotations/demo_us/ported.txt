@@ -1114,7 +1114,7 @@ arm9 02082328 RaceMap_ToInt
 arm9 02082330 RaceMap_Sin
 arm9 02082348 RaceMap_Cos
 arm9 02082368 RaceMap_UpdateScroll
-arm9 020827c4 RaceMap_ReadPad
+arm9 020827c4 RaceMap_IsPadButtonHeld
 arm9 020827e0 RaceMap_IsButtonHeld
 arm9 020828f4 RaceMap_Mul64
 arm9 02082924 CourseMap_GetFinishPoint
@@ -2202,7 +2202,7 @@ arm9 020d8f54 kart_squash_kind1_height
 arm9 020d8f90 kart_squash_kind1_offset
 arm9 020d8fcc kart_squash_kind2_width
 arm9 020d9008 kart_squash_kind2_length
-arm9 020d9084 kart_respawn_back_by_driver
+arm9 020d9084 kart_respawn_ahead_by_driver
 arm9 020d90c0 kart_surface_table
 arm9 020d9118 kart_regrow_scale_x
 arm9 020d917c kart_regrow_scale_y
@@ -2978,9 +2978,7 @@ arm9 020facd0 g_lakituSmoothPos
 arm9 020fad18 g_lakituKartPos
 arm9 020facf4 g_lakituRescueOffset
 arm9 020fad48 g_lakituFlyInPos
-arm9 020fad24 g_lakituLapBoardOffset
 arm9 020fad60 g_lakituFlyAwayPos
-arm9 020fad00 g_lakituFlagOffset
 arm9 020fad3c g_lakituOldPos
 arm9 020fad54 g_lakituWrongWayOffset
 arm9 020fad6c g_lakituKartMove
@@ -4320,7 +4318,7 @@ arm7_b 0601355c WL_FlushQueue
 arm7_b 060135f4 WL_FlushAllQueues
 arm7_b 06013740 WL_DropStationFrames
 arm7_b 0601381c WL_StopQueue
-arm7_b 060138ac WL_FinishQueue
+arm7_b 060138ac WL_FinishQueueHead
 arm7_b 0601391c WL_ClearDataQueues
 arm7_b 060139cc WL_ClearMpFrame
 arm7_b 06013a24 WL_ClearReplies

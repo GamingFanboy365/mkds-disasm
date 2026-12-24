@@ -338,7 +338,7 @@ arm9 0200c504 CTRDG_RestoreBusTiming
 arm9 0200c530 CTRDG_SetSlowBusTiming
 arm9 0200c564 CTRDG_IsSameCartridge
 arm9 0200c61c CTRDG_InitState
-arm9 0200c644 CTRDG_TurnOffAfterPullOut
+arm9 0200c644 CTRDG_HaltAfterPullOut
 arm9 0200c658 CTRDG_PxiCallback
 arm9 0200c68c CTRDG_StartupPxiCallback
 arm9 0200c6b4 CTRDG_ReadHeader
@@ -1345,8 +1345,8 @@ arm9 02030610 GroupMemberPage_Clear
 arm9 02030624 GroupMemberPage_Fill
 arm9 02030644 GroupMemberPage_DrawChoices
 arm9 020306c4 GroupMemberPage_SlideItems
-arm9 020306f8 GroupMemberPage_GetCellCount
-arm9 02030700 GroupMemberPage_GetTextCount
+arm9 020306f8 GroupMemberPage_GetTextCount
+arm9 02030700 GroupMemberPage_GetCellCount
 arm9 02030708 LobbyPage_Vblank
 arm9 020307c8 LobbyPage_Exit
 arm9 020307f8 ChildLobbyPage_Update
@@ -1393,7 +1393,7 @@ arm9 020339f8 BattleResult_IsAskTimeReached
 arm9 02033a24 BattleResult_IsTimeUp
 arm9 02033a4c BattleResult_IsDraw
 arm9 02033a94 BattleResult_ReadPlaces
-arm9 02033c3c BattleResult_SortByWins
+arm9 02033c3c BattleResult_SortPlaces
 arm9 02033da0 BattleResult_SortByTeam
 arm9 02033e5c GhostReceivePage_Vblank
 arm9 02033f5c GhostReceivePage_Exit
@@ -4287,7 +4287,7 @@ arm9 020b2300 RaceMap_ToInt
 arm9 020b2308 RaceMap_Sin
 arm9 020b2320 RaceMap_Cos
 arm9 020b2340 RaceMap_UpdateScroll
-arm9 020b26d4 RaceMap_ReadPad
+arm9 020b26d4 RaceMap_IsPadButtonHeld
 arm9 020b26f0 RaceMap_IsButtonHeld
 arm9 020b2704 RaceMap_CalcScroll
 arm9 020b285c RaceMap_Mul64
@@ -4301,7 +4301,7 @@ arm9 020b3064 RaceMap_ToMapPixels
 arm9 020b30f4 RaceMap_KartToListScreen
 arm9 020b33a8 RaceMap_GetKartYaw
 arm9 020b33d4 RaceMap_GetIconAngle
-arm9 020b3498 RaceMap_IsLargeLayout
+arm9 020b3498 RaceMap_DoesSecondLayerRepeat
 arm9 020b354c RaceMap_HasSecondLayer
 arm9 020b363c RaceMap_Free
 arm9 020b3650 RaceMap_Init
@@ -7928,7 +7928,7 @@ arm9 0214ef1c kart_squash_kind1_offset
 arm9 0214ef58 kart_squash_kind2_width
 arm9 0214ef94 kart_squash_kind2_length
 arm9 0214efd0 kart_respawn_side_by_driver
-arm9 0214efd4 kart_respawn_back_by_driver
+arm9 0214efd4 kart_respawn_ahead_by_driver
 arm9 0214f010 kart_surface_table
 arm9 0214f068 kart_regrow_scale_x
 arm9 0214f0cc kart_regrow_scale_y
@@ -19330,7 +19330,7 @@ arm7_c 06014464 WL_FlushAllQueues
 arm7_c 06014554 WL_DropFramesForAddress
 arm7_c 060145f8 WL_DropStationFrames
 arm7_c 06014708 WL_StopQueue
-arm7_c 060147a0 WL_FinishQueue
+arm7_c 060147a0 WL_FinishQueueHead
 arm7_c 06014818 WL_ClearDataQueues
 arm7_c 060148d0 WL_ClearMpFrame
 arm7_c 06014930 WL_ClearReplies

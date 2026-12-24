@@ -43,7 +43,7 @@ Each program was split into functions, and the functions were paired by their in
 
 The names of some files differ too: the notice at the start, the title screen (<code>title_m1</code> or <code>title_m1_EU</code>) and the logo after the credits. Both cards contain all of these files; of 4594 files only the build file differs.
 
-The region number also decides how <code>RecordText_FormatResults</code> (<code>02116A4C</code>) writes a date, which characters the keyboard shows first, and what is stored in a ghost.
+The region number also decides how <code>RecordText_FormatDate</code> (<code>02116A4C</code>) writes a date, which characters the keyboard shows first, and what is stored in a ghost.
 
 == us and jp ==
 {| class="wikitable"

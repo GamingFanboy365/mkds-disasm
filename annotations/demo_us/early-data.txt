@@ -404,7 +404,7 @@ arm9 020e1500 obj_drum_rest_time_orders
 arm9 020e1548 obj_drum_flag_no_hit
 arm9 020e1574 mapobj_drum_params_template
 arm9 020e15a8 obj_drum_init_zero_vector
-arm9 020e15b8 item_released_from_ring_bit
+arm9 020e15b8 item_dropped_while_chased_bit
 arm9 020e15bc driver_item_button_held_bit
 arm9 020e15c0 driver_item_ready_bit
 arm9 020e15c4 driver_item_on_held_bit
@@ -445,7 +445,7 @@ arm9 020e1d24 finish_music_frames
 arm9 020e1d40 sound_memory_archive_data
 arm9 020e3104 fs_overlay_hash_key
 arm9 020e5144 sin_cos_table_from_180_degrees
-arm9 020e73b4 wireless_static_setup_functions
+arm9 020e73b4 static_setup_functions
 arm9 020e7470 g3d_projection_map_texture_command
 arm9 020e7474 g3d_projection_map_texture_param
 arm9 020e7478 g3d_environment_map_texture_command
@@ -1098,8 +1098,8 @@ arm9 020ecb34 spiny_shell_state_table
 arm9 020ecb64 spiny_shell_jg_shadow_nsbmd_name
 arm9 020ecb78 spiny_shell_koura_w_nsbmd_name
 arm9 020ecb8c bobomb_blast_sound_params
-arm9 020ecbb8 kart_driving_sound_limits
-arm9 020ecbbc sound_delay_sizes
+arm9 020ecbb8 kart_repeated_drive_sounds
+arm9 020ecbbc sound_queue_sizes
 arm9 020ecbf0 listener_kind4_distances
 arm9 020ecc00 listener_kind1_distances
 arm9 020ecc10 listener_kind7_distances
@@ -1108,7 +1108,7 @@ arm9 020ecc30 listener_kind2_distances
 arm9 020ecc40 listener_kind5_distances
 arm9 020ecc50 listener_kind0_distances
 arm9 020ecc60 listener_kind3_distances
-arm9 020ecc78 kart_driving_sound_priorities
+arm9 020ecc78 kart_driving_sound_extra_distances
 arm9 020ecc90 surface_hit_sounds
 arm9 020eccac surface_drive_sounds
 arm9 020ecd44 surface_sound_columns
@@ -1313,7 +1313,7 @@ arm9 020f9ac8 g_objCourseSoundLogicClass
 arm9 020f9acc g_objBattleBalloonLogicClass
 arm9 020f9ad0 g_objBattleBalloonRenderClass
 arm9 020f9ad4 g_objBattleBalloonAxisTenth
-arm9 020f9ae0 g_objBattleBalloonAxisHalf
+arm9 020f9ae0 g_objBattleBalloonHalfCameraPos
 arm9 020f9aec g_objBattleBalloonModels
 arm9 020f9b0c g_kartBalloons
 arm9 020f9b18 g_e3TitleSoundHandle
@@ -1369,7 +1369,7 @@ arm9 020fab08 g_itemBoxTurnTable
 arm9 020fab10 g_modelBoxShadow
 arm9 020fab14 g_itemBoxQuestionTurnTable
 arm9 020fab20 g_objMovingItemBoxShadowScaleJg
-arm9 020fab24 g_objMovingItemBoxBobStep
+arm9 020fab24 g_objMovingItemBoxBobHeight
 arm9 020fab28 g_objMovingItemBoxShadowScale
 arm9 020fab34 g_modelLavaBubble
 arm9 020fab3c g_objLavaBubbleRenderClass
@@ -1386,7 +1386,7 @@ arm9 020fabf0 g_thrownStonesCount
 arm9 020fabf4 g_thrownStonesList
 arm9 020fac40 g_lakituDriver
 arm9 020fac5c g_lakituFlyAwayHeight
-arm9 020fac78 g_lakituViewHeight
+arm9 020fac78 g_lakituHeight
 arm9 020fac8c g_lakituFlyAwaySpeed
 arm9 020facb4 g_lakituLight
 arm9 020fad30 g_lakituStartSignalOffset
@@ -1399,7 +1399,7 @@ arm9 020faf98 g_lakituModel
 arm9 020fb000 g_lakituShadowModel
 arm9 020fb0f4 g_spinyBlastRadiusSquared
 arm9 020fb100 g_spinyShellShadowModel
-arm9 020fb184 g_soundDelays
+arm9 020fb184 g_soundQueues
 arm9 020fb1b4 g_listenerCurves
 arm9 020fb1d0 g_listenerKind1Curve
 arm9 020fb1ec g_listenerKind2Curve

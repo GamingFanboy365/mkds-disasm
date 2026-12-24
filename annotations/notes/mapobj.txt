@@ -319,7 +319,8 @@ Boss_SetState:
   +A8 free for the boss  +AC hits taken, or levels, counted down from 0
   +B0 frames in this state  +B4 counts down once for each state
   +B8 five emitters of 0x18  +148 route  +14C route point  +150 priority
-  +154/158 update of the state  +15C next state
+  +158 update of the state, runs each frame
+  +15C update of a new state, moved to +158
   +160 scale wanted, step  +168 alpha, wanted, step
   +174 speed, wanted, step  +180 turn mode  +184 facing  +188 look target
   +194 turn speed, wanted, step  +1A0 angle  +1A4 move mode

@@ -71,7 +71,7 @@ arm9 020906b0 MapObj_LoadCourseFile
 arm9 020906e4 MapObj_LoadCommonFile
 arm9 020908e0 MapObj_PlayLoopSound
 arm9 02090b68 MapObj_ReleaseClasses
-arm9 02090c8c CourseWater_GetState
+arm9 02090c8c CourseWater_GetHeightSine
 arm9 02090ccc CourseWater_HasSurface
 arm9 02091508 MapObj_DisableTimed
 arm9 0209188c MapObj_InitAll
@@ -193,7 +193,7 @@ arm9 020a76a4 LakituState_IdleInit
 arm9 020a8464 Lakitu_Draw
 arm9 020a8b10 Lakitu_Load
 arm9 020a8e34 Lakitu_Init
-arm9 020a9374 Lakitu_PlaceCurvePoints
+arm9 020a9374 Lakitu_InitOffsets
 
 # items
 arm9 020aca78 Shell_LaunchOnRoute

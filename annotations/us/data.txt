@@ -34,8 +34,8 @@ arm9 021534bc character_page_places_8
 arm9 021534dc character_page_places_9
 arm9 02153500 character_page_places_10
 arm9 02153528 character_page_places_11
-arm9 021537dc kart_page_picture_palettes
-arm9 021539e0 wifi_course_vote_digit_palettes
+arm9 021537dc kart_page_picture_cells
+arm9 021539e0 wifi_course_vote_digit_cells
 arm9 02153a4c wifi_course_vote_courses
 arm9 02153d20 group_member_page_choice_items
 arm9 02153d44 lobby_page_first_player_items
@@ -56,10 +56,10 @@ arm9 021540c8 course_order_battle_courses_guest
 arm9 021540d4 course_order_battle_courses
 arm9 02154108 course_order_cups
 arm9 02154128 course_order_cup_courses
-arm9 021541ac archive_mount_table
+arm9 021541ac scene_archive_unused_sizes
 arm9 021543e4 archive_slot_mounts_next
 arm9 021543e8 archive_slot_preloaded_numbers
-arm9 021543f4 archive_slot_mounts
+arm9 021543f4 archive_slot_unused_sizes
 arm9 0215470c remote_fs_empty_request
 arm9 0215472c local_net_download_program
 arm9 02154768 local_net_ghost_test_text
@@ -376,7 +376,7 @@ arm9 0215877c obj_lava_bubble_flag_hidden
 arm9 0215881c obj_koopa_block_flag_no_hit
 arm9 021588f0 moving_part_cylinder_side_x_axis
 arm9 021588fc moving_part_cylinder_edge_x_axis
-arm9 02158908 path_cursor_default_acceleration
+arm9 02158908 path_cursor_base_speed
 arm9 02158a50 obj_traffic_flag_no_hit
 arm9 02158b7c obj_monty_mole_flag_spins_slow_karts
 arm9 02158bb4 obj_monty_mole_flag_no_hit
@@ -422,7 +422,7 @@ arm9 0215c56c record_erase_page_details_label_heights
 arm9 0215c584 record_erase_page_details_label_numbers
 arm9 0215c59c record_erase_page_details_label_widths
 arm9 0215c5b4 ui_row_bounce_offsets
-arm9 0215c5d0 wait_mark_palettes
+arm9 0215c5d0 wait_mark_cells
 arm9 0215c5d8 menu_choices_default_karts
 arm9 0215c7d0 cup_page_label_items
 arm9 0215c7d8 cup_page_label_numbers
@@ -468,8 +468,8 @@ arm9 0215cd18 rule_page_engine_classes
 arm9 0215cd28 rule_page_cpu_levels
 arm9 0215ce0c rule_page_row_rects_versus
 arm9 0215ce70 rule_page_row_rects_battle
-arm9 0215ced4 cup_name_palettes
-arm9 0215cee4 cup_mark_palettes
+arm9 0215ced4 cup_name_cells
+arm9 0215cee4 cup_mark_cells
 arm9 0215cef4 cup_picture_page_label_widths
 arm9 0215cf04 cup_picture_page_label_items
 arm9 0215cf0c cup_picture_page_label_numbers
@@ -478,7 +478,7 @@ arm9 0215cf2c cup_picture_page_cup_numbers
 arm9 0215cf4c cup_picture_page_course_messages
 arm9 0215cf8c cup_picture_page_cup_courses
 arm9 0215d00c trophy_icon_grade_palettes
-arm9 0215d014 trophy_icon_cup_palettes
+arm9 0215d014 trophy_icon_cup_cells
 arm9 0215d024 ui_cell_shape_tile_counts
 arm9 0215d044 msg_window_text_boxes
 arm9 0215d0b4 return_button_pressed_offsets
@@ -536,7 +536,7 @@ arm9 02161954 g3d_billboard_y_position
 arm9 02161960 g3d_billboard_y_scale
 arm9 021619fc vram_frame_compressed_region_order
 arm9 02161a04 vram_frame_region_order
-arm9 02161a90 vram_list_compressed_ranges
+arm9 02161a90 vram_list_slot_sizes
 arm9 02161ac0 particle_polygon_draw_functions
 arm9 02161ac8 particle_polygon_rotate_functions
 arm9 02161ad8 g_micSignalMode
@@ -1040,7 +1040,7 @@ arm9 021656a8 camera_handheld_shake_scale
 arm9 021656ac camera_handheld_distance_factor
 arm9 021656b0 camera_handheld_position_follow_rate
 arm9 021656bc camera_handheld_speed_damping
-arm9 021656c0 camera_collision_diameter
+arm9 021656c0 camera_collision_size
 arm9 021656c4 kart_camera_drift_offset
 arm9 021656c8 camera_handheld_shake_strength
 arm9 021656cc camera_handheld_spring_strengths
@@ -1126,7 +1126,7 @@ arm9 02166720 mkd_ef_burner_nsbmd_name
 arm9 02166734 mkd_ef_burner_nsbta_name
 arm9 02166748 nskiller2_nsbmd_name
 arm9 02166758 nskiller2_s_nsbmd_name
-arm9 0216676c obj_cannon_sound_and_particles
+arm9 0216676c obj_cannon_sound_parameters
 arm9 021667b0 nskiller1_nsbmd_name
 arm9 021667f4 teresa_nsbmd_name
 arm9 02166804 teresa_nsbtp_name
@@ -1413,7 +1413,7 @@ arm9 0216c2a4 lakitu_jg_flag_nsbmd
 arm9 0216c2b4 lakitu_jg_flag_nsbca
 arm9 0216c2c4 lakitu_jg_reverse_nsbmd
 arm9 0216c2d8 lakitu_jg_reverse_nsbma
-arm9 0216c3b4 g_objDrawSceneMatrix
+arm9 0216c3b4 g_objDrawSavedAlpha
 arm9 0216c3b8 obj_wood_box_init_up_vector
 arm9 0216c3e4 woodbox1_nsbmd_name
 arm9 0216c3f4 knock_away_state_table
@@ -1873,7 +1873,7 @@ arm9 0216f280 friend_key_format_login_name_format
 arm9 0216f290 friend_key_base32_digits
 arm9 0216f2b4 friend_code_to_text_format
 arm9 0216f2bc fs_overlay_table_hash
-arm9 0216f2d0 fs_overlay_key_mask
+arm9 0216f2d0 fs_overlay_hashes
 
 # arm9, variables
 arm9 0216f3a8 g_blockTransferState
@@ -1883,7 +1883,7 @@ arm9 0216f3b4 g_blockTransferSendBlockSize
 arm9 0216f3b8 g_blockTransferItemList
 arm9 0216f3bc g_blockTransferContext
 arm9 0216f458 g_blockTransferCommandQueue
-arm9 0216fc10 g_downloadParentLastFileNumber
+arm9 0216fc10 g_downloadParentNextFileNumber
 arm9 0216fc14 g_downloadBeaconUnlockCallback
 arm9 0216fc18 g_downloadBeaconLockCallback
 arm9 0216fc1c g_downloadBeaconReceived
@@ -1895,7 +1895,7 @@ arm9 0216fd80 g_downloadParentPort
 arm9 0216fd84 g_downloadParentWirelessWork
 arm9 0216fda0 g_downloadParentScanSettings
 arm9 0216fdc4 g_downloadChildInitialized
-arm9 0216fdd0 g_downloadMessageNextPiece
+arm9 0216fdd0 g_downloadMessageCurrentPiece
 arm9 0216fdd4 g_downloadMessageChildPieces
 arm9 0216fdd8 g_downloadMessagePieceSizes
 arm9 0216fde4 g_ctrdgState
@@ -1926,8 +1926,8 @@ arm9 021718e4 g_g3dMixPositionMatrices
 arm9 02171924 g_g3dMixNormalMatrices
 arm9 021731f0 g_vramFrameTextureRegionCount
 arm9 021731f4 g_vramFramePalettes
-arm9 02173214 g_vramListCompressedTextures
-arm9 02173218 g_vramListTextures
+arm9 02173214 g_vramListTextures
+arm9 02173218 g_vramListCompressedTextures
 arm9 0217321c g_vramListTexturePool
 arm9 02173230 g_vramListPalettes
 arm9 02173234 g_vramListPalettePool
@@ -1938,7 +1938,7 @@ arm9 02173264 g_wvrCallback
 arm9 02173270 g_micSignalParams
 arm9 02173274 g_micSignalIsRunning
 arm9 0217328c g_sndInitialized
-arm9 021732b4 g_sndFirstAppendedCommand
+arm9 021732b4 g_sndLastPendingCommand
 arm9 021732b8 g_sndLastFreeCommand
 arm9 021732bc g_sndWaitingReadPos
 arm9 021732c0 g_sndWaitingWritePos
@@ -1965,14 +1965,14 @@ arm9 02175652 g_padsTouchY
 arm9 02175654 g_padsTouchDown
 arm9 0217565c g_padsTouchWasDown
 arm9 02175660 g_padsTouchUpFrames
-arm9 02175db8 g_remoteFsReadQueue
+arm9 02175db8 g_remoteFsReadThread
 arm9 02175e84 g_remoteFsWork
 arm9 0217a9f0 g_overlayManager
 arm9 0217ac8c g_cameraSettingsChanged
 arm9 0217b0b8 g_objGhostCount
 arm9 0217b18c g_objHitSoundWallParams
-arm9 0217b1e8 g_objBattleBalloonAxisEighth
-arm9 0217b1f4 g_objBattleBalloonAxisHalf
+arm9 0217b1e8 g_objBattleBalloonEighthCameraPos
+arm9 0217b1f4 g_objBattleBalloonHalfCameraPos
 arm9 0217b200 g_objShineSpinPhase
 arm9 0217b214 g_softKeysOriginX
 arm9 0217b218 g_softKeysOriginY
@@ -2024,7 +2024,7 @@ arm9 0217b498 g_mapObjSyncedRandom
 arm9 0217b49c g_mapObjRandom
 arm9 0217b4c0 g_mapObjIsTrialOrOnline
 arm9 0217b4d4 g_mapObjEmitterReach
-arm9 0217b4e0 g_mapObjViewShadowOrigin
+arm9 0217b4e0 g_mapObjViewCameraPos
 arm9 0217b530 g_mapObjViewFrustum
 arm9 0217b588 g_hitListFoundCount
 arm9 0217b58c g_hitListNextFree
@@ -2036,14 +2036,14 @@ arm9 0217b5a0 g_hitListSortedByMin
 arm9 0217b5a4 g_hitListFoundOwners
 arm9 0217b5a8 g_hitListFreeStack
 arm9 0217b5ac g_hitListFoundNumbers
-arm9 0217b654 g_waterLevelObject
-arm9 0217b658 g_courseWaterModel
+arm9 0217b654 g_objWaterLevelData
+arm9 0217b658 g_objCourseWaterData
 arm9 0217b65c g_courseWaterObject
 arm9 0217b67c g_objThwompDrawMatrix
 arm9 0217b6dc g_objItemBoxSpinAngle
 arm9 0217b700 g_objItemBoxDrawMatrix
 arm9 0217b730 g_objMovingItemBoxBobPhase
-arm9 0217b734 g_objMovingItemBoxBobStep
+arm9 0217b734 g_objMovingItemBoxBobHeight
 arm9 0217b73c g_objMovingItemBoxShadowScaleJg
 arm9 0217b740 g_objMovingItemBoxShadowScale
 arm9 0217b7ac g_animBridge
@@ -2053,8 +2053,8 @@ arm9 0217b7c0 g_modelRotaryBridge
 arm9 0217b7cc g_modelRotaryRoom
 arm9 0217b7e0 g_objCheepCheepDrawMatrix
 arm9 0217b858 g_lakituCurveSwayPhase
-arm9 0217b8b4 g_lakituViewHeight
-arm9 0217b8bc g_lakituViewWidth
+arm9 0217b8b4 g_lakituHeight
+arm9 0217b8bc g_lakituWidth
 arm9 0217b8d8 g_lakituIsMirrored
 arm9 0217b940 g_lakituRescueOffset
 arm9 0217b958 g_lakituLapBoardOffset
@@ -2066,7 +2066,7 @@ arm9 0217ba98 g_lakituFrame
 arm9 0217bb08 g_lakituCurvePoints
 arm9 0217bb68 g_lakituCurveCursor
 arm9 0217bbc8 g_objDrawPolygonAttr
-arm9 0217bbd0 g_objWoodBoxHeld
+arm9 0217bbd0 g_objWoodBoxReturning
 arm9 0217c5e0 g_fakeBoxTiltMatrix
 arm9 0217c610 g_booEaseFactors
 arm9 0217c618 g_screenSplatDriver
@@ -2077,7 +2077,7 @@ arm9 0217c644 g_screenSplatBumperModel
 arm9 0217c664 g_screenSplatInkModel
 arm9 0217c684 g_screenSplatProjection
 arm9 0217c728 g_carriedBoxScales
-arm9 0217c78c g_raceSoundPaused
+arm9 0217c78c g_pauseSoundHandle
 arm9 0217c848 g_soundCommonArchive
 arm9 0217ca4c g_emitterReaches
 arm9 0217d080 g_soundMainArchive
@@ -2093,7 +2093,7 @@ arm9 0217d358 g_cupPicturePage
 arm9 0217d35c g_trophyIcon
 arm9 0217d368 g_wifiMatchFilter
 arm9 0217d3dc g_sceneKeyboard
-arm9 0217d3e4 g_busyIcon
+arm9 0217d3e4 g_menuSignal
 arm9 0217d3e8 g_noticeScreen
 arm9 0217d3fc g_soundInitialized
 arm9 0217d400 g_soundBeforeSleepEntry
@@ -2101,7 +2101,7 @@ arm9 0217d40c g_soundAfterSleepEntry
 arm9 0217d424 g_soundPlayFreeList
 arm9 0217d430 g_soundPlayPriorityList
 arm9 0217dcfc g_waveStreamList
-arm9 0217dd08 g_soundPanVolumes
+arm9 0217dd08 g_soundChannelVolumeOffsets
 arm9 0217dd88 g_soundCaptureThreadReady
 arm9 0217dd8c g_waveStreamMessagePos
 arm9 0217dd90 g_waveStreamQueue
@@ -2232,7 +2232,7 @@ ov0 021b0c24 wifi_vs_setting_page_wifi_vs_setting_s_nce_ncer_name
 ov0 021b0c40 wifi_vs_setting_page_wifi_vs_setting_s_o_nclr_name
 ov0 021b0c5c wifi_vs_setting_page_wifi_bmg_name
 ov0 021b0c68 wifi_vs_setting_page_common_bmg_name
-ov0 021b0c78 wifi_matching_page_x_x_x_text
+ov0 021b0c78 wifi_matching_page_empty_slot_label_sizes
 ov0 021b0ca4 wifi_matching_page_reveal_text_scale
 ov0 021b0cc4 wifi_matching_page_reveal_emblem_scale
 ov0 021b0cec wifi_matching_page_wifi_vs_matching_s_b_ncgr_name
@@ -2933,17 +2933,17 @@ ov0 021b4c40 g_wifiCoursePage
 ov0 021b4c44 g_wifiFriendCodePage
 ov0 021b4c48 g_wifiOwnCodePage
 ov0 021b4c4c g_wifiLeavePage
-ov0 021b4c54 g_nasAuthNewId
+ov0 021b4c54 g_nasAuthId
 ov0 021b4c68 g_httpStartOption
-ov0 021b4c74 g_netCheckReplyValues
+ov0 021b4c74 g_netCheckHttpSettings
 ov0 021b4cc4 g_apConnectWork
-ov0 021b4cc8 g_apConnectSetupWork
-ov0 021b4ccc g_apConnectScanWork
+ov0 021b4cc8 g_apConnectIpSettings
+ov0 021b4ccc g_apConnectNetCheckSettings
 ov0 021b4cd4 g_serverNextTokenPos
 ov0 021b4cec g_availableHostOverride
 ov0 021b4d2c g_onlineGameName
 ov0 021b4d70 g_availableAddress
-ov0 021b4d74 g_availableReplyMagic
+ov0 021b4d74 g_availableServerIp
 ov0 021b4d78 g_availableRequest
 ov0 021b4d7d g_availableRequestName
 ov0 021b4dc4 g_onlineSocketHostAliases
@@ -2970,12 +2970,12 @@ ov0 021b5288 g_natPunchReceived
 ov0 021b548c g_onlineTransportError
 ov0 021b5618 g_onlineLoginCallbackArgument
 ov0 021b5620 g_onlineLoginCallback
-ov0 021b5628 g_onlineMatchTwoReadyFlags
-ov0 021b5f58 g_socketStackMode
+ov0 021b5628 g_onlineMatchCloseFlags
+ov0 021b5f58 g_socketStackYieldTime
 ov0 021b5f5c g_socketStackAddress
 ov0 021b5f60 g_socketStackFlags
-ov0 021b5fbc g_socketDatagramCounts
-ov0 021b5fd8 g_socketHostAliases
+ov0 021b5fbc g_socketDatagramDropCounts
+ov0 021b5fd8 g_socketHostAddressList
 ov0 021b7360 g_tcpIpTimerThreadStackEnd
 
 # ov1, data
@@ -3134,7 +3134,7 @@ ov1 021a8278 record_grand_prix_page_common_bmg_name
 ov1 021a82b8 record_time_trial_page_common_bmg_name
 ov1 021a82c4 record_time_trial_page_ghost_bmg_name
 ov1 021a82d0 record_time_trial_page_record_bmg_name
-ov1 021a82dc record_time_trial_page_no_total_wide_text
+ov1 021a82dc record_time_trial_page_no_best_lap_wide_text
 ov1 021a8318 timeattack_top_menu_s_bnbl_name_ptr
 ov1 021a831c timeattack_top_menu_s_nce_ncer_name_ptr
 ov1 021a8320 timeattack_top_menu_s_nce_ncgr_name_ptr
@@ -3394,7 +3394,7 @@ ov1 021a9980 mission_run_boss_icon_s_nce_ncer_name
 
 # ov1, variables
 ov1 021a9b6c g_mapIcon068
-ov1 021a9b74 g_objCoinSpinAngle
+ov1 021a9b74 g_objCoinSpinIndex
 ov1 021a9b80 g_bossShadowToggle
 ov1 021a9bb4 g_optionTopPage
 ov1 021a9bb8 g_recordGrandPrixPage
@@ -3410,7 +3410,7 @@ ov1 021a9bdc g_optionEmblemPage
 ov1 021ca3e0 g_endingScene
 ov1 021ca3e4 g_nicknameOam
 ov1 021ca3e8 g_optionOam
-ov1 021ca3ec g_endingOam
+ov1 021ca3ec g_sceneEndingWork
 ov1 021ca3f0 g_missionLevelPage
 ov1 021ca3f4 g_missionStagePage
 ov1 021ca3f8 g_engineClassPage

@@ -54,7 +54,7 @@ arm9 020f3334 g_padsMenuPadTouchBase
 arm9 020f78a0 g_remoteFsPlayerMaskBase
 arm9 020f8848 g_raceHud
 arm9 020f9150 g_scriptVariableNameBuffer
-arm9 020f95b0 g_mapIcon410List
+arm9 020f95b0 g_mapIcon19AList
 arm9 020f95b4 g_mapIcon0CDState
 arm9 020f95b8 g_mapKartIcons
 arm9 020fa2d8 g_stderrBuffer

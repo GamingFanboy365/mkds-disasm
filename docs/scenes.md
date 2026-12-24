@@ -118,8 +118,9 @@ The start function copies a table of callbacks and gives it to `Scene_Run`
 A scene runs as a task with a heap of its own (`Task_Run`, `020364F8`). When it ends
 the heap is destroyed as a whole, so nothing has to be freed piece by piece. During fade in and fade out the
 update function is called without a request structure, so it draws but reacts to
-nothing. `g_sceneRunner` (`021759AC`) holds the phase (`+10C`): 0 init, 1 first
-frame, 2 running, 3 fade out, 4 waiting for the other consoles, 5 exit, 6 idle.
+nothing. `g_sceneRunner` (`021759AC`) holds the phase (`+10C`): 0 init, 1 waiting
+until all consoles are ready, 2 running, 3 fade out, 4 closing the link and waiting for
+the save before the logo, 5 exit, 6 idle.
 
 `Scene_Run` also takes care of what can interrupt any scene:
 

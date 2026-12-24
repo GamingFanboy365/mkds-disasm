@@ -63,9 +63,9 @@ UsbConnector_StepReport:
 
 g_moveParent:
   Sending the settings to another DS.
-  +0xA90 phase: 1 idle, 2 choose a channel, 3 send the program, 4 wait for
-  an answer, 5 another system asks, 6 accepted, 7 prepare, 8 to 0xB send,
-  0xC done, 0x22 ended.
+  +0xA90 phase: 1 idle, 2 choose a channel, 3 start download
+  play, 4 wait for another system, 5 one asks, 6 accepted, the program is sent,
+  7 prepare, 8 to 0xA send the settings, 0xB finish, 0xC done, 0x22 ended.
 
 MoveParent_Exchange:
   0x400 bytes of settings in pieces of 0x40. The other side answers with a
@@ -73,7 +73,8 @@ MoveParent_Exchange:
   0xFF are failures.
 
 MoveLink_PickChannel:
-  Takes the channel with the least traffic of those that were measured.
+  Draws one at random from a mask of channels. MoveLink_OnMeasured has put the
+  channels with the least traffic into the mask.
 
 g_moveLinkPrint:
   Pointer to a print function for debugging. Nothing in this overlay sets

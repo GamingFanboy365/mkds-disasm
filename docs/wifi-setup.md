@@ -77,7 +77,8 @@ as well, the program asks whether to look for a different one.
 The settings can be moved to another console that has no copy of the game
 running:
 
-1. `MoveLink_PickChannel` measures the channels and takes the quietest.
+1. `MoveLink_StartMeasuring` measures the channels and `MoveLink_PickChannel` takes one
+   of the quietest at random.
 2. `MoveBoot_` sends `child.srl` by download play.
 3. `MoveLink_` connects to the started program, and `MoveParent_` sends 0x400
    bytes of settings in pieces of 0x40. The other side answers every piece.

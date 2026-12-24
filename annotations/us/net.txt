@@ -571,7 +571,7 @@ arm9 0216fdc8 g_downloadChild
 arm9 0216fdcc g_downloadChildWireless
 
 # wireless driver calls (requests go to the ARM7 as FIFO messages with a command number)
-arm9 02142540 Wireless_RunStaticSetup
+arm9 02142540 C_RunStaticSetup
 arm9 0214259c Wireless_GetStatus
 arm9 021425cc Wireless_ClearFifoFlag
 arm9 021425e8 Wireless_OnFifoMessage
@@ -676,7 +676,7 @@ arm9 0204d6f4 RemoteFs_LoadTables
 arm9 0204dab8 RemoteFs_ArchiveProc
 arm9 0204db40 RemoteFs_WriteFails
 arm9 0204db48 RemoteFs_CopyTable
-arm9 021759b8 g_remoteFsThread
+arm9 021759b8 g_remoteFsReadThreadStack
 arm9 02175ea0 g_remoteFs
 
 # local wireless: game side state machine (role, state, running step, error)
@@ -745,10 +745,10 @@ arm9 0204f8a0 LocalNet_SetRemoteFsPlayers
 arm9 0204f938 LocalNet_MakeGhostBeacon
 arm9 0204fb40 LocalNet_MakeRaceBeacon
 arm9 0204fcec LocalNet_GetPlayerName
-arm9 0204fe1c LocalNet_GetParentPlayerCount
+arm9 0204fe1c LocalNet_GetParentChildCount
 arm9 0204fe90 LocalNet_IsParentDownload
 arm9 0204ff14 LocalNet_GetParentName
-arm9 0204ffbc LocalNet_IsInRace
+arm9 0204ffbc LocalNet_IsInSyncedScene
 arm9 0204ffe8 LocalNet_GetPlayerButtons
 arm9 02050034 LocalNet_SetPlayerMask
 arm9 02050064 LocalNet_SlotToAid
@@ -756,7 +756,7 @@ arm9 02050080 LocalNet_AssignSlots
 arm9 020501b0 LocalNet_ChooseParent
 arm9 02050300 LocalNet_OnMessageSent
 arm9 02050320 LocalNet_SendWord
-arm9 020503cc LocalNet_SendPlayerIcon
+arm9 020503cc LocalNet_SendPlayerUnlocks
 arm9 020504a4 LocalNet_SendPlayerName
 arm9 020505a8 LocalNet_SendSignal
 arm9 02050650 LocalNet_SendFrame
@@ -822,8 +822,8 @@ arm9 02053fa8 LocalNet_ClearPlayers
 arm9 02054208 LocalNet_ClearRaceFrames
 arm9 020545e8 LocalNet_Create
 arm9 0205465c LocalNet_GetGhostTransferStatus
-arm9 020546d8 LocalNet_BeginRaceSync
-arm9 02054754 LocalNet_IsRaceSynced
+arm9 020546d8 LocalNet_BeginSceneSync
+arm9 02054754 LocalNet_IsSceneSynced
 arm9 02054938 LocalNet_StepReceiveItem
 arm9 02054aa0 LocalNet_UpdateTransfer
 arm9 02054b44 LocalNet_StepTransferSync
@@ -1427,7 +1427,7 @@ ov0 02198828 Transport_NewOutgoing
 ov0 02198848 Transport_GetUserData
 ov0 02198870 Transport_SetUserData
 ov0 021988a0 Transport_SetUnknownPacketCallback
-ov0 021988a4 Transport_GetRemoteIp
+ov0 021988a4 Transport_GetSocketHandle
 ov0 021988a8 Transport_GetSendBufferFree
 ov0 021988b0 Transport_GetLocalPort
 ov0 021988b4 Transport_CloseAll

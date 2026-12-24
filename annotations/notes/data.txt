@@ -28,7 +28,7 @@ camera_distance_table:
 
 archive_slot_preloaded_numbers:
   Column of a table with 0x18 bytes for each archive slot. The labels from
-  archive_slot_mounts_next to archive_slot_mounts are other columns.
+  archive_slot_mounts_next to archive_slot_unused_sizes are other columns.
 
 http_root_certificates:
   List of 11 pointers. Each record has the name of the issuer, the length

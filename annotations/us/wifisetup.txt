@@ -50,7 +50,7 @@ ov3 021b8950 Aoss_ParseWepSettings
 ov3 021b8ab4 Aoss_ReadLittleEndian
 ov3 021b8ad8 Aoss_ParseHelloReply
 ov3 021b8bb0 Aoss_CheckReplyId
-ov3 021b8c04 Aoss_CheckPeerId
+ov3 021b8c04 Aoss_CheckSessionId
 ov3 021b8c4c Aoss_DecodePacket
 ov3 021b8d5c Aoss_HandleFinishReply
 ov3 021b8e20 Aoss_HandleSettingsReply

@@ -31,7 +31,7 @@ Everything is in <code>dwc/utility.bin</code>, which is a file system of its own
 == Screens ==
 There are 34 screens, <code>SetupScr</code>… in the names. Each is a chain of steps, and <code>g_wifiSetupStep</code> (<code>021DA13C</code>) points to the step that runs once per frame: Enter, LoadGraphics, FadeIn, ButtonsIn, Run, Leave, FadeOut.
 
-The settings being edited are in <code>g_setupConfig</code>, 0x6F8 bytes: four entries of 0x100 bytes as in the flash memory of the console, three for access points and one page for the Wi-Fi ID, then a copy of the entry in work.
+The settings being edited are in <code>g_setupConfig</code>, 0x6F8 bytes: four entries of 0x100 bytes as in the flash memory of the console, three for access points and one more page, then a copy of the entry in work. The Wi-Fi ID is at <code>+F0</code> of the first two entries, 14 bytes.
 
 {| class="wikitable"
 ! Offset in an entry !! Meaning
@@ -64,7 +64,7 @@ The main program checks the same entries when the console starts (<code>WifiConf
 == Transfer to another console ==
 <code>MoveParent_Update</code> (<code>021D0EA0</code>) runs the phases:
 
-# Channel: <code>MoveLink_PickChannel</code> (<code>021CFE00</code>) takes the quietest channel.
+# Channel: <code>MoveLink_PickChannel</code> (<code>021CFE00</code>) takes one of the quietest channels at random.
 # Program: <code>MoveBoot_</code> sends <code>child.srl</code> by download play.
 # Settings: <code>MoveLink_</code> connects to the started program, and 0x400 bytes of settings follow in pieces of 0x40. Every piece is answered.
 # If all went well, the settings here are erased and the console turns off.

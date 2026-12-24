@@ -92,8 +92,8 @@ arm9 020843f8 RaceHudArt_GetLapTimeCell
 arm9 020886ac MapIcons_GetInverseScale
 arm9 020886c0 MapIcons_GetScale
 arm9 020886d4 MapIcons_GetLayer
-arm9 0208c818 MapIcon410_Update
-arm9 0208c970 MapIcon410_Free
+arm9 0208c818 MapIcon19A_Update
+arm9 0208c970 MapIcon19A_Free
 arm9 0208c9a0 MapIcon0CD_Draw
 arm9 0208d3d4 MapIcon0CD_Free
 arm9 0208d434 MapKartIcons_Draw

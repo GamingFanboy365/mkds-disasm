@@ -63,7 +63,7 @@ arm9 020d3d10 CourseWaterLevel_IsBelow
 arm9 020d3d48 CourseWater_GetHeightAbove
 arm9 020d3d94 CourseWater_HasSurface
 arm9 020d3dbc CourseWater_GetPhase
-arm9 020d3dd8 CourseWater_GetState
+arm9 020d3dd8 CourseWater_GetHeightSine
 arm9 020d3df4 CourseWater_GetHeightAboveSea
 arm9 020d3e18 CourseWater_Exists
 arm9 020d4970 CourseWaterLevel_Set
@@ -214,7 +214,7 @@ arm9 02042410 CourseMap_ReadEnemyPaths
 arm9 02042280 CourseMap_ReadAreas
 arm9 02042170 CourseMap_ReadCameras
 arm9 020422c4 CourseMap_CountMissionEndAreas
-arm9 02042320 CourseMap_CountResyncAreas
+arm9 02042320 CourseMap_CountReturnAreas
 arm9 0204236c CourseMap_ListHideAreas
 arm9 020423fc CourseMap_GetArea
 arm9 02042044 CourseMap_GetRoutePoint
@@ -280,7 +280,7 @@ arm9 020ea7cc ObjDraw_ModelWithAlpha
 arm9 020e6488 Billboard_New
 arm9 020e64b8 Billboard_Init
 arm9 020e6a18 Billboard_Begin
-arm9 020e6cbc Billboard_LoadMatrixAt
+arm9 020e6cbc ObjDraw_PlaceUpright
 arm9 020e5348 ObjDraw_ShadowWithAlpha
 arm9 020ead80 HitTest_SphereCylinder
 
@@ -408,7 +408,7 @@ arm9 0217b84c g_pullPointPositions
 arm9 020ebef8 ObjWoodBox_Break
 arm9 020deb2c ItemBox_GiveItem
 arm9 020da820 ObjGoomba_DropItem
-arm9 02043078 CourseMap_MeasureItemRouteFrom
+arm9 02043078 CourseMap_MeasureCheckpointPathsFrom
 arm9 02091f24 ObjCoffin_Cos
 arm9 02091f44 ObjCoffin_MulFx
 arm9 02091f54 ObjCoffin_Sin
@@ -1626,12 +1626,12 @@ ov1 02183830 BossDonketu_EnterPlayerLost
 ov1 02183860 BossDonketu_FallOff
 ov1 02183874 BossDonketu_EnterWalk
 ov1 0218398c BossDonketu_EnterReturn
-ov1 02183ab8 BossDonketu_EnterCharge
-ov1 02183b7c BossDonketu_EnterPause
-ov1 02183be8 BossDonketu_EnterChargeEnd
-ov1 02183c34 BossDonketu_EnterSlowDown
-ov1 02183ca8 BossDonketu_EnterChase
-ov1 02183d74 BossDonketu_UpdateChase
+ov1 02183ab8 BossDonketu_EnterTurnToPlayer
+ov1 02183b7c BossDonketu_EnterFirstCharge
+ov1 02183be8 BossDonketu_EnterWindUp
+ov1 02183c34 BossDonketu_EnterCharge
+ov1 02183ca8 BossDonketu_EnterSlowDown
+ov1 02183d74 BossDonketu_UpdateSlowDown
 ov1 02183dcc BossDonketu_EnterSpinStart
 ov1 02183e20 BossDonketu_EnterSpin
 ov1 02183e9c BossDonketu_UpdateSpin
@@ -1823,11 +1823,11 @@ ov1 0218bfa8 BossKuriking_EnterTurnBack
 ov1 0218c084 BossKuriking_ThrowGoombas
 ov1 0218c334 BossKuriking_EnterWalk
 ov1 0218c38c BossKuriking_SetWalkSpeed
-ov1 0218c470 BossKuriking_EnterChase
+ov1 0218c470 BossKuriking_EnterPlayerNear
 ov1 0218c53c BossKuriking_UpdateTurnToPlayer
 ov1 0218c564 BossKuriking_UpdateTurnBack
 ov1 0218c58c BossKuriking_UpdateWalk
-ov1 0218c5b4 BossKuriking_UpdateChase
+ov1 0218c5b4 BossKuriking_UpdatePlayerNear
 ov1 0218c5dc BossKuriking_SetSteps
 ov1 0218c5fc BossKuriking_StepSound1
 ov1 0218c60c BossKuriking_StepSound2
@@ -1866,7 +1866,7 @@ ov1 0218d9fc BossHanachan_ChangePartMood
 ov1 0218da9c HanachanBody_CopyAngle
 ov1 0218dabc HanachanBody_PlaceBehind
 ov1 0218db88 HanachanBody_TurnBehind
-ov1 0218dc00 HanachanBody_FollowLast
+ov1 0218dc00 HanachanBody_FollowPartAhead
 ov1 0218dcc4 BossHanachan_SetSteps
 ov1 0218dce4 BossHanachan_StepSound1
 ov1 0218dd30 BossHanachan_StepSound2
@@ -1887,8 +1887,8 @@ ov1 0218e6f0 BossTeresa_EnterPlayerLost
 ov1 0218e740 BossTeresa_EnterFirstVanish
 ov1 0218e790 BossTeresa_EnterHidden
 ov1 0218e7b0 BossTeresa_EnterVanish
-ov1 0218e840 BossTeresa_EnterVanishBeaten
-ov1 0218e890 BossTeresa_EnterHiddenBeaten
+ov1 0218e840 BossTeresa_EnterVanishAfterHit
+ov1 0218e890 BossTeresa_EnterHiddenAfterHit
 ov1 0218e8b8 BossTeresa_EnterTurnSolid
 ov1 0218e90c BossTeresa_EnterSolid
 ov1 0218ea78 BossTeresa_UpdateSolid
@@ -2023,9 +2023,9 @@ arm9 020d5aa0 MovingPart_KeepContact
 
 # -- second pass: helpers of the objects
 arm9 020d26ec MapObj_PlayKartSound
-arm9 020d2b78 CourseWater_GetZ
-arm9 020d2bb0 CourseWater_GetY
-arm9 020d2be8 CourseWater_GetX
+arm9 020d2b78 CourseWater_GetEffectMaterialAnimFile
+arm9 020d2bb0 CourseWater_GetEffectJointAnimFile
+arm9 020d2be8 CourseWater_GetEffectModelFile
 arm9 020d4d44 MapObj_TakeViewMatrix
 arm9 020d5d80 ObjRock_LoadModels
 arm9 020d76a8 Quat_RotateYawQuatX
@@ -2115,7 +2115,7 @@ arm9 020a8ed8 ObjCourseSound_PlaceSource
 arm9 020ac524 MapObj_FindFirstRemoved
 arm9 020ac5e4 ObjShineBalloon_Spawn
 arm9 020ea1d4 Lakitu_MoveOnCurve
-arm9 020ea37c Lakitu_PlaceCurvePoints
+arm9 020ea37c Lakitu_InitOffsets
 arm9 020ea868 ObjDraw_FadedShadowModel
 arm9 020ea8a8 ObjDraw_FadedModel
 arm9 020ea94c Velocity_BounceOffUprightWall

@@ -32,7 +32,7 @@ The state is in <code>g_localNet</code>, 0x1F00 bytes:
 |-
 | <code>+432</code> || own number
 |-
-| <code>+454</code> || flags; 0x40: this program came by download play
+| <code>+454</code> || flags; 0x40: download play, set for the parent as well
 |-
 | <code>+45C</code> || information about each player, 0x22C bytes each
 |-

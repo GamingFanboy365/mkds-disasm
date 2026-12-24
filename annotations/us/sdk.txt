@@ -275,7 +275,7 @@ arm9 02010f50 G3dState_SetSpecularEmission
 arm9 02010f74 G3dState_SetDiffuseAmbient
 arm9 02010f98 G3dState_SetLightColor
 arm9 02010fac G3dState_SetLightVector
-arm9 02010fe4 G3dState_SetBaseTranslation
+arm9 02010fe4 G3dState_SetBaseScale
 arm9 020138b4 G3dDict_FindByName
 arm9 0217027c g_g3dState
 arm9 0216ff28 g_osSchedulerLock
@@ -309,7 +309,7 @@ arm9 02170240 g_osAlarmQueue
 arm9 02170260 g_osResetRequested
 arm9 02170264 g_osVramLocked
 arm9 02170268 g_osVramOwners
-arm9 0201100c G3dState_SetBaseScale
+arm9 0201100c G3dState_SetBaseTranslation
 arm9 02011034 G3dState_Flush
 arm9 02011074 G3dState_Init
 arm9 02010de8 G3dState_GetInverseCameraSrt
@@ -457,8 +457,8 @@ arm9 02017acc ExpHeap_AllocFromTail
 arm9 02017b90 ExpHeap_AllocFromHead
 arm9 021702c8 g_g3dCameraMatrix
 arm9 02170338 g_g3dBaseRotation
-arm9 0217035c g_g3dBaseScale
-arm9 02170368 g_g3dBaseTranslation
+arm9 0217035c g_g3dBaseTranslation
+arm9 02170368 g_g3dBaseScale
 arm9 0217037c g_g3dInverseCamera
 arm9 021703ac g_g3dCameraSrt
 arm9 021703dc g_g3dInverseCameraSrt
@@ -711,7 +711,7 @@ arm7_b 037fb5f4 PXI_Send
 arm7_b 037fb698 PXI_IsCallbackReady
 arm7_b 037fb6c0 PXI_SetCallback
 arm7_b 037fb72c PXI_InitFifo
-arm7_b 037fb808 GPIO_SelectSerial
+arm7_b 037fb808 GPIO_SelectMode
 arm7_b 037fb824 GPIO_ChangeBits
 arm7_b 037fb844 PAD_ReadExtraButtonsAlarm
 arm7_b 037fb884 PAD_StartExtraButtonPolling
@@ -1059,7 +1059,7 @@ arm7_b 0380696c MATH_ModS64
 arm7_b 0380697c MATH_DivS64
 arm7_b 03806b2c MATH_DivS32
 arm7_b 03806d38 MATH_DivU32
-arm7_b 03806d40 MATH_DivU32Checked
+arm7_b 03806d40 MATH_DivU32Unchecked
 arm7_b 03807120 OS_WaitAndBootReset
 arm7_b 03807194 OS_JumpToReset
 arm7_b 038072f8 OS_ChooseWirelessChannels
@@ -1132,7 +1132,7 @@ arm7_c 06000218 WM_FillSignalHistory
 arm7_c 06000250 WM_AddSignalSample
 arm7_c 06000578 WM_PxiCallback
 arm7_c 060005e8 WL_SendCommandAndWait
-arm7_c 06001224 WL_AllocFrame
+arm7_c 06001224 WM_MpAckTimeoutAlarm
 arm7_c 06001c98 WL_FreeFrame
 arm7_c 06001e64 WL_IndicationThreadMain
 arm7_c 06001f08 WM_RequestThreadMain
@@ -1172,7 +1172,7 @@ arm7_c 06007f78 WM_DoEnable
 arm7_c 06007fe4 WM_DoDisable
 arm7_c 060082b4 WM_DoPowerOn
 arm7_c 06008364 WM_DoPowerOff
-arm7_c 06008524 WM_DoDisconnectSilently
+arm7_c 06008524 WM_DoAutoDisconnect
 arm7_c 0600d920 WL_HardwareIrq
 arm7_c 060189a0 wm_request_table
 arm7_c 06018a50 wl_task_table

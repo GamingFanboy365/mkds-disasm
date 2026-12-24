@@ -244,7 +244,7 @@ arm9 020287d0 CourseMap_LinkEnemyPaths
 arm9 02028938 CourseMap_BuildItemGraph
 arm9 02028a48 CourseMap_LinkItemPaths
 arm9 02028bd8 CourseMap_BuildRouteTable
-arm9 02028cac CourseMap_MeasureItemRouteFrom
+arm9 02028cac CourseMap_MeasureCheckpointPathsFrom
 arm9 02028d98 CourseMap_ReadPoints
 arm9 02028dd0 CourseMap_ReadPaths
 arm9 02028e08 CourseMap_ReadObjects
@@ -326,7 +326,7 @@ arm9 0202f050 LocalNet_FreeRemoteFs
 arm9 0202f160 LocalNet_AllocRemoteFs
 arm9 0202fa4c LocalNet_GetPlayerName
 arm9 0202fb10 LocalNet_GetParentName
-arm9 0202fbf0 LocalNet_IsInRace
+arm9 0202fbf0 LocalNet_IsInSyncedScene
 arm9 0202fc1c LocalNet_GetPlayerButtons
 arm9 0202fc80 LocalNet_AssignSlots
 arm9 02030208 LocalNet_ReceiveMessage
@@ -343,8 +343,8 @@ arm9 02032f0c LocalNet_GetState
 arm9 02032f20 LocalNet_GetOwnAid
 arm9 02032f4c LocalNet_IsBitSet
 arm9 02033750 LocalNet_ScanForWaitingGames
-arm9 02033a78 LocalNet_BeginRaceSync
-arm9 02033ad8 LocalNet_IsRaceSynced
+arm9 02033a78 LocalNet_BeginSceneSync
+arm9 02033ad8 LocalNet_IsSceneSynced
 arm9 02033bfc LocalNet_ShareSeed
 arm9 02033cb0 LocalNet_StepClose
 arm9 02033cec LocalNet_StepCloseByStep
@@ -732,8 +732,8 @@ arm9 0208d864 MapKoopaBlockIcons_Init
 arm9 0208d850 MapKoopaBlockIcons_Free
 arm9 0208d7a0 MapKoopaBlockIcons_Update
 arm9 0208d770 MapKoopaBlockIcons_Draw
-arm9 0208da08 MapIcon410_Init
-arm9 0208d884 MapIcon410_Draw
+arm9 0208da08 MapIcon19A_Init
+arm9 0208d884 MapIcon19A_Draw
 arm9 0208e46c MapIcon0CD_Init
 arm9 0208e328 MapIcon0CD_Update
 arm9 0209c52c ObjItemBox_GetCount
@@ -1258,7 +1258,7 @@ arm9 020e06f4 mapobj_lava_bubble_def
 arm9 020e0784 mapobj_lava_bubble_params_template
 arm9 020e07c4 mapobj_koopa_block_def
 arm9 020e0858 mapobj_koopa_block_params_template
-arm9 020e08b8 path_cursor_default_acceleration
+arm9 020e08b8 path_cursor_base_speed
 arm9 020e094c mapobj_car_def
 arm9 020e0980 mapobj_truck_def
 arm9 020e09b4 mapobj_bus_def
@@ -1412,7 +1412,7 @@ arm9 020f9a30 g_modelRainStar
 arm9 020f9a3c g_modelChandelier
 arm9 020f9a48 g_modelTownMonte
 arm9 020f9ab0 g_modelAirship
-arm9 020faaa4 g_courseWaterModel
+arm9 020faaa4 g_objCourseWaterData
 arm9 020faab0 g_modelKuribo
 arm9 020faab8 g_modelDossunShadow
 arm9 020faac0 g_modelDossun
@@ -1480,7 +1480,7 @@ arm9 0203b134 Kart_CallDestroy
 arm9 0203b150 Kart_Respawn
 arm9 0203b1cc Kart_Draw
 arm9 0203b400 Kart_UpdateSway
-arm9 0203b590 Kart_UpdateDelayAndDoppler
+arm9 0203b590 Kart_UpdateViewDistanceAndDoppler
 arm9 0203bacc Kart_UpdateBefore
 arm9 0203bb0c Kart_Init
 arm9 0203bf3c Kart_OnFinish
@@ -1673,14 +1673,14 @@ arm9 020ba25c RaceSound_AreVoicesOn
 arm9 020ba2a4 RaceMusic_PlayAtFullVolume
 arm9 020ba320 SceneSound_InitMusic
 arm9 020ba3fc Sound_InitSystem
-arm9 020ba538 KartSound_GetDrivingLimit
+arm9 020ba538 KartSound_GetRepeatedSound
 arm9 020ba54c KartSound_GetDrivingStep
 arm9 020ba55c RaceMusic_UpdateMixNow
 arm9 020ba578 RaceMusic_SetShrunkState
 arm9 020ba5a4 RaceMusic_UpdateMix
 arm9 020ba750 KartSound_PlayShrinkNext
 arm9 020ba774 KartSound_ResetShrinkCount
-arm9 020ba788 SoundDelay_GetByNumber
+arm9 020ba788 SoundQueue_GetByNumber
 arm9 020ba948 KartSound_PlayLoop
 arm9 020ba974 Emitter_PlayOnce
 arm9 020ba9a0 Emitter_UpdateVeneer
@@ -1721,7 +1721,7 @@ arm9 020bbe28 Emitter_StopSound
 arm9 020bbef8 Emitter_StartLoop
 arm9 020bc078 Emitter_StartOnce
 arm9 020bc224 Emitter_Update
-arm9 020bc64c Emitter_SetUpNear
+arm9 020bc64c Emitter_SetUpForItem
 arm9 020bc6e4 Emitter_FreeSounds
 arm9 020bc7b8 Emitter_SetUp
 arm9 020bc860 Emitter_SetFlag
@@ -1750,13 +1750,13 @@ arm9 020bceb0 Sound_UpdateSystem
 arm9 020bcee0 Sound_StartEffectThread
 arm9 020bcfe0 Sound_GetHeap
 arm9 020bd32c SceneMusic_LoadSet
-arm9 020bd410 SoundDelay_Add
+arm9 020bd410 SoundQueue_Add
 arm9 020bcff0 Sound_GetFadeFrames
 arm9 020fb2a8 g_currentSoundHeap
 arm9 020ecebc g_soundFadeFrames
 arm9 020fb2b0 g_soundEffectBuffer
 arm9 020fb2d0 g_sceneMusicState
-arm9 020fb124 g_raceSoundPaused
+arm9 020fb124 g_pauseSoundHandle
 arm9 020fb128 g_shrinkSoundCount
 arm9 020fb12c g_kartDrivingSteps
 arm9 020fb134 g_raceMusicMix
@@ -1930,7 +1930,7 @@ arm7_a 037f9668 OS_PopHeldMutex
 arm7_a 037f93a4 OS_FindFreeThreadSlot
 arm7_a 037fc3a8 SND_ResetVoice
 arm7_b 0600a300 WL_SetOwnId
-arm7_b 06007f50 WM_DoDisconnectSilently
+arm7_b 06007f50 WM_DoAutoDisconnect
 
 # The kinds of item as objects; five places are filled with the empty one
 
@@ -1994,4 +1994,4 @@ arm9 020535a0 ObjSnowman_InitLogic
 arm9 020584a0 RaceMission_InitHits
 arm9 0206a5f0 ObjShine_Init
 arm9 02082078 RaceMap_StretchOffset
-arm9 020ba8f0 Emitter_InitNear
+arm9 020ba8f0 Emitter_InitForItem

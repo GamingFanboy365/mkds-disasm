@@ -228,7 +228,7 @@ by a `..._Create` and moved by a `..._Update` function.
   the race is over.
 * **Lightning** (`LightningEffect_`) puts one bolt at each kart in turn. Boost
   flames, slipstream, star and the jet of the Bullet Bill are separate objects.
-* **Trails** (`g_trails`, `0217B06C`) of the spiny shell and of the tyres in the
+* **Trails** (`g_trails`, `0217B06C`) of the spiny shell and of the drivers in the
   award scene.
 * **Signs** (`RaceSigns_`, `g_raceSigns`, `0217B014`): start, goal, win and the like
   are models, placed as if they were flat.
@@ -346,8 +346,8 @@ trials Select shows the path driven so far (`MapTrail_Update`, `020C43C4`).
 
 The engine has a number of revs that moves in steps towards a target, which depends
 on the accelerator and the speed (`KartSound_UpdateEngineRevs`, `02024A88`); the
-revs give the pitch. Sounds of other karts start later the further away they are
-(`SoundDelay_Add`, `0210DDF4`). The music gets quieter next to a Boo and faster in
+revs give the pitch. When several karts ask for the same kind of sound in one
+frame, only the nearest few get it (`SoundQueue_Add`, `0210DDF4`). The music gets quieter next to a Boo and faster in
 the last lap. Some objects move to the music: `MusicCue_` (`0210F744`) counts the
 frames since the sequence last changed one of its variables. Tables of the sounds
 are described in `sound.md`.

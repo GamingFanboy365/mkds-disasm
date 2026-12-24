@@ -61,8 +61,8 @@ FriendKey_GetKind:
 
 WifiConfig_LoadAndRepair:
   Settings live at the end of the firmware memory: three slots of 0x100
-  bytes for access points and one page for the console's Wi-Fi ID, each with
-  a CRC-16. Broken slots are cleared and written back at power-on.
+  bytes for access points and a fourth page, each with a CRC-16. The console's
+  Wi-Fi ID is at +0xF0 of the first two slots, 14 bytes. Broken slots are cleared and written back at power-on.
 
 Wifi_StepHello:
   First step of the set-up between matched players. Messages are 0x44 bytes
@@ -125,7 +125,7 @@ g_localNet:
   +0x00 role (1 parent, 2 child), +0x04 phase, +0x08 error (9 is none),
   +0x0C step, +0x10 set while the driver is busy, +0x44 seven child slots,
   +0xAC four parents found (0xE0 bytes each), +0x432 own number, +0x454
-  flags (0x40 this is a downloaded game), +0x45C player information (0x22C
+  flags (0x40 download play, set on both sides), +0x45C player information (0x22C
   bytes each), +0x15C8 shared frame blocks (8 bytes each), +0x16A0 twelve
   file items (0x88 bytes each).
 
@@ -185,7 +185,7 @@ OnlineMatch_HandleCommand:
   messages of the presence server in matches between friends. 1 ask to join,
   2 accepted, 3 refused, 4 wait, 5 withdrawn, 6 address for opening a path,
   7 a newcomer is on the way, 8 connect to this player, 9 connected, 10 move
-  to another host, 11 ask to join after such a move, 12 newcomer gave up, 13
+  to another host, 11 ask to join after such a move, 12 the host gave up, 13
   to 15 agree that a player has left, 16 list of players to drop, 17 and 18
   question and answer whether fewer players are enough.
 

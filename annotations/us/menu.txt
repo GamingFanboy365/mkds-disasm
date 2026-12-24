@@ -188,8 +188,8 @@ arm9 02049e38 SceneRunner_ShowNotice
 arm9 02049f60 SceneRunner_RunNoticeLoop
 arm9 0204a1a8 SceneRunner_NoticeThread
 arm9 02049c3c SceneRunner_Init
-arm9 02049d54 SceneRunner_PowerOffHook
-arm9 02049d8c SceneRunner_ResetHook
+arm9 02049d54 SceneRunner_AfterSleep
+arm9 02049d8c SceneRunner_BeforeSleep
 arm9 0204a340 SceneMusic_StopsBetween
 arm9 0204a428 SceneMusic_FindForScene
 arm9 0204ab64 SceneMusic_FadeOut
@@ -634,8 +634,8 @@ arm9 020ce6ec MenuPage_VsCupPicture_Vblank
 arm9 020ce6c0 MenuPage_VsCupPicture_Update
 arm9 020ce7e4 MenuPage_VsCourse_Vblank
 arm9 020ce7b8 MenuPage_VsCourse_Update
-arm9 020cecdc MenuPage_BattleGameMode_Vblank
-arm9 020cec88 MenuPage_BattleGameMode_Update
+arm9 020cecdc MenuPage_VersusOrBattle_Vblank
+arm9 020cec88 MenuPage_VersusOrBattle_Update
 arm9 020cec50 MenuPage_BattleCharacter_Vblank
 arm9 020cec24 MenuPage_BattleCharacter_Update
 arm9 020cec00 MenuPage_BattleRule_Vblank
@@ -721,8 +721,8 @@ ov1 02197f34 TimeTrialMenuPage_StateWaitButton
 ov1 02197d38 TimeTrialMenuPage_StateChoose
 ov1 02197c7c TimeTrialMenuPage_StateChosen
 ov1 02197bbc TimeTrialMenuPage_StateSlideOut
-ov1 0219ba1c GhostSelectPage_StateSlideInTitle
-ov1 0219b9bc GhostSelectPage_StateSlideInItems
+ov1 0219ba1c GhostSelectPage_StateSlideInGhost
+ov1 0219b9bc GhostSelectPage_StateSlideInButton
 ov1 0219b854 GhostSelectPage_StateChoose
 ov1 0219b82c GhostSelectPage_StateChosen
 ov1 0219b814 GhostSelectPage_StateOpenConfirm
@@ -895,7 +895,7 @@ arm9 02111318 RecordScene_GetMainSprites
 arm9 0211130c RecordScene_GetSubSprites
 arm9 02111428 RecordScene_RunShowLayers
 arm9 021143f4 RecordRoster_Rebuild
-arm9 021143b4 RecordRoster_IsUsed
+arm9 021143b4 RecordRoster_GetCount
 
 # option scene
 ov1 021a9bb0 g_optionScene
@@ -996,8 +996,8 @@ ov0 021818d0 WifiTopPage_StateDisconnecting
 ov0 02181820 WifiTopPage_StateNoCodeNotice
 ov0 02182d40 WifiVsSettingPage_StateWaitFade
 ov0 02182cf4 WifiVsSettingPage_StateConnectionLost
-ov0 02182c84 WifiVsSettingPage_StateSlideInTitle
-ov0 02182c2c WifiVsSettingPage_StateSlideInItems
+ov0 02182c84 WifiVsSettingPage_StateSlideInRows
+ov0 02182c2c WifiVsSettingPage_StateSlideInLastRow
 ov0 021828b0 WifiVsSettingPage_StateChoose
 ov0 02182844 WifiVsSettingPage_StateChosen
 ov0 02182654 WifiVsSettingPage_StateSlideOut
@@ -1072,10 +1072,10 @@ arm9 0202fbc8 GroupListPage_Init
 arm9 020307b8 GroupMemberPage_Init
 
 # busy icon shown while loading or saving
-arm9 0212abdc BusyIcon_Init
-arm9 0212aaa4 BusyIcon_Load
-arm9 0212a920 BusyIcon_Update
-arm9 0212abd0 BusyIcon_Exit
+arm9 0212abdc MenuSignal_Init
+arm9 0212aaa4 MenuSignal_Load
+arm9 0212a920 MenuSignal_Update
+arm9 0212abd0 MenuSignal_Exit
 
 # notice that covers the screen (communication errors, card removed)
 arm9 0212ad28 NoticeScreen_Open
@@ -1258,7 +1258,7 @@ arm9 02128778 ReturnButton_InitBackground
 arm9 02128244 Ui_GetHideOffset
 arm9 0212825c Ui_GetShowOffset
 arm9 0212802c ChoiceWindow_InitBackground
-arm9 0212a910 BusyIcon_SetActive
+arm9 0212a910 MenuSignal_SetActive
 arm9 0212ae2c NoticeScreen_InsertErrorCode
 arm9 0212ae80 NoticeScreen_DrawText
 arm9 0212afac NoticeScreen_GetMessage
@@ -1373,7 +1373,7 @@ arm9 02025edc Slide_Advance
 arm9 02025f14 Slide_Request
 arm9 02025f54 Slide_SetState
 arm9 02025f80 Slide_Init
-arm9 02027084 CharacterPage_AdvanceItems
+arm9 02027084 CharacterPage_SetItemsAngleScale
 arm9 020270fc CharacterPage_SelectDriver
 arm9 0202719c CharacterPage_HighlightSelected
 arm9 020271e8 CharacterPage_MoveCursor
@@ -1661,7 +1661,7 @@ arm9 02032a20 GameModePage_StoreChoice
 arm9 020328f8 GameModePage_HighlightChoice
 
 # small copies of input, touch, blend and window helpers, one set per source file of the game
-arm9 0202e47c ScrollList_IsBusy
+arm9 0202e47c ScrollList_IsConfirmFinished
 arm9 0202ecac ScrollList_PlayEffect
 arm9 0202efc8 ScrollList_IsTouchHeld
 arm9 0202efe8 ScrollList_IsHeld
@@ -1723,7 +1723,7 @@ arm9 020ae428 Ui_IsPadRepeated
 arm9 020ae458 Ui_IsPadPressed
 arm9 020ae488 Ui_GetBounceOffset
 arm9 020ae5c4 Oam_TakeAffineIndex
-arm9 020ae770 Ui_SortByValueDescending
+arm9 020ae770 Ui_SortByValueAscending
 arm9 020ae7c4 Ui_SplitTimeDigits
 arm9 020ae730 MapIcon_AllocItems
 arm9 020adc24 Ui_IsTimeFaster
@@ -1786,7 +1786,7 @@ arm9 02035d90 ResyncPage_Exit
 arm9 02035db4 ResyncMenuPage_Update
 arm9 02035e64 ResyncResultPage_Update
 arm9 02035ee0 ResyncRacePage_Update
-arm9 02035e38 ResyncPage_StopMusic
+arm9 02035e38 ResyncPage_StopLobbySound
 arm9 020360e4 DownloadJoinPage_IsDownloadMode
 arm9 0203606c DownloadJoinPage_IsSaving
 arm9 02036044 DownloadJoinPage_SetEntryKind
@@ -2195,7 +2195,7 @@ ov1 0219c3b8 GhostSelectPage_EnterAnswerConfirm
 ov1 0219c3cc GhostSelectPage_EnterOpenConfirm
 ov1 0219c408 GhostSelectPage_EnterChosen
 ov1 0219c438 GhostSelectPage_EnterChoose
-ov1 0219c44c GhostSelectPage_EnterSlideInItems
+ov1 0219c44c GhostSelectPage_EnterSlideInButton
 ov1 0219f178 MissionLevelPage_EnterSlideOut
 ov1 0219f1d4 MissionLevelPage_EnterChosen
 ov1 0219f210 MissionLevelPage_EnterChoose
@@ -2345,7 +2345,7 @@ arm9 02113174 RecordVsPage_PlaceForSlideBackIn
 arm9 021134d4 RecordVsPage_PlaceOffScreen
 arm9 02113790 RecordVsPage_IsBouncing
 arm9 0211606c RecordErasePage_IsBouncing
-arm9 02116a4c RecordText_FormatResults
+arm9 02116a4c RecordText_FormatDate
 arm9 02116b50 RecordText_FormatNumber
 arm9 02116b80 RecordText_FormatTimeWide
 arm9 02116b8c RecordText_FormatTime
@@ -2561,7 +2561,7 @@ ov1 0219346c OptionTopPage_StateErasing
 ov1 02193428 OptionTopPage_StateShowErased
 ov1 021933bc OptionTopPage_UpdateButtons
 ov1 021992bc OptionSettingsPage_StateSlideIn
-ov1 02199280 OptionSettingsPage_StateSlideInTitle
+ov1 02199280 OptionSettingsPage_StateSlideInButton
 ov1 02198ea0 OptionSettingsPage_StateChoose
 ov1 02198e74 OptionSettingsPage_StateChosen
 ov1 02198d6c OptionSettingsPage_StateSlideOut
@@ -2885,8 +2885,8 @@ arm9 02118b48 CupPage_QueueVramCopies
 arm9 0211a3bc CoursePage_QueueVramCopies
 ov0 021804c0 WifiMenu_GetSprites
 ov0 021804d4 WifiMenu_GetScreenSetup
-ov0 021805e0 WifiMenu_IsBusyOnLidClose
-ov0 021805e8 WifiMenu_IsBusy
+ov0 021805e0 WifiMenu_IsIdleOnLidClose
+ov0 021805e8 WifiMenu_IsIdle
 ov0 021806a0 WifiMenu_GetPreviousPage
 ov0 02180bb4 WifiMenu_ClearPage
 ov0 021814e8 WifiConnectPage_FindErrorMessage
@@ -2970,10 +2970,10 @@ arm9 020582d4 LocalSync_EnterSendNames
 arm9 0205821c LocalSync_StateSendNames
 arm9 020581f4 LocalSync_EnterStartDataShare
 arm9 02058198 LocalSync_StateStartDataShare
-arm9 02058130 LocalSync_EnterGatherIcons
-arm9 020580a4 LocalSync_StateGatherIcons
-arm9 02058090 LocalSync_EnterShareIcons
-arm9 02057fe8 LocalSync_StateShareIcons
+arm9 02058130 LocalSync_EnterGatherUnlocks
+arm9 020580a4 LocalSync_StateGatherUnlocks
+arm9 02058090 LocalSync_EnterShareUnlocks
+arm9 02057fe8 LocalSync_StateShareUnlocks
 arm9 02057fe4 LocalSync_EnterDone
 arm9 020593b4 LocalSync_EnterLoadRaceFiles
 arm9 02059388 LocalSync_StateLoadRaceFiles
@@ -2983,8 +2983,8 @@ arm9 02058fe0 LocalSync_EnterLoadResultFiles
 arm9 02058fb4 LocalSync_StateLoadResultFiles
 arm9 02058f7c LocalSync_EnterLoadResultMusic
 arm9 02058f28 LocalSync_StateLoadResultMusic
-arm9 020592ac LocalSync_EnterUpdateBeacon
-arm9 0205928c LocalSync_StateUpdateBeacon
+arm9 020592ac LocalSync_EnterSetFrequency
+arm9 0205928c LocalSync_StateSetFrequency
 arm9 02059034 LocalSync_EnterLoadMenuFiles
 arm9 02059008 LocalSync_StateLoadMenuFiles
 arm9 0205949c LocalSync_StartBeforeMenu
@@ -3131,14 +3131,14 @@ arm9 0211c0cc RulePage_ShowTeamText
 arm9 0211c5ac RulePage_PickRivals
 arm9 0211c810 RulePage_SetRival
 arm9 0202c8dc MultiSelect_MakeTemporaryNames
-arm9 0202cc78 MultiSelect_GetTimerTensCell
-arm9 0202cc8c MultiSelect_GetTimerOnesCell
+arm9 0202cc78 MultiSelect_GetTimerOnesCell
+arm9 0202cc8c MultiSelect_GetTimerTensCell
 arm9 0202cca0 MultiSelect_GetTabCell
 arm9 0202cca4 MultiSelect_QueueVoice
-arm9 0202d5c0 GhostSendPage_BeginSaveCheck
+arm9 0202d5c0 GhostSendPage_BeginSending
 arm9 0202d5f8 GhostSendPage_ShowTextWithName
 arm9 0202d720 GhostSendPage_DrawCounts
-arm9 0202d82c GhostSendPage_ShowSentText
+arm9 0202d82c GhostSendPage_ShowLinkError
 arm9 0202de00 GhostInfo_Draw
 arm9 0202e680 ScrollList_CopyConfig
 arm9 0202e68c ScrollList_Clear
@@ -3201,7 +3201,7 @@ arm9 02035d74 ResyncPage_SetSubPlanes
 arm9 02035e30 ResyncPage_SetNextScene
 arm9 02035e44 ResyncPage_HasDownloadPlayers
 arm9 020360d0 DownloadJoinPage_ReadSaveState
-arm9 02036258 ResyncPage_StopLobbySound
+arm9 02036258 ResyncPage_StartLobbySound
 arm9 02036264 ResyncPage_Clear
 arm9 02036278 ResyncPage_Fill
 arm9 0203629c ResyncPage_DrawText
@@ -3213,14 +3213,14 @@ arm9 02037658 Frame_EndMaySkip
 arm9 020391d4 ScreenSetup_ResetParams
 arm9 02039c7c Arm7Vram_SetIdle
 arm9 02039e00 Main_OnCardOut
-arm9 0203a050 SceneRace_EndPeerWait
-arm9 0203a05c SceneRace_WaitForPeers
+arm9 0203a050 SceneRace_AfterSleep
+arm9 0203a05c SceneRace_BeforeSleep
 arm9 0203a3a4 RaceSettings_GetCourse
 arm9 0203a3cc SceneRace_IsScreenTapped
 arm9 0203a42c SceneRace_IsOpeningOver
 arm9 0203a440 SceneRace_IsScreenTouched
 arm9 0203a48c SceneRace_PlayEffect
-arm9 0203a4a8 SceneRace_GetPressedButtons
+arm9 0203a4a8 SceneRace_GetHeldButtons
 arm9 0203a4cc SceneRace_GetConsolePad
 arm9 0203a4d4 System_SetSkippedFlag
 arm9 0203a8e0 System_SetPauseChoice
@@ -3281,7 +3281,7 @@ arm9 020a2e68 ObjBattleBalloon_ResetSway
 arm9 020a3690 ObjBattleBalloon_GetDistance
 arm9 020a369c ObjBattleBalloon_IsHidden
 arm9 020a392c ObjBattleBalloon_SetColour
-arm9 020a6cb4 ObjShine_ActivateFirst
+arm9 020a6cb4 ObjShine_FreePoint
 arm9 020a9f40 SoftKeys_UseOther3Layout
 arm9 020a9f6c SoftKeys_UseOther2Layout
 arm9 020aca20 TitleState06_EmptyEnter
@@ -3312,7 +3312,7 @@ arm9 020ade08 NamePlate_PlotTiles
 arm9 020adfb0 NoticeScreen_DrawTextBlock
 arm9 020adfd8 NoticeScreen_InitTextTarget
 arm9 020ae0e4 RaceSettings_ReadMode
-arm9 020ae0f8 RaceSettings_GetDriverAid
+arm9 020ae0f8 RaceSettings_GetDriverName
 arm9 020ae214 Ui_ReadTouchY
 arm9 020ae23c Ui_ReadTouchX
 arm9 020ae444 Ui_GetRepeatedButtons
@@ -3393,11 +3393,11 @@ arm9 020e0448 Item_IsPastObjectEdge
 arm9 020e512c ObjItemBox_IsOnUpperLayer
 arm9 020ea84c ObjDraw_SendPolygonAttr
 arm9 021054d0 SceneSound_IsBossMission
-arm9 021113f0 RecordScene_SetCursorColumn
-arm9 021113fc RecordScene_SetCursorRow
-arm9 02111408 RecordScene_GetCursorColumn
-arm9 02111418 RecordScene_GetCursorRow
-arm9 0211146c RecordScene_GetPage
+arm9 021113f0 RecordScene_SetCursorRow
+arm9 021113fc RecordScene_SetListPage
+arm9 02111408 RecordScene_GetCursorRow
+arm9 02111418 RecordScene_GetListPage
+arm9 0211146c RecordScene_GetPreviousScene
 arm9 021185d4 CupPage_IsBouncing
 arm9 0211f240 MenuScene_LoadNothing
 arm9 021200a4 Wifi_EnterSetup
@@ -3412,7 +3412,7 @@ arm9 0212a4f4 KeyboardScene_ResetSprites
 arm9 0212a604 KeyboardScene_ResetFocusFrames
 arm9 0212a700 KeyboardScene_SetButtonRects
 arm9 0212a8d0 HudSignal_ShouldShowFriend
-arm9 0212a99c BusyIcon_DrawSignals
+arm9 0212a99c MenuSignal_DrawSignals
 arm9 02133e04 C_ChangeFpStatus
 arm9 02134008 FpTrap_DoublesToWord
 arm9 0213406c FpTrap_DoublesToDouble
@@ -3445,7 +3445,7 @@ ov0 0219c090 Online_EmptyProcess
 ov0 0219e100 OnlineMatch_EmptyBrowserEvent
 ov1 02180708 FontTest_InitTextTarget
 ov1 02180c84 FontTest_GetScreenSetup
-ov1 02180cac FontTest_ClearMap
+ov1 02180cac FontTest_ClearTiles
 ov1 0218545c MenuPage_GrandPrixCup_SetCourseOrderNeeded
 ov1 02185470 MenuPage_GrandPrixCup_SetMenuEntry
 ov1 021854b8 MenuPage_GrandPrix_SetSubPlanes

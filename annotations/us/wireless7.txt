@@ -153,7 +153,7 @@ arm7_c 060092d8 WL_TaskReportErrors
 arm7_c 06009360 WL_NoteError
 arm7_c 060093a4 WL_CheckFrameGuards
 arm7_c 060094ac WL_RebuildFrame
-arm7_c 060094f8 WL_StopReceiver
+arm7_c 060094f8 WL_PauseMac
 arm7_c 0600953c WL_RepairFrameGuard
 
 # Driver: small helpers

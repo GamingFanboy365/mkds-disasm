@@ -28,16 +28,18 @@ scene_run_table:
   Start functions of scenes 0 to 15.
 
 scene_archive_table:
-  Pairs of a name and the size of the heap for the scene's archive.
+  Pairs of a name and a size (-1 for some). Archive_LoadSlot stores the size
+  at +964 of g_archives, but nothing reads it.
 
 Scene_Run:
   Arguments: g_sceneRequest, callback table (+0 init, +4 update, +8 exit,
-  +c late update, +10 and +14 hooks for the race, +18 and +1a frames of
+  +c late update, +10 before and +14 after the console sleeps, +18 and +1a frames of
   fade in and out). Runs the scene until a next one is wanted.
 
 g_sceneRunner:
-  +e4 frame since the fade in, +e8 all frames, +10c phase (0 init, 1 first
-  frame, 2 running, 3 fade out, 4 waiting for others, 5 exit, 6 idle),
+  +e4 frame since the fade in, +e8 all frames, +10c phase (0 init, 1 waiting
+  until all consoles are ready, 2 running, 3 fade out, 4 closing the link
+  and waiting for the save before the logo, 5 exit, 6 idle),
   +118 kind of notice to show, +120 scene that overrides the wanted one.
 
 SceneRunner_ShowNotice:
@@ -261,10 +263,10 @@ g_emblemEditor:
 local_sync_state_table:
   States of what consoles of a local group exchange between two scenes;
   two functions each, on entry and every frame. 0 close, 1 to 4 a download
-  child gets the first files, 5 wait until all are in step, 6 files for
-  those without a card, 7 to 9 player cards, a and b names, c data share, d
-  and e emblems, f done, 10 to 13 files and music of the race or the
-  result, 14 beacon, 15 files of the menu, 16 random wait.
+  child gets the first files, 5 wait until all are in step, 6 sends who
+  reads files from the parent, 7 to 9 player cards, a file sharing starts, b
+  names, c data share, d and e unlock bits, f done, 10 to 13 files and music of the race or the
+  result, 14 one exchange per picture again, 15 files of the menu, 16 random wait.
 
 DownloadPlay_CreateFileHeap:
   Uses the empty variable area of overlay 2 (0x50000 bytes) for the files

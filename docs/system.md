@@ -53,7 +53,7 @@ Useful words in the shared area:
 3. `Boot_LoadAutoloads` copies the fast memory parts to where they belong. They
    are stored right behind the main module, where its variables will be; these
    are cleared next.
-4. `C_InitRuntime` and `Wireless_RunStaticSetup` run set-up code, then `Main`
+4. `C_InitRuntime` and `C_RunStaticSetup` run set-up code, then `Main`
    (`02003000`) starts as thread with priority 16.
 5. `Main_InitProcess` calls `Main_InitHardware`: `OS_Init` (arenas, messages to
    the ARM7, locks, exceptions, threads, reset, both cartridge slots, power),

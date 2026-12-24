@@ -49,7 +49,10 @@ class Source:
                     self.home[name] = os.path.relpath(path, base)
                     pool = any(who == current
                                for _n, who in self.uses.get(name, ()))
-                    if func or not (pool or re.search('(^|_)loc_', name)):
+                    inside = self.funcs and self.funcs[-1][3] and \
+                        PLAIN.match(name)       # a jump table
+                    if func or not (pool or inside or
+                                    re.search('(^|_)loc_', name)):
                         if self.funcs:
                             self.funcs[-1][2] = n
                         current = name

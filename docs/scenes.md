@@ -260,6 +260,27 @@ or the Lightning Cup. Route 1 needs a trophy in both of them in the same class,
 route 2 gold in all 32 cups. The credits run as a race scene on a course of their
 own (numbers 0x35 and 0x36), then the ending scene follows.
 
+## The rank after a cup
+
+When the player finishes a race, `RaceGrade_ComputeGrandPrix` (`02040A8C`) rates it with
+the weights in the head of `ranktimeGP.rtt` and the counters in `g_raceTally` (`0217ACFC`):
+
+| weight | for |
+|---|---|
+| 1000 | (target time - time) / target time |
+| 150 | time in the lead / target time |
+| 25 | a start boost |
+| 2 | each mini-turbo |
+| 5 | each hit on another driver with an own item |
+| 3 | minus one for this many frames off the road or in water |
+| 20 | minus, for each hard bump into a wall |
+| 30 | minus, for each hit by an enemy or object of the course |
+| 70 | minus, for each fall |
+
+`Series_GetGrandPrixGrade` (`0205D190`) starts from 7, three stars, and takes off one to four
+steps for less than 40, 36, 30 and 20 points and one to five for a sum of the four
+races below 1000, 700, 400, 200 and 0. The lowest rank is 0.
+
 ## A code for contests
 
 The time trial page of the records reacts to Up, Down, L, R, Y, A in this order
@@ -267,8 +288,8 @@ The time trial page of the records reacts to Up, Down, L, R, Y, A in this order
 course shown has a best time below four minutes, a window shows
 four groups of four characters.
 
-`ContestCode_…` packs ten bytes: the time in milliseconds (18 bits), the number of the
-course (5), driver and kart in one number (9), the first two characters of the
+`ContestCode_…` packs ten bytes: the time in milliseconds (18 bits), the place of the
+course in the order of the cups (5), driver and kart in one number (9), the first two characters of the
 nickname, and a 16-bit check sum. The bytes are chained with exclusive or and
 written in an alphabet of 32 characters without 0, 1, I and O. So such a code can be
 checked by whoever receives it. The game itself only writes such codes; there is no

@@ -58,9 +58,13 @@ receive the two results and may change them.
 The last of the eight settings is the same for every object. Its last four
 decimal digits name up to four groups, each from 1 to 7. While the local kart is
 inside an area of type 3, the group that the area names is hidden; this takes
-parts of a course out of the picture that cannot be seen from there. A value of
-10000 or more limits the object to a part of the race. Bit 0 of the word after
+parts of a course out of the picture that cannot be seen from there. Bit 0 of the word after
 the settings decides whether the object exists in time trials.
+
+A value of 10000 or more puts the object to sleep around the start: from 115 frames
+before the start signal (`MapObj_DisableTimed`, `020d3b74`) until 360 frames after it
+(`MapObj_EnableTimed`, `020d3b10`) it is drawn but neither updated nor hit. In a time
+trial on `old_frappe_64` in the emulator the 17 snowmen slept from frame -114 to 360.
 
 ## Objects
 
@@ -86,7 +90,7 @@ column is the update function, or the init function if there is none.
 | 16 | background particles of the mission stages | s1 which set: 0, 1 (none), 2 | 0 + 5 | ov1 021a9664 | ov1 021a2028 |
 | 101 | item box | s2 item set for players, s3 item set for computer drivers, s4 shadow: 0 laid on the ground, 1 a flat one, 2 none, s6 = 1: gone for good once taken, s7 handed to the item roulette; s5 not read | 639 + 213 | 02158570 | 020debec |
 | 102 | invisible solid object of the size in `grpconf.tbl`, with a chosen hit sound | s1 kind of sound: 16, 17, 18 (gate post, made by code), others through a table | 21 + 23 | 02167618 | 0209fc78 |
-| 103 | wooden box | s1 item set (0 = never an item), s2 chance in percent that breaking it drops an item, not in net play; s3 = 1: does not come back (otherwise after 900 frames) | 9 + 92 | 021594a0 | 020ec1ec |
+| 103 | wooden box | s1 item set (0 = never an item), s2 chance in percent that breaking it drops an item, not in online play (game mode 5); s3 = 1: does not come back (otherwise after 900 frames) | 9 + 92 | 021594a0 | 020ec1ec |
 | 104 | mission coin | r route to follow, s1 speed in percent, s2 distance in units at which it appears (0 = there from the start), s3 = 1: once lost it goes to the pool of loose coins, otherwise back to its place | 0 + 300 | ov1 021a785c | ov1 02181c1c |
 | 105 | balloon battle manager, invisible | s1 balloons on each kart at the start, s2 spare balloons, s3 balloon colour (0 = by team) | 7 + 7 | 02156760 | 020a3fa8 |
 | 106 | shine | - | never | 02167898 | 020a5958 |
@@ -99,7 +103,7 @@ column is the update function, or the init function if there is none.
 | 201 | moving item box | r route, s1 speed in percent, s2 to s4, s6, s7 as 101, s5 start point | 34 + 52 | 021586a0 | 020df48c |
 | 202 | moving block of `koopa_block` | r route, s1 speed in percent | 7 + 4 | 02158820 | 020e01f0 |
 | 203 | cog wheel (black; white if s6 is not 0) | rotator, see below; s6 colour | 5 + 8 | 02158dcc | 020e44e4 |
-| 204 | drawbridge | s1 highest angle in degrees, s2 frames of one swing, s3 and s4 waiting times; in net play it does not move and stands at the angle s5 | 3 + 4 | 02158c8c | 020e3bc0 |
+| 204 | drawbridge | s1 highest angle in degrees, s2 frames of one swing, s3 and s4 waiting times; in online play (game mode 5) it does not move and stands at the angle s5 | 3 + 4 | 02158c8c | 020e3bc0 |
 | 205 | hand of a clock | s1 speed, s2 run time, s3 slow-down time, s4 rest time, s5 = 1: other direction | 3 + 6 | 021590b4 | 020e595c |
 | 206 | turning drum, `test_cylinder` | rotator, see below | 3 + 4 | 02158e00 | 020e44e4 |
 | 207 | pendulum | s1 length of a swing (2.4 frames per unit), s2 width in percent of 24 degrees | 1 + 4 | 02159248 | 020e61a8 |
@@ -141,7 +145,7 @@ column is the update function, or the init function if there is none.
 | 420 | flame jet | s1 on time, s2 off time, s3 delay, frames; all 0: always on; with a route: s4 speed in percent | 4 + 7 | 021666ec | 02093270 |
 | 421 | walking Chain Chomp | r route, s1 speed, s2 = 1: keeps to the ground of the course, 0: to the height of its route | 4 + 8 | 02158300 | 020dd27c |
 | 422 | plant in a pipe | - | 25 + 41 | 02159180 | 020e5bd4 |
-| 423 | mole hole with lid | s1 wait before the mole comes out, in frames, each time changed at random by up to half a second | 6 + 21 | 021668f4 | 02095fec |
+| 423 | Rocky Wrench, in a hole with a lid | s1 wait before it comes out, in frames, each time changed at random by up to half a second | 6 + 21 | 021668f4 | 02095fec |
 | 424 | round bumper | r may move it, at a fixed speed | 39 + 25 | 02167260 | 0209c220 |
 | 425 | flipper of the pinball table | s1 side: 0 left, 1 right | 7 + 4 | 02166958 | 020975ec |
 | 426 | large plant that spits fire | r route, s1 to s7 routes of the fire balls, -1 none | 2 + 4 | 021669bc | 020983c4 |
@@ -213,7 +217,9 @@ Two numbers with the same model differ only in the row of `grpconf.tbl`.
 ### Never placed
 
 - 4, 7, 311, 330, 505 and 506 have neither a row nor code. 404 has a row without
-  a definition.
+  a definition. Its bytes in the reaction tables are used, though: `ObjThwomp_HitKart`
+  (`020db548`) asks for 404 instead of its own 403 when a Thwomp comes down on a kart,
+  and the answer is to be squashed.
 - 106, 108, 112, 315, 407, 415, 418, 427, 430 and 510 are made by other objects
   while the race loads, with `MapObj_CreateCopy` (`020d34d4`) or
   `MapObj_CreateMany` (`020ac588`).

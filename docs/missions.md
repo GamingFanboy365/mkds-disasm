@@ -79,7 +79,7 @@ eighth frame. A hit costs up to five coins; they lie on the road for a while.
 | 1 | time is up |
 | 2 | the kart was hit or fell, flags 0x02 and 0x08 |
 | 3 | the kart touched a wall, flag 0x04 |
-| 4 | goal not reached at the finish line, or too many objects in a counted area |
+| 4 | goal not reached at the finish line, too many objects in a counted area, or the last balloon lost against a boss |
 | 6 | wrong end area |
 
 The result comes after the time in the record, or after 60 frames for a failure.
@@ -98,6 +98,16 @@ each fall.
 | 50 | A |
 | 0 | B |
 | less | C |
+
+The target of three stars is therefore 1000 frames under the par time for most missions,
+whose third number is 100.
+
+## Opening the levels
+
+The boss of a level can be chosen when its eight other missions are done
+(`MissionStagePage_CheckAllCleared`, `ov1 021a0e14`). A level opens when all nine of the one
+before are done; for level 7 all 54 missions of the levels 1 to 6 also need one star or more
+(`MissionLevelPage_CountOpenLevels`, `ov1 0219f384`).
 
 ## Bosses
 
@@ -124,8 +134,9 @@ The same code (`BossDonketu_`). It walks around, and charges when a player is
 near. After a charge it slows down and turns. Karts and boss push each other; a
 kart that is boosting pushes much further. Each fall off the platform is a hit.
 Unless it was the last one, the boss swims back and jumps up again.
-After enough hits, a number in the `.prm` file, it also has a spin that it uses
-against a kart that comes at it with a boost.
+Chief Chilly also has a spin, which it uses after the second fall against a kart that
+comes at it under a mushroom. The words from `+138` on in the `.prm` file control it; `+148` is
+the number of falls. For Big Bully they are all 0, so it never spins.
 
 ### Big Bob-omb
 
@@ -166,10 +177,10 @@ bigger Goomboss is faster and pushes karts further. It cannot be beaten by hits.
 
 A race as well. It is a chain of parts: 508 is the head, and each of four 510
 follows the part before it. Its speed comes from the second setting of the route
-points. Two factors in the `.prm` file lower it for a player with few balloons:
-one for a battle score of 0 or 1, one for a score of 2. The score starts at 0 and
-only balloons and shines change it. The map of mission 49 has neither, so the
-first factor always applies and full speed is never used. At points whose first
+points. Two factors in the `.prm` file lower it for a player who has lost balloons:
+by 4 percent with two left, by 10 percent with one. The map of every boss mission has
+object 105 with three balloons and no spare ones; a hit or a fall takes one, and the
+last one ends the mission with reason 4. At points whose first
 setting is 1 or more its mood moves on: calm, steaming, angry, calm again, one
 part after the other. It bites at karts close to its head and is slower for that
 moment. It cannot be beaten by hits either.

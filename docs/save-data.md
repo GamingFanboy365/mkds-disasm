@@ -7,7 +7,7 @@ releases; it was read from the `us` code.
 
 ## Blocks
 
-The file begins with eight characters: `MKDS` and the version `SV01`. After that come
+The file begins with eight characters: `MKDS` and the version `SV10`. After that come
 blocks, each with a four-character mark at its start (in the first one the mark follows
 the eight characters).
 
@@ -37,8 +37,8 @@ The last four bytes of a block are:
 | -4 | two bytes from the console's tick counter, so usually different for each writing |
 | -2 | CRC-16 of the block, high byte first (polynomial 0x1021, start value 0) |
 
-For the check sum the two random bytes count as zero. Afterwards the whole block is changed
-word by word: each 32-bit word is combined by exclusive or with the sum of one word
+For the check sum the two random bytes count as zero. Afterwards the whole block, in the first one
+without those eight characters, is changed word by word: each 32-bit word is combined by exclusive or with the sum of one word
 from each of four tables of 11, 17, 19 and 29 words (`021545D8`, `02154604`,
 `02154648`, `02154694`). The position moves on by one per word in the first table, and
 each table that is through moves the next one on. The starting position in the
@@ -60,7 +60,7 @@ check sum are right, otherwise the second. The results are:
 | 3 | some block bad in both copies | message; the bad blocks are reset, the good ones kept |
 | 4 | first eight characters differ | everything is created anew without a question |
 
-There is no conversion from older versions: a file whose version is not `SV01`
+There is no conversion from older versions: a file whose version is not `SV10`
 is treated like an empty card.
 
 The two copies are written one after the other, first copy first, so one of them is always

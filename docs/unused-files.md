@@ -50,7 +50,7 @@ numbers per kart as on the selection screen, differs from the final one in 86 of
 
 ### Main/MapObj.carc
 
-Its object table has 91 rows, against 133 in the table in use. It is older than
+Its table of object sizes, `grpconf.tbl`, has 91 rows, against 133 in the one in use. It is older than
 the spring trial versions, whose table has 107 rows. `demo_eu` has the same
 archive; `demo_us` does not.
 
@@ -157,7 +157,7 @@ beginning of that scene.
 
 `python3 tools/survey.py objects ROM [ID]`
 
-112 different object numbers are placed in the 124 maps. The object table lists
+112 different object numbers are placed in the 124 maps. `grpconf.tbl` lists
 133. These 21 are in the table and in no map:
 
 4, 7, 106, 108, 111, 112, 311, 315, 321, 323, 327, 330, 404, 407, 415, 418, 427,
@@ -169,7 +169,7 @@ Read against the code ([map-objects.md](map-objects.md)), they fall into groups:
 |---|---|
 | created by the program for a race, so in use | 106, 108, 111, 112, 315, 407, 415, 418, 427, 430, 510 |
 | working code that nothing uses | 321, 323, 327 |
-| a row in the program's table without a definition | 404 |
+| a row in the program's table without a definition; the Thwomp borrows its hit reactions | 404 |
 | no code at all | 4, 7, 311, 330, 505, 506 |
 
 Four of them were placed in the
@@ -216,6 +216,9 @@ The other way round, the program names `/Net/net_course_map.nkm` and
   button" in the language of the archive. The layout `title_s.bncl`, from which the
   program makes all it draws there (`TitleScene_DrawItems`), places only the other
   twelve. This is so in every language of `us` and `kr`.
+- `option.bmg`: message 1, in every language, is a label for a rumble setting. The settings
+  page asks for 0, 2 and 4 only (`option_settings_page_row_messages`) and has two rows, in all
+  retail releases and `demo_jp`. Nothing was found that drives a rumble cartridge.
 - `title_m1_EU.NSCR` and `title_true_m1_EU.NSCR`, the title logo with TM instead
   of R, are also in `us`, `jp` and `kr`, which do not name them.
 - `Course/MR_stage4Tex.carc` has a map screen, `local3.NSCR`, that belongs to

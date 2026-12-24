@@ -53,8 +53,8 @@ A row of the kart table has 0x98 bytes:
 | `+14`, `+20` | acceleration in three steps, normally and while drifting |
 | `+2C` | slowing down |
 | `+30`, `+32`, `+34` | turning, turning while drifting, way back from a drift |
-| `+38` | speed on each of 12 kinds of ground |
-| `+68` | turning on each of 12 kinds of ground; divided by the value of the character |
+| `+38` | grip on each of 12 kinds of ground: how fast the direction of travel follows the kart |
+| `+68` | part of the speed that is left on each of 12 kinds of ground; values below 1 are multiplied by the factor of the character |
 
 **Boosts** (`Kart_StartBoost`, `0206D020`). There are four kinds: mushroom or dash
 panel, mini-turbo, start, and return after a fall. A panel gives 60 frames, a
@@ -66,10 +66,12 @@ the first sparks and a sound, step 3 the second sparks: the mini-turbo is ready.
 lasts for the time in the kart's row.
 
 **Start.** The accelerator fills a charge before the lights go out. Above 0xD9A it
-gives a boost, longer in five steps; above 0xF34 the engine stalls for 120.
+gives a boost, longer in five steps; above 0xF34 the engine stalls and the kart
+moves 144 frames after the start (`Kart_UpdateStartBurnout`).
 
-**Slipstream** (`Kart_StartSlipstream`, `02069068`). 15 frames close behind another
-kart give 180 of extra speed.
+**Slipstream** (`Kart_UpdateSlipstream`, `0206D578`; `Kart_StartSlipstream`,
+`02069068`). Every 8 frames the game looks whether the kart is close behind another
+one. 16 good checks in a row, about 2 seconds, give 180 frames of extra speed.
 
 **Ground.** `kart_surface_table` (`02154D8C`) has a row for each of the 22 surface
 types: a function to run and the dust to show. Types 2, 3 and 5 are off-road. 7 and
@@ -116,7 +118,8 @@ missions. Some items are left out before the draw:
 * those with no free object, or when the objects on the course weigh more than 40
   together
 * a Blooper that comes too soon after the last (900 or 1200 frames), and a spiny
-  shell or lightning (1800 or 2100)
+  shell or lightning (1800 or 2100); the longer waits begin with the race, 300
+  frames before the karts may drive
 
 The odds of items 9 and up also depend on the item value of the kart: unchanged for
 0, a quarter for 1, otherwise three times as high. The same value sets the mushrooms
@@ -161,20 +164,24 @@ point, after 180 more it looks for an area of type 4, which names a point to go 
 and after another 180 it is put back on the course.
 
 **Speed and catching up.** Every 8 frames `KartAi_UpdateSpeed` (`0207DE84`) sets a
-new speed. Each computer has a place it should hold, dealt out before the start: in
-a Grand Prix the strongest rivals get the first two, depending on the gap in points
-(`KartAi_ReadSeriesGap`, `02085BEC`), the others are drawn. `KartAi_CatchUpSpeed`
+new speed. Each computer has a place it should hold among the computers, dealt out before the
+start. Two of them are marked as rivals and get the first two, the others are drawn. In a
+Grand Prix the points matter (`KartAi_ReadSeriesGap`, `02085BEC`): when the best
+person is 5 or more behind the best computer, the rival with fewer points gets place 1;
+when he is 4 or more ahead, both rivals do, except in 50cc. `KartAi_CatchUpSpeed`
 (`0207D9F0`) then does this:
 
 * ahead of its place: x 0.9
-* too far ahead of the next computer, or too close to others: x 0.97
+* first of the computers and too far ahead of the fourth: x 0.97
 * too far behind the first computer: extra speed that grows with the distance
 * otherwise x 1.05, up to the top speed, or x 0.98 when just behind the computer
   ahead
 
 The gap that is allowed grows with the leader's progress through the race: a tenth
-of the full gap at the start, all of it after 30 percent. Computers go by the people
-in the race; only when no person is left against them do they go by each other.
+of the full gap at the start, all of it after 30 percent. All these places and
+distances are those among the computers. Only a computer that is alone with people
+(`KartAi_IsOnlyComputer`, `02085390`) goes by them: x 0.97 when it is too far ahead of
+the person in the middle, and half the extra speed.
 
 **Items.** When an item is ready, one rule says whether to hold it behind the kart
 (`KartAi_ChooseDragRule`, `0207BECC`) and one how to use it (`KartAi_ChooseUseRule`,
@@ -194,7 +201,7 @@ while or when the next one arrives.
 **Battles.** A computer looks at one other kart every 8 frames and takes it as
 target when it is near and at about the same height; the lowest level has no target.
 At forks it takes the branch towards the target or a shine, and away from a target
-with a star. After each hit it draws how many balloons it wants to have, 0 to 3, and
+with a star. After each hit it draws how many balloons it wants to have, 1 to 3, and
 blows them up when there is time (`KartAi_CheckRefillBalloon`, `02088D34`).
 
 ## Effects
@@ -255,10 +262,12 @@ start values in `RaceState_Init` (`020401AC`):
 |---|---|---|
 | `+47C` | what must be equal on all consoles: items, objects | see below |
 | `+498` | things that only matter here | clock of the console |
-| `+4B0` | fixed series | always 0xA094A2F |
+| `+4B0` | course objects in a race over the internet (`MapObj_InitRandom`, `020D22E0`) | always 0xA094A2F |
 
-The first one starts from the clock in a normal race. With wireless the parent sends
-it. In these cases it is a constant, so the race goes the same way every time:
+The first one starts from the clock in a normal race. In local wireless it is read from
+`+1EB0` of `g_localNet`, which `LocalSync_Init` (`02059878`) clears. A message of type 8
+would set it (`LocalNet_ReceiveMessage`), but nothing sends this type, so it is 0 (read from
+the code, not tested with two consoles). In these cases it is a constant too:
 
 | race | start value |
 |---|---|
@@ -341,6 +350,9 @@ are described in `sound.md`.
 ## Lakitu
 
 `lakitu_state_table` (`0216C31C`) has seven states, two functions each: away, wrong
-way, lap board, start signal, rescue, flying away and coming. The sign for the wrong
+way, lap board, chequered flag, rescue, flying away and coming. The sign for the wrong
 way comes after the kart has faced backwards for 60 frames, and he moves around
-walls and objects (`Lakitu_AvoidObstacles`, `020E8AC8`).
+walls and objects (`Lakitu_AvoidObstacles`, `020E8AC8`), except with a lap board: then
+he is drawn in front of everything. The flag (`jg_flag`) comes when the driver has
+finished. In the emulator he flew there with it, but the camera of the finish looks
+the other way, so he was only seen after `Camera_StartGoal` had been switched off.

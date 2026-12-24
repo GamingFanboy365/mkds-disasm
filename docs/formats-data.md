@@ -219,7 +219,7 @@ mission numbers, one byte each.
 |---|---|
 | `ItemSlotList.dat` | number of tables (u8); each table: places (u8), items (u8), then for each item one byte per place |
 | `rankpoint.rpt` | `NKPT`, size of the file (u32), rows of 8 bytes |
-| `ranktimeGP.rtt` | `NKTT`, size (u32), ten u16 of unknown use, then course and three times (u16 each, 1/60 second) |
+| `ranktimeGP.rtt` | `NKTT`, size (u32), number of rows (u16), nine weights of the driving score (u16, see `scenes.md`), then course and three target times for 50cc, 100cc and 150cc (u16 each, 1/60 second) |
 | `staff_ghost_time.bin` | 40 u32 in milliseconds, for courses 1 to 40 |
 | `kart_appear.ktbl` | `NKKT`, karts (u8), characters (u8), then a byte for each pair |
 | `grpconf.tbl` | rows of 16 bytes, one per object, see below |

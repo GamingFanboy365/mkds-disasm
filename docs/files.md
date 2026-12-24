@@ -112,7 +112,12 @@ The flag is set for five courses: `beach_course`, `cross_course`,
 `mansion_course`, `old_luigi_gc` and `old_momo_64`. Exactly these have a second
 archive whose name ends in `D`. In the pairs, collision, course map and objects
 are the same; models and textures differ, and the `D` archives have no mission
-maps.
+maps. `ArchivePath_Course` takes them only when the program itself was started by download
+play (the halfword at `027FFC40` is 2).
+
+The order of the cups is in `grand_prix_cup_courses` (`0216801C`), four words per cup. After
+the eight cups the list goes on with 3, 4, 5, 6 and 7, 8, 2, 0x15, the eight abandoned race
+courses as two more groups of four, then the battle courses and the stages 0x30 to 0x36.
 
 ### Course map versions
 
@@ -196,10 +201,12 @@ checkpoints, its mission maps 44 and 49, and the trial version 48.
   versions have 9 tables of 17 items. The last item number never has a chance in
   any table.
 - **Race times** (`ranktimeGP.rtt`): three times for each of 32 courses, in 1/60
-  second. They are probably limits for the rank after a cup.
+  second. They are target times: `RaceGrade_ComputeGrandPrix` (`02040A8C`) rates each race
+  of a cup against them. The head of the file has the weights of that rating.
 - **Staff times** (`staff_ghost_time.bin`): 40 course numbers, in 1/1000 second.
   The file exists twice with different times: in `data/Ghost`, which the program
-  names, and in `KartModelMainA.carc`.
+  names, and in `KartModelMainA.carc`. They are not the times of the staff ghosts but
+  the limits below which these appear, 1.08 times the time of the ghost in all 32 cases.
 - **Karts** (`kart_appear.ktbl`): a number from 0 to 4 for each of 37 karts and
-  13 characters; probably the stage at which a character gets the kart. The 13th
+  13 characters: the kart level at which a character gets the kart (`KartAppear_IsKartOpen`). The 13th
   character has 0 everywhere but in the last row.

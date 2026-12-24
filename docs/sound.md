@@ -86,12 +86,15 @@ tables in every retail release and in demo_jp, and prints them by course name.
 
 * A music record holds the sequence in its second byte and up to two extra
   banks, for the sounds of the course, in the third and fourth; 255 means
-  none. The first byte was not traced.
+  none. The first byte is 2 for tunes that start with the scene and 255 for
+  those of the courses, which `RaceSound_Update` starts 40 frames after START.
 * `0202511C` picks the record for scenes outside a race. In mode 4 it can
   replace the sequence by 42 or 44, depending on a byte of the race settings.
 * The six words of a mode are the jingle for a good, middling and poor finish,
   the results music for a good and a poor finish, and the opening fanfare. The
-  line before mode 0 belongs to a special case of mode 4 (`02111190`).
+  line before mode 0 belongs to the boss missions (`02111190`). A happy driver in
+  first place gets the good one, a happy one elsewhere the middling, all others
+  the poor one (`Race_GetFinishGrade`, `02110E58`).
 * Fixed numbers in the code: 62 and 73 as above; 71 and 72 (`02105A30`, called
   from overlay 1); 63, 64, 65, 67 and 68 (`0211127C`); 0, 4, 69 and 70
   (`0204A428`), the last two for `StaffRoll` and `StaffRollTrue`.

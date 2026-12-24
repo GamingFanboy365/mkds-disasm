@@ -86,12 +86,12 @@ Only in the spring demos:
 - The finished game still places 56 objects of number 324, now in `donkey_course` and
   `luigi_course`, and one 313 in `old_yoshi_gc`, but has no code for either, so they never appear.
 - **Two numbers changed their meaning.** 432 (0x1B0) is a puddle, with 14 in `old_luigi_agb`; later
-  it is an iron ball. 8 is a source of sound, with three in `bank_course` (`ObjBankSound_`); later
+  it is an iron ball, and the puddles are number 13. 8 is a source of sound, with three in `bank_course` (`ObjBankSound_`); later
   it is one object per course that switches the fixed sounds on.
 - **Coins** (104) are there, 50 in mission map 5 and 40 in 6. A coin that is taken jumps
   up and vanishes (`ObjCoin_Update`, `0205859C`).
-- **Monty Moles throw stones** (`ThrownStones_`, `020A3D8C` to `020A4578`, model `cho_isi`). Nothing
-  of this is left later.
+- **Monty Moles throw stones** (`ThrownStones_`, `020A3D8C` to `020A4578`, model `cho_isi`), in
+  `garden_course` and `old_momo_64`. Nothing of this is left later.
 - Not there yet: 12 to 16, 110 to 112, 310, 329, 345, 434 to 438, and the bosses from 501 on.
 
 **Missions** can be won in three ways: by laps, by reaching an area of the map
@@ -100,6 +100,16 @@ Only in the spring demos:
 counts, the enemies and other moving things. Each mission has a time limit, and is lost when it
 has passed (`RaceState_UpdateClock`, `02025F94`). [missions.md](missions.md) has the later, longer
 list of goals.
+
+## Cups and rank
+
+`next_race_cup_courses` (`020D846C`) has ten cups of four courses. The last two are those of the
+demo. The first eight, which no menu offers, hold all 32 courses: the nitro cups as in the finished
+game, the retro cups one per console (SNES, N64, GBA, GCN). 13 of the 32 courses have the same
+overview map, that of `old_yoshi_gc`; the eight of the demo have their own.
+
+The result shows a rank from E to three stars (`E3Result_ComputeGrade`, `02029680`), with the same
+limits for points and driving as `Series_GetGrandPrixGrade` in `us`.
 
 ## On the screen
 

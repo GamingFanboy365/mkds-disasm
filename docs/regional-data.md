@@ -119,7 +119,8 @@ What they show against the final game:
 | Course archives | one per course | two per course, the second (`Tex`) with textures |
 | Bottom-screen maps | 32 courses with the same overview map, that of `old_yoshi_gc` | own maps for all courses in use but the staff roll |
 | Missions | 10 | 91, of which 63 are used |
-| Object table | 107 rows | 133 rows |
+| Object table in the program | 102 rows | 124 rows |
+| Table of object sizes (`grpconf.tbl`) | 107 rows | 133 rows |
 | Placed objects | 93 kinds | 112 kinds |
 | Items | 17 numbers, 9 tables | 18 numbers, 11 tables |
 | Points | 8 rows | 20 rows |

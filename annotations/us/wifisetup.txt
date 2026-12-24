@@ -946,7 +946,7 @@ ov3 021c0a70 SetupKeyboard_StepInRow3
 ov3 021c0af0 SetupKeyboard_StepInRow2
 ov3 021c0b70 SetupKeyboard_StepInRow1
 ov3 021c0bec SetupKeyboard_StepInRow0
-ov3 021c0c68 SetupKeyboard_IsClosed
+ov3 021c0c68 SetupKeyboard_IsOpen
 ov3 021c0c7c SetupKeyboard_AllowTyping
 ov3 021c0c90 SetupKeyboard_AllowDelete
 ov3 021c0ca4 SetupKeyboard_GetKey
@@ -976,7 +976,7 @@ ov3 021c1a7c SetupKeypad_StepInRow3
 ov3 021c1ae4 SetupKeypad_StepInRow2
 ov3 021c1b4c SetupKeypad_StepInRow1
 ov3 021c1bb4 SetupKeypad_StepInRow0
-ov3 021c1c1c SetupKeypad_IsClosed
+ov3 021c1c1c SetupKeypad_IsOpen
 ov3 021c1c30 SetupKeypad_AllowNext
 ov3 021c1c40 SetupKeypad_AllowDigits
 ov3 021c1c50 SetupKeypad_AllowDelete
@@ -1084,7 +1084,7 @@ ov3 021da234 g_setupSound
 ov3 021cdc78 SetupTopBg_TaskUpload
 ov3 021cdcb0 SetupTopBg_Show
 ov3 021da238 g_setupTopBg
-ov3 021cdce8 SetupSteps_IsGone
+ov3 021cdce8 SetupSteps_IsNotClosing
 ov3 021cdd08 SetupSteps_StepOut0
 ov3 021cdd90 SetupSteps_StepOut1
 ov3 021cde28 SetupSteps_StepOut2
@@ -1125,7 +1125,7 @@ ov3 021ced38 SetupDialog_StepCloseAlone
 ov3 021ced7c SetupDialog_ReadInput
 ov3 021cee58 SetupDialog_StepIn
 ov3 021ceee8 SetupDialog_StepDarken
-ov3 021cef2c SetupDialog_IsClosed
+ov3 021cef2c SetupDialog_IsOpen
 ov3 021cef40 SetupDialog_GetAnswer
 ov3 021cef50 SetupDialog_Close
 ov3 021cef80 SetupDialog_Show
@@ -1249,8 +1249,8 @@ ov3 021d63a8 wifi_setup_text_entry_columns
 ov3 021d63bc wifi_setup_address_entry_columns
 ov3 021d645c wifi_setup_manual_button_areas
 ov3 021d6474 wifi_setup_manual_frames
-ov3 021d6414 wifi_setup_manual_line_of_row
-ov3 021d642c wifi_setup_manual_row_of_line
+ov3 021d6414 wifi_setup_manual_choice_of_line
+ov3 021d642c wifi_setup_manual_line_of_choice
 ov3 021d64a4 wifi_setup_slot_icons
 ov3 021d64b0 wifi_setup_slot_icon_positions
 ov3 021d64c8 wifi_setup_slot_areas

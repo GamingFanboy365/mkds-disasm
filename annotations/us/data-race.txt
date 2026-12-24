@@ -89,7 +89,7 @@ arm9 021557ec route_pos_zero_vector
 arm9 021557f8 boost_flame_particle_ids
 arm9 02155800 wheel_dust_side_offsets
 arm9 02155808 lightning_effect_states
-arm9 02155818 wheel_dust_offsets
+arm9 02155818 wheel_dust_axes
 arm9 02155854 star_spark_height_by_character
 arm9 02155888 lightning_order_by_driver
 arm9 02155908 kart_dust_kind1_def
@@ -143,8 +143,8 @@ arm9 021566a4 trophy_view_light1_z
 arm9 02156874 race_map_zero_vector
 arm9 02156880 map_trail_zero_vector
 arm9 021568f8 sphere_visible_bit
-arm9 02156904 collision_sphere_skip_flag_a
-arm9 02156908 collision_sphere_skip_flag_b
+arm9 02156904 collision_sphere_flag_surface_16
+arm9 02156908 collision_sphere_flag_course
 arm9 021593b0 lakitu_spring_drag
 arm9 021593bc lakitu_spring_push
 arm9 021593c8 lakitu_model_offset
@@ -170,7 +170,7 @@ arm9 021595d0 driver_item_button_released_bit
 arm9 021595d4 driver_item_ready_bit
 arm9 021595d8 item_place_up_vector
 arm9 021595e4 item_surface_order_when_settled
-arm9 02159618 received_item_owner_bit
+arm9 02159618 received_item_catch_up_bit
 arm9 0215961c scatter_directions_by_count
 arm9 0215969c boss_thrown_item_bit
 arm9 02159764 boss_item_up_vector
@@ -278,12 +278,12 @@ arm9 02165908 ai_start_boost_levels_strength2
 arm9 02165910 ai_place_gaps_by_count
 arm9 02165934 weather_lean_height_factor
 arm9 02165938 weather_lean_distance
-arm9 0216593c star_spark_size_slow
+arm9 0216593c star_spark_axis_speed_slow
 arm9 02165940 weather_height_factor
 arm9 02165944 star_spark_speed_slow
 arm9 02165948 g_starEffectScale
 arm9 0216594c star_spark_speed_fast
-arm9 02165950 star_spark_size_fast
+arm9 02165950 star_spark_axis_speed_fast
 arm9 02165954 weather_lean_distance_factor
 arm9 02165958 weather_distance
 arm9 0216595c weather_height
@@ -351,7 +351,7 @@ arm9 02168ac4 transfer_art_tile_rects
 arm9 02169104 hud_timer_digit_x
 arm9 0216912c hud_lap_position
 arm9 02169134 hud_lap_time_digit_x
-arm9 0216915c hud_rank_cell_positions
+arm9 0216915c hud_standings_rank_positions
 arm9 0216919c hud_standings_row_positions
 arm9 021691e8 map_icon_free_functions
 arm9 021691ec map_icon_update_functions
@@ -362,9 +362,9 @@ arm9 02169504 team_result_total_x
 arm9 0216950c result_row_y_by_place
 arm9 0216952c result_plate_rows_by_place
 arm9 02169684 time_trial_digit_x
-arm9 021696a8 map_icon_101_cells
-arm9 021696ac map_icon_406_cells
-arm9 021696b0 map_icon_410_cells
+arm9 021696a8 map_icon_101_object_ids
+arm9 021696ac map_icon_406_object_ids
+arm9 021696b0 map_icon_410_object_ids
 arm9 0216b8a4 collision_floor_hit_start
 arm9 0216b8cc collision_wall_hit_start
 arm9 0216c304 lakitu_sign_files
@@ -374,7 +374,7 @@ arm9 0216c714 fake_box_turn_axis
 arm9 0216c75c boo_item_state_table
 arm9 0216c7b4 g_sceneSoundGroup
 arm9 0216c7b8 g_loadedVoiceSet
-arm9 0216c7c0 land_sound_luigi_agb
+arm9 0216c7c0 drive_sounds_luigi_agb
 arm9 0216c7d8 character_voice_banks
 arm9 0216c80c character_voice_wave_archives
 arm9 0216c840 surface_sound_mansion_course
@@ -789,7 +789,7 @@ arm9 0217b404 g_mapIcon0CDState
 arm9 0217b46c g_mapBlastIcons
 arm9 0217b5b0 g_sphereTestResult
 arm9 0217b850 g_lakituLookAheadStep
-arm9 0217b854 g_lakituRescueAlpha
+arm9 0217b854 g_lakituAlpha
 arm9 0217b860 g_lakituLapBoardFrames
 arm9 0217b86c g_lakituDodgeOffset
 arm9 0217b874 g_lakituMovesFast
@@ -907,8 +907,8 @@ arm9 0217d000 g_raceFrameWasRun
 arm9 0217d004 g_emitterUpdateCount
 arm9 0217d008 g_emitters
 arm9 0217d014 g_emitterSoundPool
-arm9 0217d028 g_emitterSoundsByState
-arm9 0217d034 g_emitterLoopSounds
+arm9 0217d028 g_emittersByState
+arm9 0217d034 g_loopingEmitters
 arm9 0217d040 g_sceneMusicSet
 arm9 0217d044 g_soundArchiveIsOpen
 arm9 0217d04c g_soundEffectBuffer
@@ -1104,7 +1104,7 @@ ov3 021d7238 wifi_setup_text_entry_messages
 ov3 021d72c0 wifi_setup_address_entry_messages
 ov3 021d72c8 wifi_setup_address_entry_text_area
 ov3 021d7370 wifi_setup_error_number_format
-ov3 021d738c wifi_setup_manual_switch_palettes
+ov3 021d738c wifi_setup_manual_switch_choices
 ov3 021d7390 wifi_setup_manual_choice_frames
 ov3 021d73e8 wifi_setup_manual_address_format
 ov3 021d7580 wifi_setup_slot_choice_palettes

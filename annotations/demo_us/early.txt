@@ -135,7 +135,7 @@ arm9 0201fcb4 ScreenFade_OpenOne
 # frame loop with a debug menu that nothing creates
 arm9 020f433c g_debugMenu
 arm9 0201f490 Main_OnVblankIrq
-arm9 0201f6f0 DebugMenu_TicksToPermille
+arm9 0201f6f0 DebugMenu_GetFramePermille
 arm9 0201fff0 Frame_WaitVblank
 arm9 02021f20 DebugMenu_DoNothing
 arm9 02021f24 DebugMenu_Update
@@ -264,7 +264,7 @@ arm9 02029a28 Series_SetTotalPlace
 arm9 02029a70 Series_StorePlaceAndPoints
 arm9 02029750 Series_GetTotalPlace
 arm9 02029c0c NextRace_SetupRandomDemo
-arm9 0202a3ec RaceSettings_ListHumansFirst
+arm9 0202a3ec RaceSettings_ListWatchedDrivers
 arm9 0202a4b4 RaceSettings_FillDriverCard
 arm9 0202a654 RaceSettings_Reset
 arm9 0202a8c8 NextRace_StartCup
@@ -657,7 +657,7 @@ arm9 02085494 RaceHudArt_SetLapTimeCell
 arm9 02081454 RaceHud_LoadCharacterPicture
 arm9 020846f0 RaceHud_MakeNameTiles
 arm9 0208470c RaceHud_MakeWatchedName
-arm9 02084774 RaceHud_CopyNameTiles
+arm9 02084774 RaceHud_CopyIconAndNameTiles
 arm9 02084f44 RaceHud_DrawDriverNames
 arm9 02085154 RaceHud_DrawWatchedName
 arm9 020852d0 HudStandings_GetItemCell
@@ -776,7 +776,7 @@ arm9 0208a130 HudPoints_StateWaitCount
 arm9 02089f88 HudPoints_StateCount
 arm9 02089df8 HudPoints_StateShowTotals
 arm9 02089cb4 HudPoints_StateWaitOrder
-arm9 02089b08 HudPoints_StateHideRows
+arm9 02089b08 HudPoints_StateRevealRows
 arm9 02089a50 HudPoints_StateShowRows
 arm9 02089a38 HudPoints_StateDone
 arm9 0208976c HudPoints_SortByTotal
@@ -1147,7 +1147,7 @@ arm9 020a1e64 ObjBridge_GetParams
 arm9 020a1f80 ObjRotator_UpdateState2
 arm9 020a2068 ObjRotator_UpdateState0
 arm9 020a2244 ObjRotator_Init
-arm9 020a2490 ObjDrum_Load
+arm9 020a2490 ObjRotator_Load
 arm9 020a27ec ObjRotaryBridge_GetParams
 arm9 020a283c ObjRotaryRoom_GetParams
 arm9 020a288c ObjGear_GetParams
@@ -1587,7 +1587,7 @@ arm9 020b0f84 Shell_ReactToHit
 arm9 020b11f8 Shell_UpdateFallSpeed
 arm9 020b1960 Shell_SetCourseFromSpeed
 arm9 020b1c00 ThrownItem_ReactToHit
-arm9 020b2338 ItemRoute_UpdateDirection
+arm9 020b2338 ItemRoute_WalkToNearer
 arm9 020b2464 ItemRoute_FindNearerLinked
 arm9 020b2ff0 ItemSlot_Give
 arm9 020b3074 ItemSlot_Update
@@ -1682,7 +1682,7 @@ arm9 020ba750 KartSound_PlayShrinkNext
 arm9 020ba774 KartSound_ResetShrinkCount
 arm9 020ba788 SoundDelay_GetByNumber
 arm9 020ba948 KartSound_PlayLoop
-arm9 020ba974 KartSound_Play
+arm9 020ba974 Emitter_PlayOnce
 arm9 020ba9a0 Emitter_UpdateVeneer
 arm9 020ba9ac Emitter_Init
 arm9 020baa80 Listener_CalcVolume
@@ -1766,7 +1766,7 @@ arm9 020fb0c4 g_spinyShellWait
 arm9 020fb0c8 g_lightningWait
 arm9 020fb0cc g_itemOddsPlayer
 arm9 020fb0d4 g_itemOddsComputer
-arm9 020fb0dc g_itemOddsMission
+arm9 020fb0dc g_itemOddsBySet
 arm9 020ecac0 red_shell_state_table
 arm9 020e1b80 item_class_spiny_shell
 arm9 020e1c90 item_class_bobomb
@@ -1827,10 +1827,10 @@ arm9 020d73b0 BlockTransfer_GetItemList
 arm9 020d73c0 BlockTransfer_QueueCommand
 arm9 020d7458 BlockTransfer_GetQueuedCommand
 arm9 020d7464 BlockTransfer_GetContext
-arm9 020d7470 BlockTransfer_SetParentBlockSize
-arm9 020d7480 BlockTransfer_SetChildBlockSize
-arm9 020d7490 BlockTransfer_GetParentBlockSize
-arm9 020d74a0 BlockTransfer_GetChildBlockSize
+arm9 020d7470 BlockTransfer_SetSendBlockSize
+arm9 020d7480 BlockTransfer_SetReceiveBlockSize
+arm9 020d7490 BlockTransfer_GetSendBlockSize
+arm9 020d74a0 BlockTransfer_GetReceiveBlockSize
 arm9 020d74b0 BlockTransfer_ClearSequence
 arm9 020d74c4 BlockTransfer_AdvanceSequence
 arm9 020d74ec BlockTransfer_GetSequence
@@ -1885,8 +1885,8 @@ arm9 020fcea4 g_downloadChild
 arm9 020fcea8 g_downloadChildWireless
 arm9 020fd010 g_blockTransferState
 arm9 020fd014 g_blockTransferSequence
-arm9 020fd018 g_blockTransferChildBlockSize
-arm9 020fd01c g_blockTransferParentBlockSize
+arm9 020fd018 g_blockTransferReceiveBlockSize
+arm9 020fd01c g_blockTransferSendBlockSize
 arm9 020fd020 g_blockTransferItemList
 arm9 020fd024 g_blockTransferContext
 arm9 020fd0c0 g_blockTransferCommandQueue
@@ -1942,7 +1942,7 @@ arm9 02023930 SceneRace_IsScanEnabled
 arm9 02023ca0 RaceMain_UsesCourseCamera
 arm9 02023d54 RaceState_GetSeed
 arm9 02029f88 NextRace_SetupFromSetupMenu
-arm9 0202aed0 RaceMap_IsFilesOnCard
+arm9 0202aed0 RaceMap_AreFilesFresh
 arm9 0202cc5c System_GetRegion
 arm9 0203aad4 RaceMain_AllocForShards
 arm9 020ba2bc SetupMenu_PlayDoneSound
@@ -1990,3 +1990,8 @@ arm7_b 06010d8c WL_DoSetCarrierSense
 arm7_b 060136dc WL_DropFramesForAddress
 arm7_b 06014350 WL_StartBroadcastQueue
 arm7_b 060134e0 WL_SendManagementFrame
+arm9 020535a0 ObjSnowman_InitLogic
+arm9 020584a0 RaceMission_InitHits
+arm9 0206a5f0 ObjShine_Init
+arm9 02082078 RaceMap_StretchOffset
+arm9 020ba8f0 Emitter_InitNear

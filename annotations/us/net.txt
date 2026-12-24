@@ -207,12 +207,12 @@ arm9 0212137c Wifi_WasMatchingCancelled
 arm9 021213a0 Wifi_CanCancelMatching
 arm9 021213f4 Wifi_AreFriendsWaiting
 arm9 02121418 Wifi_GetPlayerCount
-arm9 02121434 Wifi_CancelMatching
+arm9 02121434 Wifi_IsMinPlayersTimeRunning
 arm9 0212145c Wifi_CompareResult
 arm9 02121580 Wifi_HaveAllReplied
 arm9 021216a8 Wifi_NextSendTarget
 arm9 021217e8 Wifi_IsMessageExpected
-arm9 02121990 Wifi_IsMessageValid
+arm9 02121990 Wifi_IsSetupMessage
 arm9 021219cc Wifi_CopyChoicesToMenu
 arm9 02121af4 Wifi_TallyCourseVotes
 arm9 02121c78 Wifi_GetContinueStatus
@@ -402,8 +402,8 @@ arm9 02007040 BlockTransfer_GetItemList
 arm9 0200704c BlockTransfer_QueueCommand
 arm9 020070b0 BlockTransfer_GetQueuedCommand
 arm9 020070b8 BlockTransfer_GetContext
-arm9 020070c0 BlockTransfer_SetParentBlockSize
-arm9 020070cc BlockTransfer_SetChildBlockSize
+arm9 020070c0 BlockTransfer_SetSendBlockSize
+arm9 020070cc BlockTransfer_SetReceiveBlockSize
 
 # download play library, parent side: sending the program
 arm9 02007120 DownloadParent_ReportError
@@ -894,7 +894,7 @@ ov0 021b4c70 g_netCheck
 ov0 021b4c6c g_netCheckHttp
 
 # online library: automatic access point connection (scan, choose, connect, address, check)
-ov0 021883d4 ApConnect_IsBeaconLost
+ov0 021883d4 ApConnect_GetConnectedResult
 ov0 02188474 ApConnect_FreeScanWork
 ov0 021884a4 ApConnect_SlotToEntry
 ov0 021884b0 ApConnect_SetConnectedSlot
@@ -933,7 +933,7 @@ ov0 02189404 ApConnect_GetDriverErrorCode
 ov0 0218940c ApConnect_GetSetupErrorCode
 ov0 02189444 ApConnect_GetErrorCode
 ov0 0218948c ApConnect_StepFailed
-ov0 021894b0 ApConnect_ListHiddenNames
+ov0 021894b0 ApConnect_ListOffChannelNames
 ov0 02189518 ApConnect_ListSavedNames
 ov0 021895e0 ApConnect_ListActiveNames
 ov0 02189690 ApConnect_ListPassiveNames
@@ -941,11 +941,11 @@ ov0 021896e0 ApConnect_IsPublicSpotName
 ov0 02189708 ApConnect_ListNames
 ov0 02189788 ApConnect_StepDisconnect
 ov0 02189834 ApConnect_ScanChannel
-ov0 02189854 ApConnect_ChooseFullScan
+ov0 02189854 ApConnect_ChooseHiddenScan
 ov0 021898a8 ApConnect_CheckScanDone
 ov0 02189964 ApConnect_ChooseNextScan
-ov0 021899f4 ApConnect_StepScanAllChannels
-ov0 02189af4 ApConnect_StepScanHidden
+ov0 021899f4 ApConnect_StepScanHiddenNetworks
+ov0 02189af4 ApConnect_StepRescanFound
 ov0 02189bd0 ApConnect_ChoosePassiveScan
 ov0 02189c1c ApConnect_StepPassiveScan
 ov0 02189ca8 ApConnect_StartPassiveScan
@@ -1068,8 +1068,8 @@ ov0 0218bb10 ServerList_Receive
 ov0 0218bbd4 ServerList_ReadPushedMessages
 ov0 0218bd28 ServerList_ReadServerUpdate
 ov0 0218bddc ServerList_ReadServerDelete
-ov0 0218be34 ServerList_ReadPlayerSearch
-ov0 0218bf44 ServerList_ReadMapLoop
+ov0 0218be34 ServerList_ReadMapLoop
+ov0 0218bf44 ServerList_ReadPlayerSearch
 ov0 0218c088 ServerList_ReadKeyNames
 ov0 0218c128 ServerList_ReadReply
 ov0 0218c428 ServerList_SetErrorText
@@ -1113,8 +1113,8 @@ ov0 0218d274 ServerList_FindByAddress
 ov0 0218d2cc ServerList_Find
 ov0 0218d30c ServerList_Append
 ov0 0218d340 ServerList_Sort
-ov0 0218d3a4 ServerList_CompareText
-ov0 0218d3fc ServerList_CompareTextNoCase
+ov0 0218d3a4 ServerList_CompareTextNoCase
+ov0 0218d3fc ServerList_CompareText
 ov0 0218d454 ServerList_CompareFloat
 ov0 0218d4f4 ServerList_CompareInt
 ov0 021b4ce4 g_serverListSorting
@@ -1170,14 +1170,14 @@ ov0 0218e2a8 OnlineUtil_NextRandom
 ov0 0218e2ec OnlineUtil_GetSeconds
 ov0 0218e334 OnlineSocket_GetLastError
 ov0 0218e340 OnlineSocket_ParseAddress
-ov0 0218e360 OnlineSocket_Accept
+ov0 0218e360 OnlineSocket_GetAddress
 ov0 0218e384 OnlineSocket_SetOption
 ov0 0218e390 OnlineSocket_GetOption
 ov0 0218e3b0 OnlineSocket_SendTo
 ov0 0218e3ec OnlineSocket_Send
 ov0 0218e404 OnlineSocket_ReceiveFrom
 ov0 0218e42c OnlineSocket_Receive
-ov0 0218e444 OnlineSocket_GetAddress
+ov0 0218e444 OnlineSocket_Accept
 ov0 0218e468 OnlineSocket_Listen
 ov0 0218e480 OnlineSocket_Connect
 ov0 0218e4b0 OnlineSocket_Bind
@@ -1551,7 +1551,7 @@ ov0 0219b68c Online_OnSignedIn
 ov0 0219b6d0 Online_CheckTransportResult
 ov0 0219b748 Online_CheckPresenceResult
 ov0 0219b810 Online_MakeAidMask
-ov0 0219b834 Online_FindPlayerIndex
+ov0 0219b834 Online_RemovePeerByAid
 ov0 0219b874 Online_SetState
 ov0 0219b888 Online_IsAidConnected
 ov0 0219b8bc Online_GetConnectionInfo

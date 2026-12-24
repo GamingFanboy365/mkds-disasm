@@ -80,7 +80,7 @@ arm9 02061fcc RaceMain_Start
 arm9 02061fec RaceMain_IsStarted
 arm9 0207a6b0 RaceTally_Get
 arm9 0207a218 Kart_IsLocalReadyForEnd
-arm9 0207a8a4 Kart_GetSpeed
+arm9 0207a8a4 Kart_GetSpecialState
 arm9 0207a8f0 Kart_GetOldPosition
 arm9 0207a948 Kart_GetPosition
 arm9 0207a990 Kart_DestroyAll
@@ -176,7 +176,7 @@ arm9 0208ae8c KartParam_GetKart
 arm9 0208ae74 KartParam_GetCharacter
 arm9 0208b7bc Particle_Create
 arm9 0208b748 Particle_CreateWithCallback
-arm9 021090c4 KartSound_Play
+arm9 021090c4 Emitter_PlayOnce
 arm9 020726bc Kart_LoadPhysicalParams
 arm9 02071e28 Kart_InitFlags
 arm9 02071ddc Kart_ClearTimers
@@ -208,7 +208,7 @@ arm9 0217bc3c g_spinyShellWait
 arm9 0217bc40 g_lightningWait
 arm9 0217bc44 g_itemOddsComputer
 arm9 0217bc4c g_itemOddsPlayer
-arm9 0217bc54 g_itemOddsMission
+arm9 0217bc54 g_itemOddsBySet
 arm9 0217bd10 g_itemHitList
 arm9 02159b78 item_against_item_table
 arm9 02159934 item_class_green_shell
@@ -290,7 +290,7 @@ arm9 020f47e4 ItemSlot_Give
 arm9 020f4754 ItemSlot_UseUp
 arm9 020f4884 ItemSlot_Update
 arm9 020f49bc ItemSlot_ScatterOne
-arm9 020f4188 ItemSlot_SetHudTimer
+arm9 020f4188 ItemSlot_DelayNextUse
 arm9 020f4198 ItemSlot_StartTimer
 arm9 020ee684 HeldItem_Init
 arm9 020ee6a8 HeldItem_Clear
@@ -529,7 +529,7 @@ arm9 0217b3b8 g_hudStandings
 arm9 0217b3bc g_mapIcons
 arm9 0217b3c0 g_raceResults
 arm9 0217b3c4 g_mapTrail
-arm9 0217b3c8 g_hudDemoFrame
+arm9 0217b3c8 g_openingTitle
 arm9 0217b3cc g_hudSignal
 arm9 0217b3d0 g_hudFinish
 arm9 0217b3d4 g_timeTrialResults
@@ -687,7 +687,7 @@ arm9 020c676c TimeTrialResults_Draw
 arm9 020c6f14 TimeTrialResults_Update
 arm9 020c6f84 TimeTrialResults_Free
 arm9 020c6fac TimeTrialResults_Init
-arm9 020c70bc TimeTrialResults_IsBusy
+arm9 020c70bc TimeTrialResults_IsSaving
 arm9 020c70d8 TimeTrialResults_GetBestLap
 arm9 020c70ec TimeTrialResults_IsNewBestLap
 arm9 020c7108 TimeTrialResults_IsNewFirst
@@ -1106,7 +1106,7 @@ arm9 0217ace0 g_kartModels
 arm9 020797d8 KartModels_Load
 arm9 02079678 KartModels_LoadParts
 arm9 0207954c KartModels_LoadCharacter
-arm9 020794bc KartModels_LoadTyres
+arm9 020794bc KartModels_LoadKart
 arm9 02079220 KartModels_LoadShadow
 arm9 0207916c KartModels_LoadBullet
 arm9 0207949c KartModels_LoadColours
@@ -1134,9 +1134,9 @@ arm9 0204a978 GhostRecorder_StartRecording
 arm9 0204a9e4 GhostRecorder_Reset
 arm9 0204aa04 GhostRecorder_Create
 arm9 02043648 Pads_Update
-arm9 0217a9e4 g_boostBlur
-arm9 02056158 BoostBlur_Create
-arm9 02056114 BoostBlur_SetMode
+arm9 0217a9e4 g_raceScreen
+arm9 02056158 RaceScreen_Create
+arm9 02056114 RaceScreen_SetMode
 arm9 02055c80 BoostBlur_Start
 arm9 02055c5c BoostBlur_Release
 arm9 02055d5c BoostBlur_SetCapture
@@ -1290,8 +1290,8 @@ arm9 02084c54 Model_LoadUnmirrored
 arm9 02084d3c Model_LoadWithTextures
 arm9 02084e28 Model_LoadFile
 arm9 02084f10 Model_InitFromModel
-arm9 02084f20 Model_ShowBackFaces
-arm9 02084f68 Model_ShowFrontFaces
+arm9 02084f20 Model_ShowFrontFaces
+arm9 02084f68 Model_ShowBackFaces
 arm9 02084fb0 Model_Init
 arm9 020850c4 Model_UploadTextures
 arm9 0208526c Model_LoadShared
@@ -1824,7 +1824,7 @@ arm9 0210bac0 ShineSound_BeginFrame
 arm9 0210bae8 ShineSound_InitEmitter
 arm9 0210baf8 ShineSound_NoApply
 arm9 0210bbec Surface_OverrideSound
-arm9 0210bc00 Surface_OverrideLandSound
+arm9 0210bc00 Surface_OverrideDriveSounds
 arm9 0210bce0 SoundPosition_Clear
 arm9 0210bcf4 Sound_ApplyPosition
 arm9 0210bee8 Sound_ApplyPositionIfOn
@@ -1932,7 +1932,7 @@ arm9 02110590 KartSound_GetDrivingStep
 arm9 021105a0 SoundDelays_ClearAll
 arm9 021105d8 SoundDelays_CreateAll
 arm9 02110640 SoundFade_Step
-arm9 02110698 MenuVoice_PlayNoChoice
+arm9 02110698 MenuVoice_PlayCursorMove
 arm9 021106a8 MenuVoice_PlayCharacter
 arm9 02110720 MenuVoice_Queue
 arm9 02110754 MenuVoice_UpdateQueue
@@ -1946,7 +1946,7 @@ arm9 02110c40 CourseSound_GetFinishCheer
 arm9 02110fb8 KartVoice_GetFinishVoice
 arm9 02111250 VoiceHeap_Create
 arm9 0211127c AwardMusic_GetNumber
-arm9 021112fc AwardMusic_SetResult
+arm9 021112fc RaceMusic_SetFinishResult
 arm9 0217d064 g_soundState
 arm9 0210bad4 ShineSound_StartLoop
 arm9 020ed0f4 Shell_TryJoinRoute
@@ -1973,13 +1973,13 @@ arm9 020f3678 ItemRoute_GetDirection
 arm9 020f36a0 ItemRoute_FromNumber
 arm9 020f36d8 ItemRoute_ToNumber
 arm9 020f371c ItemRoute_ChooseNext
-arm9 020f3a58 ItemRoute_UpdateDirection
+arm9 020f3a58 ItemRoute_WalkToNearer
 arm9 020f3bb4 ItemRoute_TakeNearer
 arm9 020f3c54 ItemRoute_FindNearer
 arm9 020f3fa8 CurveCursor_PushRoutePoint
 arm9 020f4020 CurveCursor_StartWithPoints
 arm9 020f4090 ItemRoute_GetPointByNumber
-arm9 020f40a0 ItemPool_GetFreeAfter
+arm9 020f40a0 ItemPool_Unreserve
 arm9 020f413c ItemSlot_TakeAway
 arm9 020f41b0 ItemSlot_StartScatter
 arm9 020f41c4 ItemSlot_PrepareScatter
@@ -1993,7 +1993,7 @@ arm9 020f5f7c RedShell_ReactToHit
 arm9 020f6be4 Item_UpdateNothing
 arm9 020f705c Item_BreakVeneer
 arm9 020f70f0 Item_BreakVeneer2
-arm9 020f73a4 Item_AllocBreakModels
+arm9 020f73a4 Item_AllocBreakVelocity
 arm9 020f73fc Item_RemoveWithoutEvent
 arm9 020f7600 Item_FadeWithoutEvent
 arm9 020f7c60 Item_PlayHitSound
@@ -2036,8 +2036,8 @@ arm9 020fd684 Boss_PlaceBobomb
 arm9 020fd754 Boss_PickUpBobomb
 arm9 020fd7a4 Bobomb_GetFreeByIndex
 arm9 020fd7f0 Bobomb_GetPoolCount
-arm9 020fe168 Bobomb_EnterNothing
-arm9 020fe264 Bobomb_UpdateNothing
+arm9 020fe168 Bobomb_BeginDropped
+arm9 020fe264 Bobomb_BeginThrown
 arm9 020fe450 ItemNet_InitReceived
 arm9 020fe46c ItemNet_InitToSend
 arm9 020fe488 ItemNet_InitList
@@ -2085,7 +2085,7 @@ arm9 020b2f38 RaceSettings_GetMissionLevel
 arm9 020b32ec RacePause_IsOpen
 arm9 020b4dc4 RaceMap_IsKartOnUpperLayer
 arm9 020b4df8 RaceSettings_GetModeForMap
-arm9 020b4f64 RaceMap_LimitPointerLength
+arm9 020b4f64 RaceMap_StretchOffset
 arm9 020b5258 RaceMap_Sin
 arm9 020b5270 RaceMap_Cos
 arm9 020b5644 RaceMap_IsButtonHeld
@@ -2126,7 +2126,7 @@ arm9 020c28dc RaceResults_DrawRows
 arm9 020c3654 RaceResults_UpdateHeading
 arm9 020c3b6c RaceResults_DrawRowPlate
 arm9 020c3e00 RaceResults_GetOffset
-arm9 020c4e48 HudDemoFrame_CopyToOam
+arm9 020c4e48 OpeningTitle_CopyToOam
 arm9 020c541c HudFinish_DrawPlace
 arm9 020c55b0 HudFinish_DrawCountMessage
 arm9 020c5dd8 TimeTrialResults_ClearBusy
@@ -2205,7 +2205,7 @@ arm9 02061418 StaffGhost_AllocBuffer
 arm9 0206152c GhostReceived_AllocBuffer
 arm9 02061644 GhostOwn_AllocBuffer
 arm9 0208ad74 ModelLight_SetFromStage
-arm9 020f5040 Mushroom_BeginUse134
+arm9 020f5040 Mushroom_InitObject
 arm9 020cefc0 MapBlastIcons_Draw
 arm9 020cf2fc MapBlastIcons_Free
 arm9 020cf310 MapBlastIcons_Init

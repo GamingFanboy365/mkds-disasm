@@ -142,6 +142,6 @@ Steering costs speed too: up to about 12 percent at full lock, above speed 3 and
 After 85 frames of falling Lakitu is called (<code>Lakitu_StartRescue</code>, <code>020E7A40</code>). After 120 the kart is at its return point. See [[Lakitu and race flow (technical)]].
 
 == Unused: blur while boosting ==
-<code>Kart_StartBoost</code> calls <code>BoostBlur_Start</code> (<code>02055C80</code>), which would mix each new picture with the last one. It only works in mode 2 of <code>g_boostBlur</code> (<code>0217A9E4</code>), and no code sets that mode. In the emulator the blur appeared with the mode set by hand and video memory bank D taken back from the wireless driver. See [[Unused content (technical)]].
+<code>Kart_StartBoost</code> calls <code>BoostBlur_Start</code> (<code>02055C80</code>), which would mix each new picture with the last one. It only works in mode 2 of <code>g_raceScreen</code> (<code>0217A9E4</code>), and no code sets that mode. In the emulator the blur appeared with the mode set by hand and video memory bank D taken back from the wireless driver. See [[Unused content (technical)]].
 
 [[Category:Mario Kart DS (technical)]]

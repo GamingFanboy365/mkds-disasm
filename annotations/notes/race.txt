@@ -116,7 +116,7 @@ HeldItem_UpdateSingle:
   Lets the item go at once when +170 is set. The use functions of the spiny
   shell, Blooper and Boo set it, so these are never held.
 
-g_boostBlur:
+g_raceScreen:
   +00 mode: 0 none, 1 3D on both screens, 2 blur. Nothing sets 2, see
   docs/unused-code.md.  +08 flags  +0A least weight of the old picture
   +0C amount

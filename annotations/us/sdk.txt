@@ -235,8 +235,8 @@ arm9 0200fd74 OS_InitReset
 arm9 0200fddc OS_GetOwnerInfo
 arm9 0200fe58 OS_GetMacAddress
 arm9 0200fe74 OS_CountLeadingZeros
-arm9 0200fe7c OS_TryLockVram
-arm9 0200ff04 OS_UnlockVram
+arm9 0200fe7c OS_UnlockVram
+arm9 0200ff04 OS_TryLockVram
 arm9 0200ffd8 OS_InitVramLocks
 arm9 0201000c OS_GatherEntropy
 arm9 020100fc G3dRes_ReleaseModelSet
@@ -307,7 +307,7 @@ arm9 02170234 g_osTickHigh
 arm9 0217023c g_osAlarmsReady
 arm9 02170240 g_osAlarmQueue
 arm9 02170260 g_osResetRequested
-arm9 02170264 g_osVramFree
+arm9 02170264 g_osVramLocked
 arm9 02170268 g_osVramOwners
 arm9 0201100c G3dState_SetBaseScale
 arm9 02011034 G3dState_Flush
@@ -557,7 +557,7 @@ arm9 020207a8 CRC_InitTable8
 arm7_b 037f8000 Main_VBlankIrq
 arm7_b 037f802c OS_ChooseUserSettings
 arm7_b 037f81b8 SVC_Crc16
-arm7_b 037f81c4 OS_GetFlashLanguageOffset
+arm7_b 037f81c4 OS_GetRegionLanguageMask
 arm7_b 037f81e8 OS_HasExtendedUserSettings
 arm7_b 037f8228 OS_LoadUserSettings
 arm7_b 037f83c0 OS_CreateMainHeap
@@ -860,7 +860,7 @@ arm7_b 037fffac CARD_VerifyBackup
 arm7_b 03800054 CARD_WriteBackup
 arm7_b 0380011c CARD_ProgramBackup
 arm7_b 038001e4 CARD_ReadBackup
-arm7_b 03800254 CARD_IdentifyBackup
+arm7_b 03800254 CARD_UnprotectBackup
 arm7_b 03800350 CARD_SendBackupAddress
 arm7_b 038003fc CARD_EnableBackupWrite
 arm7_b 03800440 CARD_BackupCompareByte
@@ -883,7 +883,7 @@ arm7_b 03800b84 CARD_CopyFromPageCache
 arm7_b 03800c1c CARD_ThreadMain
 arm7_b 03800e10 CARD_PxiCallback
 arm7_b 03800ef0 CARD_SendPulledOutMessage
-arm7_b 03800f38 CARD_TurnOffAfterPullOut
+arm7_b 03800f38 CARD_StopAfterPullOut
 arm7_b 03800f58 CARD_CheckPullOut
 arm7_b 03801030 CARD_CheckPullOutIrq
 arm7_b 0380105c CARD_CheckRomIdChanged
@@ -973,7 +973,7 @@ arm7_b 03803ac0 CTRDG_IsSameCartridge
 arm7_b 03803bcc CTRDG_IsPulledOut
 arm7_b 03803c24 CTRDG_InitState
 arm7_b 03803c64 SVC_CpuSetThunk
-arm7_b 03803c70 CTRDG_TurnOffAfterPullOut
+arm7_b 03803c70 CTRDG_StopAfterPullOut
 arm7_b 03803c90 CTRDG_CheckPullOut
 arm7_b 03803da4 CTRDG_CompareLogo
 arm7_b 03803e50 CTRDG_PxiCallback
@@ -1050,7 +1050,7 @@ arm7_b 03806714 WVR_ClearWirelessModule
 arm7_b 0380675c WVR_CopyWirelessModule
 arm7_b 03806798 WVR_InitWirelessDriver
 arm7_b 0380683c WL_InitVeneer
-arm7_b 03806844 PM_TurnOff
+arm7_b 03806844 PM_PowerOffWireless
 arm7_b 0380687c WVR_Init
 arm7_b 038068e0 MATH_CountBits
 arm7_b 03806924 MATH_DivU64
@@ -1165,7 +1165,7 @@ arm7_c 0600597c WM_DoSetWepKey
 arm7_c 06005a10 WM_DoSetGameInfo
 arm7_c 06005b0c WM_ReplySetBeaconIndicationError
 arm7_c 06005b48 WM_DoSetBeaconIndication
-arm7_c 06005c40 WM_DoMeasureChannel
+arm7_c 06005c40 WM_DoSetLifetime
 arm7_c 06007cd0 WM_DoSetEntry
 arm7_c 06007d6c WM_DoAutoDeauth
 arm7_c 06007f78 WM_DoEnable
@@ -1959,7 +1959,7 @@ arm9 021317ec Float_LessEqual
 arm9 02131828 Float_CompareFlags
 arm9 02131860 Float_Greater
 arm9 0213189c Float_GreaterEqual
-arm9 021318d8 Float_CompareFlagsReverse
+arm9 021318d8 Float_CompareFlagsForGreater
 arm9 02131910 Float_IsUnordered
 arm9 02131930 Float_IsOrdered
 arm9 02131b74 Double_NotEqual
@@ -1970,7 +1970,7 @@ arm9 02131d70 Double_LessEqual
 arm9 02131df8 Double_CompareFlags
 arm9 02131e60 Double_Greater
 arm9 02131ee8 Double_GreaterEqual
-arm9 02131f70 Double_CompareFlagsReverse
+arm9 02131f70 Double_CompareFlagsForGreater
 arm9 02131fd8 Double_IsUnordered
 arm9 02132028 Double_IsOrdered
 arm9 02132200 Float_ToDouble

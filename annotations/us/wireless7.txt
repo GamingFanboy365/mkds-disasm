@@ -81,9 +81,9 @@ arm7_c 06005798 WM_ReplyEndDcfError
 arm7_c 060057d4 WM_DoEndDcf
 arm7_c 06005bac WM_DoUnsupported1A
 arm7_c 06005bd8 WM_DoUnsupported1B
-arm7_c 06005c04 WM_ReplyMeasureChannelError
-arm7_c 06005d4c WM_ReplyMeasureChannelOnceError
-arm7_c 06005d88 WM_DoMeasureChannelOnce
+arm7_c 06005c04 WM_ReplySetLifetimeError
+arm7_c 06005d4c WM_ReplyMeasureChannelError
+arm7_c 06005d88 WM_DoMeasureChannel
 arm7_c 06005f50 WM_ReplyClearCountersError
 arm7_c 06005f8c WM_DoClearCounters
 arm7_c 06005fe0 WM_ReplyGetCountersError

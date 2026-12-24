@@ -83,7 +83,7 @@ A file with another version than <code>SV10</code> is result 4. There is no conv
 
 The copies are written one after the other, the first one first (<code>SaveIo_WriteMirrored</code>, <code>0204B430</code>), so one of them is always whole. There is code to choose the newer copy, but the bytes it compares are cleared before, so it always decides for the first.
 
-Writing runs in a thread of its own (<code>SaveThread_Main</code>, <code>02057E8C</code>). The library reads back what it wrote and tries again if it differs.
+Writing is a job for the worker thread (<code>WorkerThread_Main</code>, <code>02057E8C</code>), which also loads pictures and models. The library reads back what it wrote and tries again if it differs.
 
 == Contents ==
 Offsets are from the start of the block. Names are 10 characters of 2 bytes.

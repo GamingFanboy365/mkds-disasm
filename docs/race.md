@@ -113,7 +113,7 @@ others, and a pool of objects of fixed size.
 
 **Which item** (`ItemOdds_Roll`, `020F8A04`). `ItemSlotList.dat` gives odds per
 place and item; there is one table for people, one for computers and one for
-missions. Some items are left out before the draw:
+boxes that have an item set of their own. Some items are left out before the draw:
 
 * those with no free object, or when the objects on the course weigh more than 40
   together

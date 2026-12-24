@@ -49,7 +49,7 @@ arm9 02047a00 MenuKart_Create
 arm9 02047b04 MenuKart_LoadAll
 arm9 020481b4 KartModels_GetBodyTextures
 arm9 020481d8 KartModels_GetDriverModel
-arm9 020481f4 KartModels_LoadTyres
+arm9 020481f4 KartModels_LoadKart
 arm9 02048370 KartModels_LoadCharacter
 arm9 02048538 KartModels_Load
 arm9 020488e8 KartModel_ClearAnim
@@ -166,8 +166,8 @@ arm9 02054a50 ObjBat_Sin
 arm9 02055294 ObjBatSpawner_GetRandom
 arm9 0205597c ObjBurner_TestHit
 arm9 020559c4 ObjBurner_HitKart
-arm9 02055a88 ObjCannonball_Spawn
-arm9 02055b70 ObjCannonball_CreateMany
+arm9 02055a88 ObjBullet_Spawn
+arm9 02055b70 ObjBullet_CreateMany
 arm9 0205643c ObjGhost_Spawn
 arm9 020568e8 ObjGhostSpawner_ResetGhosts
 arm9 0205693c ObjGhost_CreateMany
@@ -333,9 +333,9 @@ arm9 020655d0 ObjFireRing_CompareDepth
 arm9 02065b2c ObjFireRing_DrawBall
 
 # Emblem editor, the rest.
-arm9 02067778 EmblemEdit_InitNothing
-arm9 02067794 EmblemEdit_SetCanvasPixels
-arm9 020677bc EmblemEdit_LateUpdateNothing
+arm9 02067778 EmblemEditCanvas_GetMapOffset
+arm9 02067794 EmblemEditCanvas_SetPalette
+arm9 020677bc EmblemEditCanvas_GetPaletteOffset
 arm9 02067968 ObjPuddle_GetRender
 arm9 020679b4 ObjPuddle_GetParams
 

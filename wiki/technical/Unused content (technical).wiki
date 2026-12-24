@@ -138,7 +138,7 @@ Settings that work and that no map uses: a coin (104) can follow a route or appe
 
 == Code that never runs ==
 === Blur while boosting ===
-<code>Kart_StartBoost</code> (<code>0206D020</code>) calls <code>BoostBlur_Start</code> (<code>02055C80</code>), and the end of a boost calls <code>BoostBlur_Release</code> (<code>02055C5C</code>). Both do nothing unless the first word at <code>g_boostBlur</code> (<code>0217A9E4</code>) is 2. The program only ever writes 0 and 1.
+<code>Kart_StartBoost</code> (<code>0206D020</code>) calls <code>BoostBlur_Start</code> (<code>02055C80</code>), and the end of a boost calls <code>BoostBlur_Release</code> (<code>02055C5C</code>). Both do nothing unless the first word at <code>g_raceScreen</code> (<code>0217A9E4</code>) is 2. The program only ever writes 0 and 1.
 
 Setting 2 is not enough, because the start of the wireless driver has given video memory bank D to the second processor. With the mode set before the race is built and bank D taken back (<code>0x80</code> in the register <code>04000243</code>), a mushroom smears the picture until the boost ends.
 

@@ -44,8 +44,8 @@ SceneRunner_ShowNotice:
   Kinds: 0 connection lost, 1 and 2 save data cannot be written or read,
   3 card taken out, 4 to 6 errors of the Wi-Fi connection.
 
-SceneRunner_IsPauseForbidden:
-  True if the console must not sleep now. In us and eu it is enough that
+SceneRunner_IsResetForbidden:
+  True if holding L+R+Start+Select must not reset the game now. In us and eu it is enough that
   Wi-Fi was started; jp and kr also ask whether it still works.
 
 Main_InitSystems:
@@ -130,8 +130,9 @@ g_optionScene:
 g_wifiMenu:
   Like g_optionScene; +18 next scene, callbacks from +1c.
 
-KeyboardScene_AskAddFriend:
-  Checks the friend code that was typed and adds it to the list.
+KeyboardScene_StateAnswerConfirm:
+  Waits for the answer to the question. Yes adds the friend code to the
+  list or saves the own nickname, no goes back to typing the name.
 
 g_screenFadeMain:
   One block per screen: +0 state (0 closed, 1 opening, 2 open, 3 closing),
@@ -188,8 +189,9 @@ MsgWindow_Create:
   with "Top" in the name use the upper screen.
 
 ScrollList_Create:
-  Ring of seven rows: +28 function that draws a row, +38 timer, +3c first
-  row, +40 chosen row, +44 top, +670 state (0 idle, 1 and 2 jump, 3 and 4
+  Ring of seven rows: +28 function that draws a row, +38 timer, +3c ring
+  place of the hidden row above the screen, +40 chosen entry, +44 place
+  of the cursor on the screen, +670 state (0 idle, 1 and 2 jump, 3 and 4
   scroll, 5 confirmed).
 
 g_multiSelect:

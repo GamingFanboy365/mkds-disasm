@@ -7,7 +7,7 @@ emulator says so. Files that are never loaded are in `unused-files.md`.
 
 ## Motion blur while boosting
 
-`g_boostBlur` (`0217A9E4`) points to a small block. Its first word is a mode:
+`g_raceScreen` (`0217A9E4`) points to a small block. Its first word is a mode:
 
 | mode | effect |
 |---|---|
@@ -21,7 +21,7 @@ The code for mode 2 is all there. `Kart_StartBoost` (`0206D020`) calls `BoostBlu
 The set-up (`02055F68`) makes the upper screen show the captured picture, which lies
 in video memory bank D.
 But start and release do nothing unless the mode is 2, and the mode is written in
-only two places: `BoostBlur_Create` (`02056158`) sets 0, and `BoostBlur_SetMode`
+only two places: `RaceScreen_Create` (`02056158`) sets 0, and `RaceScreen_SetMode`
 (`02056114`) is called once, from `0203AD58`, with 0 or 1. So the blur can never
 run.
 

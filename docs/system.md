@@ -122,7 +122,7 @@ second table.
 
 ## Threads of the ARM9
 
-A lower number wins. The save thread has priority 17, just below the main
+A lower number wins. The worker thread has priority 17, just below the main
 thread (16), so it only runs when the main thread waits; the cartridge thread
 has 4. The idle thread has 31 and halts the processor.
 

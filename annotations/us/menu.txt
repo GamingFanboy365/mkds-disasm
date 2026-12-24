@@ -168,15 +168,15 @@ arm9 021283bc ReturnButton_ApplyRegisters
 arm9 02128210 ReturnButton_HitTest
 arm9 02128274 ReturnButton_IsHidden
 arm9 02128294 ReturnButton_IsReady
-arm9 021282c8 ReturnButton_RequestShow
-arm9 02128374 ReturnButton_RequestHide
+arm9 021282c8 ReturnButton_RequestHide
+arm9 02128374 ReturnButton_RequestShow
 arm9 02128310 ReturnButton_Press
 arm9 021281c8 ReturnButton_SetSound
 
 # scene runner
 arm9 021759ac g_sceneRunner
 arm9 0204984c SceneRunner_CheckLinkLoss
-arm9 0204998c SceneRunner_IsPauseForbidden
+arm9 0204998c SceneRunner_IsResetForbidden
 arm9 02049aa4 SceneRunner_CanSleepOnLidClose
 arm9 02049b6c SceneRunner_IsWaitingForPeers
 arm9 02049808 Display_SetMainBrightness
@@ -393,12 +393,12 @@ arm9 02057410 BitArray_Clear
 arm9 02057498 BitArray_BytePointer
 
 # save requests run on their own thread
-arm9 0217a9ec g_saveThread
-arm9 02057ed8 SaveThread_Create
-arm9 02057e8c SaveThread_Main
-arm9 02057f8c SaveThread_TakeRequest
-arm9 02057df0 SaveThread_PostRequest
-arm9 02057d9c SaveThread_WaitIdle
+arm9 0217a9ec g_workerThread
+arm9 02057ed8 WorkerThread_Create
+arm9 02057e8c WorkerThread_Main
+arm9 02057f8c WorkerThread_TakeRequest
+arm9 02057df0 WorkerThread_PostRequest
+arm9 02057d9c WorkerThread_WaitIdle
 
 # logo scene: also reads the save file and offers to erase it
 arm9 02001080 logo_state_table
@@ -1043,7 +1043,7 @@ arm9 0211145c RecordScene_GetNextScene
 arm9 0212898c KeyboardScene_GetNextScene
 arm9 021289e0 KeyboardScene_Update
 arm9 0212899c KeyboardScene_LateUpdate
-arm9 02128f7c KeyboardScene_AskAddFriend
+arm9 02128f7c KeyboardScene_StateAnswerConfirm
 arm9 020abcf4 Keyboard_Load
 
 # results after a cup, a battle or a versus series
@@ -1104,7 +1104,7 @@ arm9 020d1640 SearchIcon_Load
 # emblem editor
 ov1 021a23d4 EmblemEditor_Init
 ov1 021a23a8 EmblemEditor_Update
-ov1 021a2cd0 EmblemEditor_Finish
+ov1 021a2cd0 EmblemEditor_StateAskFinish
 arm9 0202a5a0 ResultScene_LateUpdate
 arm9 0202a604 ResultScene_Update
 arm9 0202a658 ResultScene_Init
@@ -1132,7 +1132,7 @@ ov1 021a1f40 EngineClassPage_PrepareFiles
 ov3 021c2454 WifiSetup_Main
 
 # on-screen keyboard: keys, layouts, input (SoftKeys_), and the text being typed (Keyboard_)
-arm9 020a9e80 SoftKeys_GetFocusedKeyCode
+arm9 020a9e80 SoftKeys_GetKanaModeKey
 arm9 020a9e90 SoftKeys_GetFocusedButton
 arm9 020a9ea0 SoftKeys_FocusButton
 arm9 020a9ed8 SoftKeys_SetCancelRect
@@ -1606,7 +1606,7 @@ arm9 0202ecd4 ScrollList_IsPadPressed
 arm9 0202ed04 ScrollList_UpdateArrowFlash
 arm9 0202ed50 ScrollList_SetArrowPalette
 arm9 0202edd0 ScrollList_PlaceCursor
-arm9 0202edfc ScrollList_GetFirstRow
+arm9 0202edfc ScrollList_GetCursorRow
 arm9 0202ee20 ScrollList_GetRowDistance
 arm9 0202ee3c ScrollList_ShowRow
 arm9 0202ee68 ScrollList_GetLastRow
@@ -1751,7 +1751,7 @@ arm9 020adec0 NoticeScreen_PlotPixel
 arm9 020adb34 LastRace_IsLastMissionForStars
 arm9 020adbc4 LastRace_GetStageOrNone
 arm9 020adbe4 LastRace_GetLevelOrNone
-arm9 020adc04 LastRace_GetMissionRank
+arm9 020adc04 LastRace_HasMissionRecord
 
 # data handed from one scene to the next
 arm9 0217b468 g_sceneCarry
@@ -1821,7 +1821,7 @@ arm9 020b3af4 RaceFinish_Free
 arm9 020b3728 RaceFinish_Update
 arm9 020b3b58 RaceFinish_StoreWinningTeam
 arm9 020b3cd8 RaceFinish_RankSeries
-arm9 020b3f64 RaceFinish_RequestMissionSound
+arm9 020b3f64 RaceFinish_RequestMissionSign
 
 # pause menu
 arm9 020b2a74 RacePause_IsJustTouched
@@ -2341,7 +2341,7 @@ arm9 021171a0 KartIcon_Draw
 arm9 02117218 KartIcon_Exit
 
 # numbers in the records
-arm9 02113174 RecordVsPage_PlaceOnScreen
+arm9 02113174 RecordVsPage_PlaceForSlideBackIn
 arm9 021134d4 RecordVsPage_PlaceOffScreen
 arm9 02113790 RecordVsPage_IsBouncing
 arm9 0211606c RecordErasePage_IsBouncing
@@ -2398,8 +2398,8 @@ arm9 02125808 Text_DrawInBoxFixedDigits
 arm9 021253f8 Text_ExpandAndMeasure
 arm9 021251c4 Text_DrawExpanded
 arm9 021253ac Text_GetLineOffset
-arm9 02124224 UiLabel_SetTextWideDigits
-arm9 02124248 UiLabel_SetTextFixedDigits
+arm9 02124224 UiLabel_SetTextFixedWidthDigits
+arm9 02124248 UiLabel_SetTextFixedWidth
 arm9 021241c0 UiLabel_Clear
 arm9 02124b1c Affine2D_SetAngleScale
 arm9 02125028 ScreenSetup_CreateForWifiMenu
@@ -2910,7 +2910,7 @@ ov0 02185674 WifiOwnCodePage_CreateDigits
 ov0 02185754 WifiOwnCodePage_LoadDigits
 ov0 021857e4 WifiLeavePage_StateWaitOpen
 ov0 02185808 WifiLeavePage_StateWaitClosed
-ov1 0219c284 GhostSelectPage_UpdateHighlight
+ov1 0219c284 GhostSelectPage_UpdateArrows
 ov1 0219c460 GhostSelectPage_HideItems
 ov1 0219c524 GhostSelectPage_QueueVramCopies
 
@@ -3037,7 +3037,7 @@ arm9 02055f68 RaceScreen_Start
 arm9 02055fc8 DualScreen3d_Start
 arm9 02056144 RaceScreen_Clear
 arm9 02057624 RosterEntry_Clear
-arm9 02057ed4 SaveThread_EmptyInit
+arm9 02057ed4 WorkerThread_EmptyInit
 arm9 0205dc7c Series_GetDriverIndex
 arm9 0205e2b8 ObjectCountAreas_Clear
 arm9 0205e518 SceneGhost_Update
@@ -3049,12 +3049,12 @@ arm9 02001000 LocalNet_DropMarkedChildren
 arm9 0200104c LocalNet_FinishDownloadInit
 arm9 02001290 LogoState_EmptyA
 arm9 020019ac LogoState_EmptyB
-arm9 020070d8 BlockTransfer_GetParentBlockSize
-arm9 020070e4 BlockTransfer_GetChildBlockSize
+arm9 020070d8 BlockTransfer_GetSendBlockSize
+arm9 020070e4 BlockTransfer_GetReceiveBlockSize
 arm9 020070f0 BlockTransfer_ClearSequence
 arm9 020070fc BlockTransfer_AdvanceSequence
 arm9 02007114 BlockTransfer_GetSequence
-arm9 0200a1bc DownloadParent_OnWireless
+arm9 0200a1bc DownloadParent_OnWirelessAsChild
 arm9 02015f78 G3dVram_RefuseFreeTexture
 arm9 02015f80 G3dVram_RefuseAllocTexture
 arm9 02015f88 G3dVram_RefuseFreePalette
@@ -3164,15 +3164,15 @@ arm9 0203063c GroupMemberPage_PlayEffect
 arm9 02030654 GroupMemberPage_PlaySceneEffect
 arm9 020306a4 GroupMemberPage_GetPressedButtons
 arm9 020306d8 GroupMemberPage_ReadTouchY
-arm9 020306e0 GroupMemberPage_IsTouchNew
-arm9 02030700 GroupMemberPage_ReadTouchNew
-arm9 020307b0 GroupMemberPage_ReadBreakFrames
+arm9 020306e0 GroupMemberPage_GetTouchX
+arm9 02030700 GroupMemberPage_ReadTouchX
+arm9 020307b0 GroupMemberPage_IsTouchDown
 arm9 0203091c GroupMemberPage_Clear
 arm9 02030930 GroupMemberPage_Fill
 arm9 02030a10 GroupMemberPage_GetCellCount
 arm9 02030a18 GroupMemberPage_GetTextCount
-arm9 02031250 LobbyPage_IsLinkLost
-arm9 02031268 LobbyPage_IsLinkReady
+arm9 02031250 LobbyPage_IsSlideOutDone
+arm9 02031268 LobbyPage_IsSlideInDone
 arm9 02031e80 ChildLobbyPage_DrawMemberNames
 arm9 020336ec BattleResult_BuildTeamWin
 arm9 02033840 BattleResult_BuildDraw
@@ -3199,7 +3199,7 @@ arm9 020353a4 GhostReceivePage_ShowLinkError
 arm9 02035d48 ResyncPage_SetSubBg3Scroll
 arm9 02035d74 ResyncPage_SetSubPlanes
 arm9 02035e30 ResyncPage_SetNextScene
-arm9 02035e44 ResyncPage_WasDisconnected
+arm9 02035e44 ResyncPage_HasDownloadPlayers
 arm9 020360d0 DownloadJoinPage_ReadSaveState
 arm9 02036258 ResyncPage_StopLobbySound
 arm9 02036264 ResyncPage_Clear
@@ -3210,7 +3210,7 @@ arm9 020364a8 ResyncPage_SetSubBg1Control
 arm9 02036678 Main_InitArenas
 arm9 02037498 Frame_EndWithSwap
 arm9 02037658 Frame_EndMaySkip
-arm9 020391d4 EmblemEditor_ResetSprite
+arm9 020391d4 ScreenSetup_ResetParams
 arm9 02039c7c Arm7Vram_SetIdle
 arm9 02039e00 Main_OnCardOut
 arm9 0203a050 SceneRace_EndPeerWait
@@ -3236,7 +3236,7 @@ arm9 0203f2a0 RaceSettings_GetWinRule
 arm9 0203f2b4 Race_HasDriverLeft
 arm9 0203f2dc Race_IsDriverHuman
 arm9 0203f320 RaceSettings_GetDriverCount
-arm9 020431bc CourseMap_AllocArea
+arm9 020431bc CourseMap_AllocMap
 arm9 020431cc ObjectCountAreas_GetLimitA
 arm9 020431d4 ObjectCountAreas_GetLimitB
 arm9 020431dc ObjectCountAreas_GetLimitC
@@ -3244,7 +3244,7 @@ arm9 020431e4 Pads_AssignForRace
 arm9 02043410 Pads_ResetForScene
 arm9 0204359c Pads_IsPauseSet
 arm9 020435bc Pads_GetMenuPad
-arm9 020435c4 Pads_GetMenuPressed
+arm9 020435c4 Pads_IsResetHeld
 arm9 020435d4 Pads_SetPause
 arm9 02043a9c Pads_SetMirrored
 arm9 02043ae0 Pads_ReleaseAll
@@ -3260,7 +3260,7 @@ arm9 020467a0 RaceSettings_SetupDemoSeries
 arm9 02046ad0 SceneMenuDownload_EmptyUpdate
 arm9 02046ad4 SceneMenuDownload_EmptyLateUpdate
 arm9 02047220 RaceParticles_ShrinkFile
-arm9 02047250 RaceMap_IsFilesOnCard
+arm9 02047250 RaceMap_AreFilesFresh
 arm9 020476ec RaceMain_SwapCourseArchives
 arm9 02047728 RaceMain_SwapKartArchives
 arm9 02047780 KartModels_LoadFileFromCard
@@ -3369,7 +3369,7 @@ arm9 020ce8a8 MenuPage_VsCup_SetMenuEntry
 arm9 020ce8bc MenuPage_VsCup_GetPlayMode
 arm9 020ceaf8 MenuPage_BattleStage_SetCourseOrderNeeded
 arm9 020ceb0c MenuPage_BattleStage_SetMenuEntry
-arm9 020cebe4 MenuPage_BattleRule_IsNextRace
+arm9 020cebe4 MenuPage_BattleRule_IsDownloadGroup
 arm9 020cef08 SceneCarry_ReadPlayMode
 arm9 020cef68 SceneCarry_ClearWords
 arm9 020cef7c SceneCarry_FillWords
@@ -3388,7 +3388,7 @@ arm9 020d26e0 ObjGhostSpawner_PlayLoop
 arm9 020d6538 ObjRock_StoreFallPath
 arm9 020dda2c ObjChompChain_DetachFromPost
 arm9 020de9ec Boss_PrepareItemBox
-arm9 020dff4c MapPaletteAnim_GetPhase
+arm9 020dff4c ObjKoopaBlock_GetRouteProgress
 arm9 020e0448 Item_IsPastObjectEdge
 arm9 020e512c ObjItemBox_IsOnUpperLayer
 arm9 020ea84c ObjDraw_SendPolygonAttr
@@ -3409,7 +3409,7 @@ arm9 02128898 KeyboardScene_GetMainSprites
 arm9 02128b54 KeyboardScene_DrawNameSlots
 arm9 02129ea4 KeyboardScene_ApplySlides
 arm9 0212a4f4 KeyboardScene_ResetSprites
-arm9 0212a604 KeyboardScene_ResetButtonScale
+arm9 0212a604 KeyboardScene_ResetFocusFrames
 arm9 0212a700 KeyboardScene_SetButtonRects
 arm9 0212a8d0 HudSignal_ShouldShowFriend
 arm9 0212a99c BusyIcon_DrawSignals
@@ -3425,7 +3425,7 @@ arm9 0213428c FpTrap_Raise
 arm9 0213453c C_ConvertBeforeFlush
 arm9 02135010 C_EmptyConsoleHook
 arm9 02148904 OS_EmptyInit
-ov0 0218066c WifiConnectPage_HasError
+ov0 0218066c WifiConnectPage_CanGoOn
 ov0 0218166c WifiConnectPage_EmptyInit
 ov0 0218211c WifiVsSettingPage_BlinkArrows
 ov0 021821ac WifiVsSettingPage_ShowSelection
@@ -3438,7 +3438,7 @@ ov0 02184b18 WifiCoursePage_EmptyInit
 ov0 02185920 NasAuth_SetState
 ov0 021884c8 ApConnect_GetFailReason
 ov0 02188eac ApConnect_FindSpecialPoint
-ov0 02189228 ApConnect_IsSocketStopped
+ov0 02189228 ApConnect_StopSocketLibrary
 ov0 0218aae0 QueryEngine_AlwaysTrue
 ov0 02194b68 PresenceProfile_Compare
 ov0 0219c090 Online_EmptyProcess
@@ -3461,7 +3461,7 @@ ov1 02185894 MenuPage_TimeTrialCup_SetMenuEntry
 ov1 021859f4 MenuPage_TimeTrialMenu_SetGhostPage
 ov1 02185a9c MenuPage_Mission_SetSubPlanes
 ov1 02185ab8 MenuPage_Mission_SetMainPlanes
-ov1 0219c338 GhostSelectPage_ShowArrow
+ov1 0219c338 GhostSelectPage_ShowFixedItems
 ov1 021a21f8 ObjCourseEffects_GetPointAhead
 arm9 0202991c MenuChoices_StoreCpuLevel
 arm9 020360a0 DownloadJoinPage_TestSaving

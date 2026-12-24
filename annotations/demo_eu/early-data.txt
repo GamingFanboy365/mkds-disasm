@@ -18,7 +18,7 @@ arm9 020e9274 race_hud_find_map2d_local2_nscr_name
 
 # the rest of arm9
 arm9 020d81dc ai_place_gaps_for_1
-arm9 020d8498 wheel_dust_unused_offsets
+arm9 020d8498 wheel_dust_unused_axes
 arm9 020d92ec obj_battle_balloon_flag_no_lightning
 arm9 020ddbe0 map_obj_remove_flag_no_lightning
 arm9 020ddc00 map_obj_create_flag_no_lightning

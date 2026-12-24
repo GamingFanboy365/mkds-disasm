@@ -131,8 +131,8 @@ arm9 020dee74 map_obj_create_flag_hidden
 arm9 020dee84 map_obj_flag_timed
 arm9 020dee88 map_obj_zero_vector
 arm9 020dee94 sphere_far_bit
-arm9 020deea4 collision_sphere_skip_flag_b
-arm9 020deea8 collision_sphere_skip_flag_a
+arm9 020deea4 collision_sphere_flag_course
+arm9 020deea8 collision_sphere_flag_surface_16
 arm9 020deeb0 course_collision_test_sphere_zero_vector
 arm9 020deec0 obj_rock_flag_hidden
 arm9 020deffc mapobj_rock_params_template
@@ -445,17 +445,17 @@ arm9 020e1d24 finish_music_frames
 arm9 020e1d40 sound_memory_archive_data
 arm9 020e3104 fs_overlay_hash_key
 arm9 020e5144 sin_cos_table_from_180_degrees
-arm9 020e73b4 wireless_run_static_setup_zero_vector
+arm9 020e73b4 wireless_static_setup_functions
 arm9 020e7470 g3d_projection_map_texture_command
 arm9 020e7474 g3d_projection_map_texture_param
 arm9 020e7478 g3d_environment_map_texture_command
 arm9 020e747c g3d_environment_map_texture_param
 arm9 020e74a0 g3d_projection_map_matrix
 arm9 020e74e0 g3d_billboard_commands
-arm9 020e74e4 g3d_billboard_matrix_modes
+arm9 020e74e4 g3d_billboard_params
 arm9 020e7528 g3d_billboard_y_commands
-arm9 020e752c g3d_billboard_y_matrix_modes
-arm9 020e76a4 particle_emitter_side_axis
+arm9 020e752c g3d_billboard_y_params
+arm9 020e76a4 particle_emitter_up_axis
 arm9 020e77a4 mtx43_identity
 arm9 020e77f8 race_screen_setups
 arm9 020e7860 course_map_nkm_name
@@ -700,8 +700,8 @@ arm9 020e8ab0 kart_4_shadow_name
 arm9 020e8ab8 kart_20_model_name
 arm9 020e8ac0 kart_5_model_name
 arm9 020e8b20 kart_36_model_name
-arm9 020e8b28 emblem_code_e_oy
-arm9 020e8b30 emblem_code_p_oy
+arm9 020e8b28 character_far_prefix_oy
+arm9 020e8b30 character_near_prefix_oy
 arm9 020e8b38 kart_38_model_name
 arm9 020e8b68 kart_23_shadow_name
 arm9 020e8b80 kart_6_model_name
@@ -974,7 +974,7 @@ arm9 020eb184 race_hud_character_picture_places
 arm9 020eb220 e3_player_character_nclr_name
 arm9 020eb23c e3_player_character_ncgr_name
 arm9 020eb258 sub_obj_original_ncgr_name
-arm9 020eb270 hud_timer_digit_x
+arm9 020eb270 hud_timer_digit_positions
 arm9 020eb2c0 hud_lap_cell_positions
 arm9 020eb2e0 hud_standings_row_start_positions
 arm9 020eb36c map_icon_free_functions
@@ -991,8 +991,8 @@ arm9 020eb4d0 error_text_wait_moment
 arm9 020eb528 error_text_wait_next_race
 arm9 020eb590 hud_records_column_x
 arm9 020eb5b4 map_item_icon_kinds
-arm9 020eb5d0 e3_result_points_y
-arm9 020eb5d4 e3_result_points_x
+arm9 020eb5d0 e3_result_time_y
+arm9 020eb5d4 e3_result_time_x
 arm9 020eb5d8 e3_result_digit_3_text
 arm9 020eb5dc e3_result_digit_6_text
 arm9 020eb5e0 e3_result_digit_2_text
@@ -1414,7 +1414,7 @@ arm9 020fb2f8 g_soundMemoryArchive
 arm9 020fb61c g_stderrBuffer
 arm9 020fb71c g_stdoutBuffer
 arm9 020fb81c g_stdinBuffer
-arm9 020fb99c g_wirelessPortCallback
+arm9 020fb99c g_wirelessPortEvent
 arm9 020fcb80 g_cardRomBase
 arm9 020fce68 g_gxSubBgExtPaletteBanks
 arm9 020fd878 g_sha1BlockFunction
@@ -1424,7 +1424,7 @@ dtcm 027c0080 g_touchedSurfaceFlags
 
 # what was left, arm9
 arm9 020d9454 ai_place_gaps_for_1
-arm9 020d9710 wheel_dust_unused_offsets
+arm9 020d9710 wheel_dust_unused_axes
 arm9 020da564 obj_battle_balloon_flag_no_lightning
 arm9 020dee58 map_obj_remove_flag_no_lightning
 arm9 020dee78 map_obj_create_flag_no_lightning

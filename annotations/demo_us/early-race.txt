@@ -6,7 +6,7 @@
 arm9 02071ce4 E3Title_GetDriverFlag
 arm9 020747c4 Pads_IsTouchedInRect
 arm9 02074d54 Menu_SeedRandomFromClock
-arm9 02074f30 TestStopwatch_GetMicroseconds
+arm9 02074f30 TestStopwatch_GetScaledTime
 arm9 02074f5c TestStopwatch_Stop
 arm9 02074f90 TestStopwatch_Start
 arm9 0207f5d0 E3Menu_IsCellOfChosenCharacter
@@ -134,7 +134,7 @@ arm9 020a5924 ObjDraw_SetAlongUp
 arm9 020a5b3c ObjDraw_AllocMatrices
 arm9 020a9604 ObjDraw_NewAnim
 arm9 020a9684 ObjDraw_InitAnim
-arm9 020a96f0 ObjDraw_NewSimpleModel
+arm9 020a96f0 ObjDraw_NewShadowModel
 arm9 020a972c ObjDraw_NewModel
 arm9 020a3558 ObjShadow_PlaceOnGround
 arm9 020a3768 ObjShadow_LoadModels

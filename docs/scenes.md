@@ -123,9 +123,12 @@ frame, 2 running, 3 fade out, 4 waiting for the other consoles, 5 exit, 6 idle.
 
 `Scene_Run` also takes care of what can interrupt any scene:
 
-- closing the lid. `SceneRunner_IsPauseForbidden` (`0204998C`) lists when the
-  console may not sleep: while a wireless or Wi-Fi connection is open, in the
-  logo and ending scenes and in some race states;
+- closing the lid. `SceneRunner_CanSleepOnLidClose` (`02049AA4`) tells whether
+  the console may sleep;
+- L, R, Start and Select held for half a second (`Pads_IsResetHeld`, `020435C4`): the
+  game goes back to the logo. `SceneRunner_IsResetForbidden` (`0204998C`) lists when
+  this does nothing: while a wireless or Wi-Fi connection is open, in the logo and
+  ending scenes and in some race states;
 - notices that take the screen over (`SceneRunner_ShowNotice`): lost connection,
   save data that cannot be read or written, card taken out;
 - music, by scene (`SceneMusic_FindForScene`).

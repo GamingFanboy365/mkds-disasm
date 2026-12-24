@@ -253,7 +253,7 @@ arm9 0209bbfc MapObj_RestoreFirstRemoved
 arm9 0209bc5c MapObj_GetByTypeIndex
 arm9 0209bc74 ObjModel_LoadBillboardWithPattern
 arm9 0209bd08 ObjModel_LoadBillboard
-arm9 0209bd90 ObjModel_LoadSimple
+arm9 0209bd90 ObjModel_LoadShadow
 arm9 0209bde8 ObjModel_LoadPatternAnim
 arm9 0209be1c ObjModel_LoadTexSrtAnim
 arm9 0209be50 ObjModel_LoadJointAnim
@@ -270,7 +270,7 @@ arm9 0210008c MapObj_GetListOfType
 arm9 02100138 MapObj_FindType
 arm9 020ea4bc ObjDraw_NewAnim
 arm9 020ea514 ObjDraw_InitAnim
-arm9 020ea55c ObjDraw_NewSimpleModel
+arm9 020ea55c ObjDraw_NewShadowModel
 arm9 020ea588 ObjDraw_NewModel
 arm9 020ea5b0 ObjDraw_BillboardWithAlpha
 arm9 020ea618 ObjDraw_SimpleModelWithAlpha
@@ -311,7 +311,7 @@ arm9 0216569c g_cameraDefaultFov
 arm9 021656b4 g_cameraShakeStrength
 arm9 02154fa0 camera_distance_table
 arm9 02073904 Camera_UpdateHandheldShake
-arm9 02073e04 Camera_GetScaledDepth
+arm9 02073e04 Camera_GetSideOffset
 arm9 02073e4c Camera_GetDepth
 arm9 02073e88 Camera_GetChanged
 arm9 02073e98 Camera_ClearChanged
@@ -416,7 +416,7 @@ arm9 0209219c ObjBat_Spawn
 arm9 02093080 ObjBatSpawner_Cos
 arm9 020930a0 ObjBatSpawner_MulFx
 arm9 020930b0 ObjBatSpawner_Sin
-arm9 020937c4 ObjCannonball_Spawn
+arm9 020937c4 ObjBullet_Spawn
 arm9 02094000 ObjGhost_Spawn
 arm9 02094bd0 ObjGhost_Cos
 arm9 02094bf0 ObjGhost_MulFx
@@ -455,7 +455,7 @@ arm9 020e3b28 ObjBridge_DrawAll
 arm9 020e3b4c ObjBridge_DrawModel
 arm9 020e4320 ObjRotator_IsType
 arm9 020e435c ObjRotator_DrawAll
-arm9 020ffabc ObjDrum_IsType
+arm9 020ffabc ObjSolidBox_IsType
 arm9 020e04b0 MovingPart_LocalToWorld
 arm9 020e0584 MovingPart_WorldToLocal
 arm9 020e0650 MovingPart_NewContact
@@ -1451,7 +1451,7 @@ arm9 0217b0dc g_objPiranhaLogicClass
 arm9 0217b0e8 g_objPiranhaRender2Class
 arm9 0217b0f0 g_objPiranhaRender3Class
 arm9 0217b0f4 g_objPiranhaRenderClass
-arm9 0217b630 g_objRock2RenderClass
+arm9 0217b630 g_objRockRenderClass
 arm9 0217b634 g_objRockLogicClass
 arm9 0217b660 g_objGoombaRenderClass
 arm9 0217b664 g_objGoombaLogicClass
@@ -1654,8 +1654,8 @@ ov1 02184df8 BossDonketu_SetRunSteps
 ov1 02184e4c BossDonketu_SetWalkSteps
 ov1 02184e6c BossDonketu_StepIceLeft
 ov1 02184ea8 BossDonketu_StepIceRight
-ov1 02184ee4 BossDonketu_StepLeft
-ov1 02184f20 BossDonketu_StepRight
+ov1 02184ee4 BossDonketu_StepRight
+ov1 02184f20 BossDonketu_StepLeft
 ov1 02184f5c BossDonketu_StepSound1
 ov1 02184f6c BossDonketu_StepSound2
 ov1 02185b30 ObjMissionGate_IsPassed
@@ -1767,10 +1767,10 @@ ov1 0218a2bc BossBombKing_EnterBeaten
 ov1 0218a2ec BossBombKing_Explode
 ov1 0218a3cc BossBombKing_EnterPlayerLost
 ov1 0218a3fc BossBombKing_TakeHit
-ov1 0218a424 BossBombKing_EnterHurt
-ov1 0218a480 BossBombKing_EnterRecover
-ov1 0218a4b0 BossBombKing_EnterHurtBadly
-ov1 0218a50c BossBombKing_EnterRecoverBadly
+ov1 0218a424 BossBombKing_EnterLastHurt
+ov1 0218a480 BossBombKing_EnterLastHurtLanded
+ov1 0218a4b0 BossBombKing_EnterHurt
+ov1 0218a50c BossBombKing_EnterRecover
 ov1 0218a548 BossBombKing_UpdateHurt
 ov1 0218a570 BossBombKing_UpdateBounce
 ov1 0218a5ec BossBombKing_EnterWalk
@@ -1834,7 +1834,7 @@ ov1 0218c60c BossKuriking_StepSound2
 ov1 0218c61c BossKuriking_SetShapeLevel2
 ov1 0218c694 BossKuriking_SetShapeLevel1
 ov1 0218c708 BossKuriking_SetShapeLevel0
-ov1 0218c770 BossHanachan_GetAnimationFrame
+ov1 0218c770 BossHanachan_GetPatternFrame
 ov1 0218cbbc BossHanachan_HitKart
 ov1 0218cfc8 HanachanBody_EnterIntroMoving
 ov1 0218cffc HanachanBody_EnterDemo

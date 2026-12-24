@@ -324,7 +324,8 @@ Boss_SetState:
   +174 speed, wanted, step  +180 turn mode  +184 facing  +188 look target
   +194 turn speed, wanted, step  +1A0 angle  +1A4 move mode
   +1A8 move direction  +1AC move target  +1C8 velocity
-  +1D4 at the end of the animation  +1D8/1DC at two frames, frames at +1E0
+  +1D4 at the end of the animation  +1D8/1DC frame and
+  callback, used once  +1E0/1E4 and +1E8/1EC the same for two frames of a loop
   +1F0/1F4 after a time  +1F8 when near  +210 when far
   +228 while it stands  +22C when it lands  +230 while nothing is set
   +234 hit shape: 0 sphere, 1 box, 2 cylinder  +238 centre  +25C sizes

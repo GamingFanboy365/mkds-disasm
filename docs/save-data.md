@@ -2,7 +2,7 @@
 
 The card has 256 KB of flash memory for saving. The code for it has names that start
 with `SaveIo_` (reading, writing, disguise), `Save_` (the blocks and their contents)
-and `SaveThread_` in `annotations/us/menu.txt`. The layout below is the same in all
+and `WorkerThread_` in `annotations/us/menu.txt`. The layout below is the same in all
 releases; it was read from the `us` code.
 
 ## Blocks
@@ -67,8 +67,8 @@ The two copies are written one after the other, first copy first, so one of them
 whole when the power fails. Code for choosing the newer copy is there, but
 the bytes it compares are cleared before, so it always decides for the first.
 
-Writing goes through a thread of its own (`SaveThread_…`), so that menus keep
-moving; the library reads back what it wrote and tries again when it differs.
+Writing is a job for the worker thread (`WorkerThread_…`), which also loads pictures
+and models, so that menus keep moving; the library reads back what it wrote and tries again when it differs.
 
 Holding A, B, X, Y, L and R while the logo is shown leads to the question whether
 all data shall be erased, with No selected. Yes erases everything and asks for the

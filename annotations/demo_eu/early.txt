@@ -62,7 +62,7 @@ arm9 020235d4 SceneRace_IsScanEnabled
 arm9 0202393c RaceMain_UsesCourseCamera
 arm9 020239f0 RaceState_GetSeed
 arm9 02029958 NextRace_SetupFromSetupMenu
-arm9 0202a868 RaceMap_IsFilesOnCard
+arm9 0202a868 RaceMap_AreFilesFresh
 arm9 0202c544 System_GetRegion
 arm9 0203a41c RaceMain_AllocForShards
 arm9 020b9424 SetupMenu_PlayDoneSound
@@ -82,7 +82,7 @@ arm9 020c0608 FpTrap_DoubleToDouble
 arm9 020cc178 Mtx43_Translate
 arm9 020cf6cc G3_Perspective
 arm9 02080d28 Affine2D_SetRotationScale
-arm9 020812e0 RaceMap_LimitPointerLength
+arm9 020812e0 RaceMap_StretchOffset
 arm9 0208180c RaceMap_UpdateScroll
 arm9 02081e84 RaceMap_WorldToScreen
 arm9 020825ec RaceMap_KartToListScreen

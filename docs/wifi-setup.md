@@ -92,6 +92,13 @@ running:
 * `MoveLink_` prints its progress, with the names of all its states, through a
   function pointer (`g_moveLinkPrint`) that is never set.
 
+### A slip when a text goes away
+
+`SetupText_FreeBg` (`021D2148`) clears the tiles of a text layer before giving its
+memory back. It tells the two screens apart, takes the size that fits, but asks for the
+tiles of the main engine in both cases. So the text of the other engine is not cleared,
+and part of the main one is.
+
 ### Differences between releases
 
 * **eu, jp**: same code as `us`.

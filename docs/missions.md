@@ -184,8 +184,8 @@ by 4 percent with two left, by 10 percent with one. The map of every boss missio
 object 105 with three balloons and no spare ones; a hit or a fall takes one, and the
 last one ends the mission with reason 4. At points whose first
 setting is 1 or more its mood moves on: calm, steaming, angry, calm again, one
-part after the other. It bites at karts close to its head and is slower for that
-moment. It cannot be beaten by hits either.
+part after the other. It turns its head to a kart close beside it and is slower for
+that moment. It cannot be beaten by hits either.
 
 ## Missions that are not in the menu
 

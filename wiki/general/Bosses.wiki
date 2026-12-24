@@ -55,7 +55,7 @@ Any item that hits him counts, bombs above all. A hit makes him drop what he hol
 == Wiggler ==
 The road is the usual GCN Mushroom Bridge, with its traffic, and moving item boxes with a mushroom or a star. Wiggler cannot be beaten by hits.
 
-His mood changes at certain places on the road, from calm to steaming to angry and back to calm. He bites at karts close to his head and is slower for that moment. If you have lost a balloon he also drives a little slower, by 4 percent with two left and by 10 percent with one.
+His mood changes at certain places on the road, from calm to steaming to angry and back to calm. He turns his head to a kart close beside him and is slower for that moment. If you have lost a balloon he also drives a little slower, by 4 percent with two left and by 10 percent with one.
 
 == After the last ones ==
 Beating Chief Chilly or Wiggler leads to the credits.

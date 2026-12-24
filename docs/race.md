@@ -226,8 +226,9 @@ by a `..._Create` and moved by a `..._Update` function.
 * **Weather** (`CourseWeather_Create`, `02082AEC`). Falling particles follow the
   camera on `old_frappe_64` and `old_luigi_agb`, leans with the speed and fades when
   the race is over.
-* **Lightning** (`LightningEffect_`) puts one bolt at each kart in turn. Boost
-  flames, slipstream, star and the jet of the Bullet Bill are separate objects.
+* **Lightning** (`LightningEffect_`) puts one bolt at each kart in turn. The
+  white speed lines that a boost draws in front of the camera, the slipstream, the star
+  and the jet of the Bullet Bill are separate objects.
 * **Trails** (`g_trails`, `0217B06C`) of the spiny shell and of the drivers in the
   award scene.
 * **Signs** (`RaceSigns_`, `g_raceSigns`, `0217B014`): start, goal, win and the like

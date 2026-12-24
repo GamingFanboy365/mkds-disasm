@@ -1381,7 +1381,7 @@ arm9 020a6708 LakituState_FlyAwayUpdate
 arm9 020a67b4 LakituState_FlyAwayInit
 arm9 020a6818 LakituState_RescueUpdate
 arm9 020a6900 LakituState_RescueInit
-arm9 020a6bd8 LakituState_SignalInit
+arm9 020a6bd8 LakituState_FlagInit
 arm9 020a6c64 LakituState_LapBoardUpdate
 arm9 020a6cfc LakituState_LapBoardInit
 arm9 020a6db4 LakituState_WrongWayUpdate
@@ -2295,8 +2295,8 @@ arm9 020e116c mapobj_pendulum_logic_template
 arm9 020e1220 mapobj_pull_point_logic_template
 arm9 020e1288 lakitu_spring_drag
 arm9 020e12a0 lakitu_spring_push
-arm9 020e12ac lakitu_signal_curve_scale_max
-arm9 020e12b8 lakitu_signal_curve_scale_min
+arm9 020e12ac lakitu_flag_curve_scale_max
+arm9 020e12b8 lakitu_flag_curve_scale_min
 arm9 020e127c lakitu_wrong_way_curve_scale_max
 arm9 020e12d0 lakitu_wrong_way_curve_scale_min
 arm9 020e12e8 lakitu_rescue_offset
@@ -2979,7 +2979,7 @@ arm9 020facf4 g_lakituRescueOffset
 arm9 020fad48 g_lakituFlyInPos
 arm9 020fad24 g_lakituLapBoardOffset
 arm9 020fad60 g_lakituFlyAwayPos
-arm9 020fad00 g_lakituSignalOffset
+arm9 020fad00 g_lakituFlagOffset
 arm9 020fad3c g_lakituOldPos
 arm9 020fad54 g_lakituWrongWayOffset
 arm9 020fad6c g_lakituKartMove

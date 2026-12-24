@@ -75,7 +75,8 @@ g_kartAi:
   +000 progress of each driver  +020 driver by place
   +040 computers by place  +060 people by place  +080 last computer
   +084 last person  +088 first person
-  +110 to +11C gap in points over the series
+  +110 to +11C gap in points over the series  +120 1 if there is only one
+  computer driver, +124 place of the middle person then
   +128 random generator  +138 level, 0 to 2  +13C how many may chase
 
 KartAi_SetHandlers:
@@ -144,12 +145,16 @@ Battle_KnockOutLowest:
   out, unless all have the same.
 
 lakitu_state_table:
-  Pairs of init and update: 0 away, 1 wrong way, 2 lap board, 3 start
-  signal, 4 rescue, 5 flies away, 6 comes.
+  Pairs of init and update: 0 away, 1 wrong way, 2 lap board, 3 chequered
+  flag after the finish, 4 rescue, 5 flies away, 6 comes.
 
 g_lakituSign:
-  What he holds: 0 lap number, 1 last lap, 2 wrong way, 3 start signal,
+  What he holds: 0 lap number, 1 last lap, 2 wrong way, 3 chequered flag,
   4 nothing.
+
+g_lakituIsDrawnInFront:
+  1 while he holds a lap board: he is drawn at a tenth of the distance, so
+  that nothing covers him, and does not look out for walls.
 
 GhostRecorder_ReadFrame:
   State of a recorder: +00 buffer, 0xDCC bytes  +04 position  +06 frames of

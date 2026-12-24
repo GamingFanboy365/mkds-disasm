@@ -185,7 +185,7 @@ arm9 020a4578 ThrownStones_InitList
 arm9 020a6260 Lakitu_ReleaseSoon
 arm9 020a6274 Lakitu_StartRescue
 arm9 020a628c Lakitu_ScaleBones
-arm9 020a6bb4 LakituState_SignalUpdate
+arm9 020a6bb4 LakituState_FlagUpdate
 arm9 020a73c0 Lakitu_BeginStartSignal
 arm9 020a73d4 LakituState_StartSignalUpdate
 arm9 020a7474 LakituState_StartSignalInit
@@ -204,7 +204,7 @@ arm9 020aee80 HeldItem_RemoveSingle
 arm9 020aeeac HeldItem_UpdateBox
 arm9 020af610 HeldItem_LetGo
 arm9 020af664 Item_PlaceFromKart
-arm9 020af6b8 DriverItems_DropHeldTriple
+arm9 020af6b8 DriverItems_DropHeldSingle
 arm9 020af740 DriverItems_DropAll
 arm9 020af7d4 DriverItems_RemoveAll
 arm9 020af824 DriverItems_ReadUseButton

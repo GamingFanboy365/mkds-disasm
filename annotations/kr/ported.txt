@@ -3079,7 +3079,7 @@ arm9 02083994 Models_InitList
 arm9 020839ac Model_DrawWhole
 arm9 020839b8 Model_DrawOneShape
 arm9 020839d4 Kart_GetSharedRng
-arm9 020839e8 KartAi_IsBunched
+arm9 020839e8 KartAi_IsOnlyComputer
 arm9 020839fc KartAi_GetProgress
 arm9 02083a30 KartAi_GetLevel
 arm9 02083a44 KartAi_GetSeat
@@ -5361,8 +5361,8 @@ arm9 020e3e48 LakituState_FlyAwayUpdate
 arm9 020e3f04 LakituState_FlyAwayInit
 arm9 020e3f78 LakituState_RescueUpdate
 arm9 020e4048 LakituState_RescueInit
-arm9 020e4310 LakituState_SignalUpdate
-arm9 020e4368 LakituState_SignalInit
+arm9 020e4310 LakituState_FlagUpdate
+arm9 020e4368 LakituState_FlagInit
 arm9 020e43f0 LakituState_LapBoardUpdate
 arm9 020e4498 LakituState_LapBoardInit
 arm9 020e452c LakituState_WrongWayUpdate
@@ -5472,7 +5472,7 @@ arm9 020eb998 DriverItems_Init
 arm9 020eba34 DriverItems_SetRoutePoint
 arm9 020ebad0 Item_PlaceFromKart
 arm9 020ebb34 DriverItems_ConfirmUse
-arm9 020ebc48 DriverItems_DropHeldTriple
+arm9 020ebc48 DriverItems_DropHeldSingle
 arm9 020ebccc DriverItems_DropAll
 arm9 020ebdb0 DriverItems_RemoveAll
 arm9 020ebe48 DriverItems_StopRoulette
@@ -8521,9 +8521,9 @@ arm9 0215414c mapobj_pull_point_params_template
 arm9 0215418c lakitu_spring_drag
 arm9 02154198 lakitu_spring_push
 arm9 021541a4 lakitu_model_offset
-arm9 021541b0 lakitu_signal_offset
-arm9 021541bc lakitu_signal_curve_scale_max
-arm9 021541c8 lakitu_signal_curve_scale_min
+arm9 021541b0 lakitu_flag_offset
+arm9 021541bc lakitu_flag_curve_scale_max
+arm9 021541c8 lakitu_flag_curve_scale_min
 arm9 021541d4 lakitu_lap_board_offset_spectating
 arm9 021541e0 lakitu_wrong_way_curve_scale_max
 arm9 021541ec lakitu_wrong_way_curve_scale_min
@@ -11750,7 +11750,7 @@ arm9 02175c70 g_lakituIsVisible
 arm9 02175c74 g_lakituIsFar
 arm9 02175c78 g_lakituIsMirrored
 arm9 02175c7c g_lakituCollisionFlags
-arm9 02175c80 g_lakituHoldsStartSign
+arm9 02175c80 g_lakituIsDrawnInFront
 arm9 02175c84 g_lakituStretchX
 arm9 02175c88 g_lakituSpringPush
 arm9 02175c8c g_lakituLookAheadPos
@@ -11764,7 +11764,7 @@ arm9 02175ce0 g_lakituRescueOffset
 arm9 02175cec g_lakituFlyInPos
 arm9 02175cf8 g_lakituLapBoardOffset
 arm9 02175d04 g_lakituFlyAwayPos
-arm9 02175d10 g_lakituSignalOffset
+arm9 02175d10 g_lakituFlagOffset
 arm9 02175d1c g_lakituOldPos
 arm9 02175d28 g_lakituWrongWayOffset
 arm9 02175d34 g_lakituKartMove

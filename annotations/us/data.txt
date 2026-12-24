@@ -388,7 +388,7 @@ arm9 02158fe8 obj_cheep_cheep_flag_hidden
 arm9 021590b0 obj_clock_hand_flag_spins_slow_karts
 arm9 021590e8 obj_clock_hand_flag_no_hit_sound
 arm9 02159310 map_obj_flag_out_of_reach
-arm9 021593d4 lakitu_signal_offset
+arm9 021593d4 lakitu_flag_offset
 arm9 021593f8 lakitu_lap_board_offset_spectating
 arm9 0215941c lakitu_lap_board_offset
 arm9 02159428 lakitu_rescue_offset
@@ -2058,7 +2058,7 @@ arm9 0217b8bc g_lakituViewWidth
 arm9 0217b8d8 g_lakituIsMirrored
 arm9 0217b940 g_lakituRescueOffset
 arm9 0217b958 g_lakituLapBoardOffset
-arm9 0217b970 g_lakituSignalOffset
+arm9 0217b970 g_lakituFlagOffset
 arm9 0217b988 g_lakituWrongWayOffset
 arm9 0217b9a0 g_lakituTargetPos
 arm9 0217b9ac g_lakituCurveWindow

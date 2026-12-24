@@ -389,7 +389,7 @@ arm9 020e1000 obj_clock_hand_flag_no_hit_sound
 arm9 020e11b8 mapobj_pendulum_params_template
 arm9 020e1294 lakitu_start_signal_offset
 arm9 020e12c4 lakitu_wrong_way_offset
-arm9 020e12dc lakitu_signal_offset
+arm9 020e12dc lakitu_flag_offset
 arm9 020e12f4 lakitu_lap_board_offset
 arm9 020e1300 lakitu_hanger_text
 arm9 020e1310 lakitu_jg_main_text

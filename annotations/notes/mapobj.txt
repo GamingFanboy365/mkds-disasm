@@ -21,7 +21,7 @@ MapObj_Create:
   distance  +7C near-only switch  +7E angle about the y axis
   +94 sound emitter  +98 hit rules  +9C map record
   Flags: 1 cannot be hit, 2 not drawn, 4 not updated, 0x10 out of view,
-  0x40 does not push, 0x80 limited to a part of the race, 0x100 removed.
+  0x40 does not push, 0x80 sleeps around the start, 0x100 removed.
   Two more bits in +78: 0x40000000 leaves out the usual hit sound,
   0x80000000 plays the sound for hits by items also when the reaction
   is not 1. The second one is cleared after use.
@@ -86,12 +86,14 @@ MapObj_DecodeHideGroups:
   Turns the last setting of an object into bits, one per decimal digit.
 
 MapObj_SetHideGroups:
-  A setting of 10000 or more marks the object as one that only exists in
-  the first part of the race.
+  A setting of 10000 or more marks the object as one that sleeps around the
+  start: drawn, but not updated and not hit, from 115 frames before the
+  signal to 360 after it. MapObj_UpdateAll calls the two functions.
 
 MapObj_GetSyncedRandom:
-  Generator that runs alike on all consoles; MapObj_GetRandom gives the
-  local one. Both return the address of the state.
+  Generator that runs alike on all consoles. MapObj_GetRandom gives the same
+  one, but in races over the internet that at +4B0 of g_raceState. Both
+  return the address of the state.
 
 MapObj_CreateMany:
   Arguments: number, count, parent. The copies start removed; the parent

@@ -148,8 +148,8 @@ arm9 02156908 collision_sphere_skip_flag_b
 arm9 021593b0 lakitu_spring_drag
 arm9 021593bc lakitu_spring_push
 arm9 021593c8 lakitu_model_offset
-arm9 021593e0 lakitu_signal_curve_scale_max
-arm9 021593ec lakitu_signal_curve_scale_min
+arm9 021593e0 lakitu_flag_curve_scale_max
+arm9 021593ec lakitu_flag_curve_scale_min
 arm9 02159404 lakitu_wrong_way_curve_scale_max
 arm9 02159410 lakitu_wrong_way_curve_scale_min
 arm9 02159440 lakitu_curve_points
@@ -815,7 +815,7 @@ arm9 0217b8cc g_lakituRise
 arm9 0217b8d0 g_lakituIsVisible
 arm9 0217b8d4 g_lakituIsFar
 arm9 0217b8dc g_lakituCollisionFlags
-arm9 0217b8e0 g_lakituHoldsStartSign
+arm9 0217b8e0 g_lakituIsDrawnInFront
 arm9 0217b8e4 g_lakituStretchX
 arm9 0217b8e8 g_lakituSpringPush
 arm9 0217b8ec g_lakituLookAheadPos

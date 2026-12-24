@@ -273,7 +273,7 @@ itcm 01fff694 DriverItems_Update
 itcm 01fff524 DriverItems_ReadButtons
 arm9 020f0154 DriverItems_ReadUseButton
 arm9 020eff40 DriverItems_DropAll
-arm9 020efea4 DriverItems_DropHeldTriple
+arm9 020efea4 DriverItems_DropHeldSingle
 arm9 020f0044 DriverItems_RemoveAll
 arm9 020f00f0 DriverItems_StopRoulette
 arm9 020efd84 DriverItems_ConfirmUse
@@ -843,7 +843,7 @@ arm9 0207f9cc KartAi_ResetSteer
 arm9 0207fa74 KartAi_InitSteerRace
 arm9 0207fba0 KartAi_InitRouteTables
 arm9 0207fe70 KartAi_GetRouteSpeed
-arm9 02085390 KartAi_IsBunched
+arm9 02085390 KartAi_IsOnlyComputer
 arm9 020853a4 KartAi_GetProgress
 arm9 020853dc KartAi_GetLevel
 arm9 020853f0 KartAi_GetSeat
@@ -965,8 +965,8 @@ arm9 020e7d90 LakituState_FlyAwayUpdate
 arm9 020e7e58 LakituState_FlyAwayInit
 arm9 020e7ed0 LakituState_RescueUpdate
 arm9 020e7fa8 LakituState_RescueInit
-arm9 020e827c LakituState_SignalUpdate
-arm9 020e82dc LakituState_SignalInit
+arm9 020e827c LakituState_FlagUpdate
+arm9 020e82dc LakituState_FlagInit
 arm9 020e8368 LakituState_LapBoardUpdate
 arm9 020e8418 LakituState_LapBoardInit
 arm9 020e84b0 LakituState_WrongWayUpdate

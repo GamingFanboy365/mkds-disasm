@@ -854,3 +854,21 @@ ov1 021a656c boss_bomb_king_flag_no_lightning
 ov1 021a6580 boss_kuriking_flag_no_lightning
 ov1 021a6598 boss_teresa_flag_no_lightning
 ov1 021a65ac boss_iwante_flag_no_lightning
+
+# Variables that are set and never read, and what little else was left
+arm9 0216ec88 c_locale_empty_text
+arm9 0217024c g_osVcountAlarmUnused1
+arm9 02170250 g_osVcountAlarmUnused2
+arm9 02175e80 g_remoteFsUnused
+arm9 0217aa24 g_flashFogAddedDensity
+arm9 0217aa38 g_flashFogLastCourseWord
+arm9 0217ac80 g_kartCameraUnused
+arm9 0217aebc g_namePlatesUnused
+arm9 0217b488 g_battleOpening
+arm9 0217d3f4 g_soundUnusedByte
+arm9 0217d3f8 g_soundUnusedFlag
+arm9 02180418 g_pmWakeReported
+ov0 021b565a g_onlineMatchKeysUnused
+arm7_b 03809098 g_fsRomUnusedPair1
+arm7_b 038090a0 g_fsRomUnusedPair2
+arm7_b 038096f4 g_cardUnused

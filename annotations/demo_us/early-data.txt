@@ -1463,3 +1463,14 @@ arm7_a 03806b44 crc16_nibble_table
 arm7_a 03807290 g_osIrqWakeBits
 arm7_a 03807328 g_osThreadSlots
 arm9 020dee6c map_obj_flag_out_of_view
+
+# Set and never read, but for the copied header
+arm9 020ecbb4 g_raceMusicUnused
+arm9 020f8e44 g_recordUnused
+arm9 020f9144 g_menuKartUnused1
+arm9 020f9148 g_menuKartUnused2
+arm9 020f9150 g_menuKartUnused3
+arm9 020f9158 g_menuKartUnused4
+arm9 020f92f4 g_namePlatesUnused
+arm9 020fc440 g_cardRomHeader
+arm7_a 038098b0 g_spiWaitingThreadsBase

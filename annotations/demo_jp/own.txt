@@ -166,3 +166,4 @@ ov1 021a77dc battle_stage_page_open_stages
 ov1 021aa54c mission_run_boss_icon_s_nce_ncer_name
 ov3 021da1ac g_simpleStartBodyFields
 arm9 0216be84 mbchild_ja_bmg_name
+arm9 021765a8 g_padsMenuPadHeldBase

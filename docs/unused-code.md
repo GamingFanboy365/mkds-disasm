@@ -109,3 +109,27 @@ wears green.
 | `0210FA3C` | `Kart_UpdateShrink` | a sound for the end of being small |
 | `020A1E3C` | `Kart_StartStar` | something in battle mode for the star |
 | `0210D58C` | `SceneSound_StopFading` | the slow twin of `0210D570` |
+
+## Variables that are never read
+
+Each of these is set somewhere, but nothing in the program reads it. In the
+emulator, a time trial and a battle (`us`) and a Grand Prix race (`demo_us`) were
+run with a watch on those of the ARM9. After start-up there was no read.
+
+| variable | what is set |
+|---|---|
+| `g_osVcountAlarmUnused1`, `g_osVcountAlarmUnused2` | 0 when the picture line alarms are set up |
+| `g_soundUnusedByte`, `g_soundUnusedFlag` | -1 and 1 in `Sound_Init` |
+| `g_remoteFsUnused` | 0 in `RemoteFs_InitCommon` |
+| `g_flashFogAddedDensity` | how much the lightning flash adds to every entry of the fog table |
+| `g_flashFogLastCourseWord` | the last word of the course's fog table, in the same function |
+| `g_kartCameraUnused` | 0 whenever `KartCamera_Collide` starts |
+| `g_namePlatesUnused` | 0 when the name plates are loaded |
+| `g_battleOpening` | the 4 bytes that the opening of a battle allocates, 0 at its end |
+| `g_pmWakeReported` | 0 before sleep mode, 1 when the ARM7 reports that the console has woken up |
+| `g_onlineMatchKeysUnused` | the second halfword of each match key, always 0 |
+| `g_fsRomUnusedPair1`, `g_fsRomUnusedPair2`, `g_cardUnused` | 0 when the ARM7 sets up the card |
+
+The two spring demos (`demo_us`, `demo_eu`) have a few more: `g_raceMusicUnused` (-1 when
+the race music starts), `g_recordUnused` (0 in `SceneRecord_Init`) and four words that
+`MenuKart_Create` clears.

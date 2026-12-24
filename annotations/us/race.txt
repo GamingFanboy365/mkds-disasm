@@ -589,13 +589,13 @@ arm9 020b57b4 RaceMap_Mul64
 arm9 020b57f8 RaceMap_FollowKartInBounds
 arm9 020b58f8 RaceMap_FollowKart
 arm9 020b5ae8 RaceMap_WorldToScreen
-arm9 020b5628 RaceMap_ReadPad
+arm9 020b5628 RaceMap_IsPadButtonHeld
 arm9 020b6078 RaceMap_KartToListScreen
 arm9 020b5dcc RaceMap_KartToScreen
 arm9 020b5fe4 RaceMap_ToMapPixels
 arm9 020b6338 RaceMap_GetKartYaw
 arm9 020b6368 RaceMap_GetIconAngle
-arm9 020b6430 RaceMap_IsLargeLayout
+arm9 020b6430 RaceMap_DoesSecondLayerRepeat
 arm9 020b64e8 RaceMap_HasSecondLayer
 arm9 020b65dc RaceMap_Free
 arm9 020b65f0 RaceMap_Init

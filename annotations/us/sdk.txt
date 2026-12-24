@@ -1772,7 +1772,7 @@ arm9 0200c508 CTRDG_RestoreBusTiming
 arm9 0200c534 CTRDG_SetSlowBusTiming
 arm9 0200c568 CTRDG_IsSameCartridge
 arm9 0200c620 CTRDG_InitState
-arm9 0200c648 CTRDG_TurnOffAfterPullOut
+arm9 0200c648 CTRDG_HaltAfterPullOut
 arm9 0200c65c CTRDG_PxiCallback
 arm9 0200c690 CTRDG_StartupPxiCallback
 arm9 0200c6b8 CTRDG_ReadHeader

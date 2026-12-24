@@ -455,7 +455,7 @@ arm7_c 06014464 WL_FlushAllQueues
 arm7_c 06014554 WL_DropFramesForAddress
 arm7_c 060145f8 WL_DropStationFrames
 arm7_c 06014708 WL_StopQueue
-arm7_c 060147a0 WL_FinishQueue
+arm7_c 060147a0 WL_FinishQueueHead
 arm7_c 06014818 WL_ClearDataQueues
 arm7_c 060148d0 WL_ClearMpFrame
 arm7_c 06014930 WL_ClearReplies

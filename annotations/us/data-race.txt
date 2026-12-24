@@ -35,7 +35,7 @@ arm9 02154c98 kart_squash_kind1_offset
 arm9 02154cd4 kart_squash_kind2_width
 arm9 02154d10 kart_squash_kind2_length
 arm9 02154d4c kart_respawn_side_by_driver
-arm9 02154d50 kart_respawn_back_by_driver
+arm9 02154d50 kart_respawn_ahead_by_driver
 arm9 02154de4 kart_regrow_scale_x
 arm9 02154e48 kart_regrow_scale_y
 arm9 02154eac kart_regrow_scale_z

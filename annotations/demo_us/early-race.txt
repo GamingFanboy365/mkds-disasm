@@ -42,7 +42,7 @@ arm9 02081bb8 Affine2D_TakeMainNumber
 arm9 02081bd0 Affine2D_RestartNumbers
 arm9 02082058 RaceMap_GetCourse
 arm9 02082064 RaceMap_ReadCourse
-arm9 020832dc RaceMap_IsLargeLayout
+arm9 020832dc RaceMap_DoesSecondLayerRepeat
 arm9 02083330 RaceMap_HasSecondLayer
 arm9 020835b4 RaceMap_GetEdgeBounds
 arm9 020836f4 RaceMap_GetBounds

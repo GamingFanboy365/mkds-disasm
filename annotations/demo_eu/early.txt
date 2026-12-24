@@ -47,7 +47,7 @@ arm9 020811c4 RaceMap_IsKartOnUpperLayer
 arm9 020813e4 RaceMap_UpdateMatrix
 arm9 02082204 RaceMap_KartToScreen
 arm9 0208250c RaceMap_ToMapPixels
-arm9 02082888 RaceMap_IsLargeLayout
+arm9 02082888 RaceMap_DoesSecondLayerRepeat
 arm9 020828dc RaceMap_HasSecondLayer
 arm9 02082b6c RaceMap_GetEdgeBounds
 arm9 02082c98 RaceMap_GetBounds
@@ -128,3 +128,7 @@ arm7_b 06010d8c WL_DoSetCarrierSense
 arm7_b 060136dc WL_DropFramesForAddress
 arm7_b 06014350 WL_StartBroadcastQueue
 arm7_b 060134e0 WL_SendManagementFrame
+arm9 020f99e0 g_lakituFlagOffset
+arm9 020f99bc g_lakituLapBoardOffset
+arm9 020e007c lakitu_flag_offset
+arm9 020e0064 lakitu_lap_board_offset

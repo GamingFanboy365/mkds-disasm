@@ -3169,8 +3169,8 @@ arm9 02030700 GroupMemberPage_ReadTouchX
 arm9 020307b0 GroupMemberPage_IsTouchDown
 arm9 0203091c GroupMemberPage_Clear
 arm9 02030930 GroupMemberPage_Fill
-arm9 02030a10 GroupMemberPage_GetCellCount
-arm9 02030a18 GroupMemberPage_GetTextCount
+arm9 02030a10 GroupMemberPage_GetTextCount
+arm9 02030a18 GroupMemberPage_GetCellCount
 arm9 02031250 LobbyPage_IsSlideOutDone
 arm9 02031268 LobbyPage_IsSlideInDone
 arm9 02031e80 ChildLobbyPage_DrawMemberNames
@@ -3185,7 +3185,7 @@ arm9 02033dd0 BattleResult_IsAskTimeReached
 arm9 02033dfc BattleResult_IsTimeUp
 arm9 02033e24 BattleResult_IsDraw
 arm9 02033e6c BattleResult_ReadPlaces
-arm9 02034024 BattleResult_SortByWins
+arm9 02034024 BattleResult_SortPlaces
 arm9 02034188 BattleResult_SortByTeam
 arm9 02034e68 GhostReceivePage_IsOtherGhost
 arm9 02034ef0 GhostReceivePage_DrawSenderNames

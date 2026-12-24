@@ -17,7 +17,7 @@ arm9 02015d8c CTRDG_RestoreBusTiming
 arm9 02015dc0 CTRDG_SetSlowBusTiming
 arm9 02015e08 CTRDG_IsSameCartridge
 arm9 02015f28 CTRDG_InitState
-arm9 02015f68 CTRDG_TurnOffAfterPullOut
+arm9 02015f68 CTRDG_HaltAfterPullOut
 arm9 02015f88 CTRDG_PxiCallback
 arm9 02015fe8 CTRDG_StartupPxiCallback
 arm9 02016024 CTRDG_ReadHeader
@@ -1995,3 +1995,5 @@ arm9 020584a0 RaceMission_InitHits
 arm9 0206a5f0 ObjShine_Init
 arm9 02082078 RaceMap_StretchOffset
 arm9 020ba8f0 Emitter_InitForItem
+arm9 020fad24 g_lakituFlagOffset
+arm9 020fad00 g_lakituLapBoardOffset

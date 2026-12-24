@@ -48,7 +48,7 @@ arm9 02154f54 kart_tumble_quat_start
 arm9 02154f64 kart_shake_scale_start
 arm9 02154f70 kart_forward_vector
 arm9 02154f7c kart_up_vector
-arm9 02154f88 kart_right_vector
+arm9 02154f88 kart_left_vector
 arm9 02154f94 kart_zero_vector
 arm9 02154fe8 robo_far_face_colours
 arm9 021550c8 robo_far_main_colours

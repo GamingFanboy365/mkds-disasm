@@ -1133,7 +1133,7 @@ ov3 021c2454 WifiSetup_Main
 
 # on-screen keyboard: keys, layouts, input (SoftKeys_), and the text being typed (Keyboard_)
 arm9 020a9e80 SoftKeys_GetKanaModeKey
-arm9 020a9e90 SoftKeys_GetFocusedButton
+arm9 020a9e90 SoftKeys_GetFocusedChar
 arm9 020a9ea0 SoftKeys_FocusButton
 arm9 020a9ed8 SoftKeys_SetCancelRect
 arm9 020a9efc SoftKeys_SetOkRect
@@ -1200,7 +1200,7 @@ arm9 020ab758 Keyboard_SetMaxLength
 arm9 020ab798 Keyboard_GetText
 arm9 020ab7a4 Keyboard_SetText
 arm9 020ab848 Keyboard_GetFocusRect
-arm9 020ab8c4 Keyboard_GetFocusedButton
+arm9 020ab8c4 Keyboard_GetFocusedChar
 arm9 020ab8cc Keyboard_FocusButton
 arm9 020ab8d4 Keyboard_SetCancelRect
 arm9 020ab910 Keyboard_SetOkRect
@@ -2346,7 +2346,7 @@ arm9 021134d4 RecordVsPage_PlaceOffScreen
 arm9 02113790 RecordVsPage_IsBouncing
 arm9 0211606c RecordErasePage_IsBouncing
 arm9 02116a4c RecordText_FormatDate
-arm9 02116b50 RecordText_FormatNumber
+arm9 02116b50 RecordText_FormatTwoDigits
 arm9 02116b80 RecordText_FormatTimeWide
 arm9 02116b8c RecordText_FormatTime
 arm9 02116b98 RecordText_FormatTimeAs
@@ -3168,7 +3168,7 @@ arm9 020306e0 GroupMemberPage_GetTouchX
 arm9 02030700 GroupMemberPage_ReadTouchX
 arm9 020307b0 GroupMemberPage_IsTouchDown
 arm9 0203091c GroupMemberPage_Clear
-arm9 02030930 GroupMemberPage_Fill
+arm9 02030930 GroupMemberPage_Fill32
 arm9 02030a10 GroupMemberPage_GetTextCount
 arm9 02030a18 GroupMemberPage_GetCellCount
 arm9 02031250 LobbyPage_IsSlideOutDone

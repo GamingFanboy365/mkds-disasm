@@ -1870,7 +1870,7 @@ arm9 020d1d3c DownloadChild_GetWorkSize
 arm9 020d1d48 DownloadChild_Finish
 arm9 020d1d90 DownloadChild_End
 arm9 020d1eb0 DownloadChild_ClearPort
-arm9 020d1ec8 DownloadChild_OnResetByUser
+arm9 020d1ec8 DownloadChild_OnResetAtEnd
 arm9 020d1f58 DownloadChild_ResetWireless
 arm9 020d1fc4 DownloadChild_OnDisconnected
 arm9 020d2058 DownloadChild_Disconnect

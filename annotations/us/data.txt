@@ -438,7 +438,7 @@ arm9 0215c84c cup_page_move_up
 arm9 0215c85c cup_page_place_cups
 arm9 0215c87c cup_page_rank_marks
 arm9 0215c89c cup_page_first_courses
-arm9 0215c8bc cup_page_unlock_flags
+arm9 0215c8bc cup_page_mirror_unlock_flags
 arm9 0215c8dc cup_page_box_places
 arm9 0215c8fc cup_page_cup_places
 arm9 0215c91c cup_page_course_messages

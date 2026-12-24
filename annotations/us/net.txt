@@ -541,7 +541,7 @@ arm9 0200bc1c DownloadChild_OnSent
 arm9 0200bc78 DownloadChild_SendFrame
 arm9 0200bcd8 DownloadChild_OnPortReceive
 arm9 0200bd0c DownloadChild_IsReadyToSend
-arm9 0200bd34 DownloadChild_OnResetByUser
+arm9 0200bd34 DownloadChild_OnResetAtEnd
 arm9 0200bd7c DownloadChild_ResetWireless
 arm9 0200bdb4 DownloadChild_OnResetForBoot
 arm9 0200be00 DownloadChild_ResetForBoot

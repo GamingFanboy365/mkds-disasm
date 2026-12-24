@@ -514,7 +514,7 @@ arm9 020f2dac ThrownItem_ReactToHit
 arm9 020f2d98 ThrownItem_SetBounces
 arm9 020fdd78 Bobomb_ShortenFuse
 arm9 020fde18 Bobomb_MeasureNearestKart
-arm9 020fdc08 Bobomb_UpdateBody
+arm9 020fdc08 Bobomb_UpdateCargo
 arm9 020fe16c Bobomb_UpdateThrown
 arm9 020fe120 Bobomb_UpdateDropped
 arm9 0217b330 g_raceHud
@@ -1883,7 +1883,7 @@ arm9 0210e680 Sound_LoadChildArchive
 arm9 0210e888 SceneMusic_LoadChosenSet
 arm9 0210e8f8 SceneGroupSound_LoadCommon
 arm9 0210e920 Sound_LoadMenuEffects
-arm9 0210e98c MusicSet_LoadShared
+arm9 0210e98c MusicSet_LoadWithAliases
 arm9 0210ed20 Sound_LoadCommonWaves
 arm9 0210ef34 MusicSet_UnloadCurrent
 arm9 0210ef50 SoundAlias_GetCommonList
@@ -1904,7 +1904,7 @@ arm9 0210f75c MusicCue_JustChanged
 arm9 0210f780 MusicCue_UpdateAll
 arm9 0210f808 MusicCue_InitAll
 arm9 0210f858 MusicCue_AnyEnabled
-arm9 0210f868 MusicCue_Enable
+arm9 0210f868 MusicCue_SetEnabled
 arm9 0210f8b0 SceneMusic_LoadWithCues
 arm9 0210f9f0 KartSound_PlayShrinkNext
 arm9 0210fa28 KartSound_ResetShrinkCount
@@ -2010,7 +2010,7 @@ arm9 020f9290 Item_BreakIfFacingWall
 arm9 020f92e8 Item_BounceOffWall
 arm9 020f9320 Item_ClearSurfaceFlags
 arm9 020f9334 Item_CollideWithCourse
-arm9 020f9b0c Item_UpdateFallAway
+arm9 020f9b0c Item_OnSurfaceTimeUp
 arm9 020f9ba8 Item_FadeIfOld
 arm9 020f9c6c Item_AddBlastToHitList
 arm9 020f9ce8 SpinyShell_StretchInDive

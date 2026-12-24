@@ -416,7 +416,7 @@ arm9 0216c91c emitter_reach_bosses
 arm9 0216c958 emitter_reach_cannon
 arm9 0216c96c emitter_reach_course_sound_far
 arm9 0216c994 emitter_reach_course_sound_near
-arm9 0216c9bc emitter_reach_item_places
+arm9 0216c9bc emitter_reach_course_sound_demo
 arm9 0216c9f8 emitter_reach_boss_hanachan
 arm9 0216cb04 g_soundEffectModeCopy
 arm9 0216cb08 g_musicVolume

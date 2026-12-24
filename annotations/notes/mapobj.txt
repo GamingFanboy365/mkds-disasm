@@ -236,7 +236,7 @@ Mission_OnObjectHit:
 
 Camera_Init:
   Camera, 0x270 bytes:
-  +00 right  +0C up  +18 point it looks at  +24 position  +30 matrix
+  +00 up  +0C left  +18 point it looks at  +24 position  +30 matrix
   +60 field of view  +64 field of view wanted  +68/6A its sine and cosine
   +6C aspect  +70 near  +74 far  +78 to +84 edges  +F0 1, or -1 to stand
   in front of the kart (mission flag 20)

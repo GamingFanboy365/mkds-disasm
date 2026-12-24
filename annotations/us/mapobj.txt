@@ -2052,7 +2052,7 @@ arm9 020e53ac ObjShadow_Draw
 arm9 020e54e4 ObjShadow_DrawNext
 arm9 020e55b4 ObjShadow_BeginDraw
 arm9 020e5634 ObjShadow_Move
-arm9 020e5668 ObjShadow_MoveSideways
+arm9 020e5668 ObjShadow_MoveHorizontally
 arm9 0217b7ec g_shadowModel
 arm9 0217b7f0 g_shadowModelJg
 arm9 0217b7f4 g_shadowMaterial

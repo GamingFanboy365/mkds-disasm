@@ -454,7 +454,7 @@ arm9 020444e4 Camera_UpdateAttached
 arm9 020448fc Camera_UpdateRouteLookAtKart
 arm9 02044d64 CourseCamera_Update
 arm9 02044ffc OpeningCamera_CreateBoth
-arm9 02045104 CourseCamera_RequestCut
+arm9 02045104 CourseCamera_Disable
 arm9 0204511c Camera_StartGoal
 arm9 02045218 CourseCamera_Create
 arm9 02046890 Camera_InitSettings
@@ -1447,7 +1447,7 @@ arm9 02093a24 MapObj_HitByKart
 arm9 02094980 CurveCursor_StepRoute
 arm9 02094a7c CurveCursor_InitRoute
 arm9 02094c38 PathCursor_InitWithSpeeds
-arm9 02094e78 PathCursor_GetSegmentDirection
+arm9 02094e78 PathCursor_GetSegmentUp
 arm9 0209577c PathCursor_InitFromObject
 arm9 020957ec RouteData_InitAll
 arm9 02095f44 RouteData_Build
@@ -1484,10 +1484,10 @@ arm9 02098b50 ObjThwomp_GetRender
 arm9 02098bac ObjThwomp_GetParams
 arm9 02098bfc ObjChomp_GetPosition
 arm9 02098c24 ObjChomp_GetCount
-arm9 02098d34 ObjWalkingChomp_EnterState4
-arm9 02098d60 ObjWalkingChomp_UpdateState3
-arm9 02098ef4 ObjWalkingChomp_EnterState3
-arm9 02099928 ObjWalkingChomp_EnterState0
+arm9 02098d34 ObjChomp_EnterState4
+arm9 02098d60 ObjChomp_UpdateState3
+arm9 02098ef4 ObjChomp_EnterState3
+arm9 02099928 ObjChomp_EnterState0
 arm9 02099a6c ObjChomp_Reset
 arm9 02099c6c ObjChomp_HitItem
 arm9 02099c74 ObjChomp_HitKart
@@ -3174,7 +3174,7 @@ arm9 020eafac town_waterb_nsbmd_name
 arm9 020eafe8 beach_waterb_nsbmd_name
 arm9 020eb010 mapobj_goomba_state_table
 arm9 020eb07c obj_chomp_bark_parameters
-arm9 020eb08c mapobj_walking_chomp_state_table
+arm9 020eb08c mapobj_chomp_state_table
 arm9 020eb12c question_nsbmd_name
 arm9 020eb148 box_shadow_nsbmd_name
 arm9 020eb16c babble_nsbmd_name
@@ -3567,10 +3567,10 @@ arm9 020f960c g_mapObjViewWorldRightNormal
 arm9 020f9618 g_mapObjViewWorldTopNormal
 arm9 020f9624 g_mapObjViewWorldBottomNormal
 arm9 020f9638 g_mapObjViewFrustum
-arm9 020f9658 g_mapObjViewLeftNormal
-arm9 020f9664 g_mapObjViewRightNormal
-arm9 020f9670 g_mapObjViewTopNormal
-arm9 020f967c g_mapObjViewBottomNormal
+arm9 020f9658 g_mapObjViewRightNormal
+arm9 020f9664 g_mapObjViewLeftNormal
+arm9 020f9670 g_mapObjViewBottomNormal
+arm9 020f967c g_mapObjViewTopNormal
 arm9 020f96f8 g_courseHasMovingParts
 arm9 020f96fc g_courseCollisionHeader
 arm9 020f9738 g_objRockLogicClass
@@ -3605,9 +3605,9 @@ arm9 020f97c4 g_itemBoxTurnTable
 arm9 020f97c8 g_objItemBoxLogicClass
 arm9 020f97cc g_modelBoxShadow
 arm9 020f97d0 g_itemBoxQuestionTurnTable
-arm9 020f97dc g_objMovingItemBoxShadowScaleJg
+arm9 020f97dc g_objMovingItemBoxShadowScale
 arm9 020f97e0 g_objMovingItemBoxBobHeight
-arm9 020f97e4 g_objMovingItemBoxShadowScale
+arm9 020f97e4 g_objMovingItemBoxShadowScaleJg
 arm9 020f97f0 g_modelLavaBubble
 arm9 020f97f8 g_objLavaBubbleRenderClass
 arm9 020f97fc g_modelKoopaBlock
@@ -3710,7 +3710,7 @@ arm9 020fbcdc g_blockTransferSendBlockSize
 arm9 020fbce0 g_blockTransferItemList
 arm9 020fbce4 g_blockTransferContext
 arm9 020fbd80 g_blockTransferCommandQueue
-arm9 020fc538 g_sha1BlockFunction
+arm9 020fc538 g_sha1UsesAlternateBlocks
 itcm 01ff9bb4 Kart_NoteSurfaceBit24
 itcm 01ff9bc8 Kart_EndRest
 itcm 01ff9ffc Kart_CountAirFrames
@@ -3884,7 +3884,7 @@ arm9 02007f10 OS_LinkThreadByPriority
 arm9 02007fa8 OS_InitThreadContext
 arm9 0200800c OS_SaveContext
 arm9 02008058 OS_LoadContext
-arm9 0200809c OS_IsDownloadedBoot
+arm9 0200809c OS_IsDebuggerConnected
 arm9 020080d0 OS_DetectDebugHardware
 arm9 020081a4 OS_GetConsoleType
 arm9 0200821c OS_IsRunOnEmulator
@@ -4071,7 +4071,7 @@ arm9 0200ea6c G3dColorAnim_GetColor
 arm9 0200ec1c G3dTexMatrixAnim_Apply
 arm9 0200ec70 G3dTexMatrixAnim_Init
 arm9 0200ed2c G3dTexMatrixAnim_Calc
-arm9 0200ee2c G3dTexMatrixAnim_GetHalf
+arm9 0200ee2c G3dTexMatrixAnim_GetSinCos
 arm9 0200ef38 G3dTexMatrixAnim_GetWord
 arm9 0200f034 G3dPatternAnim_Apply
 arm9 0200f0bc G3dPatternAnim_SetPalette
@@ -4608,7 +4608,7 @@ arm9 02048c88 Kart_GlowOff
 arm9 02048cf4 Kart_GlowOn
 arm9 02048d60 Kart_StarLookOff
 arm9 02048e10 Kart_StarLookOn
-arm9 02048eb8 Kart_UpdateIdleAnim
+arm9 02048eb8 Kart_UpdateWinAnim
 arm9 020490cc KartModel_SetDriverAnim
 arm9 02049114 Kart_SetFace
 arm9 02049140 Kart_UpdateSteerAnim
@@ -4661,7 +4661,7 @@ arm9 0204cfec Model_DrawWhole
 arm9 0204cff8 Model_DrawOneShape
 arm9 0204d014 KartAi_GetProgress
 arm9 0204d04c KartAi_GetLevel
-arm9 0204d060 KartAi_GetSeat
+arm9 0204d060 KartAi_GetIntendedPlace
 arm9 0204d078 KartAi_GetDriverAtRank
 arm9 0204d094 KartAi_GetSpeedParams
 arm9 0204d0a4 KartAi_GetComputerAhead
@@ -4987,10 +4987,10 @@ arm9 02098244 ObjGoomba_GetRender
 arm9 020982a0 ObjGoomba_GetParams
 arm9 02098c3c ObjWalkingChomp_UpdateState5
 arm9 02098d14 ObjWalkingChomp_EnterState5
-arm9 02098d30 ObjWalkingChomp_UpdateState4
-arm9 02098f20 ObjWalkingChomp_UpdateState1
-arm9 0209942c ObjWalkingChomp_EnterState1
-arm9 020994d4 ObjWalkingChomp_UpdateState0
+arm9 02098d30 ObjChomp_UpdateState4
+arm9 02098f20 ObjChomp_UpdateState1
+arm9 0209942c ObjChomp_EnterState1
+arm9 020994d4 ObjChomp_UpdateState0
 arm9 0209a4dc ObjChompChain_StepLinks
 arm9 0209adc8 ObjChompChain_Update
 arm9 0209b104 ObjPipe_HitItem
@@ -5153,7 +5153,7 @@ arm9 020ab2e4 Shell_FollowRoute
 arm9 020ab348 Shell_FollowRouteCurve
 arm9 020ab700 Shell_MoveTowardRoute
 arm9 020ab880 Shell_TryJoinRoute
-arm9 020aba5c Item_DrawWithAnim
+arm9 020aba5c Item_DrawShape
 arm9 020abbbc ItemPool_DrawByClass
 arm9 020abc40 ItemPool_DrawShapes
 arm9 020abdfc SpinyShell_SetDrawMatrix
@@ -5239,7 +5239,7 @@ arm9 020b5874 Item_UpdateFallAway
 arm9 020b596c Item_RemoveFromHitList
 arm9 020b5998 Item_AddBlastToHitList
 arm9 020b59d4 Item_AddToHitList
-arm9 020b5a14 SpinyShell_GrowBlast
+arm9 020b5a14 SpinyShell_StretchInDive
 arm9 020b5b1c Item_UpdateBounce
 arm9 020b5c8c Item_ApplyStretch
 arm9 020b5d48 Item_SetBlastSize
@@ -5261,7 +5261,7 @@ arm9 020b6d3c SpinyShell_UpdateRise
 arm9 020b7b08 GoldenMushroom_Use
 arm9 020b7c54 SpinyShell_MoveAboveTarget
 arm9 020b7d78 SpinyShell_MoveOnCircle
-arm9 020b7dc4 SpinyShell_MoveBehindTarget
+arm9 020b7dc4 SpinyShell_MoveAheadOfTarget
 arm9 020b7df8 SpinyShell_MoveAroundTarget
 arm9 020b816c Bobomb_Break
 arm9 020b81f4 Bobomb_Draw
@@ -5296,8 +5296,8 @@ arm9 020bbbc8 EmitterPool_DoNothing
 arm9 020bbcdc SoundState_DoNothing
 arm9 020bc074 Music_DoNothing
 arm9 020bc078 Sound_InitArchiveAndHeap
-arm9 020bc16c SoundState_Stop
-arm9 020bc41c SoundState_StopVeneer
+arm9 020bc16c SoundState_Set
+arm9 020bc41c SoundState_Restore
 arm9 020bc42c SoundState_Init
 arm9 020bc448 SceneMusic_FreeSet
 arm9 020bc474 SceneMusic_StopHandle
@@ -5353,7 +5353,7 @@ arm9 02018440 WaveStream_StopChannels
 arm9 020184c4 WaveStream_SetVolume
 arm9 02018538 WaveStream_Stop
 arm9 020185c8 WaveStream_FreeChannels
-arm9 020185f8 WaveStream_AlarmHandler
+arm9 020185f8 SoundCapture_AlarmHandler
 arm9 0201870c SoundCapture_AfterSleep
 arm9 020187ac SoundCapture_BeforeSleep
 arm9 0201880c SoundCapture_Stop
@@ -5362,7 +5362,7 @@ arm9 02018c60 SoundCapture_Update
 arm9 02018d10 SoundCapture_Init
 arm9 02018d30 SoundCapture_StopEffect
 arm9 02018d78 SoundCapture_StartEffect
-arm9 02018e38 SoundArchive_FatFreed
+arm9 02018e38 SoundArchive_SymbolsFreed
 arm9 02018e44 SoundArchive_FileTableFreed
 arm9 02018e50 SoundArchive_InfoFreed
 arm9 02018e5c SoundArchive_SetFileAddress
@@ -5894,8 +5894,8 @@ arm9 020d6bcc snd_volume_register_table
 arm9 020d6ea0 oam_heights
 arm9 020d6eb8 oam_widths
 arm9 020d70d0 kart_engine_volume_by_speed
-arm9 020d7184 start_grid_side_by_count
-arm9 020d7185 start_grid_rows_back
+arm9 020d7184 start_grid_front_row_sizes
+arm9 020d7185 start_grid_back_row_sizes
 arm9 020d7338 local_net_empty_beacon
 arm9 020d73a0 logo_screen_setup
 arm9 020d7468 result_screen_setup
@@ -5961,7 +5961,7 @@ arm9 020d83b0 ai_drift_chance_level0
 arm9 020d83d4 ai_drift_chance_level1
 arm9 020d8424 ai_up_vector
 arm9 020d8430 ai_zero_vector
-arm9 020d8450 boost_flame_particle_ids
+arm9 020d8450 boost_lines_particle_ids
 arm9 020d8448 wheel_dust_side_offsets
 arm9 020d8458 lightning_effect_states
 arm9 020d8480 wheel_dust_axes
@@ -6168,7 +6168,7 @@ arm9 020e7510 character_anim_lose
 arm9 020e7518 character_anim_spin
 arm9 020e7520 character_anim_drive_text
 arm9 020e7528 character_anim_file_nsbca_format
-arm9 020e7538 g_catchUpFollowDistance
+arm9 020e7538 g_catchUpPlacesBehind
 arm9 020e754c ai_finished_place_gaps
 arm9 020e7550 ai_place_gaps_by_count
 arm9 020e757c kart_ai_kartaiparam_bin_name
@@ -6525,7 +6525,7 @@ arm9 020f33d0 g_touchInput
 arm9 020f33d8 g_sceneRunner
 arm9 020f33dc g_system
 arm9 020f33f4 g_remoteFsReadThreadStack
-arm9 020f388c g_remoteFsWork
+arm9 020f388c g_remoteFsIsInitialized
 arm9 020f38a0 g_remoteFs
 arm9 020f7b20 g_localNet
 arm9 020f7b40 g_raceScreen
@@ -6588,7 +6588,7 @@ arm9 020f7f5c g_aiStartBurnoutChances
 arm9 020f7f60 g_aiStartBoostChances
 arm9 020f7f64 g_aiPlaceGaps
 arm9 020f7f74 g_kartEffectsCount
-arm9 020f7f84 g_boostFlameParticle
+arm9 020f7f84 g_boostLinesParticle
 arm9 020f7f7c g_kartEffects
 arm9 020f7f78 g_lightningOpponentsAreOdd
 arm9 020f7f80 g_lightningPairCount
@@ -6685,7 +6685,7 @@ arm9 020f9920 g_lakituIsShown
 arm9 020f993c g_lakituRise
 arm9 020f992c g_lakituIsVisible
 arm9 020f994c g_lakituIsFar
-arm9 020f9950 g_lakituIsMirrored
+arm9 020f9950 g_lakituIsNotMirrored
 arm9 020f9964 g_lakituCollisionFlags
 arm9 020f9968 g_lakituSpringPush
 arm9 020f9974 g_lakituLookAheadPos
@@ -6761,10 +6761,10 @@ arm9 020f13ac g_soundPlayers
 arm9 020f182c g_waveStreamList
 arm9 020f1838 g_soundChannelVolumeOffsets
 arm9 020f18bc g_soundCaptureThreadReady
-arm9 020f18b8 g_waveStreamMessagePos
-arm9 020f18c0 g_waveStreamQueue
+arm9 020f18b8 g_soundCaptureMessagePos
+arm9 020f18c0 g_soundCaptureQueue
 arm9 020f18d4 g_soundCapture
-arm9 020f1924 g_waveStreamMessages
+arm9 020f1924 g_soundCaptureMessages
 arm9 020f19c4 g_soundArchive
 arm9 020f19c8 g_soundWaveTableHeader
 arm9 020f1a04 g_streamPlayerFreeCommands
@@ -7187,10 +7187,10 @@ arm7_a 037ff360 SND_StartChannelsTimed
 arm7_a 037ff454 SND_SetChannelsPan
 arm7_a 037ff49c SND_SetChannelsVolume
 arm7_a 037ff4f4 SND_SetChannelsTimer
-arm7_a 037ff53c SND_InitCommandQueue
+arm7_a 037ff53c SND_SetCommandPxiCallback
 arm7_a 037ff554 SND_CommandPxiCallback
 arm7_a 037ff5a8 SND_ProcessCommands
-arm7_a 037ff9f4 SND_InitCommandThread
+arm7_a 037ff9f4 SND_InitCommandQueue
 arm7_a 037ffa34 FS_Init
 arm7_a 037ffa74 FS_InitRom
 arm7_a 037ffacc CARD_SetThreadPriority
@@ -7484,7 +7484,7 @@ arm7_a 038094b8 g_spiThread
 arm7_a 03809730 g_spiRequestQueue
 arm7_a 03809744 g_spiRequestMessages
 arm7_a 03809784 g_spiRequests
-arm7_a 03809788 g_spiRequestArguments
+arm7_a 03809788 g_spiRequestCommands
 arm7_a 03809908 g_spiWaitingThreads
 arm7_a 03809910 g_tpSteadyCount
 arm7_a 03809914 g_tpNoisyCount
@@ -7516,7 +7516,7 @@ arm7_a 03809e18 g_wvrState
 arm7_a 03809e20 g_wvrKeptModule
 arm7_a 03809e1c g_wvrDriverParam
 arm7_a 03809e24 g_wvrThread
-arm7_a 03809e9c g_wlWork
+arm7_a 03809e9c g_wlStations
 arm7_a 0380a45c g_wvrThreadStackEnd
 arm7_a 0380aa5c g_wlDriverWork
 arm7_b 06000000 WM_AllocRequest
@@ -7600,7 +7600,7 @@ arm7_b 0600204c WL_CmdGetChannels
 arm7_b 06002064 WL_CmdGetMacAddress
 arm7_b 0600207c WL_CmdSetGameInfo
 arm7_b 06002110 WL_CmdSetBeaconPeriod
-arm7_b 06002170 WL_CmdSetBeaconSentReport
+arm7_b 06002170 WL_CmdSetBeaconReports
 arm7_b 060021d0 WL_CmdSetMaxStations
 arm7_b 06002230 WL_CmdSetLifetime
 arm7_b 0600229c WL_CmdSetPreamble
@@ -7815,7 +7815,7 @@ arm7_b 0600abd8 WL_SetDtimPeriod
 arm7_b 0600ac24 WL_SetBeaconPeriod
 arm7_b 0600ac84 WL_SetSsid
 arm7_b 0600ada0 WL_SetBssid
-arm7_b 0600ae08 WL_SetBeaconSentReport
+arm7_b 0600ae08 WL_SetBeaconReports
 arm7_b 0600ae48 WL_SetDiversity
 arm7_b 0600af24 WL_SetMainAntenna
 arm7_b 0600af8c WL_SetCarrierSense
@@ -7973,7 +7973,7 @@ arm7_b 06010a90 WL_DoSetDtimPeriod
 arm7_b 06010ad4 WL_DoSetBeaconPeriod
 arm7_b 06010b18 WL_DoSetSsid
 arm7_b 06010b38 WL_DoSetBssid
-arm7_b 06010b50 WL_DoSetBeaconSentReport
+arm7_b 06010b50 WL_DoSetBeaconReports
 arm7_b 06010b98 WL_DoSetDiversity
 arm7_b 06010be0 WL_DoSetMainAntenna
 arm7_b 06010c28 WL_DoSetMaxStations

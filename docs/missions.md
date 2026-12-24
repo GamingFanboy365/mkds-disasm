@@ -161,7 +161,7 @@ in a row and hop about by turns.
 It is not hit at all. The player has to collect coins while the boss, unseen,
 comes closer from behind and takes ten of them at a time. As long as it holds the
 coins they circle around it and it flees along a route. Each time it vanishes and
-comes back with them it is faster, in three steps. It turns solid when the player
+comes back with them it is slower, in three steps (3.7, 3.0, 2.0). It turns solid when the player
 comes near and looks at it. Driving into it then gives the ten coins back. A timer
 that grows with each coin decides when it hides the coins, shows them, or attacks.
 
@@ -170,8 +170,10 @@ that grows with each coin decides when it hides the coins, shows them, or attack
 A race. The boss follows the route of the course, and what it does depends on the
 first setting of the route points: from 200 on it grows by one level, from 100 on
 it takes a run and jumps, and a number below that is the number of goombas it
-throws behind. In one throw out of three, an item takes the place of one of them. A
-bigger Goomboss is faster and pushes karts further. It cannot be beaten by hits.
+throws at the player. In one throw out of three, an item takes the place of one of them. A
+Goomboss that has grown once walks faster (9.5 instead of 8.5), and one that has grown
+twice slower (6.0). It pushes karts equally far at every size. It cannot be beaten by
+hits.
 
 ### Wiggler
 

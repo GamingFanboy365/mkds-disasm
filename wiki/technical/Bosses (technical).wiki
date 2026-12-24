@@ -43,9 +43,9 @@ Part of the instance, after the fields that all course objects have:
 |-
 | <code>+150</code> || priority of the state
 |-
-| <code>+154</code> || function that runs each frame
+| <code>+158</code> || function that runs each frame
 |-
-| <code>+15C</code> || next state
+| <code>+15C</code> || function of a new state, moved to <code>+158</code> at the next frame
 |-
 | <code>+174</code> || speed now, wanted, step
 |-
@@ -89,8 +89,8 @@ From <code>+34</code> on follow animations, speeds and times of the states, in a
 * '''Big Bully and Chief Chilly''' share all their code. The words from <code>+138</code> on control the spin: a range, an angle and, at <code>+148</code>, the number of falls after which it is used. For Chief Chilly that is 2. For Big Bully all of them are 0, and with a range of 0 the spin never starts. The kart must be under a mushroom, bit <code>0x100000</code> at <code>+48</code> of its structure.
 * '''Big Bob-omb''' chooses in <code>BossBombKing_ChooseAttack</code> (<code>0218A690</code>) between spitting and walking up to the player, by a chance at <code>+208</code> of the file. Ten moving item boxes (201) are made while loading, as a store for the ones he drops.
 * '''Eyerok''' is two hands and object 512, an invisible leader that places both, picks the one that attacks and swaps them. <code>BossIwante_HitItemOpen</code> (<code>0218FD00</code>) compares the direction of the item with that of the hand and ignores all that do not come from the front.
-* '''King Boo''' takes coins in <code>BossTeresa_HitKartGrab</code> (<code>0218E278</code>) and gives them back in <code>BossTeresa_HitKartSolid</code> (<code>0218E36C</code>). <code>+A8</code> is above 0 while he has them; its values 1 to 3 pick the speed. The mission has goal type 1, coins, and not the type for bosses.
-* '''Goomboss''' reads the first setting of the route points: 200 and more grows by a level, 100 and more jumps, a smaller number is how many Goombas to throw. <code>Boss_AddLevel</code> (<code>02188210</code>) counts the levels.
+* '''King Boo''' takes coins in <code>BossTeresa_HitKartGrab</code> (<code>0218E278</code>) and gives them back in <code>BossTeresa_HitKartSolid</code> (<code>0218E36C</code>). <code>+A8</code> is above 0 while he has them; its values 1 to 3 pick the speed, 3.7, 3.0 or 2.0. The mission has goal type 1, coins, and not the type for bosses.
+* '''Goomboss''' reads the first setting of the route points: 200 and more grows by a level, 100 and more jumps, a smaller number is how many Goombas to throw. <code>Boss_AddLevel</code> (<code>02188210</code>) counts the levels. <code>BossKuriking_SetWalkSpeed</code> (<code>0218C38C</code>) takes 8.5, 9.5 or 6.0 by level.
 * '''Wiggler''' is a head, 508, and four parts, 510, that follow each other. A first setting of 1 or more at a route point changes the mood in <code>BossHanachan_ChangeMood</code> (<code>0218D9AC</code>), one part after the other with 15 frames between them. The speed comes from the second setting.
 
 === Balloons ===

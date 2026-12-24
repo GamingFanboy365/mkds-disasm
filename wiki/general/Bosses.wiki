@@ -38,14 +38,14 @@ Two stone hands circle around you. One of them opens and shows its eye, while th
 Only an item that flies into the open eye from the front counts. The three boxes give a Green Shell each. After a hit both hands lie still for a while. After the second hit they get angry, stamp five times in a row and hop about by turns.
 
 == Goomboss ==
-He runs three laps against you and cannot be beaten by hits. At certain places he throws Goombas behind him, takes a run and jumps, or grows. The bigger he is, the faster he runs and the further he pushes you.
+He runs three laps against you and cannot be beaten by hits. At certain places he throws Goombas at you, takes a run and jumps, or grows. After growing once he runs a little faster, but at his biggest he is the slowest. He pushes you equally far at every size.
 
 One throw in three has an item among the Goombas.
 
 == King Boo ==
 He is not hit at all. You need 50 coins, and all 50 lie in the arena.
 
-While you collect, he comes up from behind, unseen, and takes ten at a time. The coins then circle around him while he flees. He turns solid when you come near and look at him: drive into him then and you get the ten back. Each time he vanishes and returns with your coins he is faster, up to the third time.
+While you collect, he comes up from behind, unseen, and takes ten at a time. The coins then circle around him while he flees. He turns solid when you come near and look at him: drive into him then and you get the ten back. Each time he vanishes and returns with your coins he is slower, up to the third time.
 
 == Big Bob-omb ==
 He walks along a path and spits out bombs and an item box on the way. Now and then he walks up to you and throws a bomb instead. If an item lies near him he may pick it up and throw it.

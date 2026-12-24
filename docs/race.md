@@ -130,6 +130,11 @@ follows it, and chases a kart once it is near (`red_shell_state_table`, `0216C62
 A spiny shell joins the route of the leader, chases, circles, rises, dives and
 explodes (`0216C694`).
 
+**Losing the slot.** When a kart is made to drop what is in its slot, the objects are
+meant to fly off in fixed directions, all turned by the same random angle
+(`ItemSlot_PrepareScatter`, `020F41C4`). The second half of that turn already uses the
+result of the first, so the directions come out a little off.
+
 **Online and local races.** Each console decides what happens to its own items and
 sends events to the others (`ItemNet_`, `020FE450` to `020FEC30`): 0 used or
 dropped, 1 made, 2 gone, 3 new target. An event that does not fit into the next

@@ -124,8 +124,9 @@ def main():
                 ' '.join(calls[:6]) + (' ...' if len(calls) > 6 else '')))
         return
     for name in args.names:
-        if name not in src.where:
-            hits = [n for n, a in address.items() if n in src.where
+        if name not in src.where and name not in src.uses:
+            hits = [n for n, a in address.items()
+                    if (n in src.where or n in src.uses)
                     and re.fullmatch('(0x)?[0-9a-fA-F]+', name)
                     and a == int(name, 16)]
             if not hits:
@@ -136,8 +137,8 @@ def main():
         for name in hits:
             who = src.callers(name)
             print('@ %s, used by %d: %s' % (
-                src.home[name], len(who), ' '.join(str(w) for w in who[:12])))
-            if args.references:
+                src.home.get(name, 'a variable'), len(who), ' '.join(str(w) for w in who[:12])))
+            if args.references or name not in src.where:
                 for n, inside in src.uses.get(name, ()):
                     print('  %s: %s' % (inside, src.lines[n].strip()))
             elif name in src.span:

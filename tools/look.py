@@ -56,7 +56,7 @@ class Source:
                         self.funcs.append([name, n, None, func])
                     func = False
                     continue
-                if text.startswith(('@', '    .global')):
+                if text.startswith(('@', '    .global', '    .type')):
                     continue
                 for word in WORD.findall(text.split('@')[0]):
                     if '_' in word or word in self.where:

@@ -19,7 +19,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mkds import symbols                                        # noqa: E402
+from mkds import symbols, versions                              # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WORD = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
@@ -87,6 +87,11 @@ def main():
     if args.check:
         missing = set(table.notes) - set(table.values()) \
             if args.release == 'us' else ()     # notes are written for us
+        known = set(table.values()).union(*(
+            symbols.load(os.path.join(ROOT, 'annotations'), r).values()
+            for r in versions.VERSIONS))
+        for name in sorted(set(table.numbers) - known):
+            print('numbers.txt: no release has', name)
         print('%d names, %d notes' % (len(table), len(table.notes)))
         for name in sorted(missing):
             print('note for a name that is not there:', name)

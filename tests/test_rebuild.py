@@ -203,6 +203,23 @@ class Rebuild(unittest.TestCase):
         self.assertEqual(m.changed(), {})
         self.assertEqual(len([k for k in m.b if k not in m.back]), 1)
 
+    def test_plain_numbers(self):
+        """Words that only look like addresses get no label."""
+        unit = self.programs[0].by_name['arm9']
+        base, text = unit.base, unit.data.index(b'a made-up string')
+        table = symbols.Symbols()
+        table['arm9', base + text - 16] = 'table'
+        words = [text - 16 + 4 * i for i in range(4)]
+
+        def labelled(numbers):
+            table.numbers = numbers
+            e = emit.Emitter(self.programs[0], table, 'arm946e-s')
+            e.collect()
+            return [w - words[0] for w in words if (unit, base + w) in e.words]
+        self.assertEqual(labelled({}), [0, 4, 8])
+        self.assertEqual(labelled({'table': (0, 0xffffffff)}), [])
+        self.assertEqual(labelled({'table': (base, base)}), [4, 8])
+
     def test_same_bytes(self):
         before = [m.data for m in self.rom.modules9 + self.rom.overlays +
                   self.rom.modules7]

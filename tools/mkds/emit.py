@@ -78,6 +78,7 @@ class Emitter:
                 self.labels[unit][addr] = text
         self.words = {}
         for unit in self.p.units:
+            numbers = self.numbers(unit)
             func = None
             for addr, insn in self.p.instructions(unit):
                 if addr in unit.funcs:
@@ -102,12 +103,27 @@ class Emitter:
                         unit.is_raw(unit.base + at):
                     continue
                 value = struct.unpack_from('<I', unit.data, at)[0]
+                if any(a <= unit.base + at < b and low <= value <= high
+                       for a, b, low, high in numbers):
+                    continue
                 text = self.pointer(value, unit, k)
                 if text:
                     self.words[unit, unit.base + at] = text
             for at in range(0, unit.size, 2):
                 if unit.kind[at] == TAB16 and unit.kind[at - 1] != TAB16:
                     self._table16(unit, unit.base + at)
+
+    def numbers(self, unit):
+        """(start, end, lowest, highest) of the blocks with plain numbers:
+        each goes on to the next function or name in the annotations."""
+        out = []
+        for (module, addr), name in self.symbols.items():
+            if module == unit.name and name in self.symbols.numbers:
+                end = min((a for a in [*unit.funcs, *(
+                    a for m, a in self.symbols if m == module)] if a > addr),
+                    default=unit.end)
+                out.append((addr, end, *self.symbols.numbers[name]))
+        return out
 
     def pointer(self, value, unit, kind):
         """Symbolic text for a stored word if it is clearly an address."""

@@ -6,6 +6,14 @@ annotations/<release>/*.txt hold one symbol per line:
 
 `#` starts a comment.  annotations/notes/*.txt describe names once for all
 releases: a line `name:` followed by indented text.
+
+annotations/numbers.txt lists, for all releases, blocks whose words are plain
+numbers although some of them look like addresses:
+
+    <name> [<lowest>-<highest>]
+
+`name` is a data block, or a function and then its constants are meant.  With
+a range only the words in that range are numbers.
 """
 import glob
 import os
@@ -15,11 +23,12 @@ NAME = re.compile(r'[A-Za-z_][A-Za-z0-9_]*$')
 
 
 class Symbols(dict):
-    """(module, address) -> name, plus `.notes`: name -> lines of text."""
+    """(module, address) -> name, plus `.notes`: name -> lines of text, and
+    `.numbers`: name -> range of values that are not addresses."""
 
     def __init__(self):
         super().__init__()
-        self.notes = {}
+        self.notes, self.numbers = {}, {}
         self.source = {}
 
 
@@ -58,4 +67,13 @@ def load(root, release, skip=()):
                     table.notes.setdefault(name, [])
                 elif name:
                     table.notes[name].append(line.strip())
+    path = os.path.join(root, 'numbers.txt')
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            for line in f:
+                line = line.split('#', 1)[0].split()
+                if line:
+                    low, high = line[1].split('-') if len(line) > 1 else \
+                        ('0', 'ffffffff')
+                    table.numbers[line[0]] = int(low, 16), int(high, 16)
     return table

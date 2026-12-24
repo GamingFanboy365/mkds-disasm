@@ -1,0 +1,30 @@
+# Words that are numbers and only look like addresses, see tools/mkds/symbols.py.
+
+# sines and cosines in pairs, and arc tangents, 16 bits each
+fx_sin_cos_table
+sin_cos_table_from_5_6_degrees
+sin_cos_table_from_11_degrees
+sin_cos_table_from_22_5_degrees
+sin_cos_table_from_180_degrees
+sin_cos_table_from_236_degrees
+sin_cos_table_from_332_degrees
+fx_atan_table
+fx_atan_angle_table
+
+# a whole archive
+archive_built_in_data
+
+# address and size of the regions of memory, in one word
+Boot_SetUpMemoryProtection
+
+# messages for the ARM7: a mark for the first word of a command in the top
+# byte, the number of the command below
+PM_SendSleepRequest 02000000-0200ffff
+PM_UtilityAsync 02000000-0200ffff
+OwnerSettings_Load 02000000-0200ffff
+OwnerSettings_PickCopy 02000000-0200ffff
+TrialReset_RequestNvramRead 02000000-0200ffff
+WifiConfig_SendFirmwareCommand 02000000-0200ffff
+
+# start and end of ov0, ov1 and ov2, which end somewhere inside ov3
+Overlay_InitTable 02170000-021fffff
